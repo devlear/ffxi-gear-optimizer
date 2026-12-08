@@ -58,7 +58,6 @@
         </MudAlert>
     }
 
-    @* Status legend *@
     <div class="d-flex gap-1 align-items-center mb-3 flex-wrap">
         <MudText Typo="Typo.caption" Class="mud-text-secondary me-1">Click item to cycle:</MudText>
         <MudChip T="string" Color="Color.Default" Size="Size.Small">Untracked</MudChip>
@@ -73,7 +72,11 @@
     <MudExpansionPanels>
         @foreach (var setDef in _setDefs.OrderBy(s => s.SetName))
         {
-            <MudExpansionPanel Text="@setDef.SetName">
+            var setName = setDef.SetName;
+            <MudExpansionPanel Text="@setName" Expanded="@_openSets.Contains(setName)"
+                               ExpandedChanged="@(open => SetOpen(setName, open))">
+                @if (_openSets.Contains(setName))
+                {
                 <MudTable Items="@setDef.Pieces" Dense="true" Hover="false" Elevation="0">
                     <HeaderContent>
                         <MudTh>Slot</MudTh>
@@ -110,6 +113,7 @@
                         </MudTd>
                     </RowTemplate>
                 </MudTable>
+                }
             </MudExpansionPanel>
         }
     </MudExpansionPanels>
@@ -122,26 +126,43 @@
     private Dictionary<string, int> _iconLookup = new(StringComparer.OrdinalIgnoreCase);
     private bool _scanning;
     private bool _showPicker;
-    private string? _scanMessage;   // success only
+    private readonly HashSet<string> _openSets = new();
+    private string? _scanMessage;
     private string? _scanWarning;
     private string? _scanError;
 
     protected override async Task OnInitializedAsync()
     {
-        var gearTask = GearService.GetAllEquipment();
         _setDefs = await GearSetRepo.GetAllAsync();
+    }
 
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        await Task.Delay(1);
         try
         {
-            foreach (var item in await gearTask)
+            var lookup = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            foreach (var item in await GearService.GetAllEquipment())
             {
                 if (item.IconId <= 0) continue;
-                _iconLookup.TryAdd(item.Name, item.IconId);
+                lookup.TryAdd(item.Name, item.IconId);
                 foreach (var alias in item.Aliases ?? [])
-                    _iconLookup.TryAdd(alias, item.IconId);
+                    lookup.TryAdd(alias, item.IconId);
             }
+            _iconLookup = lookup;
         }
-        catch { /* icons are decorative; non-fatal */ }
+        catch
+        {
+            return;
+        }
+        if (_openSets.Count > 0) StateHasChanged();
+    }
+
+    private void SetOpen(string setName, bool open)
+    {
+        if (open) _openSets.Add(setName);
+        else _openSets.Remove(setName);
     }
 
     private int GetIconId(string itemName) =>
@@ -254,7 +275,6 @@
 
     private async Task ScanGearSwap()
     {
-        // Folder mode reads the character's linked folder; picked-files mode reads the files picked this session.
         string? folder = null;
         if (PickedFilesMode)
         {
@@ -284,7 +304,6 @@
             var unreadable = new List<string>();
             foreach (var fileName in matching)
             {
-                // One unreadable file must not abort the scan of the others.
                 GearSwapFile? gearSwapFile;
                 try { gearSwapFile = await GearSwapSource.ReadFileAsync(fileName, folder); }
                 catch (Exception) { unreadable.Add(fileName); continue; }
