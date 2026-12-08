@@ -93,6 +93,57 @@ public class GearCompatibilityTests
         GearCompatibility.IsRangedAmmoValid(throwing, arrow).Should().BeFalse();
     }
 
+    // Shapes as they appear in ranged.json / ammo.json: most items have no "Type", many no "Skill Type" either.
+    private static GearItem Ranged(string name, int dmg, string type = "", string skill = "") =>
+        new() { Name = name, Type = type, SkillType = skill, DMG = dmg };
+
+    public static IEnumerable<object?[]> RangedAmmoDataCases()
+    {
+        var pebble = Item("Crepuscular Pebble", "Ammo");
+        var untypedStatAmmo = Item("Staunch Tathlum", "");
+        var skillArrow = Item("Chapuli Arrow", "", "Archery");
+        var skillBolt = Item("Midrium Bolt", "", "Marksmanship");
+        var skillBullet = Item("Midrium Bullet", "", "Marksmanship");
+        var typedBullet = Item("Chrono Bullet", "Bullet");
+
+        var archeryBow = Ranged("Tokko Bow", 120, skill: "Archery");
+        var bareBow = Ranged("Exalted Bow +1", 206);
+        var bareGun = Ranged("Vanir Gun", 100);
+        var bareCrossbow = Ranged("Homestead Bowgun", 135);
+        var marksmanship = Ranged("Fomalhaut", 120, skill: "Marksmanship");
+        var skillThrowing = Ranged("Wingcutter", 65, skill: "Throwing");
+        var harp = Ranged("Nibiru Harp", 0);
+        var animator = Ranged("Animator P II", 0);
+
+        yield return new object?[] { "Archery bow + pebble", archeryBow, pebble, false };
+        yield return new object?[] { "bare bow + pebble", bareBow, pebble, false };
+        yield return new object?[] { "bare gun + stat ammo", bareGun, untypedStatAmmo, false };
+        yield return new object?[] { "Marksmanship + pebble", marksmanship, pebble, false };
+        yield return new object?[] { "Archery bow + skill arrow", archeryBow, skillArrow, true };
+        yield return new object?[] { "bare bow + skill arrow", bareBow, skillArrow, true };
+        yield return new object?[] { "bare bow + skill bolt", bareBow, skillBolt, false };
+        yield return new object?[] { "Archery bow + bullet", archeryBow, typedBullet, false };
+        yield return new object?[] { "bare gun + bullet", bareGun, typedBullet, true };
+        yield return new object?[] { "bare gun + arrow", bareGun, skillArrow, false };
+        yield return new object?[] { "bowgun + bolt", bareCrossbow, skillBolt, true };
+        yield return new object?[] { "bowgun + bullet", bareCrossbow, typedBullet, false };
+        yield return new object?[] { "Marksmanship + unnamed-kind bullet", marksmanship, skillBullet, true };
+        yield return new object?[] { "Throwing skill + arrow", skillThrowing, skillArrow, false };
+        yield return new object?[] { "Throwing skill + pebble", skillThrowing, pebble, false };
+        yield return new object?[] { "harp + pebble", harp, pebble, true };
+        yield return new object?[] { "animator + stat ammo", animator, untypedStatAmmo, true };
+        yield return new object?[] { "harp + arrow", harp, skillArrow, false };
+        yield return new object?[] { "no ranged + pebble", null, pebble, true };
+        yield return new object?[] { "no ranged + arrow", null, skillArrow, true };
+    }
+
+    [Theory]
+    [MemberData(nameof(RangedAmmoDataCases))]
+    public void IsRangedAmmoValid_HandlesUntypedDataItems(string label, GearItem? ranged, GearItem? ammo, bool expected)
+    {
+        GearCompatibility.IsRangedAmmoValid(ranged, ammo).Should().Be(expected, label);
+    }
+
     [Fact]
     public void AreExclusive_DetectsDuplicatesAndGroups()
     {

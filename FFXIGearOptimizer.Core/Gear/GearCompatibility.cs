@@ -339,27 +339,65 @@ public static class GearCompatibility
         return occupied;
     }
 
+    /// <summary>
+    /// Whether this ranged item and ammo can be worn together. A ranged weapon allows only its own
+    /// ammunition (a bow: arrows; a gun: bullets; a crossbow: bolts) and never stat ammo such as a pebble;
+    /// a throwing weapon blocks the ammo slot; any other ranged item (instrument, animator, bell) takes
+    /// stat ammo but no ammunition. Empty slots always fit.
+    /// </summary>
+    /// <remarks>
+    /// ranged.json and ammo.json leave "Type" (and often "Skill Type") unset for most items, so the kind is
+    /// read from Type, then Skill Type, then the item name, and a ranged item with DMG is a weapon even when
+    /// nothing else says which kind. Where the kind can't be told apart (a Marksmanship weapon could be a
+    /// gun or a crossbow), the pairing is allowed rather than guessed.
+    /// </remarks>
     public static bool IsRangedAmmoValid(GearItem? ranged, GearItem? ammo)
     {
-        // 1. If either is null, they are compatible (empty slots are always valid)
         if (ranged == null || ammo == null) return true;
 
-        string rangedType = string.IsNullOrEmpty(ranged.Type) || ranged.Type == "Equipment" ? ranged.SkillType : ranged.Type;
-        string ammoType = ammo.Type;
-
-        // 2. Throwing weapons (Boomerangs, Shuriken) block the ammo slot entirely
-        if (rangedType == "Throwing") return false;
-
-        // 3. Shooting weapons (Bow, Gun, Crossbow) ONLY allow their specific ammunition type.
-        if (rangedType == "Bow") return ammoType == "Arrow";
-        if (rangedType == "Gun") return ammoType == "Bullet";
-        if (rangedType == "Crossbow") return ammoType == "Bolt";
-
-        // 4. Ammunition items (Arrow, Bullet, Bolt) ONLY allow their specific weapon type.
-        if (ammoType == "Arrow") return rangedType == "Bow";
-        if (ammoType == "Bullet") return rangedType == "Gun";
-        if (ammoType == "Bolt") return rangedType == "Crossbow";
-
-        return true;
+        var ammoKind = ClassifyAmmo(ammo);
+        return ClassifyRanged(ranged) switch
+        {
+            RangedKind.Throwing => false,
+            RangedKind.Bow => ammoKind == AmmoKind.Arrow,
+            RangedKind.Gun => ammoKind is AmmoKind.Bullet or AmmoKind.BulletOrBolt,
+            RangedKind.Crossbow => ammoKind is AmmoKind.Bolt or AmmoKind.BulletOrBolt,
+            RangedKind.GunOrCrossbow => ammoKind is AmmoKind.Bullet or AmmoKind.Bolt or AmmoKind.BulletOrBolt,
+            RangedKind.UnknownWeapon => ammoKind != AmmoKind.Stat,
+            _ => ammoKind == AmmoKind.Stat,
+        };
     }
+
+    private enum RangedKind { NotAWeapon, Throwing, Bow, Gun, Crossbow, GunOrCrossbow, UnknownWeapon }
+
+    private enum AmmoKind { Stat, Arrow, Bullet, Bolt, BulletOrBolt }
+
+    private static RangedKind ClassifyRanged(GearItem item)
+    {
+        if (Is(item.Type, "Throwing") || Is(item.SkillType, "Throwing")) return RangedKind.Throwing;
+        if (Is(item.Type, "Bow") || Is(item.SkillType, "Archery")) return RangedKind.Bow;
+        if (Is(item.Type, "Crossbow")) return RangedKind.Crossbow;
+        if (Is(item.Type, "Gun")) return RangedKind.Gun;
+        // "Bowgun" is a crossbow, so it is checked before "Gun" and "Bow".
+        if (NameHas(item, "Bowgun") || NameHas(item, "Crossbow")) return RangedKind.Crossbow;
+        if (NameHas(item, "Gun")) return RangedKind.Gun;
+        if (NameHas(item, "Bow")) return RangedKind.Bow;
+        if (Is(item.SkillType, "Marksmanship")) return RangedKind.GunOrCrossbow;
+        return item.DMG > 0 ? RangedKind.UnknownWeapon : RangedKind.NotAWeapon;
+    }
+
+    private static AmmoKind ClassifyAmmo(GearItem item)
+    {
+        if (Is(item.Type, "Arrow") || Is(item.SkillType, "Archery") || NameHas(item, "Arrow")) return AmmoKind.Arrow;
+        if (Is(item.Type, "Bolt") || NameHas(item, "Bolt")) return AmmoKind.Bolt;
+        if (Is(item.Type, "Bullet") || NameHas(item, "Bullet")) return AmmoKind.Bullet;
+        if (Is(item.SkillType, "Marksmanship")) return AmmoKind.BulletOrBolt;
+        return AmmoKind.Stat;
+    }
+
+    private static bool Is(string? value, string expected) =>
+        string.Equals(value, expected, StringComparison.OrdinalIgnoreCase);
+
+    private static bool NameHas(GearItem item, string word) =>
+        item.Name.Contains(word, StringComparison.OrdinalIgnoreCase);
 }
