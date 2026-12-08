@@ -77,6 +77,15 @@
     </ItemGroup>
   </Target>
 
+  <!-- The site's publish boot config merges with "its" dotnet.js, found by file name among the files to publish. On Linux
+       that also picks up the worker's copy at wwwroot/worker/_framework/dotnet.js, and the two paths get joined into one
+       invalid path. Keep only the site's own. -->
+  <Target Name="DropWorkerDotnetJsFromBootMerge" BeforeTargets="GeneratePublishWasmBootJson">
+    <ItemGroup>
+      <_WasmDotnetJsForPublish Remove="@(_WasmDotnetJsForPublish)" Condition="$([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/wwwroot/worker/'))" />
+    </ItemGroup>
+  </Target>
+
   <!-- Static hosts (GitHub Pages and the like) serve 404.html for unknown paths; a copy of index.html lets
        deep links such as /optimizer start the app, which then routes client-side. -->
   <Target Name="CopyIndexTo404" AfterTargets="Publish">
