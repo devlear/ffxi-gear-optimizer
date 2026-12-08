@@ -31440,7 +31440,7 @@
     ]
   },
   {
-    "Id": "NIN/DNC|set0|none|main=Achiuchikapu,sub=Alber Strap,ranged=Bestas Bane,ammo=Ombre Tathlum \u002B1,neck=Chocobo Whistle,ear1=Brutal Earring,ear2=Chaotic Earring,body=Nyame Mail R30D,ring1=Deft Ring \u002B1,ring2=Dragon Ring,back=Mubvumbamiri Mantle,waist=Orc Belt,feet=Heidrek Boots",
+    "Id": "NIN/DNC|set0|none|main=Achiuchikapu,sub=Alber Strap,ranged=Eletta Bow,ammo=Kobonoibuki,neck=Chocobo Whistle,ear1=Brutal Earring,ear2=Chaotic Earring,body=Nyame Mail R30D,ring1=Deft Ring \u002B1,ring2=Dragon Ring,back=Mubvumbamiri Mantle,waist=Orc Belt,feet=Heidrek Boots",
     "Stats": [
       {
         "Key": "STR",
@@ -31464,8 +31464,8 @@
       },
       {
         "Key": "INT",
-        "Value": "210",
-        "Bits": 4641592734702895104
+        "Value": "204",
+        "Bits": 4641381628470362112
       },
       {
         "Key": "MND",
@@ -31509,8 +31509,8 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "771",
-        "Bits": 4649993003539103744
+        "Value": "798",
+        "Bits": 4650230498050703360
       },
       {
         "Key": "Attack",
@@ -31524,8 +31524,8 @@
       },
       {
         "Key": "RangedAttack",
-        "Value": "815",
-        "Bits": 4650380031632080896
+        "Value": "711",
+        "Bits": 4649465237957771264
       },
       {
         "Key": "Evasion",
@@ -31544,8 +31544,8 @@
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "143",
-        "Bits": 4639235381772943360
+        "Value": "170",
+        "Bits": 4640185359819341824
       },
       {
         "Key": "MagicEvasion",
@@ -31599,8 +31599,8 @@
       },
       {
         "Key": "DelayRanged",
-        "Value": "286",
-        "Bits": 4643738981400313856
+        "Value": "360",
+        "Bits": 4645040803167600640
       },
       {
         "Key": "DelayReduction",
@@ -31729,8 +31729,8 @@
       },
       {
         "Key": "RangedSkill",
-        "Value": "490",
-        "Bits": 4647327787353374720
+        "Value": "366",
+        "Bits": 4645146356283867136
       },
       {
         "Key": "HandToHandSkill",
@@ -31929,8 +31929,8 @@
       },
       {
         "Key": "ConserveMP",
-        "Value": "4",
-        "Bits": 4616189618054758400
+        "Value": "0",
+        "Bits": 0
       },
       {
         "Key": "ConserveTP",
@@ -32095,7 +32095,7 @@
     ]
   },
   {
-    "Id": "NIN/DNC|set0|melee|main=Achiuchikapu,sub=Alber Strap,ranged=Bestas Bane,ammo=Ombre Tathlum \u002B1,neck=Chocobo Whistle,ear1=Brutal Earring,ear2=Chaotic Earring,body=Nyame Mail R30D,ring1=Deft Ring \u002B1,ring2=Dragon Ring,back=Mubvumbamiri Mantle,waist=Orc Belt,feet=Heidrek Boots",
+    "Id": "NIN/DNC|set0|melee|main=Achiuchikapu,sub=Alber Strap,ranged=Eletta Bow,ammo=Kobonoibuki,neck=Chocobo Whistle,ear1=Brutal Earring,ear2=Chaotic Earring,body=Nyame Mail R30D,ring1=Deft Ring \u002B1,ring2=Dragon Ring,back=Mubvumbamiri Mantle,waist=Orc Belt,feet=Heidrek Boots",
     "Stats": [
       {
         "Key": "STR",
@@ -32119,8 +32119,8 @@
       },
       {
         "Key": "INT",
-        "Value": "210",
-        "Bits": 4641592734702895104
+        "Value": "204",
+        "Bits": 4641381628470362112
       },
       {
         "Key": "MND",
@@ -32164,8 +32164,8 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "829",
-        "Bits": 4650503176934391808
+        "Value": "856",
+        "Bits": 4650740671445991424
       },
       {
         "Key": "Attack",
@@ -32179,8 +32179,8 @@
       },
       {
         "Key": "RangedAttack",
-        "Value": "2822",
-        "Bits": 4658424058700890112
+        "Value": "2595",
+        "Bits": 4657924880421879808
       },
       {
         "Key": "Evasion",
@@ -32199,8 +32199,8 @@
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "143",
-        "Bits": 4639235381772943360
+        "Value": "170",
+        "Bits": 4640185359819341824
       },
       {
         "Key": "MagicEvasion",
@@ -32254,8 +32254,8 @@
       },
       {
         "Key": "DelayRanged",
-        "Value": "286",
-        "Bits": 4643738981400313856
+        "Value": "360",
+        "Bits": 4645040803167600640
       },
       {
         "Key": "DelayReduction",
@@ -32384,8 +32384,8 @@
       },
       {
         "Key": "RangedSkill",
-        "Value": "490",
-        "Bits": 4647327787353374720
+        "Value": "366",
+        "Bits": 4645146356283867136
       },
       {
         "Key": "HandToHandSkill",
@@ -32584,8 +32584,8 @@
       },
       {
         "Key": "ConserveMP",
-        "Value": "4",
-        "Bits": 4616189618054758400
+        "Value": "0",
+        "Bits": 0
       },
       {
         "Key": "ConserveTP",
@@ -32750,7 +32750,7 @@
     ]
   },
   {
-    "Id": "NIN/DNC|set0|support|main=Achiuchikapu,sub=Alber Strap,ranged=Bestas Bane,ammo=Ombre Tathlum \u002B1,neck=Chocobo Whistle,ear1=Brutal Earring,ear2=Chaotic Earring,body=Nyame Mail R30D,ring1=Deft Ring \u002B1,ring2=Dragon Ring,back=Mubvumbamiri Mantle,waist=Orc Belt,feet=Heidrek Boots",
+    "Id": "NIN/DNC|set0|support|main=Achiuchikapu,sub=Alber Strap,ranged=Eletta Bow,ammo=Kobonoibuki,neck=Chocobo Whistle,ear1=Brutal Earring,ear2=Chaotic Earring,body=Nyame Mail R30D,ring1=Deft Ring \u002B1,ring2=Dragon Ring,back=Mubvumbamiri Mantle,waist=Orc Belt,feet=Heidrek Boots",
     "Stats": [
       {
         "Key": "STR",
@@ -32774,8 +32774,8 @@
       },
       {
         "Key": "INT",
-        "Value": "210",
-        "Bits": 4641592734702895104
+        "Value": "204",
+        "Bits": 4641381628470362112
       },
       {
         "Key": "MND",
@@ -32819,8 +32819,8 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "971",
-        "Bits": 4651752222143545344
+        "Value": "998",
+        "Bits": 4651989716655144960
       },
       {
         "Key": "Attack",
@@ -32834,8 +32834,8 @@
       },
       {
         "Key": "RangedAttack",
-        "Value": "1066",
-        "Bits": 4652403133027188736
+        "Value": "962",
+        "Bits": 4651673057306345472
       },
       {
         "Key": "Evasion",
@@ -32854,8 +32854,8 @@
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "143",
-        "Bits": 4639235381772943360
+        "Value": "170",
+        "Bits": 4640185359819341824
       },
       {
         "Key": "MagicEvasion",
@@ -32909,8 +32909,8 @@
       },
       {
         "Key": "DelayRanged",
-        "Value": "286",
-        "Bits": 4643738981400313856
+        "Value": "360",
+        "Bits": 4645040803167600640
       },
       {
         "Key": "DelayReduction",
@@ -33039,8 +33039,8 @@
       },
       {
         "Key": "RangedSkill",
-        "Value": "490",
-        "Bits": 4647327787353374720
+        "Value": "366",
+        "Bits": 4645146356283867136
       },
       {
         "Key": "HandToHandSkill",
@@ -33239,8 +33239,8 @@
       },
       {
         "Key": "ConserveMP",
-        "Value": "4",
-        "Bits": 4616189618054758400
+        "Value": "0",
+        "Bits": 0
       },
       {
         "Key": "ConserveTP",
@@ -33405,7 +33405,7 @@
     ]
   },
   {
-    "Id": "NIN/DNC|set1|none|main=Eletta Katana,sub=Danger Grip,ranged=Raetic Bow \u002B1,head=Nyame Helm R15C,neck=Farr Torque,ear1=Delta Earring,ear2=Duchy Earring,hands=Umuthi Gloves,ring1=Fenrir Ring,ring2=Gaiardas Ring,back=Sokolski Mantle,legs=Nyame Flanchard R20A,feet=Nyame Sollerets R30D",
+    "Id": "NIN/DNC|set1|none|main=Eletta Katana,sub=Danger Grip,ranged=Bestas Bane,head=Nyame Helm R15C,neck=Farr Torque,ear1=Delta Earring,ear2=Duchy Earring,hands=Umuthi Gloves,ring1=Fenrir Ring,ring2=Gaiardas Ring,back=Sokolski Mantle,legs=Nyame Flanchard R20A,feet=Nyame Sollerets R30D",
     "Stats": [
       {
         "Key": "STR",
@@ -33444,8 +33444,8 @@
       },
       {
         "Key": "HP",
-        "Value": "1148",
-        "Bits": 4652763772841099264
+        "Value": "1108",
+        "Bits": 4652587850980655104
       },
       {
         "Key": "MP",
@@ -33474,8 +33474,8 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "872",
-        "Bits": 4650881408934346752
+        "Value": "913",
+        "Bits": 4651242048748257280
       },
       {
         "Key": "Attack",
@@ -33489,8 +33489,8 @@
       },
       {
         "Key": "RangedAttack",
-        "Value": "810",
-        "Bits": 4650336051166969856
+        "Value": "934",
+        "Bits": 4651426766701723648
       },
       {
         "Key": "Evasion",
@@ -33564,8 +33564,8 @@
       },
       {
         "Key": "DelayRanged",
-        "Value": "351",
-        "Bits": 4644882473493200896
+        "Value": "286",
+        "Bits": 4643738981400313856
       },
       {
         "Key": "DelayReduction",
@@ -33574,8 +33574,8 @@
       },
       {
         "Key": "StoreTP",
-        "Value": "10",
-        "Bits": 4621819117588971520
+        "Value": "9",
+        "Bits": 4621256167635550208
       },
       {
         "Key": "DoubleAttack",
@@ -33629,23 +33629,23 @@
       },
       {
         "Key": "DamageTaken",
-        "Value": "-25",
-        "Bits": -4595641944754880512
+        "Value": "-22",
+        "Bits": -4596486369685012480
       },
       {
         "Key": "PhysicalDamageTaken",
-        "Value": "-29",
-        "Bits": -4594516044848037888
+        "Value": "-26",
+        "Bits": -4595360469778169856
       },
       {
         "Key": "MagicDamageTaken",
-        "Value": "-25",
-        "Bits": -4595641944754880512
+        "Value": "-22",
+        "Bits": -4596486369685012480
       },
       {
         "Key": "BreathDamageTaken",
-        "Value": "-25",
-        "Bits": -4595641944754880512
+        "Value": "-22",
+        "Bits": -4596486369685012480
       },
       {
         "Key": "SubtleBlow",
@@ -33694,8 +33694,8 @@
       },
       {
         "Key": "RangedSkill",
-        "Value": "366",
-        "Bits": 4645146356283867136
+        "Value": "490",
+        "Bits": 4647327787353374720
       },
       {
         "Key": "HandToHandSkill",
@@ -34060,7 +34060,7 @@
     ]
   },
   {
-    "Id": "NIN/DNC|set1|melee|main=Eletta Katana,sub=Danger Grip,ranged=Raetic Bow \u002B1,head=Nyame Helm R15C,neck=Farr Torque,ear1=Delta Earring,ear2=Duchy Earring,hands=Umuthi Gloves,ring1=Fenrir Ring,ring2=Gaiardas Ring,back=Sokolski Mantle,legs=Nyame Flanchard R20A,feet=Nyame Sollerets R30D",
+    "Id": "NIN/DNC|set1|melee|main=Eletta Katana,sub=Danger Grip,ranged=Bestas Bane,head=Nyame Helm R15C,neck=Farr Torque,ear1=Delta Earring,ear2=Duchy Earring,hands=Umuthi Gloves,ring1=Fenrir Ring,ring2=Gaiardas Ring,back=Sokolski Mantle,legs=Nyame Flanchard R20A,feet=Nyame Sollerets R30D",
     "Stats": [
       {
         "Key": "STR",
@@ -34099,8 +34099,8 @@
       },
       {
         "Key": "HP",
-        "Value": "1148",
-        "Bits": 4652763772841099264
+        "Value": "1108",
+        "Bits": 4652587850980655104
       },
       {
         "Key": "MP",
@@ -34129,8 +34129,8 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "930",
-        "Bits": 4651391582329634816
+        "Value": "971",
+        "Bits": 4651752222143545344
       },
       {
         "Key": "Attack",
@@ -34144,8 +34144,8 @@
       },
       {
         "Key": "RangedAttack",
-        "Value": "2811",
-        "Bits": 4658399869445079040
+        "Value": "3081",
+        "Bits": 4658993605724078080
       },
       {
         "Key": "Evasion",
@@ -34219,8 +34219,8 @@
       },
       {
         "Key": "DelayRanged",
-        "Value": "351",
-        "Bits": 4644882473493200896
+        "Value": "286",
+        "Bits": 4643738981400313856
       },
       {
         "Key": "DelayReduction",
@@ -34229,8 +34229,8 @@
       },
       {
         "Key": "StoreTP",
-        "Value": "10",
-        "Bits": 4621819117588971520
+        "Value": "9",
+        "Bits": 4621256167635550208
       },
       {
         "Key": "DoubleAttack",
@@ -34284,23 +34284,23 @@
       },
       {
         "Key": "DamageTaken",
-        "Value": "-25",
-        "Bits": -4595641944754880512
+        "Value": "-22",
+        "Bits": -4596486369685012480
       },
       {
         "Key": "PhysicalDamageTaken",
-        "Value": "-29",
-        "Bits": -4594516044848037888
+        "Value": "-26",
+        "Bits": -4595360469778169856
       },
       {
         "Key": "MagicDamageTaken",
-        "Value": "-25",
-        "Bits": -4595641944754880512
+        "Value": "-22",
+        "Bits": -4596486369685012480
       },
       {
         "Key": "BreathDamageTaken",
-        "Value": "-25",
-        "Bits": -4595641944754880512
+        "Value": "-22",
+        "Bits": -4596486369685012480
       },
       {
         "Key": "SubtleBlow",
@@ -34349,8 +34349,8 @@
       },
       {
         "Key": "RangedSkill",
-        "Value": "366",
-        "Bits": 4645146356283867136
+        "Value": "490",
+        "Bits": 4647327787353374720
       },
       {
         "Key": "HandToHandSkill",
@@ -34715,7 +34715,7 @@
     ]
   },
   {
-    "Id": "NIN/DNC|set1|support|main=Eletta Katana,sub=Danger Grip,ranged=Raetic Bow \u002B1,head=Nyame Helm R15C,neck=Farr Torque,ear1=Delta Earring,ear2=Duchy Earring,hands=Umuthi Gloves,ring1=Fenrir Ring,ring2=Gaiardas Ring,back=Sokolski Mantle,legs=Nyame Flanchard R20A,feet=Nyame Sollerets R30D",
+    "Id": "NIN/DNC|set1|support|main=Eletta Katana,sub=Danger Grip,ranged=Bestas Bane,head=Nyame Helm R15C,neck=Farr Torque,ear1=Delta Earring,ear2=Duchy Earring,hands=Umuthi Gloves,ring1=Fenrir Ring,ring2=Gaiardas Ring,back=Sokolski Mantle,legs=Nyame Flanchard R20A,feet=Nyame Sollerets R30D",
     "Stats": [
       {
         "Key": "STR",
@@ -34754,8 +34754,8 @@
       },
       {
         "Key": "HP",
-        "Value": "1148",
-        "Bits": 4652763772841099264
+        "Value": "1108",
+        "Bits": 4652587850980655104
       },
       {
         "Key": "MP",
@@ -34784,8 +34784,8 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "1072",
-        "Bits": 4652429521306255360
+        "Value": "1113",
+        "Bits": 4652609841213210624
       },
       {
         "Key": "Attack",
@@ -34799,8 +34799,8 @@
       },
       {
         "Key": "RangedAttack",
-        "Value": "1061",
-        "Bits": 4652381142794633216
+        "Value": "1185",
+        "Bits": 4652926500562010112
       },
       {
         "Key": "Evasion",
@@ -34874,8 +34874,8 @@
       },
       {
         "Key": "DelayRanged",
-        "Value": "351",
-        "Bits": 4644882473493200896
+        "Value": "286",
+        "Bits": 4643738981400313856
       },
       {
         "Key": "DelayReduction",
@@ -34884,8 +34884,8 @@
       },
       {
         "Key": "StoreTP",
-        "Value": "96",
-        "Bits": 4636455816377925632
+        "Value": "95",
+        "Bits": 4636385447633747968
       },
       {
         "Key": "DoubleAttack",
@@ -34939,23 +34939,23 @@
       },
       {
         "Key": "DamageTaken",
-        "Value": "-25",
-        "Bits": -4595641944754880512
+        "Value": "-22",
+        "Bits": -4596486369685012480
       },
       {
         "Key": "PhysicalDamageTaken",
-        "Value": "-29",
-        "Bits": -4594516044848037888
+        "Value": "-26",
+        "Bits": -4595360469778169856
       },
       {
         "Key": "MagicDamageTaken",
-        "Value": "-25",
-        "Bits": -4595641944754880512
+        "Value": "-22",
+        "Bits": -4596486369685012480
       },
       {
         "Key": "BreathDamageTaken",
-        "Value": "-25",
-        "Bits": -4595641944754880512
+        "Value": "-22",
+        "Bits": -4596486369685012480
       },
       {
         "Key": "SubtleBlow",
@@ -35004,8 +35004,8 @@
       },
       {
         "Key": "RangedSkill",
-        "Value": "366",
-        "Bits": 4645146356283867136
+        "Value": "490",
+        "Bits": 4647327787353374720
       },
       {
         "Key": "HandToHandSkill",
@@ -35370,7 +35370,7 @@
     ]
   },
   {
-    "Id": "NIN/DNC|set2|none|main=Kaja Katana,sub=Gatta Strap \u002B1,ammo=Sasuke Shuriken,head=Rawhide Mask (Path D),neck=Ishtar\u0027s Collar,ear1=Fang Earring,body=Agony Jerkin \u002B1,hands=Hizamaru Kote,ring1=Haoma\u0027s Ring,ring2=Homing Ring,waist=Virtuoso Belt,legs=Ryuo Hakama \u002B1 (Path D),feet=Tatenashi Sune-ate \u002B1",
+    "Id": "NIN/DNC|set2|none|main=Kaja Katana,sub=Gatta Strap \u002B1,ammo=Roppo Shuriken \u002B1,head=Rawhide Mask (Path D),neck=Ishtar\u0027s Collar,ear1=Fang Earring,body=Agony Jerkin \u002B1,hands=Hizamaru Kote,ring1=Haoma\u0027s Ring,ring2=Homing Ring,waist=Virtuoso Belt,legs=Ryuo Hakama \u002B1 (Path D),feet=Tatenashi Sune-ate \u002B1",
     "Stats": [
       {
         "Key": "STR",
@@ -35389,8 +35389,8 @@
       },
       {
         "Key": "AGI",
-        "Value": "311",
-        "Bits": 4644178786051424256
+        "Value": "308",
+        "Bits": 4644126009493291008
       },
       {
         "Key": "INT",
@@ -35439,13 +35439,13 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "786",
-        "Bits": 4650124944934436864
+        "Value": "788",
+        "Bits": 4650142537120481280
       },
       {
         "Key": "Attack",
-        "Value": "1061",
-        "Bits": 4652381142794633216
+        "Value": "1074",
+        "Bits": 4652438317399277568
       },
       {
         "Key": "AttackOffHand",
@@ -35459,8 +35459,8 @@
       },
       {
         "Key": "Evasion",
-        "Value": "947",
-        "Bits": 4651541115911012352
+        "Value": "946",
+        "Bits": 4651532319817990144
       },
       {
         "Key": "Defense",
@@ -35529,8 +35529,8 @@
       },
       {
         "Key": "DelayRanged",
-        "Value": "192",
-        "Bits": 4640959416005296128
+        "Value": "188",
+        "Bits": 4640818678516940800
       },
       {
         "Key": "DelayReduction",
@@ -36025,7 +36025,7 @@
     ]
   },
   {
-    "Id": "NIN/DNC|set2|melee|main=Kaja Katana,sub=Gatta Strap \u002B1,ammo=Sasuke Shuriken,head=Rawhide Mask (Path D),neck=Ishtar\u0027s Collar,ear1=Fang Earring,body=Agony Jerkin \u002B1,hands=Hizamaru Kote,ring1=Haoma\u0027s Ring,ring2=Homing Ring,waist=Virtuoso Belt,legs=Ryuo Hakama \u002B1 (Path D),feet=Tatenashi Sune-ate \u002B1",
+    "Id": "NIN/DNC|set2|melee|main=Kaja Katana,sub=Gatta Strap \u002B1,ammo=Roppo Shuriken \u002B1,head=Rawhide Mask (Path D),neck=Ishtar\u0027s Collar,ear1=Fang Earring,body=Agony Jerkin \u002B1,hands=Hizamaru Kote,ring1=Haoma\u0027s Ring,ring2=Homing Ring,waist=Virtuoso Belt,legs=Ryuo Hakama \u002B1 (Path D),feet=Tatenashi Sune-ate \u002B1",
     "Stats": [
       {
         "Key": "STR",
@@ -36044,8 +36044,8 @@
       },
       {
         "Key": "AGI",
-        "Value": "311",
-        "Bits": 4644178786051424256
+        "Value": "308",
+        "Bits": 4644126009493291008
       },
       {
         "Key": "INT",
@@ -36094,13 +36094,13 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "844",
-        "Bits": 4650635118329724928
+        "Value": "846",
+        "Bits": 4650652710515769344
       },
       {
         "Key": "Attack",
-        "Value": "3358",
-        "Bits": 4659602735165865984
+        "Value": "3386",
+        "Bits": 4659664307817021440
       },
       {
         "Key": "AttackOffHand",
@@ -36114,8 +36114,8 @@
       },
       {
         "Key": "Evasion",
-        "Value": "917",
-        "Bits": 4651277233120346112
+        "Value": "916",
+        "Bits": 4651268437027323904
       },
       {
         "Key": "Defense",
@@ -36184,8 +36184,8 @@
       },
       {
         "Key": "DelayRanged",
-        "Value": "192",
-        "Bits": 4640959416005296128
+        "Value": "188",
+        "Bits": 4640818678516940800
       },
       {
         "Key": "DelayReduction",
@@ -36680,7 +36680,7 @@
     ]
   },
   {
-    "Id": "NIN/DNC|set2|support|main=Kaja Katana,sub=Gatta Strap \u002B1,ammo=Sasuke Shuriken,head=Rawhide Mask (Path D),neck=Ishtar\u0027s Collar,ear1=Fang Earring,body=Agony Jerkin \u002B1,hands=Hizamaru Kote,ring1=Haoma\u0027s Ring,ring2=Homing Ring,waist=Virtuoso Belt,legs=Ryuo Hakama \u002B1 (Path D),feet=Tatenashi Sune-ate \u002B1",
+    "Id": "NIN/DNC|set2|support|main=Kaja Katana,sub=Gatta Strap \u002B1,ammo=Roppo Shuriken \u002B1,head=Rawhide Mask (Path D),neck=Ishtar\u0027s Collar,ear1=Fang Earring,body=Agony Jerkin \u002B1,hands=Hizamaru Kote,ring1=Haoma\u0027s Ring,ring2=Homing Ring,waist=Virtuoso Belt,legs=Ryuo Hakama \u002B1 (Path D),feet=Tatenashi Sune-ate \u002B1",
     "Stats": [
       {
         "Key": "STR",
@@ -36699,8 +36699,8 @@
       },
       {
         "Key": "AGI",
-        "Value": "311",
-        "Bits": 4644178786051424256
+        "Value": "308",
+        "Bits": 4644126009493291008
       },
       {
         "Key": "INT",
@@ -36749,13 +36749,13 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "986",
-        "Bits": 4651884163538878464
+        "Value": "988",
+        "Bits": 4651901755724922880
       },
       {
         "Key": "Attack",
-        "Value": "1312",
-        "Bits": 4653485052468920320
+        "Value": "1325",
+        "Bits": 4653542227073564672
       },
       {
         "Key": "AttackOffHand",
@@ -36769,8 +36769,8 @@
       },
       {
         "Key": "Evasion",
-        "Value": "947",
-        "Bits": 4651541115911012352
+        "Value": "946",
+        "Bits": 4651532319817990144
       },
       {
         "Key": "Defense",
@@ -36839,8 +36839,8 @@
       },
       {
         "Key": "DelayRanged",
-        "Value": "192",
-        "Bits": 4640959416005296128
+        "Value": "188",
+        "Bits": 4640818678516940800
       },
       {
         "Key": "DelayReduction",
@@ -37335,17 +37335,17 @@
     ]
   },
   {
-    "Id": "NIN/DNC|set3|none|main=Mafic Cudgel,ranged=Wingcutter \u002B1 (Augmented),ammo=Expeditious Pinion,head=Adhemar Bonnet (Path B),neck=Moepapa Medal,ear2=Hermodr Earring,body=Kudzu Aketon,hands=Nomkahpa Mittens \u002B1,ring1=Karka Ring,back=Cavaros Mantle,waist=Chaac Belt,legs=EL Braguette \u002B1,feet=Hattori Kyahan \u002B2",
+    "Id": "NIN/DNC|set3|none|main=Mafic Cudgel,ranged=Ullr,ammo=Dosis Tathlum,head=Adhemar Bonnet (Path B),neck=Moepapa Medal,ear2=Hermodr Earring,body=Kudzu Aketon,hands=Nomkahpa Mittens \u002B1,ring1=Karka Ring,back=Cavaros Mantle,waist=Chaac Belt,legs=EL Braguette \u002B1,feet=Hattori Kyahan \u002B2",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "268",
-        "Bits": 4643422322051514368
+        "Value": "283",
+        "Bits": 4643686204842180608
       },
       {
         "Key": "DEX",
-        "Value": "316",
-        "Bits": 4644266746981646336
+        "Value": "322",
+        "Bits": 4644372300097912832
       },
       {
         "Key": "VIT",
@@ -37354,8 +37354,8 @@
       },
       {
         "Key": "AGI",
-        "Value": "305",
-        "Bits": 4644073232935157760
+        "Value": "310",
+        "Bits": 4644161193865379840
       },
       {
         "Key": "INT",
@@ -37394,8 +37394,8 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "965",
-        "Bits": 4651699445585412096
+        "Value": "959",
+        "Bits": 4651646669027278848
       },
       {
         "Key": "AccuracyOffHand",
@@ -37404,13 +37404,13 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "836",
-        "Bits": 4650564749585547264
+        "Value": "982",
+        "Bits": 4651848979166789632
       },
       {
         "Key": "Attack",
-        "Value": "1099",
-        "Bits": 4652548268562055168
+        "Value": "1114",
+        "Bits": 4652614239259721728
       },
       {
         "Key": "AttackOffHand",
@@ -37419,13 +37419,13 @@
       },
       {
         "Key": "RangedAttack",
-        "Value": "915",
-        "Bits": 4651259640934301696
+        "Value": "1086",
+        "Bits": 4652491093957410816
       },
       {
         "Key": "Evasion",
-        "Value": "960",
-        "Bits": 4651655465120301056
+        "Value": "953",
+        "Bits": 4651593892469145600
       },
       {
         "Key": "Defense",
@@ -37439,8 +37439,8 @@
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "141",
-        "Bits": 4639165013028765696
+        "Value": "181",
+        "Bits": 4640572387912318976
       },
       {
         "Key": "MagicEvasion",
@@ -37454,8 +37454,8 @@
       },
       {
         "Key": "MagicDamage",
-        "Value": "0",
-        "Bits": 0
+        "Value": "13",
+        "Bits": 4623507967449235456
       },
       {
         "Key": "GearHaste",
@@ -37494,8 +37494,8 @@
       },
       {
         "Key": "DelayRanged",
-        "Value": "286",
-        "Bits": 4643738981400313856
+        "Value": "360",
+        "Bits": 4645040803167600640
       },
       {
         "Key": "DelayReduction",
@@ -37579,8 +37579,8 @@
       },
       {
         "Key": "SubtleBlow",
-        "Value": "46",
-        "Bits": 4631670741773844480
+        "Value": "39",
+        "Bits": 4630685579355357184
       },
       {
         "Key": "SubtleBlowII",
@@ -37589,8 +37589,8 @@
       },
       {
         "Key": "SubtleBlowTotal",
-        "Value": "46",
-        "Bits": 4631670741773844480
+        "Value": "39",
+        "Bits": 4630685579355357184
       },
       {
         "Key": "Enmity",
@@ -37624,8 +37624,8 @@
       },
       {
         "Key": "RangedSkill",
-        "Value": "490",
-        "Bits": 4647327787353374720
+        "Value": "616",
+        "Bits": 4648629609120661504
       },
       {
         "Key": "HandToHandSkill",
@@ -37990,17 +37990,17 @@
     ]
   },
   {
-    "Id": "NIN/DNC|set3|melee|main=Mafic Cudgel,ranged=Wingcutter \u002B1 (Augmented),ammo=Expeditious Pinion,head=Adhemar Bonnet (Path B),neck=Moepapa Medal,ear2=Hermodr Earring,body=Kudzu Aketon,hands=Nomkahpa Mittens \u002B1,ring1=Karka Ring,back=Cavaros Mantle,waist=Chaac Belt,legs=EL Braguette \u002B1,feet=Hattori Kyahan \u002B2",
+    "Id": "NIN/DNC|set3|melee|main=Mafic Cudgel,ranged=Ullr,ammo=Dosis Tathlum,head=Adhemar Bonnet (Path B),neck=Moepapa Medal,ear2=Hermodr Earring,body=Kudzu Aketon,hands=Nomkahpa Mittens \u002B1,ring1=Karka Ring,back=Cavaros Mantle,waist=Chaac Belt,legs=EL Braguette \u002B1,feet=Hattori Kyahan \u002B2",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "268",
-        "Bits": 4643422322051514368
+        "Value": "283",
+        "Bits": 4643686204842180608
       },
       {
         "Key": "DEX",
-        "Value": "316",
-        "Bits": 4644266746981646336
+        "Value": "322",
+        "Bits": 4644372300097912832
       },
       {
         "Key": "VIT",
@@ -38009,8 +38009,8 @@
       },
       {
         "Key": "AGI",
-        "Value": "305",
-        "Bits": 4644073232935157760
+        "Value": "310",
+        "Bits": 4644161193865379840
       },
       {
         "Key": "INT",
@@ -38049,8 +38049,8 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "1043",
-        "Bits": 4652301977957433344
+        "Value": "1037",
+        "Bits": 4652275589678366720
       },
       {
         "Key": "AccuracyOffHand",
@@ -38059,13 +38059,13 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "894",
-        "Bits": 4651074922980835328
+        "Value": "1040",
+        "Bits": 4652288783817900032
       },
       {
         "Key": "Attack",
-        "Value": "3441",
-        "Bits": 4659785254096076800
+        "Value": "3474",
+        "Bits": 4659857821863510016
       },
       {
         "Key": "AttackOffHand",
@@ -38074,13 +38074,13 @@
       },
       {
         "Key": "RangedAttack",
-        "Value": "3040",
-        "Bits": 4658903445770600448
+        "Value": "3413",
+        "Bits": 4659723681444921344
       },
       {
         "Key": "Evasion",
-        "Value": "930",
-        "Bits": 4651391582329634816
+        "Value": "923",
+        "Bits": 4651330009678479360
       },
       {
         "Key": "Defense",
@@ -38094,8 +38094,8 @@
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "141",
-        "Bits": 4639165013028765696
+        "Value": "181",
+        "Bits": 4640572387912318976
       },
       {
         "Key": "MagicEvasion",
@@ -38109,8 +38109,8 @@
       },
       {
         "Key": "MagicDamage",
-        "Value": "0",
-        "Bits": 0
+        "Value": "13",
+        "Bits": 4623507967449235456
       },
       {
         "Key": "GearHaste",
@@ -38149,8 +38149,8 @@
       },
       {
         "Key": "DelayRanged",
-        "Value": "286",
-        "Bits": 4643738981400313856
+        "Value": "360",
+        "Bits": 4645040803167600640
       },
       {
         "Key": "DelayReduction",
@@ -38234,8 +38234,8 @@
       },
       {
         "Key": "SubtleBlow",
-        "Value": "46",
-        "Bits": 4631670741773844480
+        "Value": "39",
+        "Bits": 4630685579355357184
       },
       {
         "Key": "SubtleBlowII",
@@ -38244,8 +38244,8 @@
       },
       {
         "Key": "SubtleBlowTotal",
-        "Value": "46",
-        "Bits": 4631670741773844480
+        "Value": "39",
+        "Bits": 4630685579355357184
       },
       {
         "Key": "Enmity",
@@ -38279,8 +38279,8 @@
       },
       {
         "Key": "RangedSkill",
-        "Value": "490",
-        "Bits": 4647327787353374720
+        "Value": "616",
+        "Bits": 4648629609120661504
       },
       {
         "Key": "HandToHandSkill",
@@ -38645,17 +38645,17 @@
     ]
   },
   {
-    "Id": "NIN/DNC|set3|support|main=Mafic Cudgel,ranged=Wingcutter \u002B1 (Augmented),ammo=Expeditious Pinion,head=Adhemar Bonnet (Path B),neck=Moepapa Medal,ear2=Hermodr Earring,body=Kudzu Aketon,hands=Nomkahpa Mittens \u002B1,ring1=Karka Ring,back=Cavaros Mantle,waist=Chaac Belt,legs=EL Braguette \u002B1,feet=Hattori Kyahan \u002B2",
+    "Id": "NIN/DNC|set3|support|main=Mafic Cudgel,ranged=Ullr,ammo=Dosis Tathlum,head=Adhemar Bonnet (Path B),neck=Moepapa Medal,ear2=Hermodr Earring,body=Kudzu Aketon,hands=Nomkahpa Mittens \u002B1,ring1=Karka Ring,back=Cavaros Mantle,waist=Chaac Belt,legs=EL Braguette \u002B1,feet=Hattori Kyahan \u002B2",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "293",
-        "Bits": 4643862126702624768
+        "Value": "308",
+        "Bits": 4644126009493291008
       },
       {
         "Key": "DEX",
-        "Value": "316",
-        "Bits": 4644266746981646336
+        "Value": "322",
+        "Bits": 4644372300097912832
       },
       {
         "Key": "VIT",
@@ -38664,8 +38664,8 @@
       },
       {
         "Key": "AGI",
-        "Value": "305",
-        "Bits": 4644073232935157760
+        "Value": "310",
+        "Bits": 4644161193865379840
       },
       {
         "Key": "INT",
@@ -38704,8 +38704,8 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "1284",
-        "Bits": 4653361907166609408
+        "Value": "1278",
+        "Bits": 4653335518887542784
       },
       {
         "Key": "AccuracyOffHand",
@@ -38714,13 +38714,13 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "1036",
-        "Bits": 4652271191631855616
+        "Value": "1182",
+        "Bits": 4652913306422476800
       },
       {
         "Key": "Attack",
-        "Value": "1350",
-        "Bits": 4653652178236342272
+        "Value": "1365",
+        "Bits": 4653718148934008832
       },
       {
         "Key": "AttackOffHand",
@@ -38729,13 +38729,13 @@
       },
       {
         "Key": "RangedAttack",
-        "Value": "1166",
-        "Bits": 4652842937678299136
+        "Value": "1337",
+        "Bits": 4653595003631697920
       },
       {
         "Key": "Evasion",
-        "Value": "960",
-        "Bits": 4651655465120301056
+        "Value": "953",
+        "Bits": 4651593892469145600
       },
       {
         "Key": "Defense",
@@ -38749,8 +38749,8 @@
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "141",
-        "Bits": 4639165013028765696
+        "Value": "181",
+        "Bits": 4640572387912318976
       },
       {
         "Key": "MagicEvasion",
@@ -38764,8 +38764,8 @@
       },
       {
         "Key": "MagicDamage",
-        "Value": "0",
-        "Bits": 0
+        "Value": "13",
+        "Bits": 4623507967449235456
       },
       {
         "Key": "GearHaste",
@@ -38804,8 +38804,8 @@
       },
       {
         "Key": "DelayRanged",
-        "Value": "286",
-        "Bits": 4643738981400313856
+        "Value": "360",
+        "Bits": 4645040803167600640
       },
       {
         "Key": "DelayReduction",
@@ -38889,8 +38889,8 @@
       },
       {
         "Key": "SubtleBlow",
-        "Value": "46",
-        "Bits": 4631670741773844480
+        "Value": "39",
+        "Bits": 4630685579355357184
       },
       {
         "Key": "SubtleBlowII",
@@ -38899,8 +38899,8 @@
       },
       {
         "Key": "SubtleBlowTotal",
-        "Value": "46",
-        "Bits": 4631670741773844480
+        "Value": "39",
+        "Bits": 4630685579355357184
       },
       {
         "Key": "Enmity",
@@ -38934,8 +38934,8 @@
       },
       {
         "Key": "RangedSkill",
-        "Value": "490",
-        "Bits": 4647327787353374720
+        "Value": "616",
+        "Bits": 4648629609120661504
       },
       {
         "Key": "HandToHandSkill",

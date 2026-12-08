@@ -37,8 +37,6 @@ public class GearCompatibilityTests
         yield return new object?[] { "H2H+weapon", H2H, OneHander, true, false };
         yield return new object?[] { "grip in main", Grip, null, false, false };
 
-        // weapons.json leaves "Type" unset for most weapons (e.g. Reikikon, Pandit's Staff):
-        // the sub item must be classified by SkillType.
         yield return new object?[] { "1H+untyped staff in sub, DW", OneHander, UntypedStaff, true, false };
         yield return new object?[] { "1H+untyped staff in sub, no DW", OneHander, UntypedStaff, false, false };
         yield return new object?[] { "1H+untyped club in sub, no DW", OneHander, UntypedClub, false, false };
@@ -93,7 +91,6 @@ public class GearCompatibilityTests
         GearCompatibility.IsRangedAmmoValid(throwing, arrow).Should().BeFalse();
     }
 
-    // Shapes as they appear in ranged.json / ammo.json: most items have no "Type", many no "Skill Type" either.
     private static GearItem Ranged(string name, int dmg, string type = "", string skill = "") =>
         new() { Name = name, Type = type, SkillType = skill, DMG = dmg };
 
@@ -114,6 +111,10 @@ public class GearCompatibilityTests
         var skillThrowing = Ranged("Wingcutter", 65, skill: "Throwing");
         var harp = Ranged("Nibiru Harp", 0);
         var animator = Ranged("Animator P II", 0);
+        var typedFlute = Ranged("Eminent Flute", 3, type: "Instrument");
+        var typedAnimator = Ranged("Animator P II", 0, type: "Animator");
+        var crossbowNamedBow = Ranged("Guglielmo's Bow", 113, type: "Crossbow", skill: "Marksmanship");
+        var typedBolt = Item("Midrium Bolt", "Bolt", "Marksmanship");
 
         yield return new object?[] { "Archery bow + pebble", archeryBow, pebble, false };
         yield return new object?[] { "bare bow + pebble", bareBow, pebble, false };
@@ -126,6 +127,11 @@ public class GearCompatibilityTests
         yield return new object?[] { "bare gun + bullet", bareGun, typedBullet, true };
         yield return new object?[] { "bare gun + arrow", bareGun, skillArrow, false };
         yield return new object?[] { "bowgun + bolt", bareCrossbow, skillBolt, true };
+        yield return new object?[] { "typed flute with DMG + stat ammo", typedFlute, untypedStatAmmo, true };
+        yield return new object?[] { "typed flute with DMG + arrow", typedFlute, skillArrow, false };
+        yield return new object?[] { "typed animator + pebble", typedAnimator, pebble, true };
+        yield return new object?[] { "crossbow named Bow + bolt", crossbowNamedBow, typedBolt, true };
+        yield return new object?[] { "crossbow named Bow + arrow", crossbowNamedBow, skillArrow, false };
         yield return new object?[] { "bowgun + bullet", bareCrossbow, typedBullet, false };
         yield return new object?[] { "Marksmanship + unnamed-kind bullet", marksmanship, skillBullet, true };
         yield return new object?[] { "Throwing skill + arrow", skillThrowing, skillArrow, false };

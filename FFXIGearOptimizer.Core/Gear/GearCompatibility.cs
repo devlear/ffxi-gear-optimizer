@@ -3,9 +3,6 @@ using FFXIGearOptimizer.Core.Models;
 
 namespace FFXIGearOptimizer.Core.Gear;
 
-/// <summary>
-/// Gear compatibility rules shared by the hill-climb optimizer and the exact builder.
-/// </summary>
 public static class GearCompatibility
 {
     private const string BalderEarring = "Balder Earring +1";
@@ -31,10 +28,6 @@ public static class GearCompatibility
         string.Equals(item.Type, "Shield", StringComparison.OrdinalIgnoreCase)
         || string.Equals(item.SkillType, "Shield", StringComparison.OrdinalIgnoreCase);
 
-    /// <summary>
-    /// True for a melee weapon. Classified by SkillType first because weapons.json leaves "Type"
-    /// unset for most weapons; Type == "Weapon" is honoured as a fallback.
-    /// </summary>
     public static bool IsWeapon(GearItem item)
     {
         if (IsGrip(item) || IsShield(item)) return false;
@@ -42,11 +35,6 @@ public static class GearCompatibility
             || string.Equals(item.Type, "Weapon", StringComparison.OrdinalIgnoreCase);
     }
 
-    /// <summary>
-    /// False when the item's hand flag rules out <paramref name="slot"/>: a <see cref="GearItem.MainHandOnly"/> item
-    /// (an augmented one-handed JSE weapon, whose augments work only in the main hand) never goes in "sub", and a
-    /// <see cref="GearItem.SubHandOnly"/> item (its "(sub)" copy at base stats) never goes in "main". True for any other slot.
-    /// </summary>
     public static bool CanEquipIn(GearItem? item, string slot)
     {
         if (item == null) return true;
@@ -57,34 +45,26 @@ public static class GearCompatibility
 
     public static bool IsWeaponPairValid(GearItem? main, GearItem? sub, bool hasDualWield)
     {
-        // Hand flags: main-hand-only items never go in sub, sub-hand-only copies never go in main.
         if (!CanEquipIn(main, "main") || !CanEquipIn(sub, "sub")) return false;
 
-        // Grips and Shields can only be in SUB
         if (main != null && (IsGrip(main) || IsShield(main))) return false;
         if (sub == null) return true;
 
-        // H2H allows NOTHING in sub
         if (main != null && IsHandToHand(main)) return false;
 
-        // Grip requires a 2H weapon in main; 2H weapons ONLY allow grips (or empty) in sub
         if (IsGrip(sub)) return main != null && Is2H(main);
         if (main != null && Is2H(main)) return false;
 
         if (IsWeapon(sub))
         {
-            // A weapon in sub is dual wielding: 1H main + 1H sub + Dual Wield. 2H and H2H never go in sub.
             return main != null && Is1H(main) && Is1H(sub) && hasDualWield;
         }
 
-        // Shields (and anything unclassified) are fine with an empty, 1H or unknown main.
         return true;
     }
 
-    /// <summary>The most reward groups the builder's used-group mask (<see cref="RewardGroupMask"/>, a <c>ulong</c>) can hold.</summary>
     public const int MaxRewardGroups = 64;
 
-    /// <summary>Reward group id -> its bit in <see cref="RewardGroupMask"/> (index in <see cref="MissionCatalog.Groups"/>).</summary>
     private static readonly Lazy<Dictionary<string, ulong>> RewardGroupBits = new(() =>
     {
         var groups = MissionCatalog.Groups;
@@ -96,10 +76,6 @@ public static class GearCompatibility
         return bits;
     });
 
-    /// <summary>
-    /// The item's exclusive reward group (<see cref="MissionCatalog.GroupOf"/>) as a one-bit mask, or 0 when it is in none.
-    /// A set may hold at most one item of each group, across slots: two items conflict when their masks share a bit.
-    /// </summary>
     public static ulong RewardGroupMask(GearItem? item) =>
         item != null && MissionCatalog.GroupOf(item.Name) is { } group ? RewardGroupBits.Value[group.Id] : 0;
 
@@ -119,48 +95,33 @@ public static class GearCompatibility
         "Azimuth Earring +2", "Erilaz Earring +2"
     };
 
-    /// <summary>True when two items cannot be worn together (rare duplicates and exclusivity groups).</summary>
     public static bool AreExclusive(GearItem a, GearItem? b)
     {
         if (b == null) return false;
-        // An augmented copy ("Gelatinous Ring +1 (Augmented)") is the same physical item as its base.
         string nameA = BaseName(a), nameB = BaseName(b);
         if (nameA == nameB && (IsRare(a) || IsRare(b))) return true;
 
-        // Exclusive reward groups ("one of the following"): VR rings, Adoulin rings, Aesir torque/mantle/pendant, ...
         if (MissionCatalog.GroupOf(nameA) is { } group && ReferenceEquals(group, MissionCatalog.GroupOf(nameB))) return true;
 
-        // JSE earrings and Balder Earring +1 both require the "right ear" slot to apply their effect.
         if (JseEarrings.Contains(nameA) && string.Equals(nameB, BalderEarring, StringComparison.OrdinalIgnoreCase)) return true;
         if (string.Equals(nameA, BalderEarring, StringComparison.OrdinalIgnoreCase) && JseEarrings.Contains(nameB)) return true;
 
         return false;
     }
 
-    /// <summary>The item's base name: an override variant "Lugra Cloak +1 (Augmented)" is "Lugra Cloak +1" (<see cref="SetBonusCatalog.BaseName"/>).</summary>
     private static string BaseName(GearItem item) => SetBonusCatalog.BaseName(item.Name);
 
-    /// <summary>True when the item belongs to an exclusive reward group (<see cref="MissionCatalog.Groups"/>), or the JSE earring / Balder group.</summary>
     public static bool HasExclusivityGroup(GearItem item) =>
         MissionCatalog.GroupOf(item.Name) != null
         || JseEarrings.Contains(BaseName(item))
         || string.Equals(BaseName(item), BalderEarring, StringComparison.OrdinalIgnoreCase);
 
-    /// <summary>
-    /// True when the item in <paramref name="slot"/> can't be worn beside the item of another slot of <paramref name="set"/>
-    /// (<see cref="AreExclusive"/>): a rare duplicate, the JSE earring / Balder pair, or two items of one reward group in
-    /// any two slots (Aesir Torque in neck, Aesir Mantle in back). False when the slot is empty.
-    /// </summary>
     public static bool ExclusiveAt(IReadOnlyDictionary<string, GearItem?> set, string slot)
     {
         ArgumentNullException.ThrowIfNull(set);
         return ExclusiveWith(set, slot, set.GetValueOrDefault(slot));
     }
 
-    /// <summary>
-    /// True when <paramref name="item"/>, put in <paramref name="slot"/>, can't be worn beside the item of any other slot of
-    /// <paramref name="set"/> (<see cref="AreExclusive"/>, which is symmetric). The set's own item in that slot is ignored.
-    /// </summary>
     public static bool ExclusiveWith(IReadOnlyDictionary<string, GearItem?> set, string slot, GearItem? item)
     {
         ArgumentNullException.ThrowIfNull(set);
@@ -179,30 +140,18 @@ public static class GearCompatibility
         return false;
     }
 
-    // ---- slot blocking ---------------------------------------------------------------------------
-
-    /// <summary>The slots an item can block, in slot order: a cloak blocks head, Onca Suit blocks legs, and so on.</summary>
     public static IReadOnlyList<string> BlockableSlots { get; } = ["head", "hands", "legs", "feet"];
 
     private const int Head = 1, Hands = 2, Legs = 4, Feet = 8;
     private const int HandsFeet = Hands | Feet, HeadHands = Head | Hands, HandsLegsFeet = Hands | Legs | Feet;
 
-    /// <summary>The blocked-slot set for each mask (bit i = <see cref="BlockableSlots"/>[i]).</summary>
     private static readonly IReadOnlySet<string>[] SlotSets = Enumerable.Range(0, 16)
         .Select(mask => (IReadOnlySet<string>)new HashSet<string>(
             BlockableSlots.Where((_, i) => (mask & (1 << i)) != 0), StringComparer.OrdinalIgnoreCase))
         .ToArray();
 
-    /// <summary>
-    /// Every item whose description says "Cannot equip headgear / handgear / leggear / footgear" (or a
-    /// combination) in the client exports (<c>ArmorDatExport.xml</c>, <c>Armor2DatExport.xml</c>,
-    /// <c>NewArmorExport.xml</c>), by name, with the slots it blocks. The blockers are body or legs pieces.
-    /// Items not in the gear data are listed too, so they work if they are ever added. Checked against the
-    /// exports by <c>GearCompatibilityExportTests</c>.
-    /// </summary>
     private static readonly Dictionary<string, int> BlockedSlotMasks = new(StringComparer.OrdinalIgnoreCase)
     {
-        // Body pieces that block hands.
         ["Decennial Coat"] = Hands, ["Decennial Dress"] = Hands, ["Decennial Coat +1"] = Hands,
         ["Decennial Dress +1"] = Hands, ["Marine Gilet"] = Hands, ["Marine Top"] = Hands, ["Woodsy Gilet"] = Hands,
         ["Woodsy Top"] = Hands, ["Creek Maillot"] = Hands, ["Creek Top"] = Hands, ["River Top"] = Hands,
@@ -223,13 +172,10 @@ public static class GearCompatibility
         ["Fancy Top"] = Hands, ["Ta Moko"] = Hands, ["Ta Moko +1"] = Hands, ["Cossie Top"] = Hands,
         ["Cossie Top +1"] = Hands, ["Rustic Maillot"] = Hands, ["Shoal Maillot"] = Hands, ["Rustic Maillot +1"] = Hands,
         ["Shoal Maillot +1"] = Hands,
-        // Body pieces that block hands, feet.
         ["Goblin Suit"] = HandsFeet, ["G. Moogle Suit"] = HandsFeet, ["Chocobo Suit +1"] = HandsFeet,
         ["Chocobo Suit"] = HandsFeet,
-        // Body pieces that block hands, legs, feet.
         ["Moogle Suit"] = HandsLegsFeet, ["Adenium Suit"] = HandsLegsFeet, ["Boudox's Suit"] = HandsLegsFeet,
-        ["Magh Bihu's Suit"] = HandsLegsFeet, ["Bl. Chocobo Suit"] = HandsLegsFeet, // "Unable to equip hand gear, leg gear, and footwear."
-        // Body pieces that block head.
+        ["Magh Bihu's Suit"] = HandsLegsFeet, ["Bl. Chocobo Suit"] = HandsLegsFeet,
         ["Wikyo Cloak"] = Head, ["Ixion Cloak"] = Head, ["Eerie Cloak"] = Head, ["Eerie Cloak +1"] = Head,
         ["Rambler's Cloak"] = Head, ["Restorer Cloak"] = Head, ["Twilight Cloak"] = Head, ["Tunic"] = Head,
         ["Black Tunic"] = Head, ["Cloak"] = Head, ["White Cloak"] = Head, ["Silk Cloak"] = Head, ["Jurfu Cloak"] = Head,
@@ -243,14 +189,11 @@ public static class GearCompatibility
         ["Poroggo Fleece"] = Head, ["Poroggo Fleece +1"] = Head, ["Lugra Cloak"] = Head, ["Lugra Cloak +1"] = Head,
         ["Poroggo Coat"] = Head, ["Poroggo Coat +1"] = Head, ["Respite Cloak"] = Head, ["P. Spriggan Coat"] = Head,
         ["R. Spriggan Coat"] = Head, ["G. Spriggan Coat"] = Head,
-        ["Poroggo Cassock"] = Head, ["Poroggo Cass. +1"] = Head, // "Unable to equip headgear"
-        // Body pieces that block head, hands.
+        ["Poroggo Cassock"] = Head, ["Poroggo Cass. +1"] = Head,
         ["Botulus Suit"] = HeadHands, ["Botulus Suit +1"] = HeadHands,
-        // Body pieces that block legs.
         ["Korrigan Suit"] = Legs, ["Kupo Suit"] = Legs, ["Wyrmking Suit"] = Legs, ["Wyrmking Suit +1"] = Legs,
         ["Behemoth Suit"] = Legs, ["Behemoth Suit +1"] = Legs, ["Onca Suit"] = Legs, ["Mandra. Suit"] = Legs,
         ["Mandra. Suit +1"] = Legs, ["Overalls"] = Legs,
-        // Legs pieces that block feet.
         ["Marine Boxers"] = Feet, ["Marine Shorts"] = Feet, ["Woodsy Boxers"] = Feet, ["Woodsy Shorts"] = Feet,
         ["Creek Boxers"] = Feet, ["Creek Shorts"] = Feet, ["River Shorts"] = Feet, ["Dune Boxers"] = Feet,
         ["Marine Boxers +1"] = Feet, ["Marine Shorts +1"] = Feet, ["Woodsy Boxers +1"] = Feet,
@@ -273,11 +216,9 @@ public static class GearCompatibility
         ["Shoal Trunks +1"] = Feet,
     };
 
-    /// <summary>The names of every item that blocks a slot, with the slots each blocks.</summary>
     public static IReadOnlyDictionary<string, IReadOnlySet<string>> SlotBlockingItems { get; } =
         BlockedSlotMasks.ToDictionary(kv => kv.Key, kv => SlotSets[kv.Value], StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>The bit of a blockable slot in a blocked-slot mask, or 0 for any other slot.</summary>
     public static int SlotMask(string slot) => slot switch
     {
         "head" => Head,
@@ -287,23 +228,17 @@ public static class GearCompatibility
         _ => 0
     };
 
-    /// <summary>The slots <paramref name="item"/> blocks as a mask (bit i = <see cref="BlockableSlots"/>[i]); 0 for most items.</summary>
     public static int BlockedSlotMask(GearItem? item) =>
         item != null && BlockedSlotMasks.TryGetValue(BaseName(item), out var mask) ? mask : 0;
 
-    /// <summary>The slots <paramref name="item"/> blocks ("head", "hands", "legs", "feet"); empty for most items.</summary>
     public static IReadOnlySet<string> BlockedSlots(GearItem? item) => SlotSets[BlockedSlotMask(item)];
 
-    /// <summary>True when <paramref name="item"/> blocks any slot.</summary>
     public static bool BlocksAnySlot(GearItem? item) => BlockedSlotMask(item) != 0;
 
-    /// <summary>True when <paramref name="item"/> blocks <paramref name="slot"/>.</summary>
     public static bool BlocksSlot(GearItem? item, string slot) => (BlockedSlotMask(item) & SlotMask(slot)) != 0;
 
-    /// <summary>True when the body item (a cloak) blocks the head slot.</summary>
     public static bool BlocksHead(GearItem? body) => BlocksSlot(body, "head");
 
-    /// <summary>True when an item in <paramref name="set"/> blocks a slot that holds an item.</summary>
     public static bool Conflicts(IReadOnlyDictionary<string, GearItem?> set)
     {
         ArgumentNullException.ThrowIfNull(set);
@@ -312,10 +247,6 @@ public static class GearCompatibility
         return blocked != 0 && (blocked & OccupiedMask(set)) != 0;
     }
 
-    /// <summary>
-    /// True when the item in <paramref name="slot"/> takes part in a conflict in <paramref name="set"/>: it blocks a
-    /// slot that holds an item, or another item blocks <paramref name="slot"/> while it holds an item.
-    /// </summary>
     public static bool ConflictsAt(IReadOnlyDictionary<string, GearItem?> set, string slot)
     {
         ArgumentNullException.ThrowIfNull(set);
@@ -330,7 +261,6 @@ public static class GearCompatibility
         return false;
     }
 
-    /// <summary>The blockable slots of <paramref name="set"/> that hold an item, as a mask.</summary>
     private static int OccupiedMask(IReadOnlyDictionary<string, GearItem?> set)
     {
         var occupied = 0;
@@ -339,18 +269,6 @@ public static class GearCompatibility
         return occupied;
     }
 
-    /// <summary>
-    /// Whether this ranged item and ammo can be worn together. A ranged weapon allows only its own
-    /// ammunition (a bow: arrows; a gun: bullets; a crossbow: bolts) and never stat ammo such as a pebble;
-    /// a throwing weapon blocks the ammo slot; any other ranged item (instrument, animator, bell) takes
-    /// stat ammo but no ammunition. Empty slots always fit.
-    /// </summary>
-    /// <remarks>
-    /// ranged.json and ammo.json leave "Type" (and often "Skill Type") unset for most items, so the kind is
-    /// read from Type, then Skill Type, then the item name, and a ranged item with DMG is a weapon even when
-    /// nothing else says which kind. Where the kind can't be told apart (a Marksmanship weapon could be a
-    /// gun or a crossbow), the pairing is allowed rather than guessed.
-    /// </remarks>
     public static bool IsRangedAmmoValid(GearItem? ranged, GearItem? ammo)
     {
         if (ranged == null || ammo == null) return true;
@@ -374,11 +292,13 @@ public static class GearCompatibility
 
     private static RangedKind ClassifyRanged(GearItem item)
     {
-        if (Is(item.Type, "Throwing") || Is(item.SkillType, "Throwing")) return RangedKind.Throwing;
-        if (Is(item.Type, "Bow") || Is(item.SkillType, "Archery")) return RangedKind.Bow;
+        if (Is(item.Type, "Throwing")) return RangedKind.Throwing;
+        if (Is(item.Type, "Bow")) return RangedKind.Bow;
         if (Is(item.Type, "Crossbow")) return RangedKind.Crossbow;
         if (Is(item.Type, "Gun")) return RangedKind.Gun;
-        // "Bowgun" is a crossbow, so it is checked before "Gun" and "Bow".
+        if (Is(item.Type, "Instrument") || Is(item.Type, "Handbell") || Is(item.Type, "Animator")) return RangedKind.NotAWeapon;
+        if (Is(item.SkillType, "Throwing")) return RangedKind.Throwing;
+        if (Is(item.SkillType, "Archery")) return RangedKind.Bow;
         if (NameHas(item, "Bowgun") || NameHas(item, "Crossbow")) return RangedKind.Crossbow;
         if (NameHas(item, "Gun")) return RangedKind.Gun;
         if (NameHas(item, "Bow")) return RangedKind.Bow;

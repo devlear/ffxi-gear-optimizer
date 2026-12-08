@@ -23,56 +23,6 @@
     "MP": 40
   },
   {
-    "Name": "Date Shuriken",
-    "Skill Type": "Throwing",
-    "Type": "Shuriken",
-    "DMG": 125,
-    "Delay": 192,
-    "Evasion": 5,
-    "Accuracy": 5,
-    "Ranged Accuracy": 5,
-    "Throwing Skill": 242,
-    "DEX": 5,
-    "AGI": 5,
-    "Jobs": [
-      "nin"
-    ],
-    "Name2": "Date Shuriken",
-    "IconId": 22292
-  },
-  {
-    "Name": "Happo Shuriken",
-    "Skill Type": "Throwing",
-    "Type": "Shuriken",
-    "DMG": 99,
-    "Delay": 188,
-    "Accuracy": 6,
-    "Attack": 6,
-    "Ranged Accuracy": 11,
-    "Throwing Skill": 228,
-    "Crit Rate": 2,
-    "Jobs": [
-      "nin"
-    ],
-    "Name2": "Happo Shuriken",
-    "IconId": 21353
-  },
-  {
-    "Name": "Seki Shuriken",
-    "Skill Type": "Throwing",
-    "Type": "Shuriken",
-    "DMG": 101,
-    "Delay": 192,
-    "Attack": 13,
-    "Store TP": 2,
-    "Throwing Skill": 242,
-    "Jobs": [
-      "nin"
-    ],
-    "Name2": "Seki Shuriken",
-    "IconId": 21391
-  },
-  {
     "Name": "Donar Gun",
     "Type": "Gun",
     "DMG": 103,
@@ -763,7 +713,8 @@
     ],
     "Name2": "Nobility",
     "Aliases": [],
-    "IconId": 21214
+    "IconId": 21214,
+    "Type": "Bow"
   },
   {
     "Name": "Vijaya Bow",
@@ -776,7 +727,8 @@
     ],
     "Name2": "Vijaya Bow",
     "Aliases": [],
-    "IconId": 21215
+    "IconId": 21215,
+    "Type": "Bow"
   },
   {
     "Name": "Nibiru Bow",
@@ -791,7 +743,8 @@
     "Name2": "Nibiru Bow",
     "Aliases": [],
     "IconId": 21216,
-    "Enmity": -7
+    "Enmity": -7,
+    "Type": "Bow"
   },
   {
     "Name": "Blurred Bow",
@@ -803,7 +756,8 @@
     ],
     "Name2": "Blurred Bow",
     "Aliases": [],
-    "IconId": 21217
+    "IconId": 21217,
+    "Type": "Bow"
   },
   {
     "Name": "Blurred Bow +1",
@@ -815,7 +769,8 @@
     ],
     "Name2": "Blurred Bow +1",
     "Aliases": [],
-    "IconId": 21218
+    "IconId": 21218,
+    "Type": "Bow"
   },
   {
     "Name": "Paloma Bow",
@@ -830,7 +785,8 @@
     ],
     "Name2": "Paloma Bow",
     "Aliases": [],
-    "IconId": 21219
+    "IconId": 21219,
+    "Type": "Bow"
   },
   {
     "Name": "Paloma Bow +1",
@@ -845,7 +801,8 @@
     ],
     "Name2": "Paloma Bow +1",
     "Aliases": [],
-    "IconId": 21220
+    "IconId": 21220,
+    "Type": "Bow"
   },
   {
     "Name": "Brahmastra",
@@ -862,7 +819,8 @@
     ],
     "Name2": "Brahmastra",
     "Aliases": [],
-    "IconId": 21221
+    "IconId": 21221,
+    "Type": "Bow"
   },
   {
     "Name": "Mengado",
@@ -884,7 +842,8 @@
     ],
     "Name2": "Mengado",
     "Aliases": [],
-    "IconId": 21222
+    "IconId": 21222,
+    "Type": "Bow"
   },
   {
     "Name": "Mengado +1",
@@ -906,7 +865,8 @@
     ],
     "Name2": "Mengado +1",
     "Aliases": [],
-    "IconId": 21223
+    "IconId": 21223,
+    "Type": "Bow"
   },
   {
     "Name": "Phaosphaelia",
@@ -917,7 +877,8 @@
     ],
     "Name2": "Phaosphaelia",
     "Aliases": [],
-    "IconId": 21224
+    "IconId": 21224,
+    "Type": "Bow"
   },
   {
     "Name": "Homestead Bow",
@@ -928,7 +889,8 @@
     ],
     "Name2": "Homestead Bow",
     "Aliases": [],
-    "IconId": 21226
+    "IconId": 21226,
+    "Type": "Bow"
   },
   {
     "Name": "Hangaku-No-Yumi",
@@ -942,7 +904,8 @@
     ],
     "Name2": "Hangaku-No-Yumi",
     "Aliases": [],
-    "IconId": 21227
+    "IconId": 21227,
+    "Type": "Bow"
   },
   {
     "Name": "Falubeza",
@@ -954,7 +917,8 @@
     ],
     "Name2": "Falubeza",
     "Aliases": [],
-    "IconId": 21228
+    "IconId": 21228,
+    "Type": "Bow"
   },
   {
     "Name": "Cibitshavore",
@@ -968,7 +932,8 @@
     ],
     "Name2": "Cibitshavore",
     "Aliases": [],
-    "IconId": 21229
+    "IconId": 21229,
+    "Type": "Bow"
   },
   {
     "Name": "Bocluamni +2",
@@ -979,7 +944,8 @@
     ],
     "Name2": "Bocluamni +2",
     "Aliases": [],
-    "IconId": 21230
+    "IconId": 21230,
+    "Type": "Bow"
   },
   {
     "Name": "Homestead Bowgun",
@@ -992,7 +958,8 @@
     "Aliases": [
       "Home. Bowgun"
     ],
-    "IconId": 21248
+    "IconId": 21248,
+    "Type": "Crossbow"
   },
   {
     "Name": "Illapa",
@@ -1007,7 +974,8 @@
     "Name2": "Illapa",
     "Aliases": [],
     "IconId": 21256,
-    "Enmity": -5
+    "Enmity": -5,
+    "Type": "Crossbow"
   },
   {
     "Name": "Nibiru Gun",
@@ -1023,7 +991,8 @@
     ],
     "Name2": "Nibiru Gun",
     "Aliases": [],
-    "IconId": 21273
+    "IconId": 21273,
+    "Type": "Gun"
   },
   {
     "Name": "Homestead Gun",
@@ -1035,7 +1004,8 @@
     ],
     "Name2": "Homestead Gun",
     "Aliases": [],
-    "IconId": 21275
+    "IconId": 21275,
+    "Type": "Gun"
   },
   {
     "Name": "Pulfanxa",
@@ -1049,7 +1019,8 @@
     ],
     "Name2": "Pulfanxa",
     "Aliases": [],
-    "IconId": 21276
+    "IconId": 21276,
+    "Type": "Gun"
   },
   {
     "Name": "Lionsquall",
@@ -1062,7 +1033,8 @@
     "Name2": "Lionsquall",
     "Aliases": [],
     "IconId": 21277,
-    "Enmity": -10
+    "Enmity": -10,
+    "Type": "Gun"
   },
   {
     "Name": "Deathlocke",
@@ -1075,7 +1047,8 @@
     "Aliases": [],
     "IconId": 21278,
     "Enmity": -10,
-    "Magic Damage": 60
+    "Magic Damage": 60,
+    "Type": "Gun"
   },
   {
     "Name": "Hgafircian +2",
@@ -1087,7 +1060,8 @@
     ],
     "Name2": "Hgafircian +2",
     "Aliases": [],
-    "IconId": 21279
+    "IconId": 21279,
+    "Type": "Gun"
   },
   {
     "Name": "Vanir Gun",
@@ -1101,7 +1075,8 @@
     "Name2": "Vanir Gun",
     "Aliases": [],
     "IconId": 21284,
-    "Magic Attack": 10
+    "Magic Attack": 10,
+    "Type": "Gun"
   },
   {
     "Name": "Wingcutter",
@@ -1116,7 +1091,8 @@
     "Name2": "Wingcutter",
     "Aliases": [],
     "IconId": 21349,
-    "Wind Resist": 15
+    "Wind Resist": 15,
+    "Type": "Throwing"
   },
   {
     "Name": "Wingcutter +1",
@@ -1131,7 +1107,8 @@
     "Name2": "Wingcutter +1",
     "Aliases": [],
     "IconId": 21350,
-    "Wind Resist": 20
+    "Wind Resist": 20,
+    "Type": "Throwing"
   },
   {
     "Name": "Bestas Bane",
@@ -1146,7 +1123,8 @@
     "Name2": "Bestas Bane",
     "Aliases": [],
     "IconId": 21368,
-    "Fire Resist": 12
+    "Fire Resist": 12,
+    "Type": "Throwing"
   },
   {
     "Name": "Albin Bane",
@@ -1165,7 +1143,8 @@
     ],
     "Name2": "Albin Bane",
     "Aliases": [],
-    "IconId": 21390
+    "IconId": 21390,
+    "Type": "Throwing"
   },
   {
     "Name": "Animator Z",
@@ -1176,7 +1155,8 @@
     ],
     "Name2": "Animator Z",
     "Aliases": [],
-    "IconId": 21392
+    "IconId": 21392,
+    "Type": "Animator"
   },
   {
     "Name": "Neo Animator",
@@ -1188,7 +1168,8 @@
     ],
     "Name2": "Neo Animator",
     "Aliases": [],
-    "IconId": 21433
+    "IconId": 21433,
+    "Type": "Animator"
   },
   {
     "Name": "Divinator",
@@ -1199,7 +1180,8 @@
     ],
     "Name2": "Divinator",
     "Aliases": [],
-    "IconId": 21452
+    "IconId": 21452,
+    "Type": "Animator"
   },
   {
     "Name": "Animator P",
@@ -1217,7 +1199,8 @@
     ],
     "Name2": "Animator P",
     "Aliases": [],
-    "IconId": 21456
+    "IconId": 21456,
+    "Type": "Animator"
   },
   {
     "Name": "Animator P +1",
@@ -1235,7 +1218,8 @@
     ],
     "Name2": "Animator P +1",
     "Aliases": [],
-    "IconId": 21457
+    "IconId": 21457,
+    "Type": "Animator"
   },
   {
     "Name": "Animator P II",
@@ -1253,7 +1237,8 @@
     ],
     "Name2": "Animator P II",
     "Aliases": [],
-    "IconId": 21458
+    "IconId": 21458,
+    "Type": "Animator"
   },
   {
     "Name": "Animator P II +1",
@@ -1271,7 +1256,8 @@
     ],
     "Name2": "Animator P II +1",
     "Aliases": [],
-    "IconId": 21459
+    "IconId": 21459,
+    "Type": "Animator"
   },
   {
     "Name": "Doomsday",
@@ -1283,7 +1269,8 @@
     ],
     "Name2": "Doomsday",
     "Aliases": [],
-    "IconId": 21476
+    "IconId": 21476,
+    "Type": "Gun"
   },
   {
     "Name": "Atalanta",
@@ -1295,7 +1282,8 @@
     ],
     "Name2": "Atalanta",
     "Aliases": [],
-    "IconId": 21477
+    "IconId": 21477,
+    "Type": "Crossbow"
   },
   {
     "Name": "Tsoabichi Crossbow",
@@ -1313,7 +1301,8 @@
     "Aliases": [
       "Tsoa. Crossbow"
     ],
-    "IconId": 21479
+    "IconId": 21479,
+    "Type": "Crossbow"
   },
   {
     "Name": "Blurred Crossbow",
@@ -1325,7 +1314,8 @@
     ],
     "Name2": "Blurred Crossbow",
     "Aliases": [],
-    "IconId": 21480
+    "IconId": 21480,
+    "Type": "Crossbow"
   },
   {
     "Name": "Blurred Crossbow +1",
@@ -1339,7 +1329,8 @@
     "Aliases": [
       "Blurred Cross. +1"
     ],
-    "IconId": 21481
+    "IconId": 21481,
+    "Type": "Crossbow"
   },
   {
     "Name": "Compensator",
@@ -1352,7 +1343,8 @@
     ],
     "Name2": "Compensator",
     "Aliases": [],
-    "IconId": 21482
+    "IconId": 21482,
+    "Type": "Gun"
   },
   {
     "Name": "Malison",
@@ -1367,7 +1359,8 @@
     "Name2": "Malison",
     "Aliases": [],
     "IconId": 21483,
-    "MDT": -3
+    "MDT": -3,
+    "Type": "Gun"
   },
   {
     "Name": "Malison +1",
@@ -1382,7 +1375,8 @@
     "Name2": "Malison +1",
     "Aliases": [],
     "IconId": 21484,
-    "MDT": -4
+    "MDT": -4,
+    "Type": "Gun"
   },
   {
     "Name": "Tokko Bow",
@@ -1401,7 +1395,8 @@
     ],
     "Name2": "Tokko Bow",
     "Aliases": [],
-    "IconId": 22108
+    "IconId": 22108,
+    "Type": "Bow"
   },
   {
     "Name": "Ajja Bow",
@@ -1422,7 +1417,8 @@
     ],
     "Name2": "Ajja Bow",
     "Aliases": [],
-    "IconId": 22109
+    "IconId": 22109,
+    "Type": "Bow"
   },
   {
     "Name": "Eletta Bow",
@@ -1444,7 +1440,8 @@
     ],
     "Name2": "Eletta Bow",
     "Aliases": [],
-    "IconId": 22110
+    "IconId": 22110,
+    "Type": "Bow"
   },
   {
     "Name": "Kaja Bow",
@@ -1469,7 +1466,8 @@
     ],
     "Name2": "Kaja Bow",
     "Aliases": [],
-    "IconId": 22111
+    "IconId": 22111,
+    "Type": "Bow"
   },
   {
     "Name": "Teller",
@@ -1484,7 +1482,8 @@
     "Name2": "Teller",
     "Aliases": [],
     "IconId": 22113,
-    "Enmity": -5
+    "Enmity": -5,
+    "Type": "Bow"
   },
   {
     "Name": "Steinthor",
@@ -1497,7 +1496,8 @@
     ],
     "Name2": "Steinthor",
     "Aliases": [],
-    "IconId": 22114
+    "IconId": 22114,
+    "Type": "Bow"
   },
   {
     "Name": "Venery Bow",
@@ -1508,7 +1508,8 @@
     ],
     "Name2": "Venery Bow",
     "Aliases": [],
-    "IconId": 22118
+    "IconId": 22118,
+    "Type": "Bow"
   },
   {
     "Name": "Wochowsen",
@@ -1522,7 +1523,8 @@
     "Name2": "Wochowsen",
     "Aliases": [],
     "IconId": 22119,
-    "Magic Damage": 70
+    "Magic Damage": 70,
+    "Type": "Crossbow"
   },
   {
     "Name": "Imati",
@@ -1539,7 +1541,8 @@
     "Name2": "Imati",
     "Aliases": [],
     "IconId": 22120,
-    "Enmity": -5
+    "Enmity": -5,
+    "Type": "Crossbow"
   },
   {
     "Name": "Imati +1",
@@ -1556,7 +1559,8 @@
     "Name2": "Imati +1",
     "Aliases": [],
     "IconId": 22121,
-    "Enmity": -6
+    "Enmity": -6,
+    "Type": "Crossbow"
   },
   {
     "Name": "Arasy Bow",
@@ -1570,7 +1574,8 @@
     ],
     "Name2": "Arasy Bow",
     "Aliases": [],
-    "IconId": 22122
+    "IconId": 22122,
+    "Type": "Bow"
   },
   {
     "Name": "Arasy Bow +1",
@@ -1584,7 +1589,8 @@
     ],
     "Name2": "Arasy Bow +1",
     "Aliases": [],
-    "IconId": 22123
+    "IconId": 22123,
+    "Type": "Bow"
   },
   {
     "Name": "Exalted Bow",
@@ -1606,7 +1612,8 @@
     ],
     "Name2": "Exalted Bow",
     "Aliases": [],
-    "IconId": 22125
+    "IconId": 22125,
+    "Type": "Bow"
   },
   {
     "Name": "Exalted Bow +1",
@@ -1628,7 +1635,8 @@
     ],
     "Name2": "Exalted Bow +1",
     "Aliases": [],
-    "IconId": 22126
+    "IconId": 22126,
+    "Type": "Bow"
   },
   {
     "Name": "Raetic Bow",
@@ -1656,7 +1664,8 @@
     "Name2": "Raetic Bow",
     "Aliases": [],
     "IconId": 22127,
-    "DT": -2
+    "DT": -2,
+    "Type": "Bow"
   },
   {
     "Name": "Raetic Bow +1",
@@ -1685,7 +1694,8 @@
     "Name2": "Raetic Bow +1",
     "Aliases": [],
     "IconId": 22128,
-    "DT": -3
+    "DT": -3,
+    "Type": "Bow"
   },
   {
     "Name": "Voluspa Bow",
@@ -1696,7 +1706,8 @@
     ],
     "Name2": "Voluspa Bow",
     "Aliases": [],
-    "IconId": 22133
+    "IconId": 22133,
+    "Type": "Bow"
   },
   {
     "Name": "Holliday",
@@ -1713,7 +1724,8 @@
     ],
     "Name2": "Holliday",
     "Aliases": [],
-    "IconId": 22134
+    "IconId": 22134,
+    "Type": "Gun"
   },
   {
     "Name": "Arasy Gun",
@@ -1728,7 +1740,8 @@
     ],
     "Name2": "Arasy Gun",
     "Aliases": [],
-    "IconId": 22135
+    "IconId": 22135,
+    "Type": "Gun"
   },
   {
     "Name": "Arasy Gun +1",
@@ -1743,7 +1756,8 @@
     ],
     "Name2": "Arasy Gun +1",
     "Aliases": [],
-    "IconId": 22136
+    "IconId": 22136,
+    "Type": "Gun"
   },
   {
     "Name": "Exalted Crossbow",
@@ -1761,7 +1775,8 @@
     "Aliases": [
       "Exalted C.bow"
     ],
-    "IconId": 22137
+    "IconId": 22137,
+    "Type": "Crossbow"
   },
   {
     "Name": "Voluspa Gun",
@@ -1773,7 +1788,8 @@
     ],
     "Name2": "Voluspa Gun",
     "Aliases": [],
-    "IconId": 22144
+    "IconId": 22144,
+    "Type": "Gun"
   },
   {
     "Name": "Artemis's Bow +2",
@@ -1787,7 +1803,8 @@
     ],
     "Name2": "Artemis's Bow +2",
     "Aliases": [],
-    "IconId": 22169
+    "IconId": 22169,
+    "Type": "Bow"
   },
   {
     "Name": "Scout's Crossbow",
@@ -1802,7 +1819,8 @@
     "Name2": "Scout's Crossbow",
     "Aliases": [],
     "IconId": 22147,
-    "Magic Damage": 186
+    "Magic Damage": 186,
+    "Type": "Crossbow"
   },
   {
     "Name": "Arke Crossbow",
@@ -1817,7 +1835,8 @@
     "Name2": "Arke Crossbow",
     "Aliases": [],
     "IconId": 22148,
-    "Magic Damage": 201
+    "Magic Damage": 201,
+    "Type": "Crossbow"
   },
   {
     "Name": "Sharanga",
@@ -1832,7 +1851,8 @@
     "Name2": "Sharanga",
     "Aliases": [],
     "IconId": 22149,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Type": "Crossbow"
   },
   {
     "Name": "Exeter",
@@ -1848,7 +1868,8 @@
     ],
     "Name2": "Exeter",
     "Aliases": [],
-    "IconId": 22170
+    "IconId": 22170,
+    "Type": "Gun"
   },
   {
     "Name": "Prime Bow",
@@ -1859,7 +1880,8 @@
     ],
     "Name2": "Prime Bow",
     "Aliases": [],
-    "IconId": 22155
+    "IconId": 22155,
+    "Type": "Bow"
   },
   {
     "Name": "Prime Gun",
@@ -1871,7 +1893,8 @@
     ],
     "Name2": "Prime Gun",
     "Aliases": [],
-    "IconId": 22159
+    "IconId": 22159,
+    "Type": "Gun"
   },
   {
     "Name": "Dathaba Bow",
@@ -1891,7 +1914,8 @@
     ],
     "Name2": "Dathaba Bow",
     "Aliases": [],
-    "IconId": 22166
+    "IconId": 22166,
+    "Type": "Bow"
   },
   {
     "Name": "Dathaba Crossbow",
@@ -1905,7 +1929,8 @@
     ],
     "Name2": "Dathaba Crossbow",
     "Aliases": [],
-    "IconId": 22167
+    "IconId": 22167,
+    "Type": "Crossbow"
   },
   {
     "Name": "Divinator II",
@@ -1916,7 +1941,8 @@
     ],
     "Name2": "Divinator II",
     "Aliases": [],
-    "IconId": 22261
+    "IconId": 22261,
+    "Type": "Animator"
   },
   {
     "Name": "Antitail",
@@ -1936,7 +1962,8 @@
     "IconId": 22266,
     "Light Resist": 15,
     "Dark Resist": 15,
-    "DA": 3
+    "DA": 3,
+    "Type": "Throwing"
   },
   {
     "Name": "Telopanos Bow",
@@ -1950,7 +1977,8 @@
     "Name2": "Telopanos Bow",
     "Aliases": null,
     "IconId": 22176,
-    "DT": -5
+    "DT": -5,
+    "Type": "Bow"
   },
   {
     "Name": "Mass Chalemie",
@@ -1962,7 +1990,8 @@
     ],
     "Name2": "Mass Chalemie",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Instrument"
   },
   {
     "Name": "Daurdabla",
@@ -1974,7 +2003,8 @@
     ],
     "Name2": "Daurdabla",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Instrument"
   },
   {
     "Name": "Gjallarhorn",
@@ -1987,7 +2017,8 @@
     ],
     "Name2": "Gjallarhorn",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Instrument"
   },
   {
     "Name": "Stoertebeker",
@@ -2001,7 +2032,8 @@
     ],
     "Name2": "Stoertebeker",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Gun"
   },
   {
     "Name": "Circinae",
@@ -2014,7 +2046,8 @@
     ],
     "Name2": "Circinae",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Bow"
   },
   {
     "Name": "Gymnogyps",
@@ -2027,7 +2060,8 @@
     ],
     "Name2": "Gymnogyps",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Bow"
   },
   {
     "Name": "Terathopus",
@@ -2039,7 +2073,8 @@
       "rng"
     ],
     "Name2": "Terathopus",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bow"
   },
   {
     "Name": "Mollfrith",
@@ -2053,7 +2088,8 @@
     ],
     "Name2": "Mollfrith",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Gun"
   },
   {
     "Name": "Aithon",
@@ -2067,7 +2103,8 @@
     ],
     "Name2": "Aithon",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Gun"
   },
   {
     "Name": "Erra",
@@ -2080,7 +2117,8 @@
       "cor"
     ],
     "Name2": "Erra",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Gun"
   },
   {
     "Name": "Eminent Bow",
@@ -2095,7 +2133,8 @@
     ],
     "Name2": "Eminent Bow",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Bow"
   },
   {
     "Name": "Phulax Bow",
@@ -2119,7 +2158,8 @@
     "Name2": "Phulax Bow",
     "Aliases": [],
     "Rare": true,
-    "PDT": -1
+    "PDT": -1,
+    "Type": "Bow"
   },
   {
     "Name": "Ajjub Bow",
@@ -2135,7 +2175,8 @@
     "Name2": "Ajjub Bow",
     "Aliases": [],
     "Rare": true,
-    "Ice Resist": 20
+    "Ice Resist": 20,
+    "Type": "Bow"
   },
   {
     "Name": "Circinae -1",
@@ -2148,7 +2189,8 @@
     ],
     "Name2": "Circinae -1",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Bow"
   },
   {
     "Name": "Camaraderie Bow",
@@ -2163,7 +2205,8 @@
     "Aliases": [
       "Cama. Bow"
     ],
-    "Rare": true
+    "Rare": true,
+    "Type": "Bow"
   },
   {
     "Name": "Bocluamni +1",
@@ -2175,7 +2218,8 @@
       "rng"
     ],
     "Name2": "Bocluamni +1",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bow"
   },
   {
     "Name": "Forefront Bow",
@@ -2189,7 +2233,8 @@
     ],
     "Name2": "Forefront Bow",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Bow"
   },
   {
     "Name": "Speleogen Bow",
@@ -2204,7 +2249,8 @@
       "sam"
     ],
     "Name2": "Speleogen Bow",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bow"
   },
   {
     "Name": "Echidna's Bow",
@@ -2217,7 +2263,8 @@
       "rng"
     ],
     "Name2": "Echidna's Bow",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bow"
   },
   {
     "Name": "Echidna's Bow +1",
@@ -2230,7 +2277,8 @@
       "rng"
     ],
     "Name2": "Echidna's Bow +1",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bow"
   },
   {
     "Name": "Coalition Bow",
@@ -2244,7 +2292,8 @@
     ],
     "Name2": "Coalition Bow",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Bow"
   },
   {
     "Name": "Bocluamni",
@@ -2256,7 +2305,8 @@
       "rng"
     ],
     "Name2": "Bocluamni",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bow"
   },
   {
     "Name": "Ahkormaar Bow",
@@ -2272,7 +2322,8 @@
       "rng"
     ],
     "Name2": "Ahkormaar Bow",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bow"
   },
   {
     "Name": "Ahkormaar Bow +1",
@@ -2288,7 +2339,8 @@
       "rng"
     ],
     "Name2": "Ahkormaar Bow +1",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bow"
   },
   {
     "Name": "Guglielmo's Bow",
@@ -2304,7 +2356,8 @@
     ],
     "Name2": "Guglielmo's Bow",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Crossbow"
   },
   {
     "Name": "Iqonde Crossbow",
@@ -2317,7 +2370,8 @@
       "rng"
     ],
     "Name2": "Iqonde Crossbow",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Crossbow"
   },
   {
     "Name": "Iqonde Crossbow +1",
@@ -2332,7 +2386,8 @@
     "Name2": "Iqonde Crossbow +1",
     "Aliases": [
       "Iqonde Cross. +1"
-    ]
+    ],
+    "Type": "Crossbow"
   },
   {
     "Name": "Eminent Crossbow",
@@ -2349,7 +2404,8 @@
     "Aliases": [
       "Em. Crossbow"
     ],
-    "Rare": true
+    "Rare": true,
+    "Type": "Crossbow"
   },
   {
     "Name": "One-Eyed",
@@ -2364,7 +2420,8 @@
     ],
     "Name2": "One-Eyed",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Crossbow"
   },
   {
     "Name": "Atetepeyorg",
@@ -2381,7 +2438,8 @@
     "Aliases": [],
     "Rare": true,
     "Enmity": -8,
-    "Water Resist": 20
+    "Water Resist": 20,
+    "Type": "Crossbow"
   },
   {
     "Name": "Camaraderie Bowgun",
@@ -2396,7 +2454,8 @@
     "Aliases": [
       "Cama. Bowgun"
     ],
-    "Rare": true
+    "Rare": true,
+    "Type": "Crossbow"
   },
   {
     "Name": "Forefront Bowgun",
@@ -2410,7 +2469,8 @@
     ],
     "Name2": "Forefront Bowgun",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Crossbow"
   },
   {
     "Name": "Zoquittihuitz",
@@ -2426,7 +2486,8 @@
     "Aliases": [],
     "Rare": true,
     "Enmity": -8,
-    "Water Resist": 20
+    "Water Resist": 20,
+    "Type": "Crossbow"
   },
   {
     "Name": "Malayo Crossbow",
@@ -2442,7 +2503,8 @@
     ],
     "Name2": "Malayo Crossbow",
     "Aliases": [],
-    "Enmity": -5
+    "Enmity": -5,
+    "Type": "Crossbow"
   },
   {
     "Name": "Malayo Crossbow +1",
@@ -2458,7 +2520,8 @@
     ],
     "Name2": "Malayo Crossbow +1",
     "Aliases": [],
-    "Enmity": -6
+    "Enmity": -6,
+    "Type": "Crossbow"
   },
   {
     "Name": "Eminent Gun",
@@ -2474,7 +2537,8 @@
     ],
     "Name2": "Eminent Gun",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Gun"
   },
   {
     "Name": "Qasama Hexagun",
@@ -2489,7 +2553,8 @@
     "Name2": "Qasama Hexagun",
     "Aliases": [],
     "Rare": true,
-    "Magic Attack": 15
+    "Magic Attack": 15,
+    "Type": "Gun"
   },
   {
     "Name": "Mollfrith -1",
@@ -2503,7 +2568,8 @@
     ],
     "Name2": "Mollfrith -1",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Gun"
   },
   {
     "Name": "Camaraderie Gun",
@@ -2519,7 +2585,8 @@
     "Aliases": [
       "Cama. Gun"
     ],
-    "Rare": true
+    "Rare": true,
+    "Type": "Gun"
   },
   {
     "Name": "Hgafircian +1",
@@ -2532,7 +2599,8 @@
       "cor"
     ],
     "Name2": "Hgafircian +1",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Gun"
   },
   {
     "Name": "Forefront Gun",
@@ -2547,7 +2615,8 @@
     ],
     "Name2": "Forefront Gun",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Gun"
   },
   {
     "Name": "Surefire Arquebus",
@@ -2563,7 +2632,8 @@
     ],
     "Name2": "Surefire Arquebus",
     "Aliases": [],
-    "Enmity": -4
+    "Enmity": -4,
+    "Type": "Gun"
   },
   {
     "Name": "Donderbuss",
@@ -2576,7 +2646,8 @@
       "cor"
     ],
     "Name2": "Donderbuss",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Gun"
   },
   {
     "Name": "Donderbuss +1",
@@ -2589,7 +2660,8 @@
       "cor"
     ],
     "Name2": "Donderbuss +1",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Gun"
   },
   {
     "Name": "Shadeshot Gun",
@@ -2604,7 +2676,8 @@
     ],
     "Name2": "Shadeshot Gun",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Gun"
   },
   {
     "Name": "Bandeiras Gun",
@@ -2620,7 +2693,8 @@
       "cor"
     ],
     "Name2": "Bandeiras Gun",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Gun"
   },
   {
     "Name": "Bandeiras Gun +1",
@@ -2636,7 +2710,8 @@
       "cor"
     ],
     "Name2": "Bandeiras Gun +1",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Gun"
   },
   {
     "Name": "Hgafircian",
@@ -2649,7 +2724,8 @@
       "cor"
     ],
     "Name2": "Hgafircian",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Gun"
   },
   {
     "Name": "Halakaala",
@@ -2664,7 +2740,8 @@
     ],
     "Name2": "Halakaala",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Throwing"
   },
   {
     "Name": "Narmar Boomerang",
@@ -2681,7 +2758,8 @@
     ],
     "Name2": "Narmar Boomerang",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Throwing"
   },
   {
     "Name": "Dunna",
@@ -2693,7 +2771,8 @@
     ],
     "Name2": "Dunna",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Handbell"
   },
   {
     "Name": "Magneto",
@@ -2705,7 +2784,8 @@
     ],
     "Name2": "Magneto",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Animator"
   },
   {
     "Name": "Marsyas",
@@ -2717,7 +2797,8 @@
     ],
     "Name2": "Marsyas",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Instrument"
   },
   {
     "Name": "Nibiru Harp",
@@ -2730,7 +2811,8 @@
       "brd"
     ],
     "Name2": "Nibiru Harp",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Instrument"
   },
   {
     "Name": "Blurred Harp",
@@ -2741,7 +2823,8 @@
       "brd"
     ],
     "Name2": "Blurred Harp",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Instrument"
   },
   {
     "Name": "Blurred Harp +1",
@@ -2752,7 +2835,8 @@
       "brd"
     ],
     "Name2": "Blurred Harp +1",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Instrument"
   },
   {
     "Name": "Damani Horn",
@@ -2765,7 +2849,8 @@
     ],
     "Name2": "Damani Horn",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Instrument"
   },
   {
     "Name": "Damani Horn +1",
@@ -2778,7 +2863,8 @@
     ],
     "Name2": "Damani Horn +1",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Instrument"
   },
   {
     "Name": "Eminent Flute",
@@ -2790,7 +2876,8 @@
     ],
     "Name2": "Eminent Flute",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Instrument"
   },
   {
     "Name": "Homestead Flute",
@@ -2802,7 +2889,8 @@
     ],
     "Name2": "Homestead Flute",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Instrument"
   },
   {
     "Name": "Terpander",
@@ -2814,7 +2902,8 @@
     ],
     "Name2": "Terpander",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Instrument"
   },
   {
     "Name": "Camaraderie Harp",
@@ -2828,7 +2917,8 @@
     "Aliases": [
       "Cama. Harp"
     ],
-    "Rare": true
+    "Rare": true,
+    "Type": "Instrument"
   },
   {
     "Name": "Forefront Flute",
@@ -2840,7 +2930,8 @@
     ],
     "Name2": "Forefront Flute",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Instrument"
   },
   {
     "Name": "Eminent Animator",
@@ -2854,7 +2945,8 @@
     "Aliases": [
       "Em. Animator"
     ],
-    "Rare": true
+    "Rare": true,
+    "Type": "Animator"
   },
   {
     "Name": "Forefront Animator",
@@ -2868,7 +2960,8 @@
     "Aliases": [
       "F. Animator"
     ],
-    "Rare": true
+    "Rare": true,
+    "Type": "Animator"
   },
   {
     "Name": "Alternator",
@@ -2880,7 +2973,8 @@
     ],
     "Name2": "Alternator",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Animator"
   },
   {
     "Name": "Filiae Bell",
@@ -2893,7 +2987,8 @@
     ],
     "Name2": "Filiae Bell",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Handbell"
   },
   {
     "Name": "Eminent Bell",
@@ -2905,7 +3000,8 @@
     ],
     "Name2": "Eminent Bell",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Handbell"
   },
   {
     "Name": "Nepote Bell",
@@ -2917,7 +3013,8 @@
     ],
     "Name2": "Nepote Bell",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Handbell"
   },
   {
     "Name": "Moros Crossbow +1",
@@ -2934,7 +3031,8 @@
     "Aliases": [
       "Moros Cross. +1"
     ],
-    "Rare": true
+    "Rare": true,
+    "Type": "Crossbow"
   },
   {
     "Name": "Miracle Cheer",
@@ -2946,7 +3044,8 @@
     ],
     "Name2": "Miracle Cheer",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Instrument"
   },
   {
     "Name": "Eminent Animator II",
@@ -2960,7 +3059,8 @@
     "Aliases": [
       "E. Animator II"
     ],
-    "Rare": true
+    "Rare": true,
+    "Type": "Animator"
   },
   {
     "Name": "Prime Horn",
@@ -2973,7 +3073,8 @@
     ],
     "Name2": "Prime Horn",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Instrument"
   },
   {
     "Name": "Loughnashade",
@@ -2986,7 +3087,8 @@
     ],
     "Name2": "Loughnashade",
     "Aliases": [],
-    "Rare": true
+    "Rare": true,
+    "Type": "Instrument"
   },
   {
     "Name": "Sharanga R25A",
@@ -3003,7 +3105,8 @@
     "IconId": 22149,
     "Magic Damage": 217,
     "Double Damage%": 50,
-    "Store TP": 25
+    "Store TP": 25,
+    "Type": "Crossbow"
   },
   {
     "Name": "Sharanga R25B",
@@ -3020,7 +3123,8 @@
     "IconId": 22149,
     "Magic Damage": 217,
     "FUA": 50,
-    "Subtle Blow II": 25
+    "Subtle Blow II": 25,
+    "Type": "Crossbow"
   },
   {
     "Name": "Sharanga R25C",
@@ -3037,7 +3141,8 @@
     "IconId": 22149,
     "Magic Damage": 217,
     "Additional Ammo Damage%": 250,
-    "Additional Ammo Accuracy": 150
+    "Additional Ammo Accuracy": 150,
+    "Type": "Crossbow"
   },
   {
     "Name": "Terpander R15",
@@ -3052,7 +3157,8 @@
     "Rare": true,
     "HP": 30,
     "Magic Accuracy": 10,
-    "DT": -3
+    "DT": -3,
+    "Type": "Instrument"
   },
   {
     "Name": "Lionsquall R15",
@@ -3068,7 +3174,8 @@
     "Enmity": -10,
     "Ranged Accuracy": 50,
     "Store TP": 8,
-    "Snapshot": 5
+    "Snapshot": 5,
+    "Type": "Gun"
   },
   {
     "Name": "Deathlocke R15",
@@ -3083,7 +3190,8 @@
     "Enmity": -10,
     "Magic Damage": 90,
     "AGI": 10,
-    "Magic Attack": 10
+    "Magic Attack": 10,
+    "Type": "Gun"
   },
   {
     "Name": "Dunna R15",
@@ -3098,7 +3206,8 @@
     "Rare": true,
     "MP": 20,
     "Magic Accuracy": 10,
-    "Fast Cast": 3
+    "Fast Cast": 3,
+    "Type": "Handbell"
   },
   {
     "Name": "Telopanos Bow (Augmented)",
@@ -3114,7 +3223,8 @@
     "IconId": 22176,
     "DT": -5,
     "Ranged Attack": 100,
-    "HP": 300
+    "HP": 300,
+    "Type": "Bow"
   },
   {
     "Name": "Imati +1 (Augmented)",
@@ -3132,7 +3242,8 @@
     "Aliases": [],
     "IconId": 22121,
     "Enmity": -6,
-    "Snapshot": 10
+    "Snapshot": 10,
+    "Type": "Crossbow"
   },
   {
     "Name": "Malison +1 (Augmented)",
@@ -3148,7 +3259,8 @@
     "Aliases": [],
     "IconId": 21484,
     "MDT": -4,
-    "Magic Accuracy": 40
+    "Magic Accuracy": 40,
+    "Type": "Gun"
   },
   {
     "Name": "Mengado +1 (Augmented)",
@@ -3171,7 +3283,8 @@
     "Name2": "Mengado +1 (Augmented)",
     "Aliases": [],
     "IconId": 21223,
-    "Snapshot": 15
+    "Snapshot": 15,
+    "Type": "Bow"
   },
   {
     "Name": "Wingcutter +1 (Augmented)",
@@ -3188,7 +3301,8 @@
     "IconId": 21350,
     "Wind Resist": 20,
     "Accuracy": 10,
-    "Evasion": 10
+    "Evasion": 10,
+    "Type": "Throwing"
   },
   {
     "Name": "Antitail +1",
@@ -3226,7 +3340,8 @@
     "Name2": "Nibiru Bow (Path A)",
     "Aliases": [],
     "IconId": 21216,
-    "Enmity": -13
+    "Enmity": -13,
+    "Type": "Bow"
   },
   {
     "Name": "Nibiru Bow (Path B)",
@@ -3244,7 +3359,8 @@
     "Enmity": -7,
     "HP": 50,
     "Ranged Attack": 25,
-    "Rapid Shot": 10
+    "Rapid Shot": 10,
+    "Type": "Bow"
   },
   {
     "Name": "Nibiru Bow (Path C)",
@@ -3260,7 +3376,8 @@
     "Aliases": [],
     "IconId": 21216,
     "Enmity": -7,
-    "Ranged Attack": 15
+    "Ranged Attack": 15,
+    "Type": "Bow"
   },
   {
     "Name": "Nibiru Bow (Path D)",
@@ -3278,7 +3395,8 @@
     "Enmity": -7,
     "Ranged Attack": 20,
     "Recycle": 15,
-    "Store TP": 5
+    "Store TP": 5,
+    "Type": "Bow"
   },
   {
     "Name": "Nibiru Gun (Path A)",
@@ -3297,7 +3415,8 @@
     "IconId": 21273,
     "STR": 10,
     "Ranged Accuracy": 15,
-    "Store TP": 3
+    "Store TP": 3,
+    "Type": "Gun"
   },
   {
     "Name": "Nibiru Gun (Path B)",
@@ -3315,7 +3434,8 @@
     "Aliases": [],
     "IconId": 21273,
     "HP": 50,
-    "Ranged Accuracy": 20
+    "Ranged Accuracy": 20,
+    "Type": "Gun"
   },
   {
     "Name": "Nibiru Gun (Path C)",
@@ -3333,7 +3453,8 @@
     "Aliases": [],
     "IconId": 21273,
     "STR": 10,
-    "Ranged Accuracy": 15
+    "Ranged Accuracy": 15,
+    "Type": "Gun"
   },
   {
     "Name": "Nibiru Gun (Path D)",
@@ -3351,7 +3472,8 @@
     "Aliases": [],
     "IconId": 21273,
     "STR": 15,
-    "Store TP": 5
+    "Store TP": 5,
+    "Type": "Gun"
   },
   {
     "Name": "Nibiru Harp (Path A)",
@@ -3366,7 +3488,8 @@
     "Name2": "Nibiru Harp (Path A)",
     "Aliases": [],
     "MP": 50,
-    "All Songs": 2
+    "All Songs": 2,
+    "Type": "Instrument"
   },
   {
     "Name": "Nibiru Harp (Path B)",
@@ -3381,7 +3504,8 @@
     "Name2": "Nibiru Harp (Path B)",
     "Aliases": [],
     "HP": 50,
-    "All Songs": 2
+    "All Songs": 2,
+    "Type": "Instrument"
   },
   {
     "Name": "Nibiru Harp (Path C)",
@@ -3397,7 +3521,8 @@
     "Aliases": [],
     "MP": 50,
     "Cure Potency": 5,
-    "All Songs": 2
+    "All Songs": 2,
+    "Type": "Instrument"
   },
   {
     "Name": "Nibiru Harp (Path D)",
@@ -3413,7 +3538,8 @@
     "Aliases": [],
     "Magic Evasion": 20,
     "PDT": -3,
-    "MDT": -3
+    "MDT": -3,
+    "Type": "Instrument"
   },
   {
     "Name": "Compensator (Path A)",
@@ -3427,7 +3553,8 @@
     "Name2": "Compensator (Path A)",
     "Aliases": [],
     "IconId": 21482,
-    "AGI": 15
+    "AGI": 15,
+    "Type": "Gun"
   },
   {
     "Name": "Compensator (Path B)",
@@ -3441,7 +3568,8 @@
     "Name2": "Compensator (Path B)",
     "Aliases": [],
     "IconId": 21482,
-    "AGI": 15
+    "AGI": 15,
+    "Type": "Gun"
   },
   {
     "Name": "Compensator (Path C)",
@@ -3454,7 +3582,8 @@
     ],
     "Name2": "Compensator (Path C)",
     "Aliases": [],
-    "IconId": 21482
+    "IconId": 21482,
+    "Type": "Gun"
   },
   {
     "Name": "Compensator (Path D)",
@@ -3468,7 +3597,8 @@
     "Name2": "Compensator (Path D)",
     "Aliases": [],
     "IconId": 21482,
-    "Magic Attack": 15
+    "Magic Attack": 15,
+    "Type": "Gun"
   },
   {
     "Name": "Vijaya Bow (Path A)",
@@ -3483,7 +3613,8 @@
     "Aliases": [],
     "IconId": 21215,
     "AGI": 15,
-    "Ranged Attack": 15
+    "Ranged Attack": 15,
+    "Type": "Bow"
   },
   {
     "Name": "Vijaya Bow (Path B)",
@@ -3497,7 +3628,8 @@
     "Name2": "Vijaya Bow (Path B)",
     "Aliases": [],
     "IconId": 21215,
-    "AGI": 15
+    "AGI": 15,
+    "Type": "Bow"
   },
   {
     "Name": "Vijaya Bow (Path C)",
@@ -3511,7 +3643,8 @@
     "Name2": "Vijaya Bow (Path C)",
     "Aliases": [],
     "IconId": 21215,
-    "Ranged Attack": 15
+    "Ranged Attack": 15,
+    "Type": "Bow"
   },
   {
     "Name": "Vijaya Bow (Path D)",
@@ -3526,7 +3659,8 @@
     "Aliases": [],
     "IconId": 21215,
     "Ranged Attack": 15,
-    "Crit Rate": 3
+    "Crit Rate": 3,
+    "Type": "Bow"
   },
   {
     "Name": "Nobility (Best Roll)",
@@ -3543,6 +3677,7 @@
     "Aliases": [],
     "IconId": 21214,
     "Store TP": 8,
-    "Crit Rate": 4
+    "Crit Rate": 4,
+    "Type": "Bow"
   }
 ]

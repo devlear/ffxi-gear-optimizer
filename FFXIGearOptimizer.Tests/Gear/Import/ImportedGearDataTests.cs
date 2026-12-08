@@ -7,10 +7,6 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace FFXIGearOptimizer.Tests.Gear.Import;
 
-/// <summary>
-/// The level-99 items that <c>GearStatEnricher --import-missing</c> appended (any item level, from all five
-/// client exports), read through the gear service the app uses, with the builder stats the enricher derived.
-/// </summary>
 public class ImportedGearDataTests(WebApplicationFactory<Program> factory)
     : IClassFixture<WebApplicationFactory<Program>>
 {
@@ -20,12 +16,10 @@ public class ImportedGearDataTests(WebApplicationFactory<Program> factory)
         "shields", "waist", "weapons",
     ];
 
-    // Names that were already in two files, or twice with the same Name2, before the level-99 import.
     private static readonly string[] PreexistingDuplicates =
     [
-        "Neo Animator", "Seki Shuriken", "Date Shuriken", // ranged and ammo
-        "Alber Strap", "Rigorous Grip +1", "Utu Grip", "Niobid Strap", "Enki Strap", "Khonsu", "Refined Grip +1", // grip and shields
-        "Stikini Ring +1", // twice in rings
+        "Alber Strap", "Rigorous Grip +1", "Utu Grip", "Niobid Strap", "Enki Strap", "Khonsu", "Refined Grip +1",
+        "Stikini Ring +1",
     ];
 
     [Fact]
@@ -88,7 +82,6 @@ public class ImportedGearDataTests(WebApplicationFactory<Program> factory)
     {
         var item = await Find("ear1", "Arete del Luna +1");
 
-        // "Unity Ranking:≺Element: Light≻+15～25": the Unity rank is assumed to be the best.
         Stat(item, "Light Resist").Should().Be(25);
         item.Rare.Should().BeTrue("the export flags it Rare, so both ears cannot hold it");
     }
@@ -114,7 +107,6 @@ public class ImportedGearDataTests(WebApplicationFactory<Program> factory)
     {
         var item = await Find("hands", name);
 
-        // "Rainy weather: Accuracy+30 Attack+30" counts only under a water storm.
         item.WeatherStats.Should().NotBeNull();
         item.WeatherStats!.Keys.Should().Equal("Water");
         item.WeatherStats["Water"].Should().BeEquivalentTo(new Dictionary<string, double> { ["Accuracy"] = value, ["Attack"] = value });
@@ -137,11 +129,9 @@ public class ImportedGearDataTests(WebApplicationFactory<Program> factory)
     [Trait("Category", "Data")]
     public async Task CohortCloak1_KeepsItsAugmentedMagicAccuracy()
     {
-        // The R15 entry holds more than the description's Magic Accuracy+20 (Unity), so it is not lowered: Unity max 20 + augment 100.
         var item = await Find("body", "Cohort Cloak +1 R15");
         Stat(item, "Magic Accuracy").Should().Be(120);
 
-        // The plain base entry, made from it, has the Unity value alone.
         var plain = await Find("body", "Cohort Cloak +1", name2Only: true);
         Stat(plain, "Magic Accuracy").Should().Be(20);
     }
@@ -164,7 +154,6 @@ public class ImportedGearDataTests(WebApplicationFactory<Program> factory)
                 if (!filesByName.TryGetValue(name, out var files))
                     filesByName[name] = files = [];
                 files.Add(file);
-                // Augmented variants share a Name and differ by Name2 ("... R15").
                 var key = $"{name}\u0001{name2}";
                 countByNames[key] = countByNames.GetValueOrDefault(key) + 1;
             }
@@ -177,7 +166,6 @@ public class ImportedGearDataTests(WebApplicationFactory<Program> factory)
             .Should().BeEmpty();
     }
 
-    /// <param name="name2Only">Match Name2 alone: a plain base entry shares its Name with its augmented ("R15") entry.</param>
     private async Task<GearItem> Find(string slot, string name, bool name2Only = false)
     {
         var gear = factory.Services.GetRequiredService<IGearService>();
@@ -190,7 +178,6 @@ public class ImportedGearDataTests(WebApplicationFactory<Program> factory)
         return matches[0];
     }
 
-    // Stats that bind to typed GearItem properties are read from the serialised item, the rest from AdditionalData.
     private static double Stat(GearItem item, string key)
     {
         var json = JsonSerializer.SerializeToElement(item);

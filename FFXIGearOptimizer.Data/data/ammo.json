@@ -516,17 +516,6 @@
     "Magic Evasion": -10
   },
   {
-    "Name": "Neo Animator",
-    "Type": "Ammo",
-    "Weapon Skill Damage": 5,
-    "Accuracy": 10,
-    "Jobs": [
-      "pup"
-    ],
-    "Name2": "Neo Animator",
-    "IconId": 21433
-  },
-  {
     "Name": "Charis Feather",
     "DEX": 5,
     "Crit Damage": 5,
@@ -958,7 +947,8 @@
     ],
     "Name2": "Divine Arrow",
     "Aliases": [],
-    "IconId": 21300
+    "IconId": 21300,
+    "Type": "Arrow"
   },
   {
     "Name": "Achiyalabopa Arrow",
@@ -973,7 +963,8 @@
     "Aliases": [
       "Achiyal. Arrow"
     ],
-    "IconId": 21307
+    "IconId": 21307,
+    "Type": "Arrow"
   },
   {
     "Name": "Divine Bolt",
@@ -985,7 +976,8 @@
     ],
     "Name2": "Divine Bolt",
     "Aliases": [],
-    "IconId": 21312
+    "IconId": 21312,
+    "Type": "Bolt"
   },
   {
     "Name": "Achiyalabopa Bolt",
@@ -1000,7 +992,8 @@
     "Aliases": [
       "Achiyal. Bolt"
     ],
-    "IconId": 21321
+    "IconId": 21321,
+    "Type": "Bolt"
   },
   {
     "Name": "Divine Bullet",
@@ -1013,7 +1006,8 @@
     ],
     "Name2": "Divine Bullet",
     "Aliases": [],
-    "IconId": 21328
+    "IconId": 21328,
+    "Type": "Bullet"
   },
   {
     "Name": "Stinger Bullet",
@@ -1026,7 +1020,8 @@
     ],
     "Name2": "Stinger Bullet",
     "Aliases": [],
-    "IconId": 21329
+    "IconId": 21329,
+    "Type": "Bullet"
   },
   {
     "Name": "Achiyalabopa Bullet",
@@ -1041,7 +1036,8 @@
     "Aliases": [
       "Achiyal. Bullet"
     ],
-    "IconId": 21337
+    "IconId": 21337,
+    "Type": "Bullet"
   },
   {
     "Name": "Togakushi Shuriken",
@@ -1301,7 +1297,8 @@
     ],
     "Name2": "Scout's Bolt",
     "Aliases": [],
-    "IconId": 22287
+    "IconId": 22287,
+    "Type": "Bolt"
   },
   {
     "Name": "Voluspa Arrow",
@@ -1314,7 +1311,8 @@
     ],
     "Name2": "Voluspa Arrow",
     "Aliases": [],
-    "IconId": 22289
+    "IconId": 22289,
+    "Type": "Arrow"
   },
   {
     "Name": "Voluspa Bolt",
@@ -1327,7 +1325,8 @@
     ],
     "Name2": "Voluspa Bolt",
     "Aliases": [],
-    "IconId": 22290
+    "IconId": 22290,
+    "Type": "Bolt"
   },
   {
     "Name": "Voluspa Bullet",
@@ -1341,7 +1340,8 @@
     ],
     "Name2": "Voluspa Bullet",
     "Aliases": [],
-    "IconId": 22291
+    "IconId": 22291,
+    "Type": "Bullet"
   },
   {
     "Name": "Date Shuriken",
@@ -1372,7 +1372,8 @@
     "Name2": "Hauksbok Bolt",
     "Aliases": [],
     "IconId": 22294,
-    "Magic Attack": 30
+    "Magic Attack": 30,
+    "Type": "Bolt"
   },
   {
     "Name": "Jug Of Swirling Broth",
@@ -1650,7 +1651,8 @@
       "rng"
     ],
     "Name2": "Porxie Arrow",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Arrow"
   },
   {
     "Name": "Eminent Arrow",
@@ -1663,7 +1665,8 @@
       "sam"
     ],
     "Name2": "Eminent Arrow",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Arrow"
   },
   {
     "Name": "Ra'kaznar Arrow",
@@ -1676,7 +1679,8 @@
       "rng"
     ],
     "Name2": "Ra'kaznar Arrow",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Arrow"
   },
   {
     "Name": "Raaz Arrow",
@@ -1689,7 +1693,8 @@
       "rng"
     ],
     "Name2": "Raaz Arrow",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Arrow"
   },
   {
     "Name": "Tulfaire Arrow",
@@ -1704,7 +1709,8 @@
       "sam"
     ],
     "Name2": "Tulfaire Arrow",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Arrow"
   },
   {
     "Name": "Adlivun Arrow",
@@ -1717,7 +1723,8 @@
       "rng"
     ],
     "Name2": "Adlivun Arrow",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Arrow"
   },
   {
     "Name": "Mantid Arrow",
@@ -1730,7 +1737,8 @@
       "rng"
     ],
     "Name2": "Mantid Arrow",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Arrow"
   },
   {
     "Name": "Chapuli Arrow",
@@ -1751,7 +1759,8 @@
       "nin"
     ],
     "Name2": "Chapuli Arrow",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Arrow"
   },
   {
     "Name": "Gashing Bolt",
@@ -1767,7 +1776,8 @@
       "rng"
     ],
     "Name2": "Gashing Bolt",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bolt"
   },
   {
     "Name": "Abrasion Bolt",
@@ -1780,7 +1790,8 @@
       "rng"
     ],
     "Name2": "Abrasion Bolt",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bolt"
   },
   {
     "Name": "Righteous Bolt",
@@ -1793,7 +1804,8 @@
       "rng"
     ],
     "Name2": "Righteous Bolt",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bolt"
   },
   {
     "Name": "Eminent Bolt",
@@ -1805,7 +1817,8 @@
       "rng"
     ],
     "Name2": "Eminent Bolt",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bolt"
   },
   {
     "Name": "Ra'kaznar Bolt",
@@ -1818,7 +1831,8 @@
       "rng"
     ],
     "Name2": "Ra'kaznar Bolt",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bolt"
   },
   {
     "Name": "Bismuth Bolt",
@@ -1832,7 +1846,8 @@
       "rng"
     ],
     "Name2": "Bismuth Bolt",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bolt"
   },
   {
     "Name": "Titanium Bolt",
@@ -1846,7 +1861,8 @@
       "rng"
     ],
     "Name2": "Titanium Bolt",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bolt"
   },
   {
     "Name": "Adlivun Bolt",
@@ -1859,7 +1875,8 @@
       "rng"
     ],
     "Name2": "Adlivun Bolt",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bolt"
   },
   {
     "Name": "Damascus Bolt",
@@ -1871,7 +1888,8 @@
       "rng"
     ],
     "Name2": "Damascus Bolt",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bolt"
   },
   {
     "Name": "Oxidant Bolt",
@@ -1887,7 +1905,8 @@
       "rng"
     ],
     "Name2": "Oxidant Bolt",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bolt"
   },
   {
     "Name": "Midrium Bolt",
@@ -1899,7 +1918,8 @@
       "rng"
     ],
     "Name2": "Midrium Bolt",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bolt"
   },
   {
     "Name": "Eminent Bullet",
@@ -1912,7 +1932,8 @@
       "cor"
     ],
     "Name2": "Eminent Bullet",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bullet"
   },
   {
     "Name": "Ra'kaznar Bullet",
@@ -1925,7 +1946,8 @@
       "rng"
     ],
     "Name2": "Ra'kaznar Bullet",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bullet"
   },
   {
     "Name": "Bismuth Bullet",
@@ -1940,7 +1962,8 @@
       "cor"
     ],
     "Name2": "Bismuth Bullet",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bullet"
   },
   {
     "Name": "Animikii Bullet",
@@ -1957,7 +1980,8 @@
     "Name2": "Animikii Bullet",
     "Aliases": [],
     "Rare": true,
-    "Magic Attack": 30
+    "Magic Attack": 30,
+    "Type": "Bullet"
   },
   {
     "Name": "Titanium Bullet",
@@ -1972,7 +1996,8 @@
       "cor"
     ],
     "Name2": "Titanium Bullet",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bullet"
   },
   {
     "Name": "Adlivun Bullet",
@@ -1986,7 +2011,8 @@
       "cor"
     ],
     "Name2": "Adlivun Bullet",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bullet"
   },
   {
     "Name": "Damascus Bullet",
@@ -1998,7 +2024,8 @@
       "rng"
     ],
     "Name2": "Damascus Bullet",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bullet"
   },
   {
     "Name": "Midrium Bullet",
@@ -2011,7 +2038,8 @@
       "cor"
     ],
     "Name2": "Midrium Bullet",
-    "Aliases": []
+    "Aliases": [],
+    "Type": "Bullet"
   },
   {
     "Name": "Oreiad's Tathlum",
@@ -3479,5 +3507,20 @@
     "Pet INT": 10,
     "Pet MND": 10,
     "Pet CHR": 10
+  },
+  {
+    "Name": "Happo Shuriken",
+    "Skill Type": "Throwing",
+    "DMG": 99,
+    "Delay": 188,
+    "Accuracy": 6,
+    "Attack": 6,
+    "Ranged Accuracy": 11,
+    "Crit Rate": 2,
+    "Jobs": [
+      "nin"
+    ],
+    "Name2": "Happo Shuriken",
+    "IconId": 21353
   }
 ]
