@@ -24,6 +24,14 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
+      # The runner also has a newer SDK preinstalled, and its WebAssembly boot-config step fails on
+      # the worker's second dotnet.js. Build with the SDK 10 that setup-dotnet just installed.
+      - name: Pin SDK 10
+        run: |
+          sdk=$(dotnet --list-sdks | awk '/^10\./{v=$1} END{print v}')
+          dotnet new globaljson --sdk-version "$sdk" --roll-forward latestFeature --force
+          dotnet --version
+
       # The site's publish builds the worker app through an MSBuild task, not a project reference,
       # so the worker's packages are not restored by the site's own restore.
       - name: Restore the worker app
