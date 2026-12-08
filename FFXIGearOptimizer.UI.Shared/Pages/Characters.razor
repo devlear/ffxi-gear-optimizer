@@ -18,7 +18,6 @@
 }
 
 <MudGrid>
-    @* Left panel: character list *@
     <MudItem xs="12" md="3">
         <MudPaper Class="pa-3">
             <div class="d-flex align-items-center justify-content-between mb-3">
@@ -56,7 +55,6 @@
                 var isSettingsOpen = _settingsExpandedCharacters.Contains(character.Id);
 
                 <div class="@(isSelected ? "mud-selected-item" : "")" style="border-radius: 4px; margin-bottom: 2px;">
-                    @* Character header row *@
                     <div class="d-flex align-items-center justify-content-between px-1" style="min-height: 36px;">
                         <div class="d-flex align-items-center gap-1 flex-grow-1" style="min-width: 0;">
                             <MudIconButton Icon="@(isExpanded ? Icons.Material.Filled.ExpandMore : Icons.Material.Filled.ChevronRight)"
@@ -89,7 +87,6 @@
                         </div>
                     </div>
 
-                    @* Collapsible: jobs *@
                     <MudCollapse Expanded="isExpanded">
                         <div class="ps-5 pb-1">
                             @foreach (var job in character.Jobs.Where(IsLeveled).OrderBy(j => JobSortIndex(j.JobId)))
@@ -130,7 +127,6 @@
                         </div>
                     </MudCollapse>
 
-                    @* Collapsible: settings *@
                     <MudCollapse Expanded="isSettingsOpen">
                         <div class="ps-3 pe-2 pb-2 pt-1">
                             <MudTextField @bind-Value="character.Name" Label="Name" Dense="true"
@@ -155,7 +151,6 @@
         </MudPaper>
     </MudItem>
 
-    @* Right panel: the selected character's tabs *@
     <MudItem xs="12" md="9">
         @if (_selectedCharacter != null)
         {
@@ -195,7 +190,6 @@
     </YesButton>
 </MudMessageBox>
 
-@* The tab styles follow the Command Center (CommandBar / Calculator cc-* tokens). *@
 <style>
     .cc-char-page { border-radius: 10px !important; border-color: #d9dee8 !important; overflow: hidden; color: #1b2230; }
     .cc-char-tabs .mud-tabs-tabbar { border-bottom: 1px solid #e3e7ee; }
@@ -222,7 +216,6 @@
     .cc-char-page .cc-num-wide input { width: 4.4em; }
     .cc-char-page input[type=number]::-webkit-inner-spin-button, .cc-char-page input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 
-    /* Job grid: two columns filled row by row (WAR MNK / WHM BLM / …), like the in-game job menu; one on a phone. */
     .cc-char-jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
     .cc-char-job { border: 1px solid #e3e7ee; border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .cc-char-job.mastered { background: #fbf8ec; border-color: #ecdca6; }
@@ -238,23 +231,44 @@
     .cc-char-star.on { border-color: #c79a1e; background: #fff4d1; color: #7a5a00; font-weight: 600; }
     .cc-char-star span { font-size: 14px; }
 
-    /* Merits */
     .cc-char-merit-group { border: 1px solid #e3e7ee; border-radius: 8px; padding: 0 10px; }
-    .cc-char-merit-group > summary { cursor: pointer; padding: 8px 0; font-weight: 600; font-size: 13px; color: #1b2230; }
+    .cc-char-merit-group > summary { cursor: pointer; padding: 6px 0; font-weight: 600; font-size: 13px; color: #1b2230; display: flex; align-items: center; gap: 10px; min-height: 32px; }
+    .cc-char-merit-group > summary::before { content: "▸"; font-size: 11px; color: #5a6576; width: 10px; }
+    .cc-char-merit-group[open] > summary::before { content: "▾"; }
+    .cc-char-merit-group > summary::-webkit-details-marker { display: none; }
     .cc-char-merit-group[open] > summary { border-bottom: 1px solid #e3e7ee; margin-bottom: 8px; }
     .cc-char-merit-group[open] { padding-bottom: 10px; }
-    .cc-char-merits { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 12px; }
-    .cc-char-merit { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; min-width: 0; font-size: 13px; }
+    .cc-char-maxall {
+        height: 24px; padding: 0 8px; border: 1px solid #c9d0dc; border-radius: 6px; background: #fff;
+        font: inherit; font-size: 12px; font-weight: 500; color: #1b2230; cursor: pointer; white-space: nowrap;
+    }
+    .cc-char-maxall:hover { border-color: #1d5fd1; color: #1d5fd1; }
+    .cc-char-cap { font-size: 12px; font-weight: 400; color: #5a6576; }
+    .cc-char-cap.full { color: #1e7a3c; }
+    .cc-char-cap.over { color: #b42318; font-weight: 600; }
+    .cc-char-merits { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(156px, calc((100% - 64px) / 5)), 1fr)); gap: 10px 16px; }
+    .cc-char-merit { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; margin: 0; min-width: 0; font-size: 13px; }
+    .cc-char-merit-name { max-width: 100%; }
     .cc-char-merit-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; color: #1b2230; }
-    .cc-char-merit-box {
+    .cc-char-step {
         display: inline-flex; align-items: center; flex-shrink: 0; height: 32px;
         border: 1px solid #c9d0dc; border-radius: 6px; background: #fff; overflow: hidden;
     }
-    .cc-char-merit-box input { width: 2.6em; border: 0; height: 100%; padding: 0 4px; font: inherit; text-align: right; background: transparent; -moz-appearance: textfield; }
-    .cc-char-merit-max { padding: 0 6px; font-size: 12px; color: #5a6576; background: #f3f5f9; align-self: stretch; display: flex; align-items: center; }
+    .cc-char-step button {
+        width: 18px; height: 100%; border: 0; padding: 0; background: transparent; cursor: pointer;
+        font: inherit; font-size: 15px; line-height: 1; color: #3a4556;
+    }
+    .cc-char-step button:hover:not(:disabled) { background: #eaf1fd; color: #1d5fd1; }
+    .cc-char-step button:disabled { color: #c3c9d4; cursor: default; }
+    .cc-char-step button:focus-visible { outline: 2px solid #1d5fd1; outline-offset: -2px; }
+    .cc-char-step input { width: 2.2em; border: 0; border-left: 1px solid #e3e7ee; height: 100%; padding: 0 4px; font: inherit; text-align: right; background: transparent; -moz-appearance: textfield; }
+    .cc-char-merit-max { padding: 0 5px; font-size: 12px; color: #5a6576; background: #f3f5f9; align-self: stretch; display: flex; align-items: center; border-right: 1px solid #e3e7ee; }
+    .cc-char-job-merits { padding-bottom: 12px; }
+    .cc-char-job-merits-head { padding: 10px 0; border-bottom: 1px solid #e3e7ee; margin-bottom: 4px; }
+    .cc-char-merit-cat { padding: 6px 0 4px 12px; }
+    .cc-char-merit-cat-title { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #1b2230; display: flex; align-items: baseline; gap: 10px; }
     .cc-char-job-picker { flex: 0 1 220px; min-width: 160px; }
 
-    /* Missions and Odyssey */
     .cc-char-story { border-top: 1px solid #e3e7ee; padding-top: 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .cc-char-story-name { margin: 0; font-size: 14px; font-weight: 600; color: #1b2230; }
     .cc-char-story-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 4px 12px; min-width: 0; }
@@ -268,9 +282,11 @@
         .cc-char-jobs { grid-template-columns: minmax(0, 1fr); }
         .cc-char-page .cc-btn, .cc-char-page .cc-num { height: 44px; }
         .cc-char-star { height: 36px; }
-        .cc-char-merit-box { height: 40px; }
+        .cc-char-merits { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+        .cc-char-step { height: 40px; }
+        .cc-char-step button { width: 34px; }
+        .cc-char-merit-cat { padding-left: 4px; }
         .cc-char-story-fields { grid-template-columns: minmax(0, 1fr); }
-        .cc-char-merits { grid-template-columns: minmax(0, 1fr); }
     }
 </style>
 
@@ -308,7 +324,6 @@
         return idx >= 0 ? idx : 999;
     }
 
-    // Every character holds a row for all 22 jobs (the Character tab adds them); level-0 rows are unleveled jobs.
     private static bool IsLeveled(CharacterJob job) => job.Level > 0 || job.Mastered;
 
     private List<string> GetAvailableJobs(Character character) =>
@@ -322,10 +337,8 @@
     private static readonly string[] TabNames = ["character", "missions", "odyssey", "gear"];
     private int _activeTab;
 
-    /// <summary>Opens this character (by id) on load, e.g. /characters?character={id}&amp;tab=missions.</summary>
     [SupplyParameterFromQuery(Name = "character")] public Guid? CharacterId { get; set; }
 
-    /// <summary>The tab to open with <see cref="CharacterId"/>: character, missions, odyssey or gear.</summary>
     [SupplyParameterFromQuery(Name = "tab")] public string? Tab { get; set; }
 
     protected override void OnInitialized()
@@ -338,8 +351,6 @@
         if (CharacterState.IsLoaded) ApplyQuery();
     }
 
-    // Saved characters load after first render: on the website they live in browser storage,
-    // which is unreachable while the page prerenders.
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (!firstRender || CharacterState.IsLoaded) return;
@@ -355,8 +366,6 @@
         StateHasChanged();
     }
 
-    // The (character, tab) query last applied: a link selects that character and tab once, so a later re-render
-    // (OnParametersSet runs on every parent render) doesn't snap the page back after the user picks another one.
     private (Guid? Character, string? Tab)? _appliedQuery;
 
     private void ApplyQuery()
@@ -418,7 +427,7 @@
         var jobId = _newJobId.ToUpper();
         var existing = character.Jobs.FirstOrDefault(j => string.Equals(j.JobId, jobId, StringComparison.OrdinalIgnoreCase));
         if (existing != null)
-            existing.Level = CharacterProgress.MaxLevel; // an unleveled row from the job grid
+            existing.Level = CharacterProgress.MaxLevel;
         else
             character.Jobs.Add(new CharacterJob { JobId = jobId });
         _newJobId = "";
@@ -438,7 +447,7 @@
                 StateHasChanged();
             }
         }
-        catch { /* settings unreadable; leave folder as-is */ }
+        catch { }
     }
 
     private void BeginAddCharacter()

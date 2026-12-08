@@ -1,0 +1,7 @@
+<span class="cc-char-cap @(Used > Cap ? "over" : Used == Cap ? "full" : "")"
+      title="@(Used > Cap ? $"More than {Cap} merits are set; lower some to fit." : null)">@Used / @Cap used</span>
+
+@code {
+    [Parameter] public int Used { get; set; }
+    [Parameter] public int Cap { get; set; }
+}

@@ -1,8 +1,6 @@
 @using FFXIGearOptimizer.Core.PlayerConfig
 @inject CharacterState CharacterState
 @inject IDialogService DialogService
-
-@* The Character tab: the 22-job grid (level, ★ Mastered, JP, ML), general merits and one job's merits. *@
 <div class="cc-char-tab">
     <section class="cc-char-section" aria-labelledby="cc-char-jobs-title">
         <div class="cc-char-head">
@@ -65,20 +63,26 @@
         </div>
         @foreach (var (category, merits) in MeritCatalog.General)
         {
+            var cap = MeritLimits.GeneralCap(category);
             <details class="cc-char-merit-group" open="@OpenByDefault(category)" @key="category">
-                <summary>@category</summary>
+                <summary>
+                    <span>@category</span>
+                    @if (cap is { } total)
+                    {
+                        <CapCount Used="MeritLimits.Used(Character.GeneralMerits, merits)" Cap="total" />
+                    }
+                    @if (MeritLimits.HasMaxAll(category))
+                    {
+                        <button type="button" class="cc-char-maxall" aria-label="@($"Max all {category}")"
+                                @onclick="() => MaxAll(Character.GeneralMerits, merits, cap)"
+                                @onclick:preventDefault="true" @onclick:stopPropagation="true">Max All</button>
+                    }
+                </summary>
                 <div class="cc-char-merits">
                     @foreach (var merit in merits)
                     {
-                        <label class="cc-char-merit" @key="merit.Key">
-                            <span class="cc-char-merit-name" title="@merit.Name">@merit.Name</span>
-                            <span class="cc-char-merit-box">
-                                <input type="number" min="0" max="@merit.MaxLevel" aria-label="@merit.Name"
-                                       @bind:get="CharacterProgressView.MeritLevel(Character.GeneralMerits, merit)"
-                                       @bind:set="v => SetMerit(Character.GeneralMerits, merit, v)" />
-                                <span class="cc-char-merit-max">/ @merit.MaxLevel</span>
-                            </span>
-                        </label>
+                        <MeritStepper @key="merit.Key" Merit="merit" Stored="Character.GeneralMerits" Group="merits"
+                                      Cap="cap" Changed="Save" />
                     }
                 </div>
             </details>
@@ -88,32 +92,40 @@
     <section class="cc-char-section" aria-labelledby="cc-char-job-merits-title">
         <div class="cc-char-head">
             <h2 id="cc-char-job-merits-title" class="cc-char-title">Job merits</h2>
-            <MudSelect T="string" @bind-Value="_meritJobId" Dense="true" Margin="Margin.Dense"
-                       Variant="Variant.Outlined" Label="Job" Class="cc-char-job-picker">
-                @foreach (var jobId in CharacterProgress.AllJobs)
-                {
-                    <MudSelectItem T="string" Value="@jobId">@CharacterProgressView.JobName(jobId)</MudSelectItem>
-                }
-            </MudSelect>
         </div>
-        @if (MeritJob is { } meritJob)
-        {
-            <div class="cc-char-merits">
-                @foreach (var merit in MeritCatalog.ForJob(meritJob.JobId))
-                {
-                    <label class="cc-char-merit" @key="merit.Key">
-                        <span class="cc-char-merit-name" title="@merit.Name">@merit.Name</span>
-                        <span class="cc-char-merit-box">
-                            <input type="number" min="0" max="@merit.MaxLevel" aria-label="@merit.Name"
-                                   @bind:get="CharacterProgressView.MeritLevel(meritJob.JobMerits, merit)"
-                                   @bind:set="v => SetMerit(meritJob.JobMerits, merit, v)" />
-                            <span class="cc-char-merit-max">/ @merit.MaxLevel</span>
-                        </span>
-                    </label>
-                }
+        <div class="cc-char-merit-group cc-char-job-merits">
+            <div class="cc-char-job-merits-head">
+                <MudSelect T="string" @bind-Value="_meritJobId" Dense="true" Margin="Margin.Dense"
+                           Variant="Variant.Outlined" Label="Job" Class="cc-char-job-picker">
+                    @foreach (var jobId in CharacterProgress.AllJobs)
+                    {
+                        <MudSelectItem T="string" Value="@jobId">@CharacterProgressView.JobName(jobId)</MudSelectItem>
+                    }
+                </MudSelect>
             </div>
-            <p class="cc-char-hint">Job merits are saved but don't change calculations yet.</p>
-        }
+            @if (MeritJob is { } meritJob)
+            {
+                var jobMerits = MeritCatalog.ForJob(meritJob.JobId);
+                @foreach (var category in new[] { 1, 2 })
+                {
+                    var group = MeritLimits.JobCategory(jobMerits, category);
+                    <div class="cc-char-merit-cat" @key="category">
+                        <h3 class="cc-char-merit-cat-title">
+                            <span>Category @category</span>
+                            <CapCount Used="MeritLimits.Used(meritJob.JobMerits, group)" Cap="MeritLimits.JobCategoryCap" />
+                        </h3>
+                        <div class="cc-char-merits">
+                            @foreach (var merit in group)
+                            {
+                                <MeritStepper @key="merit.Key" Merit="merit" Stored="meritJob.JobMerits" Group="group"
+                                              Cap="MeritLimits.JobCategoryCap" Changed="Save" />
+                            }
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+        <p class="cc-char-hint">Job merits are saved but don't change calculations yet.</p>
     </section>
 </div>
 
@@ -128,14 +140,12 @@
 
     protected override void OnParametersSet()
     {
-        // Migrated characters may lack rows for jobs they never saved (R10).
         CharacterProgress.EnsureAllJobs(Character);
         if (_characterId == Character.Id) return;
         _characterId = Character.Id;
         _meritJobId = DefaultMeritJob();
     }
 
-    // The active job when this is the active character, else the highest-level job, else WAR.
     private string DefaultMeritJob()
     {
         if (CharacterState.ActiveCharacter?.Id == Character.Id && CharacterState.ActiveJobId is { } active)
@@ -172,11 +182,10 @@
         return CharacterState.SaveAsync();
     }
 
-    private Task SetMerit(Dictionary<string, int> stored, MeritDef merit, int value)
-    {
-        CharacterProgressView.SetMeritLevel(stored, merit, value);
-        return CharacterState.SaveAsync();
-    }
+    private Task Save() => CharacterState.SaveAsync();
+
+    private Task MaxAll(Dictionary<string, int> stored, IReadOnlyList<MeritDef> merits, int? cap) =>
+        MeritLimits.MaxAll(stored, merits, cap) ? Save() : Task.CompletedTask;
 
     private async Task ConfirmMarkEverythingComplete()
     {

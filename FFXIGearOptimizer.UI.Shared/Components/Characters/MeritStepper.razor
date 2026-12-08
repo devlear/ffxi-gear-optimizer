@@ -1,0 +1,38 @@
+@using FFXIGearOptimizer.Core.PlayerConfig
+
+<div class="cc-char-merit">
+    <span class="cc-char-merit-name" title="@Merit.Name">@Merit.Name</span>
+    <span class="cc-char-step">
+        <button type="button" aria-label="@($"{Merit.Name}: set to 0")" title="Set to 0"
+                disabled="@(Level == 0)" @onclick="() => Change(0)">«</button>
+        <button type="button" aria-label="@($"{Merit.Name}: minus 1")" title="Minus 1"
+                disabled="@(Level == 0)" @onclick="() => Change(Level - 1)">‹</button>
+        <input @key="_inputVersion" type="number" min="0" max="@Merit.MaxLevel" aria-label="@Merit.Name"
+               @bind:get="Level" @bind:set="Change" />
+        <span class="cc-char-merit-max">/ @Merit.MaxLevel</span>
+        <button type="button" aria-label="@($"{Merit.Name}: plus 1")" title="Plus 1"
+                disabled="@(Level >= Limit)" @onclick="() => Change(Level + 1)">›</button>
+        <button type="button" aria-label="@($"{Merit.Name}: set to max")" title="Set to max"
+                disabled="@(Level >= Limit)" @onclick="() => Change(Merit.MaxLevel)">»</button>
+    </span>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public MeritDef Merit { get; set; } = default!;
+    [Parameter, EditorRequired] public Dictionary<string, int> Stored { get; set; } = default!;
+    [Parameter, EditorRequired] public IReadOnlyList<MeritDef> Group { get; set; } = default!;
+    [Parameter] public int? Cap { get; set; }
+    [Parameter] public EventCallback Changed { get; set; }
+
+    private int Level => CharacterProgressView.MeritLevel(Stored, Merit);
+    private int Limit => MeritLimits.Limit(Stored, Group, Merit, Cap);
+
+    private int _inputVersion;
+
+    private async Task Change(int value)
+    {
+        var changed = MeritLimits.Set(Stored, Group, Merit, Cap, value);
+        if (Level != value) _inputVersion++;
+        if (changed) await Changed.InvokeAsync();
+    }
+}
