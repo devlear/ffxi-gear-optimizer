@@ -77,7 +77,8 @@ appsettings.local.json
 TestResults/
 
 .superpowers/
-.github/
+.github/*
+!.github/workflows/
 .zencoder/
 
 # The hill-climb worker app, copied in by the build (see FFXIGearOptimizer.UI.Wasm.csproj, StageSearchWorker)
