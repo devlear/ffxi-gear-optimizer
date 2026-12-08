@@ -20,6 +20,7 @@
 @inject GearSetDefinitionRepository GearSetRepo
 @inject ISkillService SkillService
 @inject ICalculatorService CalculatorService
+@inject DamageEstimates Estimates
 @inject IWeaponSkillService WeaponSkillService
 @inject WeaponSkillAccess WeaponSkillAccess
 @inject IRepository<Spell> SpellRepository
@@ -366,6 +367,7 @@
         var spell = _allSpells.FirstOrDefault(s => string.Equals(s.Name, OptimizerState.SelectedSpell, StringComparison.OrdinalIgnoreCase));
         if (spell == null || OptimizerState.SelectedEnemy == null) {
             _spellResult = null;
+            Estimates.SetSpell(null);
             return;
         }
         try {
@@ -377,6 +379,7 @@
             );
             _spellResult = await CalculatorService.CalculateSpellAsync(request);
         } catch { _spellResult = null; }
+        Estimates.SetSpell(_spellResult);
     }
 
     private async void OnWsSelected() {
@@ -395,6 +398,7 @@
     private async Task CalculateWsAsync() {
         if (string.IsNullOrEmpty(OptimizerState.SelectedWeaponSkill) || OptimizerState.SelectedEnemy == null) {
             _wsResult = null;
+            Estimates.SetWs(null);
             return;
         }
         try {
@@ -406,6 +410,7 @@
             );
             _wsResult = await CalculatorService.CalculateWsAsync(request);
         } catch { _wsResult = null; }
+        Estimates.SetWs(_wsResult);
     }
 
     private async void HandlePlayerStateChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e) {
