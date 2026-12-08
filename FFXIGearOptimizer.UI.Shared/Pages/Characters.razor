@@ -246,23 +246,15 @@
     .cc-char-cap { font-size: 12px; font-weight: 400; color: #5a6576; }
     .cc-char-cap.full { color: #1e7a3c; }
     .cc-char-cap.over { color: #b42318; font-weight: 600; }
-    .cc-char-merits { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(156px, calc((100% - 64px) / 5)), 1fr)); gap: 10px 16px; }
-    .cc-char-merit { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; margin: 0; min-width: 0; font-size: 13px; }
-    .cc-char-merit-name { max-width: 100%; }
-    .cc-char-merit-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; color: #1b2230; }
-    .cc-char-step {
-        display: inline-flex; align-items: center; flex-shrink: 0; height: 32px;
-        border: 1px solid #c9d0dc; border-radius: 6px; background: #fff; overflow: hidden;
+    .cc-char-merits { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(150px, calc((100% - 64px) / 5)), 1fr)); gap: 6px 16px; }
+    .cc-char-merit { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; min-width: 0; font-size: 13px; }
+    .cc-char-merit-name { min-width: 0; line-height: 1.25; overflow-wrap: anywhere; color: #1b2230; }
+    .cc-char-merit-select {
+        flex-shrink: 0; width: 52px; height: 30px; padding: 0 4px 0 8px; border: 1px solid #c9d0dc; border-radius: 6px;
+        background: #fff; font: inherit; color: #1b2230; cursor: pointer;
     }
-    .cc-char-step button {
-        width: 18px; height: 100%; border: 0; padding: 0; background: transparent; cursor: pointer;
-        font: inherit; font-size: 15px; line-height: 1; color: #3a4556;
-    }
-    .cc-char-step button:hover:not(:disabled) { background: #eaf1fd; color: #1d5fd1; }
-    .cc-char-step button:disabled { color: #c3c9d4; cursor: default; }
-    .cc-char-step button:focus-visible { outline: 2px solid #1d5fd1; outline-offset: -2px; }
-    .cc-char-step input { width: 2.2em; border: 0; border-left: 1px solid #e3e7ee; height: 100%; padding: 0 4px; font: inherit; text-align: right; background: transparent; -moz-appearance: textfield; }
-    .cc-char-merit-max { padding: 0 5px; font-size: 12px; color: #5a6576; background: #f3f5f9; align-self: stretch; display: flex; align-items: center; border-right: 1px solid #e3e7ee; }
+    .cc-char-merit-select:hover { border-color: #1d5fd1; }
+    .cc-char-merit-select:focus-visible { outline: 2px solid #1d5fd1; outline-offset: 1px; }
     .cc-char-job-merits { padding-bottom: 12px; }
     .cc-char-job-merits-head { padding: 10px 0; border-bottom: 1px solid #e3e7ee; margin-bottom: 4px; }
     .cc-char-merit-cat { padding: 6px 0 4px 12px; }
@@ -282,9 +274,8 @@
         .cc-char-jobs { grid-template-columns: minmax(0, 1fr); }
         .cc-char-page .cc-btn, .cc-char-page .cc-num { height: 44px; }
         .cc-char-star { height: 36px; }
-        .cc-char-merits { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-        .cc-char-step { height: 40px; }
-        .cc-char-step button { width: 34px; }
+        .cc-char-merits { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+        .cc-char-merit-select { height: 40px; width: 64px; }
         .cc-char-merit-cat { padding-left: 4px; }
         .cc-char-story-fields { grid-template-columns: minmax(0, 1fr); }
     }

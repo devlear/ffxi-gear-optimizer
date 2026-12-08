@@ -1,0 +1,28 @@
+@using FFXIGearOptimizer.Core.PlayerConfig
+
+<label class="cc-char-merit">
+    <span class="cc-char-merit-name" title="@Merit.Name">@Merit.Name</span>
+    <select class="cc-char-merit-select" aria-label="@Merit.Name" value="@Level" @onchange="OnChange">
+        @for (var level = 0; level <= Merit.MaxLevel; level++)
+        {
+            <option value="@level" selected="@(level == Level)" disabled="@(level > Room)">@level</option>
+        }
+    </select>
+</label>
+
+@code {
+    [Parameter, EditorRequired] public MeritDef Merit { get; set; } = default!;
+    [Parameter, EditorRequired] public Dictionary<string, int> Stored { get; set; } = default!;
+    [Parameter, EditorRequired] public IReadOnlyList<MeritDef> Group { get; set; } = default!;
+    [Parameter] public int? Cap { get; set; }
+    [Parameter] public EventCallback Changed { get; set; }
+
+    private int Level => CharacterProgressView.MeritLevel(Stored, Merit);
+    private int Room => Math.Max(Level, MeritLimits.Limit(Stored, Group, Merit, Cap));
+
+    private async Task OnChange(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out var value) && MeritLimits.Set(Stored, Group, Merit, Cap, value))
+            await Changed.InvokeAsync();
+    }
+}

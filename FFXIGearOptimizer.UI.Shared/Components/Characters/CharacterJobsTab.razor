@@ -81,7 +81,7 @@
                 <div class="cc-char-merits">
                     @foreach (var merit in merits)
                     {
-                        <MeritStepper @key="merit.Key" Merit="merit" Stored="Character.GeneralMerits" Group="merits"
+                        <MeritPicker @key="merit.Key" Merit="merit" Stored="Character.GeneralMerits" Group="merits"
                                       Cap="cap" Changed="Save" />
                     }
                 </div>
@@ -117,7 +117,7 @@
                         <div class="cc-char-merits">
                             @foreach (var merit in group)
                             {
-                                <MeritStepper @key="merit.Key" Merit="merit" Stored="meritJob.JobMerits" Group="group"
+                                <MeritPicker @key="merit.Key" Merit="merit" Stored="meritJob.JobMerits" Group="group"
                                               Cap="MeritLimits.JobCategoryCap" Changed="Save" />
                             }
                         </div>
