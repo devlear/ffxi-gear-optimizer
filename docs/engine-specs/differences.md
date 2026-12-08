@@ -2,8 +2,8 @@
 
 > Historical: `tools/EngineComparison` and the old engine it compared against were removed in step 6 (the switch-over), so this run can no longer be repeated.
 
-The side-by-side check (`tools/EngineComparison`, output in `comparison/`) compares the old engine
-(`FFXIGearOptimizer.Core/StrictConversion`) with the clean-room engine (`FFXIGearOptimizer.Engine`). This file lists every
+The side-by-side check (`tools/EngineComparison`, output in `comparison/`) compares the previous damage engine,
+since removed, with the clean-room engine (`FFXIGearOptimizer.Engine`). This file lists every
 root cause where BG Wiki shows that the **old** engine is wrong, so the new engine is expected to differ. Causes where the new
 engine or its data is wrong are in `comparison/proposed-errata.md`. `comparison/summary.md` maps every flagged row to these ids.
 
