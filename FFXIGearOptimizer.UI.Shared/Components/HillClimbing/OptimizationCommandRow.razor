@@ -1,0 +1,668 @@
+@using FFXIGearOptimizer.Core.Mechanics.Models
+@using FFXIGearOptimizer.Core.Engine
+@using FFXIGearOptimizer.Core.PlayerConfig
+@using FFXIGearOptimizer.Core.Jobs.Services
+@using FFXIGearOptimizer.Core.WeaponSkills.Models
+@using FFXIGearOptimizer.Core.WeaponSkills.Interfaces
+@using FFXIGearOptimizer.Core.Mechanics.Interfaces
+@using FFXIGearOptimizer.Core.Models
+@using FFXIGearOptimizer.Core.Data
+@using FFXIGearOptimizer.Core.GearSets
+@using FFXIGearOptimizer.Core.Repositories
+@using FFXIGearOptimizer.Core.Spells
+@using FFXIGearOptimizer.Core.Spells.Models
+@using FFXIGearOptimizer.Core.WeaponSkills.Services
+@using FFXIGearOptimizer.Core.Mechanics.Services.HillClimb
+@inject IOptimizationService OptimizationService
+@inject PlayerState PlayerState
+@inject OptimizerState OptimizerState
+@inject CharacterState CharacterState
+@inject GearSetDefinitionRepository GearSetRepo
+@inject ISkillService SkillService
+@inject ICalculatorService CalculatorService
+@inject IWeaponSkillService WeaponSkillService
+@inject WeaponSkillAccess WeaponSkillAccess
+@inject IRepository<Spell> SpellRepository
+@inject FFXIGearOptimizer.UI.Shared.Services.Workers.IHillClimbWorkerWarmup Warmup
+@implements IDisposable
+
+<div class="opt-command-row p-3 border-top bg-white">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+        <div class="d-flex align-items-center flex-wrap gap-2">
+            <h6 class="mb-0 fw-bold">Presets:</h6>
+            <MudButton Variant="Variant.Outlined" Size="Size.Small" OnClick='() => ApplyPreset("Tank")'>Tanky</MudButton>
+            <MudButton Variant="Variant.Outlined" Size="Size.Small" OnClick='() => ApplyPreset("DPS")'>Damage</MudButton>
+            <MudButton Variant="Variant.Outlined" Size="Size.Small" OnClick='() => ApplyPreset("WS")'>WS Damage</MudButton>
+            <MudButton Variant="Variant.Outlined" Size="Size.Small" OnClick='() => ApplyPreset("Nuke")'>Nuke</MudButton>
+            <MudButton Variant="Variant.Outlined" Size="Size.Small" OnClick="ClearAll" Color="Color.Error">Clear</MudButton>
+        </div>
+        <div class="locked-slots d-flex align-items-center flex-wrap gap-3">
+            <MudTooltip Text="TP for calculation">
+                <MudNumericField @bind-Value="OptimizerState.SelectedTpLevel" Label="TP" Variant="Variant.Text" Margin="Margin.Dense" Min="1000" Max="3000" Step="1000" Style="width: 80px;" @bind-Value:after="NotifyStateChanged" />
+            </MudTooltip>
+            <MudSwitch @bind-Value="IgnoreWeaponSlots" Label="Ignore Main/Sub" Color="Color.Primary" Dense="true" />
+            <MudSwitch @bind-Value="IgnoreRangedSlots" Label="Ignore Ranged" Color="Color.Primary" Dense="true" />
+            @* cc-run-pin: on a phone the Calculator pins this button to the bottom of the screen. *@
+            <div class="cc-run-pin">
+                <MudButton Variant="Variant.Filled" Color="@(IsRunning ? Color.Error : Color.Primary)" OnClick="OnRunOrStop" Disabled="_stopping"
+                           EndIcon="@(IsRunning ? null : Icons.Material.Filled.PlayArrow)">
+                    @if (IsRunning) { <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="me-2" /> }
+                    @(_stopping ? "Stopping…" : IsRunning ? "Stop" : "Run Hill Climb")
+                </MudButton>
+            </div>
+        </div>
+    </div>
+
+    @if (_error != null)
+    {
+        <MudAlert Severity="Severity.Error" Class="mb-3" ShowCloseIcon="true" CloseIconClicked="() => _error = null">@_error</MudAlert>
+    }
+    @if (_runWarnings.Count > 0)
+    {
+        <MudAlert Severity="Severity.Warning" Class="mb-3" ShowCloseIcon="true" CloseIconClicked="() => _runWarnings = []">
+            <EngineWarningList Warnings="_runWarnings" Title="The last hill climb could not compute everything as asked:" />
+        </MudAlert>
+    }
+    @if (_stopped)
+    {
+        <MudAlert Severity="Severity.Info" Dense="true" Class="mb-3" ShowCloseIcon="true" CloseIconClicked="() => _stopped = false">Stopped.</MudAlert>
+    }
+
+    <div class="d-flex align-items-center gap-3 flex-wrap mt-2">
+        <MudTooltip Text="@(CharacterState.ActiveCharacter == null ? "Choose a character in the Command Center's Character dropdown" : "")">
+            <MudSwitch @bind-Value="OptimizerState.UseCharacterGearFilter"
+                       Label="Limit gear to character's inventory"
+                       Color="Color.Primary" Dense="true"
+                       Disabled="@(CharacterState.ActiveCharacter == null)" />
+        </MudTooltip>
+
+        @if (OptimizerState.UseCharacterGearFilter && CharacterState.ActiveCharacter != null)
+        {
+            <MudCheckBox T="bool"
+                         Value="@OptimizerState.GearFilterStatuses.Contains(GearOwnershipStatus.Owned)"
+                         ValueChanged="@(v => ToggleFilterStatus(GearOwnershipStatus.Owned, v))"
+                         Label="Owned" Dense="true" />
+            <MudCheckBox T="bool"
+                         Value="@OptimizerState.GearFilterStatuses.Contains(GearOwnershipStatus.WorkingOn)"
+                         ValueChanged="@(v => ToggleFilterStatus(GearOwnershipStatus.WorkingOn, v))"
+                         Label="Working On" Dense="true" />
+            <MudCheckBox T="bool"
+                         Value="@OptimizerState.GearFilterStatuses.Contains(GearOwnershipStatus.Wanted)"
+                         ValueChanged="@(v => ToggleFilterStatus(GearOwnershipStatus.Wanted, v))"
+                         Label="Wanted" Dense="true" />
+        }
+    </div>
+
+    <div class="optimization-grid">
+        @RenderCategory("Attributes", _stats.Where(s => s.Category == "Stat"))
+        @RenderCategory("Combat", _stats.Where(s => s.Category == "Combat"))
+        
+        <div class="opt-category mb-4">
+            <div class="category-header mb-2">
+                <MudText Typo="Typo.subtitle2" Class="fw-bold text-uppercase color-muted">Weapon Skills</MudText>
+            </div>
+            <div class="category-content">
+                <MudSelect T="string" Label="Select Weapon Skill" @bind-Value="OptimizerState.SelectedWeaponSkill" 
+                           Dense="true" Margin="Margin.Dense" @bind-Value:after="OnWsSelected">
+                    <MudSelectItem Value='@("")'>-- No WS Selected --</MudSelectItem>
+                    @foreach (var ws in _availableWs)
+                    {
+                        <MudSelectItem Value="@ws">@ws</MudSelectItem>
+                    }
+                </MudSelect>
+
+                @if (_selectedWsDetails != null)
+                {
+                    <div class="ws-modifiers mt-1 mb-2 px-1">
+                        @foreach (var mod in _selectedWsDetails.WscModifiers)
+                        {
+                            <span class="modifier-tag">@(mod.Value * 100)% @mod.Key</span>
+                        }
+                    </div>
+                }
+                
+                @if (!string.IsNullOrEmpty(OptimizerState.SelectedWeaponSkill))
+                {
+                    <div class="mt-2">
+                        @foreach (var stat in _stats.Where(s => s.Category == "Weapon Skill"))
+                        {
+                            <div class="stat-box @(stat.IsEnabled ? "active" : "") w-100 mb-2" @key="stat.Name">
+                                <div class="stat-main">
+                                    <MudCheckBox Value="stat.IsEnabled" ValueChanged="@((bool e) => OnStatToggled(stat, e))" 
+                                                 Dense="true" Label="@($"Maximize {stat.Name}")" Color="Color.Primary" Class="ma-0" />
+                                </div>
+                                <div class="stat-details">
+                                    <div class="input-group">
+                                        <span class="input-label">W:</span>
+                                        <input type="number" @bind="stat.Weight" min="1" max="100" class="mini-input" />
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        
+                        @if (_wsResult != null)
+                        {
+                            <div class="ws-mini-result p-2 border rounded bg-light mt-1">
+                                <div class="d-flex justify-content-between small">
+                                    <span class="fw-bold">EST. DMG:</span>
+                                    @if (_wsResult.Status == CalculationStatus.Ok)
+                                    {
+                                        <span class="text-primary fw-bold">@_wsResult.Damage.ToString("N0")</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-warning small" title="@_wsResult.Reason">no figure: @_wsResult.Reason</span>
+                                    }
+                                </div>
+                                <EngineWarningList Warnings="_wsResult.Warnings" Title="Not computed as picked:" Class="mt-1" />
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="opt-category mb-4">
+            <div class="category-header mb-2">
+                <MudText Typo="Typo.subtitle2" Class="fw-bold text-uppercase color-muted">Spells</MudText>
+            </div>
+            <div class="category-content">
+                <MudSelect T="string" Label="Select Spell" @bind-Value="OptimizerState.SelectedSpell"
+                           Dense="true" Margin="Margin.Dense" @bind-Value:after="OnSpellSelected">
+                    <MudSelectItem Value='@("")'>-- No Spell Selected --</MudSelectItem>
+                    @foreach (var spell in _availableSpells)
+                    {
+                        <MudSelectItem Value="@spell.Name">@spell.Name</MudSelectItem>
+                    }
+                </MudSelect>
+                <MudSwitch T="bool" Value="OptimizerState.MagicBurst" ValueChanged="OnMagicBurstChanged"
+                           Label="Magic burst" Color="Color.Primary" Dense="true" Class="mt-1" />
+                <MudSwitch T="bool" @bind-Value="OptimizerState.Buffs.Celerity" Label="Celerity (white magic cast time)" Color="Color.Primary" Dense="true" />
+                <MudSwitch T="bool" @bind-Value="OptimizerState.Buffs.Alacrity" Label="Alacrity (black magic cast time)" Color="Color.Primary" Dense="true" />
+                <MudSwitch T="bool" @bind-Value="OptimizerState.Buffs.LightArts" Label="Light Arts (Arts gear; Grimoire gear for white magic)" Color="Color.Primary" Dense="true" />
+                <MudSwitch T="bool" @bind-Value="OptimizerState.Buffs.DarkArts" Label="Dark Arts (Arts gear; Grimoire gear for black magic)" Color="Color.Primary" Dense="true" />
+
+                @if (!string.IsNullOrEmpty(OptimizerState.SelectedSpell))
+                {
+                    <div class="mt-2">
+                        @foreach (var stat in _stats.Where(s => s.Category == "Spell" && (SelectedSpellDealsDamage || s.Name != HillClimbEvaluatorCore.SpellDamage)))
+                        {
+                            <div class="stat-box @(stat.IsEnabled ? "active" : "") w-100 mb-2" @key="stat.Name">
+                                <div class="stat-main">
+                                    <MudCheckBox Value="stat.IsEnabled" ValueChanged="@((bool e) => OnStatToggled(stat, e))"
+                                                 Dense="true" Label="@(stat.Minimize ? $"Minimize {stat.Name} (s)" : $"Maximize {stat.Name}")" Color="Color.Primary" Class="ma-0" />
+                                </div>
+                                <div class="stat-details">
+                                    <div class="input-group">
+                                        <span class="input-label">W:</span>
+                                        <input type="number" @bind="stat.Weight" min="1" max="100" class="mini-input" />
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        @if (_spellResult is { } spellResult && SelectedSpellDealsDamage)
+                        {
+                            <div class="ws-mini-result p-2 border rounded bg-light mt-1">
+                                <div class="d-flex justify-content-between small">
+                                    <span class="fw-bold">@(OptimizerState.MagicBurst ? "EST. BURST DMG:" : "EST. DMG:")</span>
+                                    @if (spellResult.Status == CalculationStatus.Ok)
+                                    {
+                                        <span class="text-primary fw-bold">@spellResult.Damage.ToString("N0")</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-warning small" title="@spellResult.Reason">no figure: @spellResult.Reason</span>
+                                    }
+                                </div>
+                                <EngineWarningList Warnings="spellResult.Warnings" Title="Not computed as picked:" Class="mt-1" />
+                            </div>
+                        }
+                    </div>
+                }
+                else if (SpellGoalEnabled)
+                {
+                    <MudText Typo="Typo.caption" Color="Color.Warning" Class="d-block mt-1">Choose a spell for the spell goals.</MudText>
+                }
+            </div>
+        </div>
+
+        @RenderCategory("Casting", _stats.Where(s => s.Category == "Casting"))
+        @RenderCategory("Skills", _stats.Where(s => s.Category == "Skill"))
+        @RenderCategory("Other", _stats.Where(s => s.Category == "Other"))
+    </div>
+</div>
+
+@code {
+    public class StatOption {
+        public string Name { get; set; }
+        public string InternalName { get; set; }
+        public string Category { get; set; }
+        public bool IsEnabled { get; set; }
+        public int Weight { get; set; } = 1;
+        public double? MinFloor { get; set; }
+        /// <summary>Lower is better (Cast Time, Recast): the objective minimizes it.</summary>
+        public bool Minimize { get; init; }
+        public StatOption(string name, string category, string? internalName = null) {
+            Name = name;
+            Category = category;
+            InternalName = internalName ?? name;
+        }
+    }
+
+    private bool IsRunning { get; set; }
+
+    /// <summary>Whether the selected spell is one the damage engine casts (not healing, enhancing, songs and the like).</summary>
+    private bool SelectedSpellDealsDamage =>
+        _availableSpells.FirstOrDefault(sp => sp.Name == OptimizerState.SelectedSpell) is { Type: not SpellType.Other };
+
+    /// <summary>Longer than one display frame (16.7 ms at 60 Hz), so the browser paints the running state before the run starts.</summary>
+    private static readonly TimeSpan RenderFrameDelay = TimeSpan.FromMilliseconds(20);
+    private bool _stopping;
+    private bool _stopped;
+    private long _runStartedTick;
+    private CancellationTokenSource? _cts;
+    private string? _error;
+    private IReadOnlyList<FFXIGearOptimizer.Core.Engine.EngineWarning> _runWarnings = [];
+    private bool IgnoreWeaponSlots { get; set; } = true;
+    private bool IgnoreRangedSlots { get; set; } = true;
+    private List<StatOption> _stats = new();
+    private List<string> _availableWs = new();
+    private WeaponSkill? _selectedWsDetails;
+    private WsCalculationResult? _wsResult;
+    private List<Spell> _allSpells = new();
+    private List<Spell> _availableSpells = new();
+    private SpellCalculationResult? _spellResult;
+
+    private bool SpellGoalEnabled => _stats.Any(s => s.Category == "Spell" && s.IsEnabled);
+
+    protected override async Task OnInitializedAsync() {
+        PlayerState.PropertyChanged += HandlePlayerStateChanged;
+        PlayerState.SelectedEquipmentChanged += HandleSelectedEquipmentChanged;
+        OptimizerState.StateChanged += HandleOptimizerStateChanged;
+        InitializeStats();
+        await UpdateMagicSkills();
+        UpdateAvailableWs();
+        _allSpells = (await SpellRepository.GetAllAsync()).ToList();
+        UpdateAvailableSpells();
+        await CalculateSpellAsync();
+    }
+
+    protected override void OnAfterRender(bool firstRender) {
+        // Boot the browser's hill-climb workers in the background, so they are warm by the first run (no-op on desktop).
+        if (firstRender) Warmup.EnsureStarted();
+    }
+
+    private void HandleSelectedEquipmentChanged(string slot, FFXIGearOptimizer.Core.Models.GearItem? item) {
+        if (slot == "main" || slot == "ranged") {
+            UpdateAvailableWs();
+            StateHasChanged();
+        }
+    }
+
+    private void InitializeStats() {
+        _stats = new List<StatOption> {
+            // Stats
+            new("STR", "Stat"), new("DEX", "Stat"), new("VIT", "Stat"), new("AGI", "Stat"), 
+            new("INT", "Stat"), new("MND", "Stat"), new("CHR", "Stat"), new("HP", "Stat"), new("MP", "Stat"),
+            
+            // Combat
+            new("Haste", "Combat", "Gear Haste"), new("Evasion", "Combat"), 
+            new("Attack", "Combat"), new("Accuracy", "Combat"), new("Store TP", "Combat", "STP"), new("DT", "Combat"),
+            new("PDT", "Combat"), new("MDT", "Combat"),
+            
+            // Weapon Skill
+            new("WS Damage", "Weapon Skill"),
+
+            // Spell
+            new(HillClimbEvaluatorCore.SpellDamage, "Spell"),
+            new(SpellTiming.CastTimeGoal, "Spell") { Minimize = true },
+            new(SpellTiming.RecastGoal, "Spell") { Minimize = true },
+
+            // Casting (raw stats, no spell needed)
+            new("Fast Cast", "Casting"), new("Quick Cast", "Casting", "Quick Cast%"), new("Conserve MP", "Casting"),
+            
+            // Other
+            new("SIRD", "Other"), new("Enhancing Duration", "Other"), 
+            new("WSD", "Other", "Weapon Skill Damage"), new("PDL", "Other"), new("Crit Rate", "Other")
+        };
+    }
+
+    private async Task UpdateMagicSkills() {
+        _stats.RemoveAll(s => s.Category == "Skill");
+        var mainSkills = await SkillService.GetJobSkillsAsync(PlayerState.MainJob);
+        var subSkills = await SkillService.GetJobSkillsAsync(PlayerState.SubJob);
+        var allMagicSkills = mainSkills.Concat(subSkills)
+            .Where(s => s.Name.Contains("Magic"))
+            .Select(s => s.Name).Distinct();
+        foreach (var skill in allMagicSkills) _stats.Add(new StatOption(skill, "Skill"));
+    }
+
+    /// <summary>The weapon skills the equipped main and ranged weapons can perform (the engine's weaponskills.json).</summary>
+    private void UpdateAvailableWs() {
+        _availableWs.Clear();
+        var main = PlayerState.Equipment.GetValueOrDefault("main")?.EquippedItem;
+        var ranged = PlayerState.Equipment.GetValueOrDefault("ranged")?.EquippedItem;
+
+        _availableWs.AddRange(WeaponSkillAccess.ForWeapon(main));
+        _availableWs.AddRange(WeaponSkillAccess.ForWeapon(ranged));
+        if (main == null) {
+            // Fighting unarmed: the hand-to-hand weapon skills no particular weapon unlocks.
+            string job = PlayerState.MainJob.ToLower();
+            if (job == "mnk" || job == "pup" || job == "dnc")
+                _availableWs.AddRange(WeaponSkillAccess.UnrestrictedForType("Hand-to-Hand"));
+        }
+        _availableWs = _availableWs.Distinct().ToList();
+    }
+
+    /// <summary>The spells the main or sub job can cast; a selected spell neither can cast is cleared.</summary>
+    private void UpdateAvailableSpells() {
+        _availableSpells = SpellCatalog.CastableBy(_allSpells, PlayerState.MainJob, PlayerState.SubJob).ToList();
+        if (!string.IsNullOrEmpty(OptimizerState.SelectedSpell)
+            && !_availableSpells.Any(s => string.Equals(s.Name, OptimizerState.SelectedSpell, StringComparison.OrdinalIgnoreCase)))
+            OptimizerState.SelectedSpell = null;
+    }
+
+    private async Task OnSpellSelected() {
+        // A healing, enhancing or song spell deals no damage, so its Spell Damage goal would always read 0.
+        if (!SelectedSpellDealsDamage)
+            foreach (var stat in _stats.Where(s => s.Name == HillClimbEvaluatorCore.SpellDamage && s.IsEnabled))
+                OnStatToggled(stat, false);
+        await CalculateSpellAsync();
+        NotifyStateChanged();
+    }
+
+    private async Task OnMagicBurstChanged(bool burst) {
+        OptimizerState.MagicBurst = burst;
+        await CalculateSpellAsync();
+    }
+
+    private async Task CalculateSpellAsync() {
+        var spell = _allSpells.FirstOrDefault(s => string.Equals(s.Name, OptimizerState.SelectedSpell, StringComparison.OrdinalIgnoreCase));
+        if (spell == null || OptimizerState.SelectedEnemy == null) {
+            _spellResult = null;
+            return;
+        }
+        try {
+            var request = new SpellCalculationRequest(
+                PlayerState.MainJob, PlayerState.SubJob,
+                PlayerState.Equipment.Where(kvp => kvp.Value.EquippedItem != null).ToDictionary(k => k.Key, v => v.Value.EquippedItem!),
+                OptimizerState.SelectedEnemy, spell, OptimizerState.MagicBurst,
+                OptimizerState.Buffs, OptimizerState.Debuffs, BuildInputs.From(PlayerState)
+            );
+            _spellResult = await CalculatorService.CalculateSpellAsync(request);
+        } catch { _spellResult = null; }
+    }
+
+    private async void OnWsSelected() {
+        if (!string.IsNullOrEmpty(OptimizerState.SelectedWeaponSkill))
+        {
+            _selectedWsDetails = await WeaponSkillService.GetWeaponSkillAsync(OptimizerState.SelectedWeaponSkill);
+        }
+        else
+        {
+            _selectedWsDetails = null;
+        }
+        await CalculateWsAsync();
+        NotifyStateChanged();
+    }
+
+    private async Task CalculateWsAsync() {
+        if (string.IsNullOrEmpty(OptimizerState.SelectedWeaponSkill) || OptimizerState.SelectedEnemy == null) {
+            _wsResult = null;
+            return;
+        }
+        try {
+            var request = new WsCalculationRequest(
+                PlayerState.MainJob, PlayerState.SubJob,
+                PlayerState.Equipment.Where(kvp => kvp.Value.EquippedItem != null).ToDictionary(k => k.Key, v => v.Value.EquippedItem!),
+                OptimizerState.SelectedEnemy, OptimizerState.SelectedWeaponSkill, OptimizerState.SelectedTpLevel,
+                OptimizerState.Buffs, OptimizerState.Debuffs, BuildInputs.From(PlayerState)
+            );
+            _wsResult = await CalculatorService.CalculateWsAsync(request);
+        } catch { _wsResult = null; }
+    }
+
+    private async void HandlePlayerStateChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        if (e.PropertyName == nameof(PlayerState.MainJob) || e.PropertyName == nameof(PlayerState.SubJob)) {
+            await UpdateMagicSkills();
+            UpdateAvailableWs();
+            UpdateAvailableSpells();
+            await CalculateWsAsync();
+            await CalculateSpellAsync();
+            StateHasChanged();
+        } else if (e.PropertyName == nameof(PlayerState.Equipment)) {
+            UpdateAvailableWs();
+            await CalculateWsAsync();
+            await CalculateSpellAsync();
+            StateHasChanged();
+        }
+    }
+
+    private async void HandleOptimizerStateChanged() {
+        if (!string.IsNullOrEmpty(OptimizerState.SelectedWeaponSkill) && (_selectedWsDetails == null || _selectedWsDetails.Name != OptimizerState.SelectedWeaponSkill))
+        {
+            _selectedWsDetails = await WeaponSkillService.GetWeaponSkillAsync(OptimizerState.SelectedWeaponSkill);
+        }
+        await CalculateWsAsync();
+        await CalculateSpellAsync();
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private void NotifyStateChanged() => OptimizerState.NotifyChanged();
+
+    private RenderFragment RenderCategory(string title, IEnumerable<StatOption> options) => __builder => {
+        <div class="opt-category mb-4">
+            <div class="category-header mb-2">
+                <MudText Typo="Typo.subtitle2" Class="fw-bold text-uppercase color-muted">@title</MudText>
+            </div>
+            <div class="category-content d-flex flex-wrap gap-2">
+                @foreach (var stat in options) {
+                    <div class="stat-box @(stat.IsEnabled ? "active" : "")" @key="stat.Name">
+                        <div class="stat-main">
+                            <MudCheckBox Value="stat.IsEnabled" ValueChanged="@((bool e) => OnStatToggled(stat, e))" 
+                                         Dense="true" Label="@stat.Name" Color="Color.Primary" Class="ma-0" />
+                        </div>
+                        <div class="stat-details">
+                            <div class="input-group">
+                                <span class="input-label">W:</span>
+                                <input type="number" @bind="stat.Weight" min="1" max="100" class="mini-input" />
+                            </div>
+                            @if (stat.Category is not ("Weapon Skill" or "Spell")) {
+                                <div class="input-group">
+                                    <span class="input-label">M:</span>
+                                    <input type="number" @bind="stat.MinFloor" class="mini-input" placeholder="Min" />
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    };
+
+    private void ApplyPreset(string type) {
+        ClearAll();
+        if (type == "Tank") {
+            EnableStat("DT", 10, 30);
+            EnableStat("HP", 5);
+        } else if (type == "DPS") {
+            EnableStat("STR", 10);
+            EnableStat("Accuracy", 5);
+            EnableStat("Attack", 5);
+        } else if (type == "WS") {
+            EnableStat("WS Damage", 10);
+            EnableStat("WSD", 5);
+            EnableStat("STR", 5);
+        } else if (type == "Nuke") {
+            EnableStat(HillClimbEvaluatorCore.SpellDamage, 10);
+            OptimizerState.MagicBurst = true;
+        }
+    }
+
+    private void OnStatToggled(StatOption stat, bool enabled) {
+        stat.IsEnabled = enabled;
+        OptimizerState.ToggleOptimizationStat(stat.Name, enabled);
+    }
+
+    private void EnableStat(string name, int weight, double? floor = null) {
+        var s = _stats.FirstOrDefault(x => x.Name == name);
+        if (s != null) { 
+            s.IsEnabled = true; s.Weight = weight; s.MinFloor = floor; 
+            OptimizerState.ToggleOptimizationStat(s.Name, true);
+        }
+    }
+
+    private void ClearAll() {
+        foreach(var s in _stats) {
+            s.IsEnabled = false;
+            OptimizerState.ToggleOptimizationStat(s.Name, false);
+        }
+    }
+
+    private void ToggleFilterStatus(GearOwnershipStatus status, bool include)
+    {
+        if (include) OptimizerState.GearFilterStatuses.Add(status);
+        else OptimizerState.GearFilterStatuses.Remove(status);
+    }
+
+    private Task OnRunOrStop() {
+        if (!IsRunning) return RunHillClimb();
+        // A double-click's second event arrives before the button has re-rendered as "Stop";
+        // don't let it cancel the run that the first click just started.
+        if (Environment.TickCount64 - _runStartedTick < 500) return Task.CompletedTask;
+        _stopping = true;
+        try { _cts?.Cancel(); } catch (ObjectDisposedException) { }
+        return Task.CompletedTask;
+    }
+
+    private async Task RunHillClimb() {
+        if (IsRunning) return;
+        IsRunning = true;
+        _stopping = false;
+        _stopped = false;
+        _error = null;
+        _runWarnings = [];
+        _runStartedTick = Environment.TickCount64;
+        var cts = new CancellationTokenSource();
+        _cts = cts;
+        try {
+            // Show the running state before any work: render now, then give the browser a frame to paint it
+            // (in the browser the setup below runs on the page's only thread).
+            StateHasChanged();
+            await Task.Delay(RenderFrameDelay);
+            var objectives = _stats.Where(s => s.IsEnabled)
+                .Select(s => new OptimizationObjective(s.InternalName, s.Minimize ? OptimizationTarget.Minimize : OptimizationTarget.Maximize, s.Weight)).ToList();
+            var constraints = _stats.Where(s => s.IsEnabled && s.MinFloor.HasValue)
+                .Select(s => new OptimizationConstraint(s.InternalName, s.Minimize ? ConstraintOperator.LessThanOrEqual : ConstraintOperator.GreaterThanOrEqual, s.MinFloor.Value)).ToList();
+            
+            var lockedSlots = PlayerState.Equipment
+                .Where(kvp => kvp.Value.IsLocked)
+                .Select(kvp => kvp.Key)
+                .ToList();
+            if (IgnoreWeaponSlots) { lockedSlots.Add("main"); lockedSlots.Add("sub"); }
+            if (IgnoreRangedSlots) { lockedSlots.Add("ranged"); }
+            lockedSlots = lockedSlots.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+
+            List<string>? excludedItemNames = null;
+            if (OptimizerState.UseCharacterGearFilter && CharacterState.ActiveCharacter != null)
+            {
+                var setDefs = await GearSetRepo.GetAllAsync();
+                var allTrackedVariants = setDefs
+                    .SelectMany(s => s.Pieces)
+                    .SelectMany(p => p.Variants)
+                    .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+                var ownedNames = CharacterState.ActiveCharacter.GearOwnership
+                    .Where(o => OptimizerState.GearFilterStatuses.Contains(o.Status))
+                    .Select(o => o.ItemName)
+                    .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+                excludedItemNames = allTrackedVariants.Except(ownedNames, StringComparer.OrdinalIgnoreCase).ToList();
+            }
+
+            var request = new OptimizationRequest(
+                objectives, constraints, lockedSlots,
+                PlayerState.MainJob, PlayerState.SubJob, PlayerState.MainJobLevel,
+                PlayerState.MasterLevel, PlayerState.JobPoints,
+                PlayerState.Equipment.ToDictionary(k => k.Key, v => v.Value.EquippedItem),
+                OptimizerState.SelectedWeaponSkill, OptimizerState.SelectedTpLevel, OptimizerState.SelectedEnemyId,
+                excludedItemNames,
+                string.IsNullOrEmpty(OptimizerState.SelectedSpell) ? null : OptimizerState.SelectedSpell,
+                OptimizerState.MagicBurst,
+                // The active character's gear (reward picks, Odyssey ranks), else everything with rewards suggested.
+                CharacterState.CurrentAvailability,
+                // The player panel's merits, levels and job points, as the calculator boxes use them.
+                BuildInputs.From(PlayerState)
+            );
+
+            var result = await OptimizationService.OptimizeAsync(request, cts.Token);
+            // A stopped run can still return (the desktop search checks the token between slots):
+            // its set is unfinished, so leave the equipment as it was.
+            if (cts.IsCancellationRequested) {
+                _stopped = true;
+                return;
+            }
+            _runWarnings = result.Warnings;
+            foreach (var kvp in result.BestGear) {
+                if (PlayerState.Equipment.TryGetValue(kvp.Key, out var slot)) slot.EquippedItem = kvp.Value;
+            }
+            await CalculateWsAsync();
+            await CalculateSpellAsync();
+            await InvokeAsync(StateHasChanged);
+        } catch (OperationCanceledException) when (cts.IsCancellationRequested) {
+            _stopped = true;
+        } catch (Exception ex) {
+            // An exception escaping the click handler would take down the whole page (the Blazor error UI).
+            _error = $"Hill climb failed: {ex.Message}";
+        } finally { 
+            IsRunning = false;
+            _stopping = false;
+            _cts = null;
+            cts.Dispose();
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    public void Dispose() {
+        try { _cts?.Cancel(); } catch (ObjectDisposedException) { }
+        PlayerState.PropertyChanged -= HandlePlayerStateChanged;
+        PlayerState.SelectedEquipmentChanged -= HandleSelectedEquipmentChanged;
+        OptimizerState.StateChanged -= HandleOptimizerStateChanged;
+    }
+}
+
+<style>
+    .optimization-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+        gap: 20px;
+    }
+    .stat-box { 
+        display: flex; flex-direction: column; border: 1px solid #e0e0e0; 
+        border-radius: 6px; padding: 4px 8px; width: 140px; background: #fafafa;
+        transition: all 0.2s; 
+    }
+    .stat-box.active { 
+        border-color: var(--mud-palette-primary); background: #f0f7ff; 
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .stat-main { border-bottom: 1px solid #eee; margin-bottom: 4px; padding-bottom: 2px; }
+    .stat-details { display: flex; flex-direction: column; gap: 2px; }
+    .input-group { display: flex; align-items: center; justify-content: space-between; font-size: 0.65rem; }
+    .input-label { font-weight: 800; color: #888; width: 15px; }
+    .mini-input { width: 45px; border: 1px solid #ddd; border-radius: 3px; padding: 0 2px; font-size: 0.7rem; background: white; }
+    .mini-input:focus { outline: none; border-color: var(--mud-palette-primary); }
+    .color-muted { color: #9e9e9e; }
+    .category-header { border-bottom: 2px solid #eee; }
+    .ws-mini-result { font-size: 0.7rem; border-style: dashed !important; }
+    .ws-modifiers { display: flex; flex-wrap: wrap; gap: 4px; }
+    .modifier-tag { 
+        font-size: 0.6rem; 
+        background: #f1f3f5; 
+        color: #666; 
+        padding: 0px 4px; 
+        border-radius: 3px; 
+        font-weight: 700;
+    }
+</style>

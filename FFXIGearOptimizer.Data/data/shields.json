@@ -1,0 +1,2998 @@
+﻿[
+  {
+    "Name": "Ammurapi Shield",
+    "Type": "Shield",
+    "Skill Type": "Shield",
+    "INT": 13,
+    "MND": 13,
+    "Magic Accuracy": 38,
+    "Magic Attack": 38,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Ammurapi Shield",
+    "IconId": 26419,
+    "Enhancing Magic Duration": 10
+  },
+  {
+    "Name": "Genmei Shield",
+    "Type": "Shield",
+    "Skill Type": "Shield",
+    "Accuracy": 15,
+    "Attack": 15,
+    "PDT": -10,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Genmei Shield",
+    "IconId": 27645
+  },
+  {
+    "Name": "Blurred Shield +1",
+    "Type": "Shield",
+    "Skill Type": "Shield",
+    "Accuracy": 20,
+    "Attack": 20,
+    "Fencer": 1,
+    "Weapon Skill Damage": 7,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk"
+    ],
+    "Name2": "Blurred Shield +1",
+    "IconId": 27644
+  },
+  {
+    "Name": "Nusku Shield",
+    "Type": "Shield",
+    "Skill Type": "Shield",
+    "Ranged Accuracy": 20,
+    "Ranged Attack": 20,
+    "Store TP": 3,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Nusku Shield",
+    "IconId": 26421
+  },
+  {
+    "Name": "Culminus",
+    "Type": "Shield",
+    "Skill Type": "Shield",
+    "Magic Attack": 20,
+    "Magic Damage": 75,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Culminus",
+    "IconId": 26400,
+    "SIRD": 10
+  },
+  {
+    "Name": "Sacro Bulwark",
+    "Type": "Shield",
+    "Skill Type": "Shield",
+    "DT": -10,
+    "Jobs": [
+      "war",
+      "rdm",
+      "pld",
+      "bst"
+    ],
+    "Name2": "Sacro Bulwark",
+    "IconId": 26487,
+    "Cure Potency": 5,
+    "SIRD": 7
+  },
+  {
+    "Name": "Aegis",
+    "Type": "Shield",
+    "Skill Type": "Shield",
+    "MDT2": -50,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Aegis",
+    "IconId": 16200
+  },
+  {
+    "Name": "Srivatsa",
+    "Accuracy": 35,
+    "Attack": 35,
+    "Type": "Shield",
+    "DT": -8,
+    "Skill Type": "Shield",
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Srivatsa",
+    "IconId": 26403,
+    "Enmity": 15
+  },
+  {
+    "Name": "Duban",
+    "Name2": "Duban V",
+    "Type": "Shield",
+    "VIT": 35,
+    "MND": 35,
+    "Evasion": 35,
+    "Magic Evasion": 35,
+    "MDT2": -25,
+    "Skill Type": "Shield",
+    "Jobs": [
+      "pld"
+    ],
+    "IconId": 26495
+  },
+  {
+    "Name": "Duban",
+    "Name2": "Duban IV",
+    "Type": "Shield",
+    "VIT": 30,
+    "MND": 30,
+    "Evasion": 30,
+    "Magic Evasion": 30,
+    "MDT2": -20,
+    "Skill Type": "Shield",
+    "Jobs": [
+      "pld"
+    ],
+    "IconId": 26495
+  },
+  {
+    "Name": "Ochain",
+    "Type": "Shield",
+    "VIT": 25,
+    "Skill Type": "Shield",
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Ochain",
+    "IconId": 16199
+  },
+  {
+    "Name": "Diamond Aspis",
+    "Type": "Shield",
+    "VIT": 30,
+    "Skill Type": "Shield",
+    "Accuracy": 40,
+    "Magic Accuracy": 40,
+    "Magic Attack": 30,
+    "Evasion": 30,
+    "Magic Evasion": 30,
+    "Jobs": [
+      "war",
+      "whm",
+      "rdm",
+      "thf",
+      "pld",
+      "bst"
+    ],
+    "Name2": "Diamond Aspis",
+    "IconId": 26488
+  },
+  {
+    "Name": "Archduke's Shield",
+    "Type": "Shield",
+    "Skill Type": "Shield",
+    "MND": 20,
+    "INT": 20,
+    "Magic Evasion": 20,
+    "Jobs": [
+      "war",
+      "whm",
+      "rdm",
+      "thf",
+      "pld",
+      "bst",
+      "sam"
+    ],
+    "Name2": "Archduke's Shield",
+    "IconId": 26417,
+    "Refresh": 1
+  },
+  {
+    "Name": "Forfend",
+    "Type": "Shield",
+    "MP": 29,
+    "PDT": -3,
+    "Defense": 140,
+    "HP": 22,
+    "Accuracy": 20,
+    "Magic Accuracy": 15,
+    "Jobs": [
+      "war",
+      "rdm",
+      "pld",
+      "bst",
+      "sam"
+    ],
+    "Name2": "Forfend",
+    "Aliases": [],
+    "IconId": 26401
+  },
+  {
+    "Name": "Forfend +1",
+    "Type": "Shield",
+    "MP": 29,
+    "PDT": -4,
+    "Defense": 142,
+    "HP": 22,
+    "Accuracy": 20,
+    "Magic Accuracy": 16,
+    "Jobs": [
+      "war",
+      "rdm",
+      "pld",
+      "bst",
+      "sam"
+    ],
+    "Name2": "Forfend +1",
+    "Aliases": [],
+    "IconId": 26402
+  },
+  {
+    "Name": "Voluspa Shield",
+    "Type": "Shield",
+    "Defense": 80,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk"
+    ],
+    "Name2": "Voluspa Shield",
+    "Aliases": [],
+    "IconId": 26413
+  },
+  {
+    "Name": "Adapa Shield",
+    "Type": "Shield",
+    "HP": 120,
+    "Defense": 126,
+    "Jobs": [
+      "war",
+      "drk",
+      "bst"
+    ],
+    "Name2": "Adapa Shield",
+    "Aliases": [],
+    "IconId": 26420,
+    "DT": -5
+  },
+  {
+    "Name": "Prime Shield",
+    "Type": "Shield",
+    "Defense": 140,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Prime Shield",
+    "Aliases": [],
+    "IconId": 26491
+  },
+  {
+    "Name": "Homestead Shield",
+    "Type": "Shield",
+    "Defense": 112,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk"
+    ],
+    "Name2": "Homestead Shield",
+    "Aliases": [],
+    "IconId": 27624
+  },
+  {
+    "Name": "Svalinn",
+    "Type": "Shield",
+    "Defense": 130,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Svalinn",
+    "Aliases": [],
+    "IconId": 27627,
+    "Enmity": 7
+  },
+  {
+    "Name": "Chanter's Shield",
+    "Type": "Shield",
+    "MP": 40,
+    "Magic Accuracy": 5,
+    "Defense": 60,
+    "HP": 22,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "pld",
+      "drk",
+      "smn",
+      "blu",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Chanter's Shield",
+    "Aliases": [],
+    "IconId": 27635,
+    "Fast Cast": 3
+  },
+  {
+    "Name": "Evalach",
+    "Type": "Shield",
+    "MP": 79,
+    "Attack": 10,
+    "Defense": 100,
+    "HP": 22,
+    "Jobs": [
+      "war",
+      "rdm",
+      "pld",
+      "bst",
+      "sam"
+    ],
+    "Name2": "Evalach",
+    "Aliases": [],
+    "IconId": 27636,
+    "Enmity": 5,
+    "DT": -3,
+    "Magic Attack": 10
+  },
+  {
+    "Name": "Evalach +1",
+    "Type": "Shield",
+    "MP": 79,
+    "Attack": 11,
+    "Defense": 102,
+    "HP": 22,
+    "Jobs": [
+      "war",
+      "rdm",
+      "pld",
+      "bst",
+      "sam"
+    ],
+    "Name2": "Evalach +1",
+    "Aliases": [],
+    "IconId": 27637,
+    "Enmity": 6,
+    "DT": -4,
+    "Magic Attack": 11
+  },
+  {
+    "Name": "Ajax",
+    "Type": "Shield",
+    "MDT": 3,
+    "Defense": 120,
+    "HP": 120,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Ajax",
+    "Aliases": [],
+    "IconId": 27638,
+    "Enmity": 10
+  },
+  {
+    "Name": "Ajax +1",
+    "Type": "Shield",
+    "MDT": 4,
+    "Defense": 122,
+    "HP": 120,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Ajax +1",
+    "Aliases": [],
+    "IconId": 27639,
+    "Enmity": 11
+  },
+  {
+    "Name": "Deliverance",
+    "Type": "Shield",
+    "MP": 29,
+    "Accuracy": 15,
+    "PDT": -3,
+    "Defense": 114,
+    "HP": 22,
+    "Jobs": [
+      "war",
+      "whm",
+      "rdm",
+      "thf",
+      "pld",
+      "bst",
+      "sam"
+    ],
+    "Name2": "Deliverance",
+    "Aliases": [],
+    "IconId": 27640
+  },
+  {
+    "Name": "Deliverance +1",
+    "Type": "Shield",
+    "MP": 29,
+    "Accuracy": 15,
+    "PDT": -4,
+    "Defense": 116,
+    "HP": 22,
+    "Jobs": [
+      "war",
+      "whm",
+      "rdm",
+      "thf",
+      "pld",
+      "bst",
+      "sam"
+    ],
+    "Name2": "Deliverance +1",
+    "Aliases": [],
+    "IconId": 27641
+  },
+  {
+    "Name": "Nibiru Shield",
+    "Type": "Shield",
+    "VIT": 5,
+    "STR": 5,
+    "Defense": 130,
+    "Accuracy": 7,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Nibiru Shield",
+    "Aliases": [],
+    "IconId": 27642,
+    "DT": -6
+  },
+  {
+    "Name": "Blurred Shield",
+    "Type": "Shield",
+    "Attack": 15,
+    "Accuracy": 15,
+    "Defense": 120,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk"
+    ],
+    "Name2": "Blurred Shield",
+    "Aliases": [],
+    "IconId": 27643
+  },
+  {
+    "Name": "Priwen",
+    "Type": "Shield",
+    "HP": 30,
+    "Defense": 130,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Priwen",
+    "Aliases": [],
+    "IconId": 28648,
+    "DT": -6
+  },
+  {
+    "Name": "Rinda Shield",
+    "Type": "Shield",
+    "Defense": 124,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk"
+    ],
+    "Name2": "Rinda Shield",
+    "Aliases": [],
+    "IconId": 28649,
+    "DT": -5
+  },
+  {
+    "Name": "Beatific Shield +1",
+    "Type": "Shield",
+    "MP": 29,
+    "MDT": -25,
+    "Defense": 112,
+    "HP": 22,
+    "Jobs": [
+      "war",
+      "rdm",
+      "pld",
+      "bst",
+      "sam"
+    ],
+    "Name2": "Beatific Shield +1",
+    "Aliases": [],
+    "IconId": 28654
+  },
+  {
+    "Name": "Danger Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Attack": 5,
+    "Accuracy": 5,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Danger Grip",
+    "Aliases": null,
+    "IconId": 18801
+  },
+  {
+    "Name": "Vallus Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Vallus Grip",
+    "Aliases": null,
+    "IconId": 18802,
+    "PDT": 5,
+    "MDT": -5
+  },
+  {
+    "Name": "Pax Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "HP": -10,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Pax Grip",
+    "Aliases": null,
+    "IconId": 18803,
+    "Enmity": -4
+  },
+  {
+    "Name": "Uther's Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "STR": 4,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Uther's Grip",
+    "Aliases": null,
+    "IconId": 18804
+  },
+  {
+    "Name": "Amicus Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "CHR": 4,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Amicus Grip",
+    "Aliases": null,
+    "IconId": 18805,
+    "Enmity": -3
+  },
+  {
+    "Name": "Gatta Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "DEX": 2,
+    "STR": 2,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Gatta Strap",
+    "Aliases": null,
+    "IconId": 18806
+  },
+  {
+    "Name": "Gatta Strap +1",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "DEX": 3,
+    "STR": 3,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Gatta Strap +1",
+    "Aliases": null,
+    "IconId": 18807
+  },
+  {
+    "Name": "Verse Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MND": 2,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Verse Strap",
+    "Aliases": null,
+    "IconId": 18808,
+    "Enmity": -2
+  },
+  {
+    "Name": "Verse Strap +1",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MND": 3,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Verse Strap +1",
+    "Aliases": null,
+    "IconId": 18809,
+    "Enmity": -3
+  },
+  {
+    "Name": "Cadushi Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Cadushi Grip",
+    "Aliases": null,
+    "IconId": 18810
+  },
+  {
+    "Name": "Oneiros Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Oneiros Grip",
+    "Aliases": null,
+    "IconId": 18811,
+    "Regen": 1
+  },
+  {
+    "Name": "Ossa Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Ossa Grip",
+    "Aliases": null,
+    "IconId": 18812,
+    "Ice Resist": 10
+  },
+  {
+    "Name": "Ultio Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Ultio Grip",
+    "Aliases": null,
+    "IconId": 18813
+  },
+  {
+    "Name": "Salubrious Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "HP": 40,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Salubrious Grip",
+    "Aliases": null,
+    "IconId": 18814
+  },
+  {
+    "Name": "Arbuda Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Gear Haste": 1,
+    "Subtle Blow": -5,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Arbuda Grip",
+    "Aliases": null,
+    "IconId": 18815
+  },
+  {
+    "Name": "Wizzan Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "INT": 3,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Wizzan Grip",
+    "Aliases": null,
+    "IconId": 18816,
+    "Conserve MP": 1
+  },
+  {
+    "Name": "Furtive Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Subtle Blow": 5,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Furtive Grip",
+    "Aliases": null,
+    "IconId": 18817
+  },
+  {
+    "Name": "Dilettante's Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Attack": 5,
+    "Accuracy": 5,
+    "HP": 30,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Dilettante's Grip",
+    "Aliases": null,
+    "IconId": 18818
+  },
+  {
+    "Name": "Elder's Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MP": 30,
+    "Magic Accuracy": 1,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Elder's Grip",
+    "Aliases": null,
+    "IconId": 18819,
+    "Magic Attack": 1
+  },
+  {
+    "Name": "Duplus Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "DA": 3,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Duplus Grip",
+    "Aliases": null,
+    "IconId": 18820
+  },
+  {
+    "Name": "Potens Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "STR": 5,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Potens Grip",
+    "Aliases": null,
+    "IconId": 18821,
+    "Enmity": -2
+  },
+  {
+    "Name": "Dominie's Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Dominie's Grip",
+    "Aliases": null,
+    "IconId": 18822,
+    "Cure Spellcasting Time%": -2
+  },
+  {
+    "Name": "Volos Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Volos Strap",
+    "Aliases": null,
+    "IconId": 18823,
+    "MDT": -2
+  },
+  {
+    "Name": "Skrati Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MP": 10,
+    "INT": 3,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Skrati Grip",
+    "Aliases": null,
+    "IconId": 18824
+  },
+  {
+    "Name": "Shamatha Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MP": 15,
+    "Magic Accuracy": 2,
+    "MND": 3,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Shamatha Grip",
+    "Aliases": null,
+    "IconId": 18825
+  },
+  {
+    "Name": "Umbra Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MP": 20,
+    "Accuracy": 3,
+    "HP": 20,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Umbra Strap",
+    "Aliases": null,
+    "IconId": 18826,
+    "DT": -1
+  },
+  {
+    "Name": "Brass Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "DEX": 1,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Brass Grip",
+    "Aliases": null,
+    "IconId": 19009
+  },
+  {
+    "Name": "Brass Grip +1",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "DEX": 2,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Brass Grip +1",
+    "Aliases": null,
+    "IconId": 19010
+  },
+  {
+    "Name": "Lizard Leather Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MP": 5,
+    "HP": 5,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Lizard Leather Strap",
+    "Aliases": [
+      "Lizard Strap"
+    ],
+    "IconId": 19011
+  },
+  {
+    "Name": "Lizard Leather Strap +1",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MP": 10,
+    "HP": 10,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Lizard Leather Strap +1",
+    "Aliases": [
+      "Lizard Strap +1"
+    ],
+    "IconId": 19012
+  },
+  {
+    "Name": "Mythril Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "VIT": 1,
+    "STR": 1,
+    "Accuracy": 1,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Mythril Grip",
+    "Aliases": null,
+    "IconId": 19013
+  },
+  {
+    "Name": "Mythril Grip +1",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "VIT": 2,
+    "STR": 2,
+    "Accuracy": 2,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Mythril Grip +1",
+    "Aliases": null,
+    "IconId": 19014
+  },
+  {
+    "Name": "Raptor Leather Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MP": 5,
+    "MND": 1,
+    "HP": 10,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Raptor Leather Strap",
+    "Aliases": [
+      "Raptor Strap"
+    ],
+    "IconId": 19015
+  },
+  {
+    "Name": "Raptor Leather Strap +1",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MP": 10,
+    "MND": 2,
+    "HP": 15,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Raptor Leather Strap +1",
+    "Aliases": [
+      "Raptor Strap +1"
+    ],
+    "IconId": 19016
+  },
+  {
+    "Name": "Bugard Leather Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MP": 5,
+    "CHR": 1,
+    "MND": 1,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Bugard Leather Strap",
+    "Aliases": [
+      "Bugard Strap"
+    ],
+    "IconId": 19017
+  },
+  {
+    "Name": "Bugard Leather Strap +1",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MP": 10,
+    "CHR": 1,
+    "INT": 1,
+    "MND": 1,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Bugard Leather Strap +1",
+    "Aliases": [
+      "Bugard Strap +1"
+    ],
+    "IconId": 19018
+  },
+  {
+    "Name": "Platinum Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Accuracy": 2,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Platinum Grip",
+    "Aliases": null,
+    "IconId": 19019
+  },
+  {
+    "Name": "Platinum Grip +1",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Accuracy": 3,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Platinum Grip +1",
+    "Aliases": null,
+    "IconId": 19020
+  },
+  {
+    "Name": "Katana Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Katana Strap",
+    "Aliases": null,
+    "IconId": 19021
+  },
+  {
+    "Name": "Axe Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "STR": 3,
+    "HP": 20,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Axe Grip",
+    "Aliases": null,
+    "IconId": 19022
+  },
+  {
+    "Name": "Staff Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MP": 20,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Staff Strap",
+    "Aliases": null,
+    "IconId": 19023,
+    "Enmity": -2
+  },
+  {
+    "Name": "Sword Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": -30,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Sword Strap",
+    "Aliases": null,
+    "IconId": 19024
+  },
+  {
+    "Name": "Pole Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "DA": 2,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Pole Grip",
+    "Aliases": null,
+    "IconId": 19025
+  },
+  {
+    "Name": "Spear Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MP": 10,
+    "DEX": 3,
+    "HP": 10,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Spear Strap",
+    "Aliases": null,
+    "IconId": 19026
+  },
+  {
+    "Name": "Claymore Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Claymore Grip",
+    "Aliases": null,
+    "IconId": 19027
+  },
+  {
+    "Name": "Magic Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MP": 23,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Magic Strap",
+    "Aliases": null,
+    "IconId": 19028,
+    "SIRD": 5
+  },
+  {
+    "Name": "Brave Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Brave Grip",
+    "Aliases": null,
+    "IconId": 19029
+  },
+  {
+    "Name": "Wise Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Wise Strap",
+    "Aliases": null,
+    "IconId": 19030
+  },
+  {
+    "Name": "Fire Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Magic Accuracy": 2,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Fire Grip",
+    "Aliases": null,
+    "IconId": 19031
+  },
+  {
+    "Name": "Water Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Magic Accuracy": 2,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Water Grip",
+    "Aliases": null,
+    "IconId": 19032
+  },
+  {
+    "Name": "Wind Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Magic Accuracy": 2,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Wind Grip",
+    "Aliases": null,
+    "IconId": 19033
+  },
+  {
+    "Name": "Ice Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Magic Accuracy": 2,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Ice Grip",
+    "Aliases": null,
+    "IconId": 19034
+  },
+  {
+    "Name": "Thunder Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Magic Accuracy": 2,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Thunder Grip",
+    "Aliases": null,
+    "IconId": 19035
+  },
+  {
+    "Name": "Earth Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Magic Accuracy": 2,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Earth Grip",
+    "Aliases": null,
+    "IconId": 19036
+  },
+  {
+    "Name": "Light Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Magic Accuracy": 2,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Light Grip",
+    "Aliases": null,
+    "IconId": 19037
+  },
+  {
+    "Name": "Dark Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Magic Accuracy": 2,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Dark Grip",
+    "Aliases": null,
+    "IconId": 19038
+  },
+  {
+    "Name": "Orca Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Attack": 3,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Orca Strap",
+    "Aliases": null,
+    "IconId": 19039
+  },
+  {
+    "Name": "Shark Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "HP": 10,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Shark Strap",
+    "Aliases": null,
+    "IconId": 19040,
+    "Enmity": 3
+  },
+  {
+    "Name": "Rose Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Store TP": 4,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Rose Strap",
+    "Aliases": null,
+    "IconId": 19041
+  },
+  {
+    "Name": "Ariesian Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Ariesian Grip",
+    "Aliases": null,
+    "IconId": 19042
+  },
+  {
+    "Name": "Tenax Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Attack": 1,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Tenax Strap",
+    "Aliases": null,
+    "IconId": 19043
+  },
+  {
+    "Name": "Disciple Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Accuracy": 1,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Disciple Grip",
+    "Aliases": null,
+    "IconId": 19044
+  },
+  {
+    "Name": "Succubus Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MP": 8,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Succubus Grip",
+    "Aliases": null,
+    "IconId": 19045
+  },
+  {
+    "Name": "Reaver Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "AGI": 1,
+    "MP": 10,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Reaver Grip",
+    "Aliases": null,
+    "IconId": 19046
+  },
+  {
+    "Name": "Reaver Grip +1",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "AGI": 2,
+    "MP": 12,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Reaver Grip +1",
+    "Aliases": null,
+    "IconId": 19047
+  },
+  {
+    "Name": "Reign Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MND": 3,
+    "CHR": 3,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Reign Grip",
+    "Aliases": null,
+    "IconId": 19048
+  },
+  {
+    "Name": "Vivid Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Vivid Strap",
+    "Aliases": null,
+    "IconId": 19049,
+    "Fast Cast": 1
+  },
+  {
+    "Name": "Eisen Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk",
+      "bst",
+      "sam",
+      "drg"
+    ],
+    "Name2": "Eisen Grip",
+    "Aliases": null,
+    "IconId": 19050,
+    "PDT": -2
+  },
+  {
+    "Name": "Vivid Strap +1",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "INT": 1,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Vivid Strap +1",
+    "Aliases": null,
+    "IconId": 19051,
+    "Fast Cast": 2
+  },
+  {
+    "Name": "Divinus Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Divinus Grip",
+    "Aliases": null,
+    "IconId": 19052
+  },
+  {
+    "Name": "Curatio Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Curatio Grip",
+    "Aliases": null,
+    "IconId": 19053,
+    "Healing Magic Skill": 3
+  },
+  {
+    "Name": "Fulcio Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Fulcio Grip",
+    "Aliases": null,
+    "IconId": 19054
+  },
+  {
+    "Name": "Macero Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Macero Grip",
+    "Aliases": null,
+    "IconId": 19055
+  },
+  {
+    "Name": "Elementa Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Elementa Grip",
+    "Aliases": null,
+    "IconId": 19056
+  },
+  {
+    "Name": "Caecus Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Caecus Grip",
+    "Aliases": null,
+    "IconId": 19057
+  },
+  {
+    "Name": "Vox Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Vox Grip",
+    "Aliases": null,
+    "IconId": 19058
+  },
+  {
+    "Name": "Quire Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Quire Grip",
+    "Aliases": null,
+    "IconId": 19059
+  },
+  {
+    "Name": "Elder's Grip +1",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MP": 35,
+    "Magic Accuracy": 4,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Elder's Grip +1",
+    "Aliases": null,
+    "IconId": 21364,
+    "Enmity": -2,
+    "Magic Attack": 4
+  },
+  {
+    "Name": "Dilettante's Grip +1",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Attack": 6,
+    "Accuracy": 6,
+    "DA": 1,
+    "HP": 40,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Dilettante's Grip +1",
+    "Aliases": [
+      "Dilet.'s Grip +1"
+    ],
+    "IconId": 21365
+  },
+  {
+    "Name": "Giuoco Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Giuoco Grip",
+    "Aliases": null,
+    "IconId": 21410,
+    "Conserve MP": 4,
+    "PDT": -1,
+    "Magic Damage": 7
+  },
+  {
+    "Name": "Balarama Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "HP": 50,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Balarama Grip",
+    "Aliases": null,
+    "IconId": 21411,
+    "Enmity": 3
+  },
+  {
+    "Name": "Capitoline Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Attack": 15,
+    "DA": 1,
+    "STR": 2,
+    "Store TP": 2,
+    "INT": 2,
+    "Jobs": [
+      "drk"
+    ],
+    "Name2": "Capitoline Strap",
+    "Aliases": null,
+    "IconId": 21412
+  },
+  {
+    "Name": "Clemency Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MP": 30,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Clemency Grip",
+    "Aliases": null,
+    "IconId": 21413
+  },
+  {
+    "Name": "Willpower Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Magic Accuracy": 3,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Willpower Grip",
+    "Aliases": null,
+    "IconId": 21414,
+    "Magic Attack": 5
+  },
+  {
+    "Name": "Forefathers' Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MP": 20,
+    "HP": 20,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Forefathers' Grip",
+    "Aliases": null,
+    "IconId": 21415,
+    "Magic Attack": 3
+  },
+  {
+    "Name": "Refined Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "HP": 35,
+    "Jobs": [
+      "run"
+    ],
+    "Name2": "Refined Grip",
+    "Aliases": null,
+    "IconId": 21416,
+    "DT": -2
+  },
+  {
+    "Name": "Refined Grip +1",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "HP": 10,
+    "Jobs": [
+      "run"
+    ],
+    "Name2": "Refined Grip +1",
+    "Aliases": null,
+    "IconId": 21417
+  },
+  {
+    "Name": "Rigorous Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Attack": 15,
+    "Accuracy": 2,
+    "STR": 3,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Rigorous Grip",
+    "Aliases": null,
+    "IconId": 21418
+  },
+  {
+    "Name": "Rigorous Grip +1",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Attack": 10,
+    "Accuracy": 3,
+    "STR": 4,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Rigorous Grip +1",
+    "Aliases": null,
+    "IconId": 21419
+  },
+  {
+    "Name": "Benthos Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MP": 10,
+    "CHR": 3,
+    "Magic Accuracy": 5,
+    "INT": 3,
+    "MND": 3,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Benthos Grip",
+    "Aliases": null,
+    "IconId": 21420
+  },
+  {
+    "Name": "Immolation Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "VIT": 3,
+    "STR": 6,
+    "Store TP": 3,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Immolation Grip",
+    "Aliases": null,
+    "IconId": 21421
+  },
+  {
+    "Name": "Kupayopl",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Evasion": 15,
+    "HP": 50,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Kupayopl",
+    "Aliases": null,
+    "IconId": 21422
+  },
+  {
+    "Name": "Tardus Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 30,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Tardus Grip",
+    "Aliases": null,
+    "IconId": 21423
+  },
+  {
+    "Name": "Zuuxowu Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Zuuxowu Grip",
+    "Aliases": null,
+    "IconId": 21424,
+    "Magic Damage": 10
+  },
+  {
+    "Name": "Lentus Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 50,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Lentus Grip",
+    "Aliases": null,
+    "IconId": 21425
+  },
+  {
+    "Name": "Achaq Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MND": 4,
+    "MP": 15,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Achaq Grip",
+    "Aliases": null,
+    "IconId": 21426,
+    "Enmity": -4
+  },
+  {
+    "Name": "Bloodrain Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Accuracy": 6,
+    "Store TP": 6,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Bloodrain Strap",
+    "Aliases": null,
+    "IconId": 21427
+  },
+  {
+    "Name": "Tzacab Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Attack": 10,
+    "Accuracy": 10,
+    "HP": 50,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Tzacab Grip",
+    "Aliases": null,
+    "IconId": 21428
+  },
+  {
+    "Name": "Mephitis Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Magic Accuracy": 5,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Mephitis Grip",
+    "Aliases": null,
+    "IconId": 21429
+  },
+  {
+    "Name": "Flanged Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "DA": 1,
+    "Accuracy": 10,
+    "Magic Accuracy": 8,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Flanged Grip",
+    "Aliases": null,
+    "IconId": 22195
+  },
+  {
+    "Name": "Alber Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "DA": 2,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Alber Strap",
+    "Aliases": null,
+    "IconId": 22196
+  },
+  {
+    "Name": "Niobid Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "MP": 20,
+    "Accuracy": 5,
+    "Magic Accuracy": 5,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Niobid Strap",
+    "Aliases": null,
+    "IconId": 22197
+  },
+  {
+    "Name": "Potent Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "DEX": 5,
+    "STR": 5,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Potent Grip",
+    "Aliases": null,
+    "IconId": 22198
+  },
+  {
+    "Name": "Thrace Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "INT": 5,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Thrace Strap",
+    "Aliases": null,
+    "IconId": 22199,
+    "Conserve MP": 3,
+    "Magic Damage": 8
+  },
+  {
+    "Name": "Clerisy Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Magic Accuracy": 10,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Clerisy Strap",
+    "Aliases": null,
+    "IconId": 22200,
+    "Fast Cast": 2
+  },
+  {
+    "Name": "Clerisy Strap +1",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Magic Accuracy": 15,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Clerisy Strap +1",
+    "Aliases": null,
+    "IconId": 22201,
+    "Fast Cast": 3
+  },
+  {
+    "Name": "Irenic Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Magic Evasion": 10,
+    "Jobs": [
+      "war",
+      "whm",
+      "blm",
+      "rdm",
+      "drk",
+      "brd",
+      "sam",
+      "drg",
+      "smn",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Irenic Strap",
+    "Aliases": null,
+    "IconId": 22202,
+    "MDT": -4
+  },
+  {
+    "Name": "Irenic Strap +1",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Magic Evasion": 15,
+    "Jobs": [
+      "war",
+      "whm",
+      "blm",
+      "rdm",
+      "drk",
+      "brd",
+      "sam",
+      "drg",
+      "smn",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Irenic Strap +1",
+    "Aliases": null,
+    "IconId": 22203,
+    "MDT": -5
+  },
+  {
+    "Name": "Nepenthe Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Attack": 10,
+    "Store TP": 5,
+    "Jobs": [
+      "war",
+      "drk",
+      "sam",
+      "drg",
+      "run"
+    ],
+    "Name2": "Nepenthe Grip",
+    "Aliases": null,
+    "IconId": 22204
+  },
+  {
+    "Name": "Nepenthe Grip +1",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Attack": 15,
+    "Store TP": 7,
+    "Jobs": [
+      "war",
+      "drk",
+      "sam",
+      "drg",
+      "run"
+    ],
+    "Name2": "Nepenthe Grip +1",
+    "Aliases": null,
+    "IconId": 22205
+  },
+  {
+    "Name": "Gracile Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Gear Haste": 4,
+    "Accuracy": 10,
+    "Jobs": [
+      "war",
+      "drk",
+      "sam",
+      "drg",
+      "run"
+    ],
+    "Name2": "Gracile Grip",
+    "Aliases": null,
+    "IconId": 22206
+  },
+  {
+    "Name": "Gracile Grip +1",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Gear Haste": 5,
+    "Accuracy": 15,
+    "Jobs": [
+      "war",
+      "drk",
+      "sam",
+      "drg",
+      "run"
+    ],
+    "Name2": "Gracile Grip +1",
+    "Aliases": null,
+    "IconId": 22207
+  },
+  {
+    "Name": "Mensch Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "war",
+      "whm",
+      "blm",
+      "rdm",
+      "drk",
+      "brd",
+      "sam",
+      "drg",
+      "smn",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Mensch Strap",
+    "Aliases": null,
+    "IconId": 22208,
+    "Regen": 2,
+    "PDT": -4
+  },
+  {
+    "Name": "Mensch Strap +1",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "war",
+      "whm",
+      "blm",
+      "rdm",
+      "drk",
+      "brd",
+      "sam",
+      "drg",
+      "smn",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Mensch Strap +1",
+    "Aliases": null,
+    "IconId": 22209,
+    "Regen": 3,
+    "PDT": -5
+  },
+  {
+    "Name": "Elan Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Elan Strap",
+    "Aliases": null,
+    "IconId": 22210,
+    "Magic Attack": 5
+  },
+  {
+    "Name": "Elan Strap +1",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Elan Strap +1",
+    "Aliases": null,
+    "IconId": 22211,
+    "Magic Attack": 7
+  },
+  {
+    "Name": "Utu Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Attack": 30,
+    "Accuracy": 30,
+    "HP": 70,
+    "Jobs": [
+      "war",
+      "drk",
+      "sam",
+      "drg",
+      "run"
+    ],
+    "Name2": "Utu Grip",
+    "Aliases": null,
+    "IconId": 22212
+  },
+  {
+    "Name": "Enki Strap",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Magic Accuracy": 10,
+    "Magic Evasion": 10,
+    "INT": 10,
+    "MND": 10,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Enki Strap",
+    "Aliases": null,
+    "IconId": 22213
+  },
+  {
+    "Name": "Tokko Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Accuracy": 10,
+    "Magic Accuracy": 10,
+    "Jobs": [
+      "war",
+      "blm",
+      "drk",
+      "sam",
+      "drg",
+      "smn",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Tokko Grip",
+    "Aliases": null,
+    "IconId": 22214
+  },
+  {
+    "Name": "Ajja Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Accuracy": 15,
+    "Magic Accuracy": 15,
+    "Jobs": [
+      "war",
+      "blm",
+      "drk",
+      "sam",
+      "drg",
+      "smn",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Ajja Grip",
+    "Aliases": null,
+    "IconId": 22215,
+    "DT": -3
+  },
+  {
+    "Name": "Eletta Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Accuracy": 20,
+    "Magic Accuracy": 20,
+    "Jobs": [
+      "war",
+      "blm",
+      "drk",
+      "sam",
+      "drg",
+      "smn",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Eletta Grip",
+    "Aliases": null,
+    "IconId": 22216,
+    "Enmity": -3,
+    "DT": -4
+  },
+  {
+    "Name": "Kaja Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Accuracy": 25,
+    "Magic Accuracy": 25,
+    "Jobs": [
+      "war",
+      "blm",
+      "drk",
+      "sam",
+      "drg",
+      "smn",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Kaja Grip",
+    "Aliases": null,
+    "IconId": 22217,
+    "Enmity": -4,
+    "DT": -5
+  },
+  {
+    "Name": "Khonsu",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Gear Haste": 4,
+    "Accuracy": 30,
+    "Magic Accuracy": 30,
+    "Jobs": [
+      "war",
+      "blm",
+      "drk",
+      "sam",
+      "drg",
+      "smn",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Khonsu",
+    "Aliases": null,
+    "IconId": 22218
+  },
+  {
+    "Name": "Voluspa Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Voluspa Grip",
+    "Aliases": null,
+    "IconId": 22219
+  },
+  {
+    "Name": "Telopanos Grip",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Gear Haste": 4,
+    "Accuracy": 31,
+    "Magic Accuracy": 31,
+    "Ranged Accuracy": 31,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Telopanos Grip",
+    "Aliases": null,
+    "IconId": 18800,
+    "DT": -4
+  },
+  {
+    "Name": "Telopanos Shield",
+    "Type": "Shield",
+    "Gear Haste": 5,
+    "Accuracy": 32,
+    "Magic Accuracy": 32,
+    "Defense": 152,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Telopanos Shield",
+    "Aliases": null,
+    "IconId": 26503
+  },
+  {
+    "Name": "Panzer Shield",
+    "Type": "Shield",
+    "IconId": 10805,
+    "Defense": 35,
+    "VIT": 10,
+    "PDT": -7,
+    "Jobs": [
+      "war",
+      "pld"
+    ],
+    "Name2": "Panzer Shield",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Adamas",
+    "Type": "Shield",
+    "IconId": 10806,
+    "Defense": 35,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Adamas",
+    "Aliases": [],
+    "Rare": true,
+    "Cure Potency Received": 15,
+    "DT": -5
+  },
+  {
+    "Name": "Weathering Shield +1",
+    "Type": "Shield",
+    "IconId": 27629,
+    "Defense": 74,
+    "PDT": -10,
+    "MDT": -25,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Weathering Shield +1",
+    "Aliases": [
+      "Weather. Shield +1"
+    ],
+    "Rare": true,
+    "Fire Resist": -10,
+    "Ice Resist": -10,
+    "Wind Resist": -10,
+    "Earth Resist": -10,
+    "Lightning Resist": -10,
+    "Water Resist": -10,
+    "Light Resist": -10,
+    "Dark Resist": -10
+  },
+  {
+    "Name": "Thuellaic Ecu +1",
+    "Type": "Shield",
+    "IconId": 27630,
+    "Defense": 64,
+    "HP": 21,
+    "MP": 29,
+    "Magic Accuracy": 10,
+    "Evasion": 10,
+    "Gear Haste": 2,
+    "Jobs": [
+      "war",
+      "whm",
+      "rdm",
+      "thf",
+      "pld",
+      "bst",
+      "sam"
+    ],
+    "Name2": "Thuellaic Ecu +1",
+    "Aliases": [],
+    "Rare": true,
+    "Conserve MP": 4,
+    "Magic Attack": 10
+  },
+  {
+    "Name": "Thorfinn Shield",
+    "Type": "Shield",
+    "IconId": 27633,
+    "Defense": 13,
+    "STR": 2,
+    "Attack": 18,
+    "Jobs": [
+      "war",
+      "whm",
+      "rdm",
+      "thf",
+      "pld",
+      "bst",
+      "sam"
+    ],
+    "Name2": "Thorfinn Shield",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Thorfinn Shield +1",
+    "Type": "Shield",
+    "IconId": 27634,
+    "Defense": 14,
+    "STR": 3,
+    "Attack": 19,
+    "DA": 1,
+    "Jobs": [
+      "war",
+      "whm",
+      "rdm",
+      "thf",
+      "pld",
+      "bst",
+      "sam"
+    ],
+    "Name2": "Thorfinn Shield +1",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Eminent Shield",
+    "Type": "Shield",
+    "IconId": 28656,
+    "Defense": 95,
+    "HP": 40,
+    "MP": 40,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk"
+    ],
+    "Name2": "Eminent Shield",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": 5,
+    "DT": -3
+  },
+  {
+    "Name": "Kaidate",
+    "Type": "Shield",
+    "IconId": 28657,
+    "Defense": 45,
+    "HP": 10,
+    "MP": 24,
+    "STR": 8,
+    "Evasion": 10,
+    "Jobs": [
+      "war",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "sam"
+    ],
+    "Name2": "Kaidate",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Sors Shield",
+    "Type": "Shield",
+    "IconId": 28658,
+    "Defense": 30,
+    "HP": 10,
+    "MP": 54,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "pld",
+      "drk",
+      "smn",
+      "blu",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Sors Shield",
+    "Aliases": [],
+    "Rare": true,
+    "Cure Potency": 3,
+    "Enmity": -5,
+    "Cure Spellcasting Time%": -5
+  },
+  {
+    "Name": "Camaraderie Shield",
+    "Type": "Shield",
+    "IconId": 28659,
+    "Defense": 57,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk"
+    ],
+    "Name2": "Camaraderie Shield",
+    "Aliases": [
+      "Cama. Shield"
+    ],
+    "Rare": true,
+    "Enmity": 8
+  },
+  {
+    "Name": "Huactzin Shield",
+    "Type": "Shield",
+    "IconId": 28660,
+    "Defense": 44,
+    "Magic Defense": 8,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk"
+    ],
+    "Name2": "Huactzin Shield",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Beatific Shield",
+    "Type": "Shield",
+    "IconId": 28662,
+    "Defense": 76,
+    "HP": 15,
+    "MP": 26,
+    "MDT": -25,
+    "Jobs": [
+      "war",
+      "rdm",
+      "pld",
+      "bst",
+      "sam"
+    ],
+    "Name2": "Beatific Shield",
+    "Aliases": []
+  },
+  {
+    "Name": "Steadfast Shield",
+    "Type": "Shield",
+    "IconId": 28663,
+    "Defense": 85,
+    "MP": 60,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk"
+    ],
+    "Name2": "Steadfast Shield",
+    "Aliases": [],
+    "DT": -7
+  },
+  {
+    "Name": "Killedar Shield",
+    "Type": "Shield",
+    "IconId": 28664,
+    "Defense": 114,
+    "HP": 80,
+    "VIT": 10,
+    "Magic Defense": 5,
+    "PDT": -7,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Killedar Shield",
+    "Aliases": []
+  },
+  {
+    "Name": "Killedar Shield +1",
+    "Type": "Shield",
+    "IconId": 28665,
+    "Defense": 118,
+    "HP": 85,
+    "VIT": 11,
+    "Magic Defense": 6,
+    "PDT": -8,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Killedar Shield +1",
+    "Aliases": []
+  },
+  {
+    "Name": "Coalition Shield",
+    "Type": "Shield",
+    "IconId": 28666,
+    "Defense": 34,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk"
+    ],
+    "Name2": "Coalition Shield",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": 7
+  },
+  {
+    "Name": "Matamata Shield",
+    "Type": "Shield",
+    "IconId": 28667,
+    "Defense": 32,
+    "MP": 20,
+    "VIT": 7,
+    "MND": 7,
+    "PDT": -8,
+    "Jobs": [
+      "war",
+      "rdm",
+      "pld",
+      "bst",
+      "sam"
+    ],
+    "Name2": "Matamata Shield",
+    "Aliases": [],
+    "Water Resist": 25
+  },
+  {
+    "Name": "Matamata Shield +1",
+    "Type": "Shield",
+    "IconId": 28668,
+    "Defense": 35,
+    "HP": 20,
+    "MP": 20,
+    "VIT": 8,
+    "MND": 8,
+    "PDT": -9,
+    "Jobs": [
+      "war",
+      "rdm",
+      "pld",
+      "bst",
+      "sam"
+    ],
+    "Name2": "Matamata Shield +1",
+    "Aliases": [],
+    "Water Resist": 26
+  },
+  {
+    "Name": "Butznar Shield +1",
+    "Type": "Shield",
+    "IconId": 28669,
+    "Defense": 39,
+    "HP": 55,
+    "STR": 8,
+    "VIT": 8,
+    "MND": 8,
+    "PDT": -5,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk"
+    ],
+    "Name2": "Butznar Shield +1",
+    "Aliases": []
+  },
+  {
+    "Name": "Butznar Shield",
+    "Type": "Shield",
+    "IconId": 28671,
+    "Defense": 36,
+    "HP": 50,
+    "STR": 7,
+    "VIT": 7,
+    "MND": 7,
+    "PDT": -4,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk"
+    ],
+    "Name2": "Butznar Shield",
+    "Aliases": []
+  },
+  {
+    "Name": "Priwen R15",
+    "Type": "Shield",
+    "HP": 80,
+    "Defense": 130,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Priwen R15",
+    "Aliases": [],
+    "IconId": 28648,
+    "DT": -9,
+    "Magic Evasion": 50
+  },
+  {
+    "Name": "Telopanos Grip (Augmented)",
+    "Type": "Grip",
+    "DMG": 0,
+    "Delay": 0,
+    "Gear Haste": 4,
+    "Accuracy": 31,
+    "Magic Accuracy": 31,
+    "Ranged Accuracy": 31,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Telopanos Grip (Augmented)",
+    "Aliases": [],
+    "IconId": 18800,
+    "DT": -4,
+    "Attack": 30,
+    "Magic Damage": 20,
+    "HP": 100
+  },
+  {
+    "Name": "Telopanos Shield (Augmented)",
+    "Type": "Shield",
+    "Gear Haste": 5,
+    "Accuracy": 32,
+    "Magic Accuracy": 32,
+    "Defense": 152,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Telopanos Shield (Augmented)",
+    "Aliases": [],
+    "IconId": 26503,
+    "Attack": 50,
+    "HP": 150,
+    "VIT": 30
+  },
+  {
+    "Name": "Ajax +1 (Augmented)",
+    "Type": "Shield",
+    "MDT": 4,
+    "Defense": 122,
+    "HP": 120,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Ajax +1 (Augmented)",
+    "Aliases": [],
+    "IconId": 27639,
+    "Enmity": 11,
+    "Shield Block Rate": 10,
+    "Enhancing Magic Received Duration": 10
+  },
+  {
+    "Name": "Deliverance +1 (Augmented)",
+    "Type": "Shield",
+    "MP": 29,
+    "Accuracy": 45,
+    "PDT": -4,
+    "Defense": 116,
+    "HP": 22,
+    "Jobs": [
+      "war",
+      "whm",
+      "rdm",
+      "thf",
+      "pld",
+      "bst",
+      "sam"
+    ],
+    "Name2": "Deliverance +1 (Augmented)",
+    "Aliases": [],
+    "IconId": 27641,
+    "Magic Accuracy": 30,
+    "Shield Skill": 10
+  },
+  {
+    "Name": "Evalach +1 (Augmented)",
+    "Type": "Shield",
+    "MP": 79,
+    "Attack": 11,
+    "Defense": 102,
+    "HP": 172,
+    "Jobs": [
+      "war",
+      "rdm",
+      "pld",
+      "bst",
+      "sam"
+    ],
+    "Name2": "Evalach +1 (Augmented)",
+    "Aliases": [],
+    "IconId": 27637,
+    "Enmity": 6,
+    "DT": -4,
+    "Magic Attack": 11,
+    "Shield Skill": 10,
+    "Accuracy": 20,
+    "Magic Accuracy": 20
+  },
+  {
+    "Name": "Forfend +1 (Augmented)",
+    "Type": "Shield",
+    "MP": 29,
+    "PDT": -4,
+    "Defense": 142,
+    "HP": 22,
+    "Accuracy": 35,
+    "Magic Accuracy": 31,
+    "Jobs": [
+      "war",
+      "rdm",
+      "pld",
+      "bst",
+      "sam"
+    ],
+    "Name2": "Forfend +1 (Augmented)",
+    "Aliases": [],
+    "IconId": 26402,
+    "Enhancing Magic Skill": 10
+  },
+  {
+    "Name": "Nibiru Shield (Path A)",
+    "Type": "Shield",
+    "VIT": 5,
+    "STR": 5,
+    "Defense": 130,
+    "Accuracy": 7,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Nibiru Shield (Path A)",
+    "Aliases": [],
+    "IconId": 27642,
+    "DT": -6,
+    "HP": 80,
+    "Enmity": 7,
+    "PDT": -5
+  },
+  {
+    "Name": "Nibiru Shield (Path B)",
+    "Type": "Shield",
+    "VIT": 5,
+    "STR": 5,
+    "Defense": 130,
+    "Accuracy": 7,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Nibiru Shield (Path B)",
+    "Aliases": [],
+    "IconId": 27642,
+    "DT": -6,
+    "HP": 80,
+    "MP": 80,
+    "Fast Cast": 7
+  },
+  {
+    "Name": "Nibiru Shield (Path C)",
+    "Type": "Shield",
+    "VIT": 5,
+    "STR": 5,
+    "Defense": 130,
+    "Accuracy": 7,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Nibiru Shield (Path C)",
+    "Aliases": [],
+    "IconId": 27642,
+    "DT": -6,
+    "MND": 15,
+    "Cure Potency": 5,
+    "Cure Potency Received": 5
+  },
+  {
+    "Name": "Nibiru Shield (Path D)",
+    "Type": "Shield",
+    "VIT": 5,
+    "STR": 5,
+    "Defense": 130,
+    "Accuracy": 22,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Nibiru Shield (Path D)",
+    "Aliases": [],
+    "IconId": 27642,
+    "DT": -6,
+    "Attack": 15,
+    "Store TP": 5
+  }
+]

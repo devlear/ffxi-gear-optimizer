@@ -1,0 +1,109 @@
+@using FFXIGearOptimizer.UI.Shared.Services.GearSwap
+@inject IGearSwapSource Source
+
+@* Files are read in the browser and never uploaded. The whole drop zone is a (transparent) multi-file input, so
+   dropping files on it or clicking "Choose files…" picks files; "Choose folder…" is a second input with
+   webkitdirectory, which browsers that support it turn into a folder picker. *@
+<div class="gs-drop-zone @(_reading ? "gs-reading" : "")">
+    <InputFile id="@_filesInputId" class="gs-drop-input" OnChange="OnChangeAsync" multiple accept=".lua" disabled="@_reading" />
+
+    <div class="gs-drop-text">
+        <MudIcon Icon="@Icons.Material.Filled.UploadFile" Size="Size.Large" Class="mud-text-secondary" />
+        <MudText Typo="Typo.body2">Drop GearSwap .lua files here</MudText>
+    </div>
+
+    <div class="gs-drop-buttons">
+        <MudButton HtmlTag="label" for="@_filesInputId" Variant="Variant.Outlined" Size="Size.Small"
+                   StartIcon="@Icons.Material.Filled.Description" Disabled="_reading">
+            Choose files…
+        </MudButton>
+        <MudButton HtmlTag="label" Variant="Variant.Outlined" Size="Size.Small"
+                   StartIcon="@Icons.Material.Filled.FolderOpen" Disabled="_reading">
+            Choose folder…
+            <InputFile OnChange="OnChangeAsync" multiple webkitdirectory directory hidden disabled="@_reading" />
+        </MudButton>
+    </div>
+
+    @if (_reading)
+    {
+        <MudProgressLinear Indeterminate="true" Class="mt-2" />
+    }
+    @if (_error != null)
+    {
+        <MudAlert Severity="Severity.Error" Dense="true" Class="mt-2">@_error</MudAlert>
+    }
+</div>
+
+@code {
+    /// <summary>Raised after the picked files have been stored in the picked-files source.</summary>
+    [Parameter] public EventCallback<GearSwapPickResult> OnPicked { get; set; }
+
+    private readonly string _filesInputId = $"gs-files-{Guid.NewGuid():N}";
+    private bool _reading;
+    private string? _error;
+
+    private async Task OnChangeAsync(InputFileChangeEventArgs e)
+    {
+        if (Source is not PickedFilesGearSwapSource picked)
+        {
+            _error = "Picking files is not supported here.";
+            return;
+        }
+
+        _reading = true;
+        _error = null;
+        GearSwapPickResult result;
+        try
+        {
+            var (files, skipped) = await GearSwapPickReader.ReadAsync(
+                e.GetMultipleFiles(e.FileCount), PickedFilesGearSwapSource.MaxFileBytes);
+            picked.SetPickedFiles(files);
+            result = new GearSwapPickResult(files.Count, skipped);
+        }
+        catch (Exception ex)
+        {
+            _error = $"Could not read the picked files: {ex.Message}";
+            return;
+        }
+        finally
+        {
+            _reading = false;
+        }
+
+        await OnPicked.InvokeAsync(result);
+    }
+}
+
+<style>
+    .gs-drop-zone {
+        position: relative;
+        border: 2px dashed var(--mud-palette-lines-default);
+        border-radius: 8px;
+        padding: 24px 16px;
+        text-align: center;
+    }
+    .gs-drop-zone:hover {
+        border-color: var(--mud-palette-primary);
+    }
+    .gs-drop-input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+        z-index: 1;
+    }
+    .gs-drop-text {
+        pointer-events: none;
+        margin-bottom: 12px;
+    }
+    .gs-drop-buttons {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+</style>

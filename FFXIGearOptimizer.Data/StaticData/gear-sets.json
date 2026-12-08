@@ -1,0 +1,202 @@
+[
+  {
+    "setName": "Nyame",
+    "pieces": [
+      { "slot": "head",  "variants": ["Nyame Helm"] },
+      { "slot": "body",  "variants": ["Nyame Mail"] },
+      { "slot": "hands", "variants": ["Nyame Gauntlets"] },
+      { "slot": "legs",  "variants": ["Nyame Flanchard"] },
+      { "slot": "feet",  "variants": ["Nyame Sollerets"] }
+    ]
+  },
+  {
+    "setName": "Sakpata",
+    "pieces": [
+      { "slot": "head",  "variants": ["Sakpata's Helm"] },
+      { "slot": "body",  "variants": ["Sakpata's Breastplate"] },
+      { "slot": "hands", "variants": ["Sakpata's Gauntlets"] },
+      { "slot": "legs",  "variants": ["Sakpata's Cuisses"] },
+      { "slot": "feet",  "variants": ["Sakpata's Leggings"] }
+    ]
+  },
+  {
+    "setName": "Boii",
+    "pieces": [
+      { "slot": "head",  "variants": ["Boii Mask +1", "Boii Mask +2", "Boii Mask +3"] },
+      { "slot": "body",  "variants": ["Boii Lorica +1", "Boii Lorica +2", "Boii Lorica +3"] },
+      { "slot": "hands", "variants": ["Boii Mufflers +1", "Boii Mufflers +2", "Boii Mufflers +3"] },
+      { "slot": "legs",  "variants": ["Boii Cuisses +1", "Boii Cuisses +2", "Boii Cuisses +3"] },
+      { "slot": "feet",  "variants": ["Boii Calligae +1", "Boii Calligae +2", "Boii Calligae +3"] }
+    ]
+  },
+  {
+    "setName": "Bunzi",
+    "pieces": [
+      { "slot": "head",  "variants": ["Bunzi's Hat"] },
+      { "slot": "body",  "variants": ["Bunzi's Robe"] },
+      { "slot": "hands", "variants": ["Bunzi's Gloves"] },
+      { "slot": "legs",  "variants": ["Bunzi's Pants"] },
+      { "slot": "feet",  "variants": ["Bunzi's Sabots"] }
+    ]
+  },
+  {
+    "setName": "Gleti",
+    "pieces": [
+      { "slot": "head",  "variants": ["Gleti's Mask"] },
+      { "slot": "body",  "variants": ["Gleti's Cuirass"] },
+      { "slot": "hands", "variants": ["Gleti's Gauntlets"] },
+      { "slot": "legs",  "variants": ["Gleti's Breeches"] },
+      { "slot": "feet",  "variants": ["Gleti's Boots"] }
+    ]
+  },
+  {
+    "setName": "Mpaca",
+    "pieces": [
+      { "slot": "head",  "variants": ["Mpaca's Cap"] },
+      { "slot": "body",  "variants": ["Mpaca's Doublet"] },
+      { "slot": "hands", "variants": ["Mpaca's Gloves"] },
+      { "slot": "legs",  "variants": ["Mpaca's Hose"] },
+      { "slot": "feet",  "variants": ["Mpaca's Boots"] }
+    ]
+  },
+  {
+    "setName": "Ikenga",
+    "pieces": [
+      { "slot": "head",  "variants": ["Ikenga's Hat"] },
+      { "slot": "body",  "variants": ["Ikenga's Vest"] },
+      { "slot": "hands", "variants": ["Ikenga's Gloves"] },
+      { "slot": "legs",  "variants": ["Ikenga's Trousers"] },
+      { "slot": "feet",  "variants": ["Ikenga's Clogs"] }
+    ]
+  },
+  {
+    "setName": "Malignance",
+    "pieces": [
+      { "slot": "head",  "variants": ["Malignance Chapeau"] },
+      { "slot": "body",  "variants": ["Malignance Tabard"] },
+      { "slot": "hands", "variants": ["Malignance Gloves"] },
+      { "slot": "legs",  "variants": ["Malignance Tights"] },
+      { "slot": "feet",  "variants": ["Malignance Boots"] }
+    ]
+  },
+  {
+    "setName": "Adhemar",
+    "pieces": [
+      { "slot": "head",  "variants": ["Adhemar Bonnet", "Adhemar Bonnet +1"] },
+      { "slot": "body",  "variants": ["Adhemar Jacket", "Adhemar Jacket +1"] },
+      { "slot": "hands", "variants": ["Adhemar Wristbands", "Adhemar Wristbands +1"] },
+      { "slot": "legs",  "variants": ["Adhemar Kecks", "Adhemar Kecks +1"] },
+      { "slot": "feet",  "variants": ["Adhemar Gamashes", "Adhemar Gamashes +1"] }
+    ]
+  },
+  {
+    "setName": "Carmine",
+    "pieces": [
+      { "slot": "head",  "variants": ["Carmine Mask", "Carmine Mask +1"] },
+      { "slot": "body",  "variants": ["Carmine Scale Mail", "Carmine Scale Mail +1"] },
+      { "slot": "hands", "variants": ["Carmine Finger Gauntlets", "Carmine Finger Gauntlets +1"] },
+      { "slot": "legs",  "variants": ["Carmine Cuisses", "Carmine Cuisses +1"] },
+      { "slot": "feet",  "variants": ["Carmine Greaves", "Carmine Greaves +1"] }
+    ]
+  },
+  {
+    "setName": "Argosy",
+    "pieces": [
+      { "slot": "head",  "variants": ["Argosy Celata", "Argosy Celata +1"] },
+      { "slot": "body",  "variants": ["Argosy Hauberk", "Argosy Hauberk +1"] },
+      { "slot": "hands", "variants": ["Argosy Mufflers", "Argosy Mufflers +1"] },
+      { "slot": "legs",  "variants": ["Argosy Breeches", "Argosy Breeches +1"] },
+      { "slot": "feet",  "variants": ["Argosy Sollerets", "Argosy Sollerets +1"] }
+    ]
+  },
+  {
+    "setName": "Valorous",
+    "pieces": [
+      { "slot": "head",  "variants": ["Valorous Mask"] },
+      { "slot": "body",  "variants": ["Valorous Mail"] },
+      { "slot": "hands", "variants": ["Valorous Mitts"] },
+      { "slot": "legs",  "variants": ["Valorous Hose"] },
+      { "slot": "feet",  "variants": ["Valorous Greaves"] }
+    ]
+  },
+  {
+    "setName": "Herculean",
+    "pieces": [
+      { "slot": "head",  "variants": ["Herculean Helm"] },
+      { "slot": "body",  "variants": ["Herculean Vest"] },
+      { "slot": "hands", "variants": ["Herculean Gloves"] },
+      { "slot": "legs",  "variants": ["Herculean Trousers"] },
+      { "slot": "feet",  "variants": ["Herculean Boots"] }
+    ]
+  },
+  {
+    "setName": "Flamma",
+    "pieces": [
+      { "slot": "head",  "variants": ["Flamma Zucchetto", "Flamma Zucchetto +1", "Flamma Zucchetto +2"] },
+      { "slot": "body",  "variants": ["Flamma Korazin", "Flamma Korazin +1", "Flamma Korazin +2"] },
+      { "slot": "hands", "variants": ["Flamma Manopolas", "Flamma Manopolas +1", "Flamma Manopolas +2"] },
+      { "slot": "legs",  "variants": ["Flamma Dirs", "Flamma Dirs +1", "Flamma Dirs +2"] },
+      { "slot": "feet",  "variants": ["Flamma Gambieras", "Flamma Gambieras +1", "Flamma Gambieras +2"] }
+    ]
+  },
+  {
+    "setName": "Ayanmo",
+    "pieces": [
+      { "slot": "head",  "variants": ["Ayanmo Zucchetto", "Ayanmo Zucchetto +1", "Ayanmo Zucchetto +2"] },
+      { "slot": "body",  "variants": ["Ayanmo Corazza", "Ayanmo Corazza +1", "Ayanmo Corazza +2"] },
+      { "slot": "hands", "variants": ["Ayanmo Manopolas", "Ayanmo Manopolas +1", "Ayanmo Manopolas +2"] },
+      { "slot": "legs",  "variants": ["Ayanmo Cosciales", "Ayanmo Cosciales +1", "Ayanmo Cosciales +2"] },
+      { "slot": "feet",  "variants": ["Ayanmo Gambieras", "Ayanmo Gambieras +1", "Ayanmo Gambieras +2"] }
+    ]
+  },
+  {
+    "setName": "Jhakri",
+    "pieces": [
+      { "slot": "head",  "variants": ["Jhakri Coronal", "Jhakri Coronal +1", "Jhakri Coronal +2"] },
+      { "slot": "body",  "variants": ["Jhakri Robe", "Jhakri Robe +1", "Jhakri Robe +2"] },
+      { "slot": "hands", "variants": ["Jhakri Cuffs", "Jhakri Cuffs +1", "Jhakri Cuffs +2"] },
+      { "slot": "legs",  "variants": ["Jhakri Slops", "Jhakri Slops +1", "Jhakri Slops +2"] },
+      { "slot": "feet",  "variants": ["Jhakri Pigaches", "Jhakri Pigaches +1", "Jhakri Pigaches +2"] }
+    ]
+  },
+  {
+    "setName": "Mummu",
+    "pieces": [
+      { "slot": "head",  "variants": ["Mummu Bonnet", "Mummu Bonnet +1", "Mummu Bonnet +2"] },
+      { "slot": "body",  "variants": ["Mummu Jacket", "Mummu Jacket +1", "Mummu Jacket +2"] },
+      { "slot": "hands", "variants": ["Mummu Wrists", "Mummu Wrists +1", "Mummu Wrists +2"] },
+      { "slot": "legs",  "variants": ["Mummu Kecks", "Mummu Kecks +1", "Mummu Kecks +2"] },
+      { "slot": "feet",  "variants": ["Mummu Gamashes", "Mummu Gamashes +1", "Mummu Gamashes +2"] }
+    ]
+  },
+  {
+    "setName": "Hizamaru",
+    "pieces": [
+      { "slot": "head",  "variants": ["Hizamaru Somen", "Hizamaru Somen +1", "Hizamaru Somen +2"] },
+      { "slot": "body",  "variants": ["Hizamaru Haramaki", "Hizamaru Haramaki +1", "Hizamaru Haramaki +2"] },
+      { "slot": "hands", "variants": ["Hizamaru Kote", "Hizamaru Kote +1", "Hizamaru Kote +2"] },
+      { "slot": "legs",  "variants": ["Hizamaru Hizayoroi", "Hizamaru Hizayoroi +1", "Hizamaru Hizayoroi +2"] },
+      { "slot": "feet",  "variants": ["Hizamaru Sune-Ate", "Hizamaru Sune-Ate +1", "Hizamaru Sune-ate +2"] }
+    ]
+  },
+  {
+    "setName": "Atrophy",
+    "pieces": [
+      { "slot": "head",  "variants": ["Atrophy Chapeau +1", "Atrophy Chapeau +2", "Atrophy Chapeau +3", "Atrophy Chapeau +4"] },
+      { "slot": "body",  "variants": ["Atrophy Tabard +1", "Atrophy Tabard +2", "Atrophy Tabard +3", "Atrophy Tabard +4"] },
+      { "slot": "hands", "variants": ["Atrophy Gloves +1", "Atrophy Gloves +2", "Atrophy Gloves +3", "Atrophy Gloves +4"] },
+      { "slot": "legs",  "variants": ["Atrophy Tights +1", "Atrophy Tights +2", "Atrophy Tights +3", "Atrophy Tights +4"] },
+      { "slot": "feet",  "variants": ["Atrophy Boots +1", "Atrophy Boots +2", "Atrophy Boots +3", "Atrophy Boots +4"] }
+    ]
+  },
+  {
+    "setName": "Vitiation",
+    "pieces": [
+      { "slot": "head",  "variants": ["Vitiation Chapeau +1", "Vitiation Chapeau +2", "Vitiation Chapeau +3", "Vitiation Chapeau +4"] },
+      { "slot": "body",  "variants": ["Vitiation Tabard +1", "Vitiation Tabard +2", "Vitiation Tabard +3", "Vitiation Tabard +4"] },
+      { "slot": "hands", "variants": ["Vitiation Gloves +1", "Vitiation Gloves +2", "Vitiation Gloves +3", "Vitiation Gloves +4"] },
+      { "slot": "legs",  "variants": ["Vitiation Tights +1", "Vitiation Tights +2", "Vitiation Tights +3", "Vitiation Tights +4"] },
+      { "slot": "feet",  "variants": ["Vitiation Boots +1", "Vitiation Boots +2", "Vitiation Boots +3", "Vitiation Boots +4"] }
+    ]
+  }
+]

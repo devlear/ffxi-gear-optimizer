@@ -1,0 +1,10 @@
+﻿@* StaticDataGate sits above the Router so no layout or page (and nothing they inject, such as PlayerState)
+   is created before the static data store has loaded. *@
+<StaticDataGate>
+    <Router AppAssembly="typeof(Layout.MainLayout).Assembly">
+        <Found Context="routeData">
+            <RouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)" />
+            <FocusOnNavigate RouteData="routeData" Selector="h1" />
+        </Found>
+    </Router>
+</StaticDataGate>

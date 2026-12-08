@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+
+  <!-- The hill-climb worker app: Core and Data only, no UI. Each Web Worker started by the website boots it with
+       worker/_framework/dotnet.js (see FFXIGearOptimizer.UI.Wasm/wwwroot/js/searchWorker.js) and calls WorkerExports.
+       FFXIGearOptimizer.UI.Wasm builds (or publishes) this project and serves its _framework under worker/. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Required by the [JSExport] source generator. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- The WebAssembly SDK turns reflection-based System.Text.Json off by default (the Blazor SDK the site uses does not);
+         HillClimbWire and the JSON repositories rely on it. -->
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <!-- Publish trims only assemblies marked trimmable, as the Blazor SDK does for the site; full trimming (this SDK's
+         default) strips Core's wire records and other types that only reflection-based JSON and DI construct. -->
+    <TrimMode>partial</TrimMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.8" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.8" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FFXIGearOptimizer.Core\FFXIGearOptimizer.Core.csproj" />
+    <ProjectReference Include="..\FFXIGearOptimizer.Data\FFXIGearOptimizer.Data.csproj" />
+  </ItemGroup>
+
+</Project>

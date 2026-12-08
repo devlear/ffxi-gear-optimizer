@@ -1,0 +1,27 @@
+@using FFXIGearOptimizer.Core.Missions
+
+@* One exclusive reward group's picker: "— none —" plus the group's items. *@
+<div class="cc-char-field" title="@Group.Label: @Text(Value)">
+    <MudSelect T="string" Label="@Group.Label" Dense="true" Margin="Margin.Dense" Variant="Variant.Outlined"
+               Value="@Value" ToStringFunc="@Text" ValueChanged="@ValueChanged">
+        <MudSelectItem T="string" Value="@CharacterProgressView.None">@CharacterProgressView.NoPickLabel</MudSelectItem>
+        @foreach (var item in Group.Items)
+        {
+            <MudSelectItem T="string" Value="@item.Name">
+                <span class="cc-char-option">@item.Name</span>
+            </MudSelectItem>
+        }
+    </MudSelect>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public RewardGroup Group { get; set; } = default!;
+
+    /// <summary>The picked item's name, or <see cref="CharacterProgressView.None"/>.</summary>
+    [Parameter] public string Value { get; set; } = CharacterProgressView.None;
+
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+
+    private static string Text(string? value) =>
+        string.IsNullOrEmpty(value) ? CharacterProgressView.NoPickLabel : value;
+}

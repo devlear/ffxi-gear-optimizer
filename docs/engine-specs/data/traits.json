@@ -1,0 +1,5901 @@
+{
+  "generated": "2026-12-01",
+  "gaps": [
+    {
+      "entry": "Magic Accuracy Bonus",
+      "field": "tiers[3].value",
+      "note": "BG Wiki value is a placeholder/unparsed: {{Information Needed}}"
+    },
+    {
+      "entry": "Magic Evasion Bonus",
+      "field": "tiers[3].value",
+      "note": "BG Wiki value is a placeholder/unparsed: {{Information Needed}}"
+    },
+    {
+      "entry": "Smite",
+      "field": "stat",
+      "note": "new stat: Smite"
+    },
+    {
+      "entry": "Rapid Shot",
+      "field": "tiers[3].value",
+      "note": "BG Wiki value is a placeholder/unparsed: {{question}}"
+    },
+    {
+      "entry": "Recycle",
+      "field": "stat",
+      "note": "new stat: Recycle"
+    },
+    {
+      "entry": "Dead Aim",
+      "field": "stat",
+      "note": "new stat: DeadAim"
+    },
+    {
+      "entry": "True Shot",
+      "field": "stat",
+      "note": "new stat: TrueShot"
+    },
+    {
+      "entry": "Fencer",
+      "field": "grants",
+      "note": "tiers [6, 7, 8] list no job on the page"
+    },
+    {
+      "entry": "Tactical Parry",
+      "field": "stat",
+      "note": "new stat: TacticalParry"
+    },
+    {
+      "entry": "Tactical Guard",
+      "field": "stat",
+      "note": "new stat: TacticalGuard"
+    },
+    {
+      "entry": "Shield Mastery",
+      "field": "stat",
+      "note": "new stat: ShieldMastery"
+    },
+    {
+      "entry": "Shield Def. Bonus",
+      "field": "stat",
+      "note": "new stat: ShieldDefenseBonus"
+    },
+    {
+      "entry": "Clear Mind",
+      "field": "stat",
+      "note": "new stat: MPRecoveredWhileHealing"
+    },
+    {
+      "entry": "Occult Acumen",
+      "field": "stat",
+      "note": "new stat: OccultAcumen"
+    },
+    {
+      "entry": "Inquartata",
+      "field": "stat",
+      "note": "new stat: ParryingRate"
+    },
+    {
+      "entry": "Tandem Strike",
+      "field": "stat",
+      "note": "new stat: TandemStrike"
+    },
+    {
+      "entry": "Tandem Blow",
+      "field": "stat",
+      "note": "new stat: TandemBlow"
+    },
+    {
+      "entry": "Ninja Tool Expertise",
+      "field": "stat",
+      "note": "new stat: NinjaToolExpertise"
+    },
+    {
+      "entry": "Daken",
+      "field": "stat",
+      "note": "new stat: Daken"
+    },
+    {
+      "entry": "Elemental Celerity",
+      "field": "stat",
+      "note": "new stat: ElementalCelerity"
+    },
+    {
+      "entry": "Stormsurge",
+      "field": "stat",
+      "note": "new stat: Stormsurge"
+    }
+  ],
+  "traits": [
+    {
+      "id": "AccuracyBonus",
+      "name": "Accuracy Bonus",
+      "url": "https://www.bg-wiki.com/ffxi/Accuracy_Bonus",
+      "revid": 473610,
+      "stat": "AccuracyFlat",
+      "alsoStats": [
+        "RangedAccuracyFlat"
+      ],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 10,
+          "valueText": "10"
+        },
+        {
+          "tier": 2,
+          "value": 22,
+          "valueText": "22"
+        },
+        {
+          "tier": 3,
+          "value": 35,
+          "valueText": "35"
+        },
+        {
+          "tier": 4,
+          "value": 48,
+          "valueText": "48"
+        },
+        {
+          "tier": 5,
+          "value": 60,
+          "valueText": "60"
+        },
+        {
+          "tier": 6,
+          "value": 73,
+          "valueText": "73"
+        }
+      ],
+      "grants": [
+        {
+          "job": "RNG",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 10
+            },
+            {
+              "tier": 2,
+              "level": 30
+            },
+            {
+              "tier": 3,
+              "level": 50
+            },
+            {
+              "tier": 4,
+              "level": 70
+            },
+            {
+              "tier": 5,
+              "level": 86
+            },
+            {
+              "tier": 6,
+              "level": 96
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "DRG",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 30
+            },
+            {
+              "tier": 2,
+              "level": 60
+            },
+            {
+              "tier": 3,
+              "level": 76
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "DNC",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 30
+            },
+            {
+              "tier": 2,
+              "level": 60
+            },
+            {
+              "tier": 3,
+              "level": 76
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "RUN",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 50
+            },
+            {
+              "tier": 2,
+              "level": 70
+            },
+            {
+              "tier": 3,
+              "level": 90
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 63
+            },
+            {
+              "tier": 2,
+              "level": 82
+            },
+            {
+              "tier": 3,
+              "level": 99
+            },
+            {
+              "tier": 4,
+              "level": 99
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 5,
+              "jobPoints": 100
+            },
+            {
+              "tier": 6,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Physical attacks includes both accuracy and ranged accuracy."
+    },
+    {
+      "id": "AttackBonus",
+      "name": "Attack Bonus",
+      "url": "https://www.bg-wiki.com/ffxi/Attack_Bonus",
+      "revid": 643015,
+      "stat": "AttackFlat",
+      "alsoStats": [
+        "RangedAttackFlat"
+      ],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 10,
+          "valueText": "10"
+        },
+        {
+          "tier": 2,
+          "value": 22,
+          "valueText": "22"
+        },
+        {
+          "tier": 3,
+          "value": 35,
+          "valueText": "35"
+        },
+        {
+          "tier": 4,
+          "value": 48,
+          "valueText": "48"
+        },
+        {
+          "tier": 5,
+          "value": 60,
+          "valueText": "60"
+        },
+        {
+          "tier": 6,
+          "value": 72,
+          "valueText": "72"
+        },
+        {
+          "tier": 7,
+          "value": 84,
+          "valueText": "84"
+        },
+        {
+          "tier": 8,
+          "value": 96,
+          "valueText": "96"
+        }
+      ],
+      "grants": [
+        {
+          "job": "DRK",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 10
+            },
+            {
+              "tier": 2,
+              "level": 30
+            },
+            {
+              "tier": 3,
+              "level": 50
+            },
+            {
+              "tier": 4,
+              "level": 70
+            },
+            {
+              "tier": 5,
+              "level": 76
+            },
+            {
+              "tier": 6,
+              "level": 83
+            },
+            {
+              "tier": 7,
+              "level": 91
+            },
+            {
+              "tier": 8,
+              "level": 99
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 38
+            },
+            {
+              "tier": 2,
+              "level": 63
+            },
+            {
+              "tier": 3,
+              "level": 86
+            },
+            {
+              "tier": 4,
+              "level": 99
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 5,
+              "jobPoints": 100
+            },
+            {
+              "tier": 6,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        },
+        {
+          "job": "DRG",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 10
+            },
+            {
+              "tier": 2,
+              "level": 91
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "WAR",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 30
+            },
+            {
+              "tier": 2,
+              "level": 65
+            },
+            {
+              "tier": 3,
+              "level": 91
+            }
+          ],
+          "jobPointGift": []
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Physical attacks includes both attack and ranged attack.\n* Blue Mages cannot obtain higher than Attack Bonus IV through spells, but can gain 2 tiers through gifts."
+    },
+    {
+      "id": "DefenseBonus",
+      "name": "Defense Bonus",
+      "url": "https://www.bg-wiki.com/ffxi/Defense_Bonus",
+      "revid": 776934,
+      "stat": "DefenseFlat",
+      "alsoStats": [],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 10,
+          "valueText": "10"
+        },
+        {
+          "tier": 2,
+          "value": 22,
+          "valueText": "22"
+        },
+        {
+          "tier": 3,
+          "value": 35,
+          "valueText": "35"
+        },
+        {
+          "tier": 4,
+          "value": 48,
+          "valueText": "48"
+        },
+        {
+          "tier": 5,
+          "value": 60,
+          "valueText": "60"
+        },
+        {
+          "tier": 6,
+          "value": 72,
+          "valueText": "72"
+        }
+      ],
+      "grants": [
+        {
+          "job": "PLD",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 10
+            },
+            {
+              "tier": 2,
+              "level": 30
+            },
+            {
+              "tier": 3,
+              "level": 50
+            },
+            {
+              "tier": 4,
+              "level": 70
+            },
+            {
+              "tier": 5,
+              "level": 76
+            },
+            {
+              "tier": 6,
+              "level": 91
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "WAR",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 10
+            },
+            {
+              "tier": 2,
+              "level": 45
+            },
+            {
+              "tier": 3,
+              "level": 86
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 40
+            },
+            {
+              "tier": 2,
+              "level": 73
+            },
+            {
+              "tier": 3,
+              "level": 99
+            },
+            {
+              "tier": 4,
+              "level": 99
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 5,
+              "jobPoints": 100
+            },
+            {
+              "tier": 6,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": null
+    },
+    {
+      "id": "EvasionBonus",
+      "name": "Evasion Bonus",
+      "url": "https://www.bg-wiki.com/ffxi/Evasion_Bonus",
+      "revid": 473618,
+      "stat": "EvasionFlat",
+      "alsoStats": [],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 10,
+          "valueText": "10"
+        },
+        {
+          "tier": 2,
+          "value": 22,
+          "valueText": "22"
+        },
+        {
+          "tier": 3,
+          "value": 35,
+          "valueText": "35"
+        },
+        {
+          "tier": 4,
+          "value": 48,
+          "valueText": "48"
+        },
+        {
+          "tier": 5,
+          "value": 60,
+          "valueText": "60"
+        },
+        {
+          "tier": 6,
+          "value": 72,
+          "valueText": "72"
+        }
+      ],
+      "grants": [
+        {
+          "job": "THF",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 10
+            },
+            {
+              "tier": 2,
+              "level": 30
+            },
+            {
+              "tier": 3,
+              "level": 50
+            },
+            {
+              "tier": 4,
+              "level": 70
+            },
+            {
+              "tier": 5,
+              "level": 76
+            },
+            {
+              "tier": 6,
+              "level": 88
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "DNC",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 15
+            },
+            {
+              "tier": 2,
+              "level": 45
+            },
+            {
+              "tier": 3,
+              "level": 75
+            },
+            {
+              "tier": 4,
+              "level": 86
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "PUP",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 20
+            },
+            {
+              "tier": 2,
+              "level": 40
+            },
+            {
+              "tier": 3,
+              "level": 60
+            },
+            {
+              "tier": 4,
+              "level": 76
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 69
+            },
+            {
+              "tier": 2,
+              "level": 99
+            },
+            {
+              "tier": 3,
+              "level": 99
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 4,
+              "jobPoints": 100
+            },
+            {
+              "tier": 5,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Evasion Bonus is a difficult trait to test. As a result, the above values and levels are really more estimation and guesswork than solid knowledge.\n* Though many pieces of gear enhance Evasion, none enhance Evasion Bonus specifically."
+    },
+    {
+      "id": "MagicAccuracyBonus",
+      "name": "Magic Accuracy Bonus",
+      "url": "https://www.bg-wiki.com/ffxi/Magic_Accuracy_Bonus",
+      "revid": 783004,
+      "stat": "MagicAccuracy",
+      "alsoStats": [],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 10,
+          "valueText": "10"
+        },
+        {
+          "tier": 2,
+          "value": 22,
+          "valueText": "22"
+        },
+        {
+          "tier": 3,
+          "value": null,
+          "valueText": "{{Information Needed}}",
+          "valueFlag": "unknown"
+        }
+      ],
+      "grants": [
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 99
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 2,
+              "jobPoints": 100
+            },
+            {
+              "tier": 3,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "*Involved in Calculating Magic Damage.\n* This trait affects all magic damage, including Quick Draw and elemental weapon skills\n** Does not affect breath damage, which is not technically magic damage but may be elemental enough to be confusing.\n*Gifts are required for subsequent tiers of this trait."
+    },
+    {
+      "id": "MagicAttackBonus",
+      "name": "Magic Attack Bonus",
+      "url": "https://www.bg-wiki.com/ffxi/Magic_Attack_Bonus",
+      "revid": 713388,
+      "stat": "MagicAttackBonus",
+      "alsoStats": [],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 20,
+          "valueText": "20"
+        },
+        {
+          "tier": 2,
+          "value": 24,
+          "valueText": "24"
+        },
+        {
+          "tier": 3,
+          "value": 28,
+          "valueText": "28"
+        },
+        {
+          "tier": 4,
+          "value": 32,
+          "valueText": "32"
+        },
+        {
+          "tier": 5,
+          "value": 36,
+          "valueText": "36"
+        },
+        {
+          "tier": 6,
+          "value": 40,
+          "valueText": "40"
+        }
+      ],
+      "grants": [
+        {
+          "job": "BLM",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 10
+            },
+            {
+              "tier": 2,
+              "level": 30
+            },
+            {
+              "tier": 3,
+              "level": 50
+            },
+            {
+              "tier": 4,
+              "level": 70
+            },
+            {
+              "tier": 5,
+              "level": 81
+            },
+            {
+              "tier": 6,
+              "level": 91
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "RDM",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 20
+            },
+            {
+              "tier": 2,
+              "level": 40
+            },
+            {
+              "tier": 3,
+              "level": 86
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 32
+            },
+            {
+              "tier": 2,
+              "level": 62
+            },
+            {
+              "tier": 3,
+              "level": 74
+            },
+            {
+              "tier": 4,
+              "level": 87
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 5,
+              "jobPoints": 100
+            },
+            {
+              "tier": 6,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "*Involved in Calculating Magic Damage, specifically as part of the (100 + Magic Attack Bonus)/(100 + Magic Defense Bonus) ratio.\n* The job trait is available to certain jobs and the value of the trait stacks additively with Magic Attack Bonus gained from equipment.\n* This statistic affects all forms of magic damage, including spells, Quick Draw, Lunge, and elemental weapon skills."
+    },
+    {
+      "id": "MagicDefenseBonus",
+      "name": "Magic Defense Bonus",
+      "url": "https://www.bg-wiki.com/ffxi/Magic_Defense_Bonus",
+      "revid": 713294,
+      "stat": "MagicDefenseBonus",
+      "alsoStats": [],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 10,
+          "valueText": "10"
+        },
+        {
+          "tier": 2,
+          "value": 12,
+          "valueText": "12"
+        },
+        {
+          "tier": 3,
+          "value": 14,
+          "valueText": "14"
+        },
+        {
+          "tier": 4,
+          "value": 16,
+          "valueText": "16"
+        },
+        {
+          "tier": 5,
+          "value": 18,
+          "valueText": "18"
+        },
+        {
+          "tier": 6,
+          "value": 20,
+          "valueText": "20"
+        },
+        {
+          "tier": 7,
+          "value": 22,
+          "valueText": "22"
+        }
+      ],
+      "grants": [
+        {
+          "job": "RUN",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 10
+            },
+            {
+              "tier": 2,
+              "level": 30
+            },
+            {
+              "tier": 3,
+              "level": 50
+            },
+            {
+              "tier": 4,
+              "level": 70
+            },
+            {
+              "tier": 5,
+              "level": 76
+            },
+            {
+              "tier": 6,
+              "level": 91
+            },
+            {
+              "tier": 7,
+              "level": 99
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "WHM",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 10
+            },
+            {
+              "tier": 2,
+              "level": 30
+            },
+            {
+              "tier": 3,
+              "level": 50
+            },
+            {
+              "tier": 4,
+              "level": 70
+            },
+            {
+              "tier": 5,
+              "level": 81
+            },
+            {
+              "tier": 6,
+              "level": 91
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "RDM",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 25
+            },
+            {
+              "tier": 2,
+              "level": 45
+            },
+            {
+              "tier": 3,
+              "level": 96
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 50
+            },
+            {
+              "tier": 2,
+              "level": 99
+            },
+            {
+              "tier": 3,
+              "level": 99
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 4,
+              "jobPoints": 100
+            },
+            {
+              "tier": 5,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "*Involved in Calculating Magic Damage, specifically as part of the (100 + Magic Attack Bonus)/(100 + Magic Defense Bonus) ratio.\n* This trait affects all magic damage, including Quick Draw and elemental weapon skills\n** Does not affect breath damage, which is not technically magic damage but may be elemental enough to be confusing.\n*This trait has no known cap.\n**Magic Attack Bonus is known to exceed 900 (Primeval Brew), so Magic Defense Bonus may as well.\n*Same tiered traits do not stack, i.e. Magic Defense Bonus I from White Mage main and Magic Defense Bonus I from Red Mage Support Job.\n* Enemies do not seem to have inherent Magic Defense Bonus unless they're an NM or obtained MDB from a trait"
+    },
+    {
+      "id": "MagicEvasionBonus",
+      "name": "Magic Evasion Bonus",
+      "url": "https://www.bg-wiki.com/ffxi/Magic_Evasion_Bonus",
+      "revid": 515323,
+      "stat": "MagicEvasion",
+      "alsoStats": [],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 10,
+          "valueText": "10"
+        },
+        {
+          "tier": 2,
+          "value": 12,
+          "valueText": "12"
+        },
+        {
+          "tier": 3,
+          "value": null,
+          "valueText": "{{Information Needed}}",
+          "valueFlag": "unknown"
+        }
+      ],
+      "grants": [
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 99
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 2,
+              "jobPoints": 100
+            },
+            {
+              "tier": 3,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "*Involved in Calculating Magic Damage.\n* This trait affects all magic damage, including Quick Draw and elemental weapon skills\n** Does not affect breath damage, which is not technically magic damage but may be elemental enough to be confusing.\n*Gifts are required for subsequent tiers of this trait.\n*This trait is cumulative. E.g. Tier II grants +22 Magic Evasion."
+    },
+    {
+      "id": "DoubleAttack",
+      "name": "Double Attack",
+      "url": "https://www.bg-wiki.com/ffxi/Double_Attack",
+      "revid": 778573,
+      "stat": "DoubleAttack",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 0,
+          "value": 7,
+          "valueText": "7%"
+        },
+        {
+          "tier": 1,
+          "value": 10,
+          "valueText": "10%"
+        },
+        {
+          "tier": 2,
+          "value": 12,
+          "valueText": "12%"
+        },
+        {
+          "tier": 3,
+          "value": 14,
+          "valueText": "14%"
+        },
+        {
+          "tier": 4,
+          "value": 16,
+          "valueText": "16%"
+        },
+        {
+          "tier": 5,
+          "value": 18,
+          "valueText": "18%"
+        },
+        {
+          "tier": 6,
+          "value": 20,
+          "valueText": "20%"
+        },
+        {
+          "tier": 7,
+          "value": 22,
+          "valueText": "22%"
+        },
+        {
+          "tier": 8,
+          "value": 25,
+          "valueText": "25%"
+        },
+        {
+          "tier": 9,
+          "value": 28,
+          "valueText": "28%"
+        }
+      ],
+      "grants": [
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 0,
+              "level": 80
+            }
+          ],
+          "jobPointGift": [],
+          "requiresSetSpells": true
+        },
+        {
+          "job": "WAR",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 25
+            },
+            {
+              "tier": 2,
+              "level": 50
+            },
+            {
+              "tier": 3,
+              "level": 75
+            },
+            {
+              "tier": 4,
+              "level": 85
+            },
+            {
+              "tier": 5,
+              "level": 99
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 6,
+              "jobPoints": 125
+            },
+            {
+              "tier": 7,
+              "jobPoints": 450
+            },
+            {
+              "tier": 8,
+              "jobPoints": 1050
+            },
+            {
+              "tier": 9,
+              "jobPoints": 1900
+            }
+          ]
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "*Cannot Proc off itself.\n*Can Proc a maximum of 2 times per Weapon Skill.\n** Subject to the 8-hits per round limit.\n*Has a chance to proc on each fist for Hand-to-Hand weapons or each weapon when Dual Wielding.\n** Can also proc a Virtue Stone for Virtue Weapons, if one has not already been consumed that round.\n*Monster version is ~25% proc rate.\n* Dancer's Job Action Saber Dance overwrites this trait.",
+      "merit": {
+        "effect": "Increases Double Attack rate by 1% per merit level. (Warrior)",
+        "perLevel": 1,
+        "maxLevels": 5,
+        "job": "WAR"
+      },
+      "jobPointEffect": "Increase physical attack for a doubled attack by 1."
+    },
+    {
+      "id": "TripleAttack",
+      "name": "Triple Attack",
+      "url": "https://www.bg-wiki.com/ffxi/Triple_Attack",
+      "revid": 712391,
+      "stat": "TripleAttack",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 5,
+          "valueText": "5%"
+        },
+        {
+          "tier": 2,
+          "value": 6,
+          "valueText": "6%"
+        }
+      ],
+      "grants": [
+        {
+          "job": "THF",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 55
+            },
+            {
+              "tier": 2,
+              "level": 95
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 92
+            }
+          ],
+          "jobPointGift": [],
+          "requiresSetSpells": true
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "*Cannot Proc off itself.\n*Can Proc a maximum of 2 times per Weapon Skill.\n** Subject to the 8-hits per round limit.\n*Has a chance to proc on each fist for Hand-to-Hand weapons or each weapon when Dual Wielding.\n** Can also proc once per Virtue Stone weapon swing.\n*THF Gifts also grant up to an additional 8% Triple Attack.\n**Together with merits and traits THF can have 19% base Triple Attack.\n*Forced Triple Attacks from Assassin's Charge (Merit Point Ability) are guaranteed to receive the damage and attack bonuses from \"Triple Attack\" Damage+ equipment and job point ranks.",
+      "merit": {
+        "effect": "Increases Triple Attack rate by 1% per merit level. (Thief)",
+        "perLevel": 1,
+        "maxLevels": 5,
+        "job": "THF"
+      },
+      "jobPointEffect": "Increase physical attack for tripled attacks by 1."
+    },
+    {
+      "id": "DualWield",
+      "name": "Dual Wield",
+      "url": "https://www.bg-wiki.com/ffxi/Dual_Wield",
+      "revid": 753673,
+      "stat": "DualWield",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 10,
+          "valueText": "10%"
+        },
+        {
+          "tier": 2,
+          "value": 15,
+          "valueText": "15%"
+        },
+        {
+          "tier": 3,
+          "value": 25,
+          "valueText": "25%"
+        },
+        {
+          "tier": 4,
+          "value": 30,
+          "valueText": "30%"
+        },
+        {
+          "tier": 5,
+          "value": 35,
+          "valueText": "35%"
+        },
+        {
+          "tier": 6,
+          "value": 40,
+          "valueText": "40%"
+        }
+      ],
+      "grants": [
+        {
+          "job": "NIN",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 10
+            },
+            {
+              "tier": 2,
+              "level": 25
+            },
+            {
+              "tier": 3,
+              "level": 45
+            },
+            {
+              "tier": 4,
+              "level": 65
+            },
+            {
+              "tier": 5,
+              "level": 85
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "DNC",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 20
+            },
+            {
+              "tier": 2,
+              "level": 40
+            },
+            {
+              "tier": 3,
+              "level": 60
+            },
+            {
+              "tier": 4,
+              "level": 80
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 5,
+              "jobPoints": 550
+            }
+          ]
+        },
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 80
+            },
+            {
+              "tier": 2,
+              "level": 89
+            },
+            {
+              "tier": 3,
+              "level": 99
+            },
+            {
+              "tier": 4,
+              "level": 99
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 5,
+              "jobPoints": 100
+            },
+            {
+              "tier": 6,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        },
+        {
+          "job": "THF",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 83
+            },
+            {
+              "tier": 2,
+              "level": 90
+            },
+            {
+              "tier": 3,
+              "level": 98
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 4,
+              "jobPoints": 550
+            }
+          ]
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Allows two one-handed weapons to be used at once.\n* Reduces the combined delay of these weapons by the Dual Wield % listed above, increasing the frequency of attack rounds.\n** (Delay1 + Delay2) {{math|times}} (1 - Dual Wield %) {{math|divide}} 2 = New Delay per Hand\n*** TP/hit is calculated using the above Delay instead of the weapons' listed Delays. This new lower Delay means fewer TP are gained per strike.\n*** While Dual Wielding, both weapons are considered to have the same Delay, even if their listed Delays do not match.\n* Dual Wield is subject to the 80% global delay reduction cap as follows:\n** (1 - Dual Wield %) {{math|times}} (1 - Haste %)&nbsp; {{math|ge}} &nbsp;0.2\n** Dual Wield in excess of the 80% global delay reduction cap will further reduce TP gain per hit without increasing the frequency of attack rounds.\n* Because Dual Wield reduces TP/hit, it is optimal to prioritize "
+    },
+    {
+      "id": "MartialArts",
+      "name": "Martial Arts",
+      "url": "https://www.bg-wiki.com/ffxi/Martial_Arts",
+      "revid": 733372,
+      "stat": "MartialArts",
+      "alsoStats": [],
+      "unit": "delay",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 400,
+          "valueText": "400 delay"
+        },
+        {
+          "tier": 2,
+          "value": 380,
+          "valueText": "380 delay"
+        },
+        {
+          "tier": 3,
+          "value": 360,
+          "valueText": "360 delay"
+        },
+        {
+          "tier": 4,
+          "value": 340,
+          "valueText": "340 delay"
+        },
+        {
+          "tier": 5,
+          "value": 320,
+          "valueText": "320 delay"
+        },
+        {
+          "tier": 6,
+          "value": 300,
+          "valueText": "300 delay"
+        },
+        {
+          "tier": 7,
+          "value": 280,
+          "valueText": "280 delay"
+        },
+        {
+          "tier": 8,
+          "value": 275,
+          "valueText": "275 delay"
+        },
+        {
+          "tier": 9,
+          "value": 270,
+          "valueText": "270 delay"
+        }
+      ],
+      "grants": [
+        {
+          "job": "MNK",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 1
+            },
+            {
+              "tier": 2,
+              "level": 16
+            },
+            {
+              "tier": 3,
+              "level": 31
+            },
+            {
+              "tier": 4,
+              "level": 46
+            },
+            {
+              "tier": 5,
+              "level": 61
+            },
+            {
+              "tier": 6,
+              "level": 75
+            },
+            {
+              "tier": 7,
+              "level": 82
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 8,
+              "jobPoints": 100
+            },
+            {
+              "tier": 9,
+              "jobPoints": 1200
+            }
+          ]
+        },
+        {
+          "job": "PUP",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 25
+            },
+            {
+              "tier": 2,
+              "level": 50
+            },
+            {
+              "tier": 3,
+              "level": 75
+            },
+            {
+              "tier": 4,
+              "level": 87
+            },
+            {
+              "tier": 5,
+              "level": 97
+            },
+            {
+              "tier": 6,
+              "level": 99
+            },
+            {
+              "tier": 7,
+              "level": 99
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 8,
+              "jobPoints": 550
+            }
+          ],
+          "jobPointCategory": [
+            {
+              "tier": 6,
+              "text": "(10/20 Martial Arts Effect)"
+            },
+            {
+              "tier": 7,
+              "text": "(20/20 Martial Arts Effect)"
+            }
+          ]
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Martial Arts directly affects Delay, so it directly affects TP return.\n** It also counts towards the delay reduction cap, starting from a base of 480 delay. So, even with Haste and Martial Arts, the minimum H2H delay is 96 delay per round.\n** This TP reduction is typically used to determine the potency of Martial Arts gear pieces.",
+      "jobPointEffect": "Reduces attack delay by 2."
+    },
+    {
+      "id": "StoreTP",
+      "name": "Store TP",
+      "url": "https://www.bg-wiki.com/ffxi/Store_TP",
+      "revid": 746863,
+      "stat": "StoreTP",
+      "alsoStats": [],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 10,
+          "valueText": "10"
+        },
+        {
+          "tier": 2,
+          "value": 15,
+          "valueText": "15"
+        },
+        {
+          "tier": 3,
+          "value": 20,
+          "valueText": "20"
+        },
+        {
+          "tier": 4,
+          "value": 25,
+          "valueText": "25"
+        },
+        {
+          "tier": 5,
+          "value": 30,
+          "valueText": "30"
+        }
+      ],
+      "grants": [
+        {
+          "job": "SAM",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 10
+            },
+            {
+              "tier": 2,
+              "level": 30
+            },
+            {
+              "tier": 3,
+              "level": 50
+            },
+            {
+              "tier": 4,
+              "level": 70
+            },
+            {
+              "tier": 5,
+              "level": 90
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 69
+            },
+            {
+              "tier": 2,
+              "level": 95
+            },
+            {
+              "tier": 3,
+              "level": 99
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 4,
+              "jobPoints": 100
+            },
+            {
+              "tier": 5,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "*Store TP raises the amount of TP gained per hit (see the Discussion page for examples).\n:: TP/hit = floor( Base TP/hit {{math|times}} (100 + Store TP Total) {{math|divide}} 100 )\n* \"Base TP\" is the TP per hit after delay reduction (like Dual Wield) and after adding things like Ikishoten.\n** Similarly, Store TP affects Icarus Wings and the like.\n* There is no known cap to Store TP.\n* It has been observed that adding Store TP will increase the TP gained by the player when hit by a mob.\n** Specific situation was found when swapping between Masamune and Dojikiri Yatsusuna. Porxies in Reisenjima fed 35 TP/hit to the player while equipped with Masamune, and 37 TP/hit when equipped with Doji. \n* Store TP increases TP return for spells with Occult Acumen job traits and gear.",
+      "merit": {
+        "effect": "Increases Store TP by 2 per merit level.",
+        "perLevel": 1,
+        "maxLevels": 5,
+        "job": null
+      }
+    },
+    {
+      "id": "CritAtkBonus",
+      "name": "Crit. Atk. Bonus",
+      "url": "https://www.bg-wiki.com/ffxi/Crit._Atk._Bonus",
+      "revid": 766074,
+      "stat": "CriticalHitDamage",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 5,
+          "valueText": "+5%"
+        },
+        {
+          "tier": 2,
+          "value": 8,
+          "valueText": "+8%"
+        },
+        {
+          "tier": 3,
+          "value": 11,
+          "valueText": "+11%"
+        },
+        {
+          "tier": 4,
+          "value": 14,
+          "valueText": "+14%"
+        }
+      ],
+      "grants": [
+        {
+          "job": "THF",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 78
+            },
+            {
+              "tier": 2,
+              "level": 84
+            },
+            {
+              "tier": 3,
+              "level": 91
+            },
+            {
+              "tier": 4,
+              "level": 97
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "WAR",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 78
+            },
+            {
+              "tier": 2,
+              "level": 86
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "DNC",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 80
+            },
+            {
+              "tier": 2,
+              "level": 88
+            },
+            {
+              "tier": 3,
+              "level": 99
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "DRK",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 85
+            },
+            {
+              "tier": 2,
+              "level": 95
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 99
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 2,
+              "jobPoints": 100
+            },
+            {
+              "tier": 3,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Increases Critical Hit Damage by a set percentage.\n** Caps at +100%\n* Affects melee hits and weaponskills."
+    },
+    {
+      "id": "CritDefBonus",
+      "name": "Crit. Def. Bonus",
+      "url": "https://www.bg-wiki.com/ffxi/Crit._Def._Bonus",
+      "revid": 692043,
+      "stat": "CritDefense",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": -5,
+          "valueText": "-5%"
+        },
+        {
+          "tier": 2,
+          "value": -8,
+          "valueText": "-8%"
+        },
+        {
+          "tier": 3,
+          "value": -11,
+          "valueText": "-11%"
+        },
+        {
+          "tier": 4,
+          "value": -14,
+          "valueText": "-14%"
+        }
+      ],
+      "grants": [
+        {
+          "job": "PLD",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 79
+            },
+            {
+              "tier": 2,
+              "level": 85
+            },
+            {
+              "tier": 3,
+              "level": 91
+            },
+            {
+              "tier": 4,
+              "level": 96
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BRD",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 80
+            },
+            {
+              "tier": 2,
+              "level": 91
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "PUP",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 85
+            },
+            {
+              "tier": 2,
+              "level": 95
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "DRG",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 85
+            },
+            {
+              "tier": 2,
+              "level": 95
+            }
+          ],
+          "jobPointGift": []
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": null
+    },
+    {
+      "id": "CriticalHitRate",
+      "name": "Critical Hit Rate",
+      "url": "https://www.bg-wiki.com/ffxi/Critical_Hit_Rate",
+      "revid": 761045,
+      "stat": "CriticalHitRate",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 5,
+          "valueText": "5%"
+        },
+        {
+          "tier": 2,
+          "value": 10,
+          "valueText": "10%"
+        }
+      ],
+      "grants": [
+        {
+          "job": "WAR",
+          "levels": [],
+          "jobPointGift": [
+            {
+              "tier": 1,
+              "jobPoints": 100
+            },
+            {
+              "tier": 2,
+              "jobPoints": 1200
+            }
+          ]
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "*It costs 15 merits to fully upgrade (1>2>3>4>5).\n*This is generally the most popular merit choice in the \"other\" category.",
+      "merit": {
+        "effect": "Grants an additional 1% increase to your Critical Hit Rate.",
+        "perLevel": 1,
+        "maxLevels": 5,
+        "job": "Any"
+      }
+    },
+    {
+      "id": "FastCast",
+      "name": "Fast Cast",
+      "url": "https://www.bg-wiki.com/ffxi/Fast_Cast",
+      "revid": 780482,
+      "stat": "FastCast",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 0,
+          "value": 5,
+          "valueText": "5%"
+        },
+        {
+          "tier": 1,
+          "value": 10,
+          "valueText": "10%"
+        },
+        {
+          "tier": 2,
+          "value": 15,
+          "valueText": "15%"
+        },
+        {
+          "tier": 3,
+          "value": 20,
+          "valueText": "20%"
+        },
+        {
+          "tier": 4,
+          "value": 25,
+          "valueText": "25%"
+        },
+        {
+          "tier": 5,
+          "value": 30,
+          "valueText": "30%"
+        },
+        {
+          "tier": 6,
+          "value": 32,
+          "valueText": "32%"
+        },
+        {
+          "tier": 7,
+          "value": 34,
+          "valueText": "34%"
+        },
+        {
+          "tier": 8,
+          "value": 36,
+          "valueText": "36%"
+        },
+        {
+          "tier": 9,
+          "value": 38,
+          "valueText": "38%"
+        }
+      ],
+      "grants": [
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 0,
+              "level": 72
+            },
+            {
+              "tier": 1,
+              "level": 99
+            },
+            {
+              "tier": 2,
+              "level": 99
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 3,
+              "jobPoints": 100
+            },
+            {
+              "tier": 4,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        },
+        {
+          "job": "RDM",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 15
+            },
+            {
+              "tier": 2,
+              "level": 35
+            },
+            {
+              "tier": 3,
+              "level": 55
+            },
+            {
+              "tier": 4,
+              "level": 76
+            },
+            {
+              "tier": 5,
+              "level": 89
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 6,
+              "jobPoints": 150
+            },
+            {
+              "tier": 7,
+              "jobPoints": 500
+            },
+            {
+              "tier": 8,
+              "jobPoints": 1125
+            },
+            {
+              "tier": 9,
+              "jobPoints": 2000
+            }
+          ]
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "*Reduces both spell casting time, and the recast time.\n**Recast reduction is half of the cast time reduction, rounded down to the nearest whole percentage.\n**While Fast Cast may be swapped out before a spell goes off to still reduce the casting time. It must remain equipped during the casting of the spell to reduce recast time.\n*Casting Time reduction cap is 80%.\n**Thus, Fast Cast's maximum contribution to recast reduction is 40%.\n***Inspiration's Fast Cast buff exceeds the normal recast reduction caps for Fast Cast. This does not bypass the global recast reduction cap.\n****See: Recast Time.\n*Percentages listed are the reduction in casting time (see table under References)"
+    },
+    {
+      "id": "SubtleBlow",
+      "name": "Subtle Blow",
+      "url": "https://www.bg-wiki.com/ffxi/Subtle_Blow",
+      "revid": 754702,
+      "stat": "SubtleBlow",
+      "alsoStats": [],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 5,
+          "valueText": "5"
+        },
+        {
+          "tier": 2,
+          "value": 10,
+          "valueText": "10"
+        },
+        {
+          "tier": 3,
+          "value": 15,
+          "valueText": "15"
+        },
+        {
+          "tier": 4,
+          "value": 20,
+          "valueText": "20"
+        },
+        {
+          "tier": 5,
+          "value": 25,
+          "valueText": "25"
+        },
+        {
+          "tier": 6,
+          "value": 27,
+          "valueText": "27"
+        },
+        {
+          "tier": 7,
+          "value": 29,
+          "valueText": "29"
+        },
+        {
+          "tier": 8,
+          "value": 32,
+          "valueText": "32"
+        },
+        {
+          "tier": 9,
+          "value": 35,
+          "valueText": "35"
+        }
+      ],
+      "grants": [
+        {
+          "job": "MNK",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 5
+            },
+            {
+              "tier": 2,
+              "level": 25
+            },
+            {
+              "tier": 3,
+              "level": 40
+            },
+            {
+              "tier": 4,
+              "level": 65
+            },
+            {
+              "tier": 5,
+              "level": 91
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 6,
+              "jobPoints": 125
+            },
+            {
+              "tier": 7,
+              "jobPoints": 450
+            },
+            {
+              "tier": 8,
+              "jobPoints": 1050
+            },
+            {
+              "tier": 9,
+              "jobPoints": 1900
+            }
+          ]
+        },
+        {
+          "job": "NIN",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 15
+            },
+            {
+              "tier": 2,
+              "level": 30
+            },
+            {
+              "tier": 3,
+              "level": 45
+            },
+            {
+              "tier": 4,
+              "level": 60
+            },
+            {
+              "tier": 5,
+              "level": 75
+            },
+            {
+              "tier": 6,
+              "level": 91
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "DNC",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 25
+            },
+            {
+              "tier": 2,
+              "level": 45
+            },
+            {
+              "tier": 3,
+              "level": 65
+            },
+            {
+              "tier": 4,
+              "level": 86
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 5,
+              "jobPoints": 80
+            },
+            {
+              "tier": 6,
+              "jobPoints": 405
+            },
+            {
+              "tier": 7,
+              "jobPoints": 980
+            },
+            {
+              "tier": 8,
+              "jobPoints": 1805
+            }
+          ]
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "*Subtle Blow also reduces the TP given to enemies from damaging spells.\n* The maximum amount of combined Subtle Blow and Subtle Blow II that will be calculated is 75%; while it is possible to achieve over 75% by mixing Subtle Blow and Subtle Blow II, it will have no benefit.\n** Subtle Blow and Subtle Blow II individually cap at 50% each. Adding points to a specific term over 50% will have no benefit, even if you have not reached the 75% total cap.\n** The Agility modification of TP is applied in a different, multiplicative term\n*Subtle Blow's effect on TP gain by the enemy is calculated as such, rounded down:\n**For physical damage: (Monster TP Gain) {{math|times}} (Monster Store TP - Inhibit TP) {{math|times}} (1 - [Subtle Blow %] - [Subtle Blow II %])\n**For magical damage: 100 {{math|times}} (Monster Store TP - Inhibit TP) {{math|times}} (1 - [Subtle Blow %] - [Subtle Blow II %])\n*Myoshu",
+      "merit": {
+        "effect": "Increases Subtle Blow by 1% per merit level. (Ninja)",
+        "perLevel": 1,
+        "maxLevels": 5,
+        "job": "NIN"
+      }
+    },
+    {
+      "id": "MaxHPBoost",
+      "name": "Max HP Boost",
+      "url": "https://www.bg-wiki.com/ffxi/Max_HP_Boost",
+      "revid": 748047,
+      "stat": "HP",
+      "alsoStats": [],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 30,
+          "valueText": "30 HP"
+        },
+        {
+          "tier": 2,
+          "value": 60,
+          "valueText": "60 HP"
+        },
+        {
+          "tier": 3,
+          "value": 120,
+          "valueText": "120 HP"
+        },
+        {
+          "tier": 4,
+          "value": 180,
+          "valueText": "180 HP"
+        },
+        {
+          "tier": 5,
+          "value": 240,
+          "valueText": "240 HP"
+        },
+        {
+          "tier": 6,
+          "value": 280,
+          "valueText": "280 HP"
+        },
+        {
+          "tier": 7,
+          "value": 430,
+          "valueText": "430 HP",
+          "note": "\"I (II)\" row (HP Boost II, MNK); the value is hover text on the page"
+        },
+        {
+          "tier": 8,
+          "value": 580,
+          "valueText": "580 HP",
+          "note": "\"II (II)\" row (HP Boost II, MNK); the value is hover text on the page"
+        },
+        {
+          "tier": 9,
+          "value": 730,
+          "valueText": "730 HP",
+          "note": "\"III (II)\" row (HP Boost II, MNK); the value is hover text on the page"
+        }
+      ],
+      "grants": [
+        {
+          "job": "MNK",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 15
+            },
+            {
+              "tier": 2,
+              "level": 25
+            },
+            {
+              "tier": 3,
+              "level": 35
+            },
+            {
+              "tier": 4,
+              "level": 45
+            },
+            {
+              "tier": 5,
+              "level": 55
+            },
+            {
+              "tier": 6,
+              "level": 65
+            },
+            {
+              "tier": 7,
+              "level": 75
+            },
+            {
+              "tier": 8,
+              "level": 85
+            },
+            {
+              "tier": 9,
+              "level": 95
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "NIN",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 20
+            },
+            {
+              "tier": 2,
+              "level": 40
+            },
+            {
+              "tier": 3,
+              "level": 60
+            },
+            {
+              "tier": 4,
+              "level": 80
+            },
+            {
+              "tier": 5,
+              "level": 99
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "RUN",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 20
+            },
+            {
+              "tier": 2,
+              "level": 40
+            },
+            {
+              "tier": 3,
+              "level": 60
+            },
+            {
+              "tier": 4,
+              "level": 80
+            },
+            {
+              "tier": 5,
+              "level": 99
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "WAR",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 30
+            },
+            {
+              "tier": 2,
+              "level": 50
+            },
+            {
+              "tier": 3,
+              "level": 70
+            },
+            {
+              "tier": 4,
+              "level": 90
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 62
+            },
+            {
+              "tier": 2,
+              "level": 91
+            },
+            {
+              "tier": 3,
+              "level": 99
+            },
+            {
+              "tier": 4,
+              "level": 99
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 5,
+              "jobPoints": 100
+            },
+            {
+              "tier": 6,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        },
+        {
+          "job": "PLD",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 45
+            },
+            {
+              "tier": 2,
+              "level": 85
+            }
+          ],
+          "jobPointGift": []
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "*The values for the above tiers are not additive, only the highest level obtained is the total amount of HP added from these Job Traits.\n* Many pieces of gear increase HP (and sometimes even calls itself Max HP Boost), but none increase the job trait.\n** When \"Max HP Boost\" appears on equipment, it generally indicates a percentage bonus."
+    },
+    {
+      "id": "MaxMPBoost",
+      "name": "Max MP Boost",
+      "url": "https://www.bg-wiki.com/ffxi/Max_MP_Boost",
+      "revid": 473597,
+      "stat": "MP",
+      "alsoStats": [],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 10,
+          "valueText": "10 MP"
+        },
+        {
+          "tier": 2,
+          "value": 20,
+          "valueText": "20 MP"
+        },
+        {
+          "tier": 3,
+          "value": 40,
+          "valueText": "40 MP"
+        },
+        {
+          "tier": 4,
+          "value": 60,
+          "valueText": "60 MP"
+        },
+        {
+          "tier": 5,
+          "value": 80,
+          "valueText": "80 MP"
+        },
+        {
+          "tier": 6,
+          "value": 100,
+          "valueText": "100 MP"
+        }
+      ],
+      "grants": [
+        {
+          "job": "SMN",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 10
+            },
+            {
+              "tier": 2,
+              "level": 30
+            },
+            {
+              "tier": 3,
+              "level": 50
+            },
+            {
+              "tier": 4,
+              "level": 70
+            },
+            {
+              "tier": 5,
+              "level": 76
+            },
+            {
+              "tier": 6,
+              "level": 96
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "GEO",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 30
+            },
+            {
+              "tier": 2,
+              "level": 60
+            },
+            {
+              "tier": 3,
+              "level": 90
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "SCH",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 30
+            },
+            {
+              "tier": 2,
+              "level": 88
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 40
+            },
+            {
+              "tier": 2,
+              "level": 82
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 3,
+              "jobPoints": 100
+            },
+            {
+              "tier": 4,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Many pieces of gear increase MP (and sometimes even calls it Max MP Boost), but none increase the job trait.\n** When \"Max MP Boost\" appears on equipment, it generally indicates a percentage bonus.\n*Despite being able to set enough spells to theoretically obtain trait level III+, Blue Mages can only obtain trait level II.\n**Tier III and IV may be obtained with gifts."
+    },
+    {
+      "id": "ConserveMP",
+      "name": "Conserve MP",
+      "url": "https://www.bg-wiki.com/ffxi/Conserve_MP",
+      "revid": 774901,
+      "stat": "ConserveMP",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 25,
+          "valueText": "25%"
+        },
+        {
+          "tier": 2,
+          "value": 28,
+          "valueText": "28%"
+        },
+        {
+          "tier": 3,
+          "value": 31,
+          "valueText": "31%"
+        },
+        {
+          "tier": 4,
+          "value": 34,
+          "valueText": "34%"
+        },
+        {
+          "tier": 5,
+          "value": 37,
+          "valueText": "37%"
+        },
+        {
+          "tier": 6,
+          "value": 40,
+          "valueText": "40%"
+        },
+        {
+          "tier": 7,
+          "value": 43,
+          "valueText": "43%"
+        }
+      ],
+      "grants": [
+        {
+          "job": "GEO",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 10
+            },
+            {
+              "tier": 2,
+              "level": 25
+            },
+            {
+              "tier": 3,
+              "level": 40
+            },
+            {
+              "tier": 4,
+              "level": 55
+            },
+            {
+              "tier": 5,
+              "level": 70
+            },
+            {
+              "tier": 6,
+              "level": 85
+            },
+            {
+              "tier": 7,
+              "level": 99
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BLM",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 20
+            },
+            {
+              "tier": 2,
+              "level": 76
+            },
+            {
+              "tier": 3,
+              "level": 86
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "SCH",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 25
+            },
+            {
+              "tier": 2,
+              "level": 96
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 65
+            },
+            {
+              "tier": 2,
+              "level": 68
+            },
+            {
+              "tier": 3,
+              "level": 99
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 4,
+              "jobPoints": 100
+            },
+            {
+              "tier": 5,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* If Conserve MP Procs, the MP cost of the next spell becomes:\n::New MP Cost = floor(Old MP Cost {{math|times}} N {{math|divide}} 16){{Icon|Verification}}\n: with N being a whole number between 8 and 15 (the distribution of procs is even across the range).\n:*A roll of 15 for N equates to a 6.25% reduction in cost where as a roll of 8 would reduce the cost of a spell by 50%.\n* Equipment that gives \"Conserve MP+N\" actually gives +N% Conserve MP proc rate.\n* Conserve MP only \"caps\" at a 100% proc rate.\n** Due to the reduction calculation (shown above) the average MP cost reduction granted by 100 Conserve MP (100% proc rate) is 28.125%.\n* Conserve MP does not allow you to cast spells that you do not have the MP to cast normally."
+    },
+    {
+      "id": "ConserveTP",
+      "name": "Conserve TP",
+      "url": "https://www.bg-wiki.com/ffxi/Conserve_TP",
+      "revid": 762199,
+      "stat": "ConserveTP",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 15,
+          "valueText": "15%"
+        },
+        {
+          "tier": 2,
+          "value": 18,
+          "valueText": "18%"
+        },
+        {
+          "tier": 3,
+          "value": 21,
+          "valueText": "21%"
+        },
+        {
+          "tier": 4,
+          "value": 24,
+          "valueText": "24%"
+        },
+        {
+          "tier": 5,
+          "value": 26,
+          "valueText": "26%"
+        }
+      ],
+      "grants": [
+        {
+          "job": "DRG",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 45
+            },
+            {
+              "tier": 2,
+              "level": 58
+            },
+            {
+              "tier": 3,
+              "level": 71
+            },
+            {
+              "tier": 4,
+              "level": 84
+            },
+            {
+              "tier": 5,
+              "level": 97
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "DNC",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 77
+            },
+            {
+              "tier": 2,
+              "level": 87
+            },
+            {
+              "tier": 3,
+              "level": 97
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "RNG",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 80
+            },
+            {
+              "tier": 2,
+              "level": 91
+            }
+          ],
+          "jobPointGift": []
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Conserve TP can only proc on Weapon Skills (will not work on things like Dancer Waltzes etc).\n* If Conserve TP procs, it saves a random whole amount of TP between 10 and 200 TP (this is added on top of your base TP return from the Weapon Skill). This is not a percentage reduction like Conserve MP or Blood Boon, but a straight random amount of TP saved.\n:'''Example:''' You use Energy Drain (normally a 0 TP return) on a monster, and instead of being left with 0 TP, Conserve TP procs so you're left with 50 TP.\n* Equipment with \"Conserve TP +X\" is actually increasing the Conserve TP proc rate by X%.  Example, +5 Conserve TP is 5% more chance to proc.\n* A JP Guide lists the fifth tier is smaller than the rest, only 2% instead of 3%.\n* Ranger gifts grant an additional 15% Conserve TP."
+    },
+    {
+      "id": "SkillchainBonus",
+      "name": "Skillchain Bonus",
+      "url": "https://www.bg-wiki.com/ffxi/Skillchain_Bonus",
+      "revid": 710304,
+      "stat": "SkillchainBonus",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 8,
+          "valueText": "8% Skillchain Damage"
+        },
+        {
+          "tier": 2,
+          "value": 12,
+          "valueText": "12% Skillchain Damage"
+        },
+        {
+          "tier": 3,
+          "value": 16,
+          "valueText": "16% Skillchain Damage"
+        },
+        {
+          "tier": 4,
+          "value": 20,
+          "valueText": "20% Skillchain Damage"
+        },
+        {
+          "tier": 5,
+          "value": 23,
+          "valueText": "23% Skillchain Damage"
+        }
+      ],
+      "grants": [
+        {
+          "job": "DNC",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 45
+            },
+            {
+              "tier": 2,
+              "level": 58
+            },
+            {
+              "tier": 3,
+              "level": 71
+            },
+            {
+              "tier": 4,
+              "level": 84
+            },
+            {
+              "tier": 5,
+              "level": 97
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "SAM",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 78
+            },
+            {
+              "tier": 2,
+              "level": 88
+            },
+            {
+              "tier": 3,
+              "level": 98
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "NIN",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 85
+            },
+            {
+              "tier": 2,
+              "level": 95
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "MNK",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 85
+            },
+            {
+              "tier": 2,
+              "level": 95
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 83
+            },
+            {
+              "tier": 2,
+              "level": 96
+            },
+            {
+              "tier": 3,
+              "level": 99
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 4,
+              "jobPoints": 100
+            },
+            {
+              "tier": 5,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Increases skillchain damage by a certain percentage that depends on trait level.\n** Separate from Day/Weather Bonus.\n* Caps at +50%.\n** Allies' Roll also technically adds Skillchain Bonus, so it contributes to this cap.\n** Meikyo Shisui, Konzen-ittai, and Wild Flourish Job Points are additive and break cap.\n* Gear with Skillchain Damage is counted as same term.\n*SAM and DNC get an additional 8% from Gifts."
+    },
+    {
+      "id": "MagBurstBonus",
+      "name": "Mag. Burst Bonus",
+      "url": "https://www.bg-wiki.com/ffxi/Mag._Burst_Bonus",
+      "revid": 588619,
+      "stat": "MagicBurstBonus",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 5,
+          "valueText": "+5%"
+        },
+        {
+          "tier": 2,
+          "value": 7,
+          "valueText": "+7%"
+        },
+        {
+          "tier": 3,
+          "value": 9,
+          "valueText": "+9%"
+        },
+        {
+          "tier": 4,
+          "value": 11,
+          "valueText": "+11%"
+        },
+        {
+          "tier": 5,
+          "value": 13,
+          "valueText": "+13%"
+        }
+      ],
+      "grants": [
+        {
+          "job": "BLM",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 45
+            },
+            {
+              "tier": 2,
+              "level": 58
+            },
+            {
+              "tier": 3,
+              "level": 71
+            },
+            {
+              "tier": 4,
+              "level": 84
+            },
+            {
+              "tier": 5,
+              "level": 97
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "SCH",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 79
+            },
+            {
+              "tier": 2,
+              "level": 89
+            },
+            {
+              "tier": 3,
+              "level": 99
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "NIN",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 80
+            },
+            {
+              "tier": 2,
+              "level": 90
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "RDM",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 85
+            },
+            {
+              "tier": 2,
+              "level": 95
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 78
+            },
+            {
+              "tier": 2,
+              "level": 90
+            },
+            {
+              "tier": 3,
+              "level": 99
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 4,
+              "jobPoints": 100
+            },
+            {
+              "tier": 5,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Increases magic burst damage by a certain percentage that depends on trait level.\n** No equipment specifically increases the Job Trait, but gear that increases Magic Burst damage is listed here.\n** The Job Trait boost is additive with the equipment that enhances magic bursts, like Sorcerer's Gloves +1 and Static Earring, but is not subject to the +40% cap from MBB on gear.",
+      "jobPointEffect": "Increase magic burst damage by 1%."
+    },
+    {
+      "id": "WeaponSkillDamage",
+      "name": "Weapon Skill Damage",
+      "url": "https://www.bg-wiki.com/ffxi/Weapon_Skill_Damage",
+      "revid": 766072,
+      "stat": "WeaponSkillDamage",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 3,
+          "valueText": "3%",
+          "job": "\u0001"
+        },
+        {
+          "tier": 1,
+          "value": 5,
+          "valueText": "5%",
+          "job": "\u0001"
+        },
+        {
+          "tier": 1,
+          "value": 2,
+          "valueText": "2%",
+          "job": "\u0001"
+        },
+        {
+          "tier": 2,
+          "value": 2,
+          "valueText": "2%",
+          "job": "\u0001"
+        },
+        {
+          "tier": 3,
+          "value": 2,
+          "valueText": "2%",
+          "job": "\u0001"
+        },
+        {
+          "tier": 4,
+          "value": 2,
+          "valueText": "2%",
+          "job": "\u0001"
+        }
+      ],
+      "grants": [
+        {
+          "job": "WAR",
+          "levels": [],
+          "jobPointGift": [
+            {
+              "tier": 1,
+              "jobPoints": 550
+            }
+          ]
+        },
+        {
+          "job": "NIN",
+          "levels": [],
+          "jobPointGift": [
+            {
+              "tier": 1,
+              "jobPoints": 1200
+            }
+          ]
+        },
+        {
+          "job": "DRK",
+          "levels": [],
+          "jobPointGift": [
+            {
+              "tier": 1,
+              "jobPoints": 150
+            },
+            {
+              "tier": 2,
+              "jobPoints": 500
+            },
+            {
+              "tier": 3,
+              "jobPoints": 1125
+            },
+            {
+              "tier": 4,
+              "jobPoints": 2000
+            }
+          ]
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": null
+    },
+    {
+      "id": "WSDamageBoost",
+      "name": "WS Damage Boost",
+      "url": "https://www.bg-wiki.com/ffxi/WS_Damage_Boost",
+      "revid": 588040,
+      "stat": "WeaponSkillDamage",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 7,
+          "valueText": "+7%"
+        },
+        {
+          "tier": 2,
+          "value": 10,
+          "valueText": "+10%"
+        },
+        {
+          "tier": 3,
+          "value": 13,
+          "valueText": "+13%"
+        },
+        {
+          "tier": 4,
+          "value": 16,
+          "valueText": "+16%"
+        },
+        {
+          "tier": 5,
+          "value": 19,
+          "valueText": "+19%"
+        },
+        {
+          "tier": 6,
+          "value": 21,
+          "valueText": "+21%"
+        }
+      ],
+      "grants": [
+        {
+          "job": "DRG",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 45
+            },
+            {
+              "tier": 2,
+              "level": 55
+            },
+            {
+              "tier": 3,
+              "level": 65
+            },
+            {
+              "tier": 4,
+              "level": 75
+            },
+            {
+              "tier": 5,
+              "level": 85
+            },
+            {
+              "tier": 6,
+              "level": 95
+            }
+          ],
+          "jobPointGift": []
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": null
+    },
+    {
+      "id": "Smite",
+      "name": "Smite",
+      "url": "https://www.bg-wiki.com/ffxi/Smite",
+      "revid": 569256,
+      "stat": "Smite",
+      "alsoStats": [],
+      "unit": "frac256",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": {
+            "num": 25,
+            "den": 256
+          },
+          "valueText": "+9.7% [25/256]"
+        },
+        {
+          "tier": 2,
+          "value": {
+            "num": 38,
+            "den": 256
+          },
+          "valueText": "+15% [38/256]"
+        },
+        {
+          "tier": 3,
+          "value": {
+            "num": 51,
+            "den": 256
+          },
+          "valueText": "+19.9% [51/256]"
+        },
+        {
+          "tier": 4,
+          "value": {
+            "num": 64,
+            "den": 256
+          },
+          "valueText": "+25.0% [64/256]"
+        },
+        {
+          "tier": 5,
+          "value": {
+            "num": 76,
+            "den": 256
+          },
+          "valueText": "+29.6% [76/256]"
+        }
+      ],
+      "grants": [
+        {
+          "job": "DRK",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 15
+            },
+            {
+              "tier": 2,
+              "level": 35
+            },
+            {
+              "tier": 3,
+              "level": 55
+            },
+            {
+              "tier": 4,
+              "level": 75
+            },
+            {
+              "tier": 5,
+              "level": 95
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "WAR",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 35
+            },
+            {
+              "tier": 2,
+              "level": 65
+            },
+            {
+              "tier": 3,
+              "level": 95
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "MNK",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 40
+            },
+            {
+              "tier": 2,
+              "level": 80
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "DRG",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 40
+            },
+            {
+              "tier": 2,
+              "level": 80
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "PUP",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 60
+            }
+          ],
+          "jobPointGift": []
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* \"Physical attacks\" does not include ranged attack."
+    },
+    {
+      "id": "Zanshin",
+      "name": "Zanshin",
+      "url": "https://www.bg-wiki.com/ffxi/Zanshin",
+      "revid": 775984,
+      "stat": "ZanshinRate",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 15,
+          "valueText": "15%"
+        },
+        {
+          "tier": 2,
+          "value": 25,
+          "valueText": "25%"
+        },
+        {
+          "tier": 3,
+          "value": 35,
+          "valueText": "35%"
+        },
+        {
+          "tier": 4,
+          "value": 45,
+          "valueText": "45%"
+        },
+        {
+          "tier": 5,
+          "value": 50,
+          "valueText": "50%"
+        },
+        {
+          "tier": 6,
+          "value": 60,
+          "valueText": "60%"
+        }
+      ],
+      "grants": [
+        {
+          "job": "SAM",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 20
+            },
+            {
+              "tier": 2,
+              "level": 35
+            },
+            {
+              "tier": 3,
+              "level": 50
+            },
+            {
+              "tier": 4,
+              "level": 75
+            },
+            {
+              "tier": 5,
+              "level": 95
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 6,
+              "jobPoints": 1805
+            }
+          ]
+        },
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 83
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 2,
+              "jobPoints": 100
+            },
+            {
+              "tier": 3,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "*Zanshin will be able to activate on single-swing attack rounds for 1-handed (including \"unarmed\") and 2-handed weapons under any of the following conditions:\n**Missed melee attack.\n**Evaded melee attack via shadows (Blink, Utsusemi, Third Eye) or Guard.\n**Attack Countered.\n*Caps at 100% proc rate (Mastered SAM has 60% proc chance base)\n*Normal Zanshin triggered by the above proc conditions cannot proc on Weapon Skills.\n*Zanshin hits receive a 34 Accuracy bonus.\n*Zanshin does not work with hand-to-hand or dual wield, but works with single wield.\n*Zanshin on equipment or other bonuses functions without needing the trait.\n'''Hasso/Seigan and Zanshin-SAM Main Job Only:'''\n*With Hasso, Zanshin appears to proc at 125% of the normal rate (can be modified by gear).\n*Hasso allows Zanshin to proc as an additional attack, even when the first hit lands.\n**'''Max additional attack rate''' is 25% wit",
+      "merit": {
+        "effect": "Each merit increases the possibility Zanshin triggers on a missed melee attack by 1%.",
+        "perLevel": 1,
+        "maxLevels": 5,
+        "job": null
+      },
+      "jobPointEffect": "Increases physical attack of Zanshin attacks by 2."
+    },
+    {
+      "id": "KickAttacks",
+      "name": "Kick Attacks",
+      "url": "https://www.bg-wiki.com/ffxi/Kick_Attacks",
+      "revid": 722342,
+      "stat": "KickAttacks",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 10,
+          "valueText": "10%"
+        },
+        {
+          "tier": 2,
+          "value": 12,
+          "valueText": "12%"
+        },
+        {
+          "tier": 3,
+          "value": 14,
+          "valueText": "14%"
+        }
+      ],
+      "grants": [
+        {
+          "job": "MNK",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 51
+            },
+            {
+              "tier": 2,
+              "level": 71
+            },
+            {
+              "tier": 3,
+              "level": 76
+            }
+          ],
+          "jobPointGift": []
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "*Occasionally allows your character an extra attack with a kicking animation.\n* Trait activation rate is increased by 1% per \"Kick attacks +1\" on equipment.\n*This trait only activates when using Hand-to-Hand weapons.\n*Kick Attack damage is equal to base Hand-to-Hand damage. The damage can only be improved by wearing specific pieces of armor.\n**fSTR does apply to kick attacks (R0 weapon if you don't have kick damage modifying gear on)\n**On some pieces of equipment, the base damage boost is listed as \"Increases Kick Attacks attack.\"",
+      "merit": {
+        "effect": "Increases Kick Attack rate by 1% per merit level.",
+        "perLevel": 1,
+        "maxLevels": 5,
+        "job": null
+      },
+      "jobPointEffect": "Increase physical attack by 2 and accuracy by 1."
+    },
+    {
+      "id": "Counter",
+      "name": "Counter",
+      "url": "https://www.bg-wiki.com/ffxi/Counter",
+      "revid": 775883,
+      "stat": "Counter",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 10,
+          "valueText": "10%"
+        },
+        {
+          "tier": 2,
+          "value": 12,
+          "valueText": "12%"
+        },
+        {
+          "tier": 3,
+          "value": 14,
+          "valueText": "14%"
+        },
+        {
+          "tier": 4,
+          "value": 16,
+          "valueText": "16%"
+        },
+        {
+          "tier": 5,
+          "value": 19,
+          "valueText": "19%"
+        },
+        {
+          "tier": 6,
+          "value": 22,
+          "valueText": "22%"
+        }
+      ],
+      "grants": [
+        {
+          "job": "MNK",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 10
+            },
+            {
+              "tier": 2,
+              "level": 81
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 3,
+              "jobPoints": 150
+            },
+            {
+              "tier": 4,
+              "jobPoints": 500
+            },
+            {
+              "tier": 5,
+              "jobPoints": 1125
+            },
+            {
+              "tier": 6,
+              "jobPoints": 2000
+            }
+          ]
+        },
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 70
+            },
+            {
+              "tier": 2,
+              "level": 98
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 3,
+              "jobPoints": 100
+            },
+            {
+              "tier": 4,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "*This trait occasionally cancels an enemy attack and replaces it with an attack from the player.\n*Evasion, Parry, and Blink/Utsusemi checks must all fail before a counter attack can be made.\n*Counterattacks are subject to a Hit Rate check to see if they land. Missed counters are treated as if they never happened.\n**If an incoming Counter is parried (or countered{{verification}}), that Counter is also treated as if it had missed.\n**If the enemy evades the counter attack, the attack on the player goes through normally.\n**Counters that are the result of Perfect Counter are an exception to this, and '''can''' produce a message about missing.\n*Counterattacks can Critical Hit and their damage can therefore be increased with Critical Hit Damage equipment and abilities like Impetus.\n*Counterattack damage is increased during Counterstance if Job Points are invested into the ability.\n*Weaponskills",
+      "merit": {
+        "effect": "Increases Counter Rate by 1% per merit level",
+        "perLevel": 1,
+        "maxLevels": 5,
+        "job": null
+      }
+    },
+    {
+      "id": "RapidShot",
+      "name": "Rapid Shot",
+      "url": "https://www.bg-wiki.com/ffxi/Rapid_Shot",
+      "revid": 778549,
+      "stat": "RapidShot",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 25,
+          "valueText": "~25%"
+        },
+        {
+          "tier": 2,
+          "value": 30,
+          "valueText": "~30%"
+        },
+        {
+          "tier": 3,
+          "value": null,
+          "valueText": "{{question}}",
+          "valueFlag": "unknown"
+        }
+      ],
+      "grants": [
+        {
+          "job": "RNG",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 15
+            },
+            {
+              "tier": 2,
+              "level": 71
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "COR",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 15
+            },
+            {
+              "tier": 2,
+              "level": 91
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 38
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 2,
+              "jobPoints": 100
+            },
+            {
+              "tier": 3,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Reduce  aiming delay (the time it takes to fire a shot - based off weapon delay).\n* Rapid Shot reduces delay by up to 50% and the reduction seems to be pulled from a flat distribution of 2-50% delay reduction\n* Delay Reduction from Rapid Shot is separate from and multiplicative with Snapshot.\n* Rapid Shot appears to have a 99% proc rate cap\n  \n* Equipment that modifies this trait modifies the proc rate, though two naming conventions exist.\n** Rapid Shot +X vs. \"Increases Rapid Shot activation rate\"\n\n* Rapid Shot does not work on Throwing weapons.",
+      "merit": {
+        "effect": "Increases Rapid Shot proc rate by 1% per merit level (Ranger)",
+        "perLevel": 1,
+        "maxLevels": 5,
+        "job": "RNG"
+      }
+    },
+    {
+      "id": "Snapshot",
+      "name": "Snapshot",
+      "url": "https://www.bg-wiki.com/ffxi/Snapshot",
+      "revid": 781181,
+      "stat": "Snapshot",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [],
+      "grants": [],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "*This job trait does not reduce TP/hit, making it the Haste equivalent for ranged damage dealers.\n* Cap of 70% from all sources reported by the official forums.\n** There is no individual caps for the like of Haste from gear, from magical effects, or from job abilities; the total cap is simply 70% from all sources added together.\n* Rapid Shot has been stated by the official forums to be calculated separately, as is Velocity Shot.\n* Corsair Gifts give 10% Snapshot.\n* Courser's Roll gives an unknown value of Snapshot.\n* Flurry II Snapshot has been stated by the official forums to be 30%, Flurry I values were never given but most believe it corresponds to Haste for a 15% bonus.\n* Embrava was given an unknown value of Snapshot in the [http://forum.square-enix.com/ffxi/threads/47901-Aug-5-2015-%28JST%29-Version-Update August 5, 2015 version update].\n* Overkill also gives a reduction to ranged ",
+      "merit": {
+        "effect": "Reduces aiming delay by 2% per merit level.",
+        "perLevel": 2,
+        "maxLevels": 5,
+        "job": "RNG"
+      }
+    },
+    {
+      "id": "Recycle",
+      "name": "Recycle",
+      "url": "https://www.bg-wiki.com/ffxi/Recycle",
+      "revid": 774932,
+      "stat": "Recycle",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 10,
+          "valueText": "10%"
+        },
+        {
+          "tier": 2,
+          "value": 20,
+          "valueText": "20%"
+        },
+        {
+          "tier": 3,
+          "value": 30,
+          "valueText": "30%"
+        },
+        {
+          "tier": 4,
+          "value": 32,
+          "valueText": "32%"
+        },
+        {
+          "tier": 5,
+          "value": 34,
+          "valueText": "34%"
+        },
+        {
+          "tier": 6,
+          "value": 36,
+          "valueText": "36%"
+        },
+        {
+          "tier": 7,
+          "value": 38,
+          "valueText": "38%"
+        }
+      ],
+      "grants": [
+        {
+          "job": "RNG",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 20
+            },
+            {
+              "tier": 2,
+              "level": 35
+            },
+            {
+              "tier": 3,
+              "level": 50
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "COR",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 35
+            },
+            {
+              "tier": 2,
+              "level": 65
+            },
+            {
+              "tier": 3,
+              "level": 95
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 4,
+              "jobPoints": 125
+            },
+            {
+              "tier": 5,
+              "jobPoints": 450
+            },
+            {
+              "tier": 6,
+              "jobPoints": 1050
+            },
+            {
+              "tier": 7,
+              "jobPoints": 1900
+            }
+          ]
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Recycle Rate is Ranger merits, Ammo Consumption is Corsair Job Points\n** Ranger max without gear: 30% Job Trait + Max Recycle Rate Merits (5x5%) = 55%\n*** Ranger gear of note: Arcadian Beret +2 or higher 36+%\n** Corsair max without gear: 30% Job Trait + Max Ammo Consumption Job Points (20%) + Max Reduced Ammunition Consumption Gifts (4x2%) = 58%\n*** Corsair gear of note: Dingir Ring 10%, Adhemar Kecks +1 16%, Laksa. Frac +3 or higher 19%\n* If this job trait activates, no ammo will be consumed.\n** Proc rate seems to cap at 90%.\n** Recycle takes place at the time of the shot, so has to be with your midshot gear to have an effect.\n** RNG with full merits will have 55% recycle rate, Arcadian Beret +2 or higher will add another 36+% capping recycle, which gives them the benefit of 50 TP gained per shot if Recycle is fully merited.  \n*** This works even if the shot was missed, as long as rec",
+      "merit": {
+        "effect": "Proc rate increases by 5% per merit level.",
+        "perLevel": 2,
+        "maxLevels": 5,
+        "job": null
+      },
+      "jobPointEffect": "Increase probability of retaining ammo by 1%."
+    },
+    {
+      "id": "DeadAim",
+      "name": "Dead Aim",
+      "url": "https://www.bg-wiki.com/ffxi/Dead_Aim",
+      "revid": 518978,
+      "stat": "DeadAim",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 10,
+          "valueText": "10%"
+        },
+        {
+          "tier": 2,
+          "value": 20,
+          "valueText": "20%"
+        },
+        {
+          "tier": 3,
+          "value": 30,
+          "valueText": "30%"
+        },
+        {
+          "tier": 4,
+          "value": 35,
+          "valueText": "35%"
+        },
+        {
+          "tier": 5,
+          "value": 40,
+          "valueText": "40%"
+        },
+        {
+          "tier": 6,
+          "value": 45,
+          "valueText": "45%"
+        }
+      ],
+      "grants": [
+        {
+          "job": "RNG",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 50
+            },
+            {
+              "tier": 2,
+              "level": 60
+            },
+            {
+              "tier": 3,
+              "level": 70
+            },
+            {
+              "tier": 4,
+              "level": 80
+            },
+            {
+              "tier": 5,
+              "level": 90
+            },
+            {
+              "tier": 6,
+              "level": 99
+            }
+          ],
+          "jobPointGift": []
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Increases ranged Critical Hit Damage by a certain percentage.\n** Does not apply to Weapon Skills.\n*Ranged Attacks have a 1.25x multiplier which differs from melee critical hits that add 1 to the PDIF.  Dead Aim multiplies with the 1.25, so a tier VI trait becomes 1.25 * 1.45 = 1.8125 damage multiplication.  Critical hit damage adds to dead aim, so for example 20% critical hit damage would become 1.25 * 1.65 = 2.0625 damage multiplication.  This can also interact with other forms of damage multiplication such as Aftermath Level 3.\n*Ranger Gifts give up to an additional 8% Dead Aim."
+    },
+    {
+      "id": "TrueShot",
+      "name": "True Shot",
+      "url": "https://www.bg-wiki.com/ffxi/True_Shot",
+      "revid": 710578,
+      "stat": "TrueShot",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 3,
+          "valueText": "3%"
+        },
+        {
+          "tier": 2,
+          "value": 5,
+          "valueText": "5%"
+        },
+        {
+          "tier": 3,
+          "value": 7,
+          "valueText": "7%"
+        }
+      ],
+      "grants": [
+        {
+          "job": "RNG",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 78
+            },
+            {
+              "tier": 2,
+              "level": 88
+            },
+            {
+              "tier": 3,
+              "level": 98
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "COR",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 85
+            },
+            {
+              "tier": 2,
+              "level": 95
+            }
+          ],
+          "jobPointGift": []
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Increases Ranged Attack damage by a certain percentage depending on Distance Correction.\n** Also applies to Weapon Skills.\n** Does not apply to magic Weapon Skills. \n* Ranger and Corsair get an additional 8% True Shot from gifts.\n* Multiplies with other forms of damage multipliers like Gastraphetes or Death Penalty Aftermath Level 3 or PDIF, example Rank 2 True Shot (1.05) with a double damage proc (2.00) will give 2.1 damage increase (1.05 * 2 = 2.1)"
+    },
+    {
+      "id": "Fencer",
+      "name": "Fencer",
+      "url": "https://www.bg-wiki.com/ffxi/Fencer",
+      "revid": 774904,
+      "stat": "TPBonus",
+      "alsoStats": [
+        "CriticalHitRate"
+      ],
+      "unit": "flat+pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": {
+            "TPBonus": 200,
+            "CriticalHitRate": 3
+          },
+          "valueText": "+200 TP, +3% Crit. Rate"
+        },
+        {
+          "tier": 2,
+          "value": {
+            "TPBonus": 300,
+            "CriticalHitRate": 5
+          },
+          "valueText": "+300 TP, +5% Crit. Rate"
+        },
+        {
+          "tier": 3,
+          "value": {
+            "TPBonus": 400,
+            "CriticalHitRate": 7
+          },
+          "valueText": "+400 TP, +7% Crit. Rate"
+        },
+        {
+          "tier": 4,
+          "value": {
+            "TPBonus": 450,
+            "CriticalHitRate": 9
+          },
+          "valueText": "+450 TP, +9% Crit. Rate"
+        },
+        {
+          "tier": 5,
+          "value": {
+            "TPBonus": 500,
+            "CriticalHitRate": 10
+          },
+          "valueText": "+500 TP, +10% Crit. Rate"
+        },
+        {
+          "tier": 6,
+          "value": {
+            "TPBonus": 550,
+            "CriticalHitRate": 11
+          },
+          "valueText": "+550 TP, +11% Crit. Rate"
+        },
+        {
+          "tier": 7,
+          "value": {
+            "TPBonus": 600,
+            "CriticalHitRate": 12
+          },
+          "valueText": "+600 TP, +12% Crit. Rate"
+        },
+        {
+          "tier": 8,
+          "value": {
+            "TPBonus": 630,
+            "CriticalHitRate": 13
+          },
+          "valueText": "+630 TP, +13% Crit. Rate"
+        }
+      ],
+      "grants": [
+        {
+          "job": "WAR",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 45
+            },
+            {
+              "tier": 2,
+              "level": 58
+            },
+            {
+              "tier": 3,
+              "level": 71
+            },
+            {
+              "tier": 4,
+              "level": 84
+            },
+            {
+              "tier": 5,
+              "level": 97
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BST",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 80
+            },
+            {
+              "tier": 2,
+              "level": 87
+            },
+            {
+              "tier": 3,
+              "level": 94
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BRD",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 85
+            },
+            {
+              "tier": 2,
+              "level": 95
+            }
+          ],
+          "jobPointGift": []
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "*A Shield is not required to trigger this trait.\n*Also works on Ranged Weapon Skills if you are single wielding.\n*WAR and BST JP Gifts add an additional 230 TP Bonus, but no additional Critical Hit Rate.\n*The maximum rank of Fencer is 8, (5 from WAR traits 3 from gear).\n\nSomething is strange about how the Critical Hit Rate bonus works[http://www.bluegartr.com/threads/103597-Temporary-Random-Facts-Thread?p=4682122&viewfull=1#post4682122]."
+    },
+    {
+      "id": "TacticalParry",
+      "name": "Tactical Parry",
+      "url": "https://www.bg-wiki.com/ffxi/Tactical_Parry",
+      "revid": 665015,
+      "stat": "TacticalParry",
+      "alsoStats": [],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 20,
+          "valueText": "20 TP/Parry"
+        },
+        {
+          "tier": 2,
+          "value": 30,
+          "valueText": "30 TP/Parry"
+        },
+        {
+          "tier": 3,
+          "value": 40,
+          "valueText": "40 TP/Parry"
+        },
+        {
+          "tier": 4,
+          "value": 50,
+          "valueText": "50 TP/Parry"
+        }
+      ],
+      "grants": [
+        {
+          "job": "DNC",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 77
+            },
+            {
+              "tier": 2,
+              "level": 85
+            },
+            {
+              "tier": 3,
+              "level": 91
+            },
+            {
+              "tier": 4,
+              "level": 97
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "RUN",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 40
+            },
+            {
+              "tier": 2,
+              "level": 60
+            },
+            {
+              "tier": 3,
+              "level": 85
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "NIN",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 77
+            },
+            {
+              "tier": 2,
+              "level": 87
+            },
+            {
+              "tier": 3,
+              "level": 97
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "DRK",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 88
+            },
+            {
+              "tier": 2,
+              "level": 98
+            }
+          ],
+          "jobPointGift": []
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Grants TP upon successful Parries.\n* Unaffected by Store TP.",
+      "jobPointEffect": "Adds an increased chance of countering parried attacks by 1%."
+    },
+    {
+      "id": "TacticalGuard",
+      "name": "Tactical Guard",
+      "url": "https://www.bg-wiki.com/ffxi/Tactical_Guard",
+      "revid": 661285,
+      "stat": "TacticalGuard",
+      "alsoStats": [],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 30,
+          "valueText": "30 TP/Guard"
+        },
+        {
+          "tier": 2,
+          "value": 45,
+          "valueText": "45 TP/Guard"
+        },
+        {
+          "tier": 3,
+          "value": 60,
+          "valueText": "60 TP/Guard"
+        }
+      ],
+      "grants": [
+        {
+          "job": "MNK",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 77
+            },
+            {
+              "tier": 2,
+              "level": 87
+            },
+            {
+              "tier": 3,
+              "level": 97
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "PUP",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 80
+            },
+            {
+              "tier": 2,
+              "level": 90
+            }
+          ],
+          "jobPointGift": []
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Grants TP upon successful Guards.\n* Unaffected by Store TP."
+    },
+    {
+      "id": "ShieldMastery",
+      "name": "Shield Mastery",
+      "url": "https://www.bg-wiki.com/ffxi/Shield_Mastery",
+      "revid": 781207,
+      "stat": "ShieldMastery",
+      "alsoStats": [],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 10,
+          "valueText": "+10 TP"
+        },
+        {
+          "tier": 2,
+          "value": 20,
+          "valueText": "+20 TP"
+        },
+        {
+          "tier": 3,
+          "value": 30,
+          "valueText": "+30 TP"
+        },
+        {
+          "tier": 4,
+          "value": 40,
+          "valueText": "+40 TP"
+        },
+        {
+          "tier": 5,
+          "value": 43,
+          "valueText": "+43 TP"
+        },
+        {
+          "tier": 6,
+          "value": 46,
+          "valueText": "+46 TP"
+        },
+        {
+          "tier": 7,
+          "value": 50,
+          "valueText": "+50 TP"
+        },
+        {
+          "tier": 8,
+          "value": 55,
+          "valueText": "+55 TP"
+        }
+      ],
+      "grants": [
+        {
+          "job": "PLD",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 25
+            },
+            {
+              "tier": 2,
+              "level": 50
+            },
+            {
+              "tier": 3,
+              "level": 75
+            },
+            {
+              "tier": 4,
+              "level": 96
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 5,
+              "jobPoints": 125
+            },
+            {
+              "tier": 6,
+              "jobPoints": 450
+            },
+            {
+              "tier": 7,
+              "jobPoints": 1050
+            },
+            {
+              "tier": 8,
+              "jobPoints": 1900
+            }
+          ]
+        },
+        {
+          "job": "WAR",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 80
+            },
+            {
+              "tier": 2,
+              "level": 87
+            },
+            {
+              "tier": 3,
+              "level": 94
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "RDM",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 87
+            },
+            {
+              "tier": 2,
+              "level": 97
+            }
+          ],
+          "jobPointGift": []
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Additional TP from this trait will be added to the normal TP you gain from taking damage \n** ~20 base TP depending on monster delay. This base is affected by Store TP, but the TP from Shield Mastery itself is not.\n* This trait prevents spells from being interrupted by a blocked attack. \n** If a monster attacks multiple times in one round, all attacks must be blocked.\n* This trait no longer requires damage be taken by the unblocked attack after Phalanx. You still gain TP for a hit that does 0 damage.\n** Stoneskin still prevents gaining TP.\n* Equipment that gives Shield Mastery +N increases the TP gained when blocking by N*10"
+    },
+    {
+      "id": "ShieldDefBonus",
+      "name": "Shield Def. Bonus",
+      "url": "https://www.bg-wiki.com/ffxi/Shield_Def._Bonus",
+      "revid": 709980,
+      "stat": "ShieldDefenseBonus",
+      "alsoStats": [],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": -2,
+          "valueText": "-2"
+        },
+        {
+          "tier": 2,
+          "value": -4,
+          "valueText": "-4"
+        },
+        {
+          "tier": 3,
+          "value": -6,
+          "valueText": "-6"
+        },
+        {
+          "tier": 4,
+          "value": -8,
+          "valueText": "-8"
+        }
+      ],
+      "grants": [
+        {
+          "job": "PLD",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 77
+            },
+            {
+              "tier": 2,
+              "level": 82
+            },
+            {
+              "tier": 3,
+              "level": 88
+            },
+            {
+              "tier": 4,
+              "level": 93
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "WAR",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 80
+            },
+            {
+              "tier": 2,
+              "level": 88
+            },
+            {
+              "tier": 3,
+              "level": 99
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "WHM",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 85
+            },
+            {
+              "tier": 2,
+              "level": 95
+            }
+          ],
+          "jobPointGift": []
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Reduces damage when blocking with a shield.\n** Reduces damage by a constant value regardless of shield type at all times.\n* This reduction is a direct subtraction of the trait value in damage taken on block. The tier IV trait is literally minus 8 points of damage on block.\n**This is applied before PDT reductions. Thus the potency of this trait is reduced by PDT. At 50% PDT you would only see -4 damage from the tier IV trait."
+    },
+    {
+      "id": "AutoRefresh",
+      "name": "Auto Refresh",
+      "url": "https://www.bg-wiki.com/ffxi/Auto_Refresh",
+      "revid": 690892,
+      "stat": "Refresh",
+      "alsoStats": [],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 1,
+          "valueText": "1 MP/tick"
+        },
+        {
+          "tier": 2,
+          "value": 2,
+          "valueText": "2 MP/tick"
+        }
+      ],
+      "grants": [
+        {
+          "job": "SMN",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 25
+            },
+            {
+              "tier": 2,
+              "level": 90
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "PLD",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 35
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 58
+            }
+          ],
+          "jobPointGift": [],
+          "requiresSetSpells": true
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": null
+    },
+    {
+      "id": "AutoRegen",
+      "name": "Auto Regen",
+      "url": "https://www.bg-wiki.com/ffxi/Auto_Regen",
+      "revid": 688195,
+      "stat": "Regen",
+      "alsoStats": [],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 1,
+          "valueText": "1 HP/tick"
+        },
+        {
+          "tier": 2,
+          "value": 2,
+          "valueText": "2 HP/tick"
+        },
+        {
+          "tier": 3,
+          "value": 3,
+          "valueText": "3 HP/tick"
+        }
+      ],
+      "grants": [
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 16
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 2,
+              "jobPoints": 100
+            },
+            {
+              "tier": 3,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        },
+        {
+          "job": "WHM",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 25
+            },
+            {
+              "tier": 2,
+              "level": 76
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "RUN",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 35
+            },
+            {
+              "tier": 2,
+              "level": 65
+            },
+            {
+              "tier": 3,
+              "level": 95
+            }
+          ],
+          "jobPointGift": []
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": null
+    },
+    {
+      "id": "ClearMind",
+      "name": "Clear Mind",
+      "url": "https://www.bg-wiki.com/ffxi/Clear_Mind",
+      "revid": 473588,
+      "stat": "MPRecoveredWhileHealing",
+      "alsoStats": [],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 3,
+          "valueText": "+3 MPwH base"
+        },
+        {
+          "tier": 2,
+          "value": 6,
+          "valueText": "+6 MPwH base"
+        },
+        {
+          "tier": 3,
+          "value": 9,
+          "valueText": "+9 MPwH base,+1 MP/tick cumulative"
+        },
+        {
+          "tier": 4,
+          "value": 12,
+          "valueText": "+12 MPwH base,+1 MP/tick cumulative"
+        },
+        {
+          "tier": 5,
+          "value": 15,
+          "valueText": "+15 MPwH base,+2 MP/tick cumulative"
+        },
+        {
+          "tier": 6,
+          "value": 18,
+          "valueText": "+18 MPwH base,+3 MP/tick cumulative"
+        }
+      ],
+      "grants": [
+        {
+          "job": "SMN",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 15
+            },
+            {
+              "tier": 2,
+              "level": 30
+            },
+            {
+              "tier": 3,
+              "level": 45
+            },
+            {
+              "tier": 4,
+              "level": 60
+            },
+            {
+              "tier": 5,
+              "level": 75
+            },
+            {
+              "tier": 6,
+              "level": 91
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BLM",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 15
+            },
+            {
+              "tier": 2,
+              "level": 30
+            },
+            {
+              "tier": 3,
+              "level": 45
+            },
+            {
+              "tier": 4,
+              "level": 60
+            },
+            {
+              "tier": 5,
+              "level": 75
+            },
+            {
+              "tier": 6,
+              "level": 96
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "SCH",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 20
+            },
+            {
+              "tier": 2,
+              "level": 35
+            },
+            {
+              "tier": 3,
+              "level": 50
+            },
+            {
+              "tier": 4,
+              "level": 65
+            },
+            {
+              "tier": 5,
+              "level": 76
+            },
+            {
+              "tier": 6,
+              "level": 91
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "WHM",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 20
+            },
+            {
+              "tier": 2,
+              "level": 35
+            },
+            {
+              "tier": 3,
+              "level": 50
+            },
+            {
+              "tier": 4,
+              "level": 65
+            },
+            {
+              "tier": 5,
+              "level": 80
+            },
+            {
+              "tier": 6,
+              "level": 96
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "GEO",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 20
+            },
+            {
+              "tier": 2,
+              "level": 40
+            },
+            {
+              "tier": 3,
+              "level": 60
+            },
+            {
+              "tier": 4,
+              "level": 80
+            },
+            {
+              "tier": 5,
+              "level": 99
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 24
+            },
+            {
+              "tier": 2,
+              "level": 46
+            },
+            {
+              "tier": 3,
+              "level": 61
+            },
+            {
+              "tier": 4,
+              "level": 66
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 5,
+              "jobPoints": 100
+            },
+            {
+              "tier": 6,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        },
+        {
+          "job": "RDM",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 31
+            },
+            {
+              "tier": 2,
+              "level": 53
+            },
+            {
+              "tier": 3,
+              "level": 75
+            },
+            {
+              "tier": 4,
+              "level": 91
+            }
+          ],
+          "jobPointGift": []
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Without any Clear Mind traits, base MPwH (hMP) begins at +12 per tick (20 seconds for the first tick and 10 seconds for additional ticks), and increases by 1 with each additional tick of resting; i.e., +12, +13, +14, etc.\n** The amount added to the hMP value each tick increases to +2 with Clear Mind III (i.e., +21, +23, +25, etc), +3 with Clear Mind V, and +4 with Clear Mind VI.\n*There is no Clear Mind specific equipment; however, there are a number of items with +hMP on them. These are listed with stats +''n'' \"MP recovered while healing\", and will add ''n'' MP per tick to current hMP stat.\n* Despite being able to set enough spells to theoretically obtain trait level VI, Blue Mages can only obtain trait level IV. \n**Tier V and VI may be obtained with gifts. {{Verification}}"
+    },
+    {
+      "id": "DamageLimit",
+      "name": "Damage Limit+",
+      "url": "https://www.bg-wiki.com/ffxi/Damage_Limit+",
+      "revid": 736540,
+      "stat": "DamageLimit",
+      "alsoStats": [],
+      "unit": "frac256",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": {
+            "num": 26,
+            "den": 256
+          },
+          "valueText": "+26/256 (~0.1)"
+        },
+        {
+          "tier": 2,
+          "value": {
+            "num": 51,
+            "den": 256
+          },
+          "valueText": "+51/256 (~0.2)"
+        },
+        {
+          "tier": 3,
+          "value": {
+            "num": 77,
+            "den": 256
+          },
+          "valueText": "+77/256 (~0.3)"
+        },
+        {
+          "tier": 4,
+          "value": {
+            "num": 102,
+            "den": 256
+          },
+          "valueText": "+102/256 (~0.4)"
+        },
+        {
+          "tier": 5,
+          "value": {
+            "num": 128,
+            "den": 256
+          },
+          "valueText": "+128/256 (~0.5)"
+        }
+      ],
+      "grants": [
+        {
+          "job": "DRK",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 20
+            },
+            {
+              "tier": 2,
+              "level": 40
+            },
+            {
+              "tier": 3,
+              "level": 55
+            },
+            {
+              "tier": 4,
+              "level": 70
+            },
+            {
+              "tier": 5,
+              "level": 80
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "MNK",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 30
+            },
+            {
+              "tier": 2,
+              "level": 60
+            },
+            {
+              "tier": 3,
+              "level": 90
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "RNG",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 30
+            },
+            {
+              "tier": 2,
+              "level": 60
+            },
+            {
+              "tier": 3,
+              "level": 90
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "DRG",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 30
+            },
+            {
+              "tier": 2,
+              "level": 60
+            },
+            {
+              "tier": 3,
+              "level": 90
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "WAR",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 40
+            },
+            {
+              "tier": 2,
+              "level": 80
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "SAM",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 40
+            },
+            {
+              "tier": 2,
+              "level": 80
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BST",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 45
+            },
+            {
+              "tier": 2,
+              "level": 90
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "PUP",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 45
+            },
+            {
+              "tier": 2,
+              "level": 90
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "DNC",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 45
+            },
+            {
+              "tier": 2,
+              "level": 90
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "THF",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 50
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "NIN",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 50
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "RDM",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 60
+            }
+          ],
+          "jobPointGift": []
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "*Introduced in the September 2018 Version Update ([http://forum.square-enix.com/ffxi/threads/54410-September.-10-2018-%28JST%29-Version-Update?p=609528&viewfull=1#post609528]) as augments for some of the JSE Necks, the December 2018 Version Update ([http://forum.square-enix.com/ffxi/threads/54790-December.-11-2018-%28JST%29-Version-Update?p=611714&viewfull=1#post611714]) made this a job trait.\n*This Job Trait provides an increase to the player's '''pDIF cap''' as a flat value.\n*''This '''does not''' increase the value of the '''pDIF term''', but simply increases the overall cap on the '''pDIF term'''.''\n:*e.g. Great Katana non-critical hits start at a '''pDIF cap''' of 3.6. A Samurai with the Damage Limit+ II trait will have a new '''pDIF cap''' of 3.8 since the Damage Limit+ II trait provides ''+51/256'' (or roughly +0.2) to the original 3.6.\n*The Damage Limit+ job trait also applies to"
+    },
+    {
+      "id": "OccultAcumen",
+      "name": "Occult Acumen",
+      "url": "https://www.bg-wiki.com/ffxi/Occult_Acumen",
+      "revid": 774074,
+      "stat": "OccultAcumen",
+      "alsoStats": [],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 25,
+          "valueText": "25 TP / 100 MP"
+        },
+        {
+          "tier": 2,
+          "value": 50,
+          "valueText": "50 TP / 100 MP"
+        },
+        {
+          "tier": 3,
+          "value": 75,
+          "valueText": "75 TP / 100 MP"
+        },
+        {
+          "tier": 4,
+          "value": 100,
+          "valueText": "100 TP / 100 MP"
+        },
+        {
+          "tier": 5,
+          "value": 125,
+          "valueText": "125 TP / 100 MP"
+        }
+      ],
+      "grants": [
+        {
+          "job": "DRK",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 45
+            },
+            {
+              "tier": 2,
+              "level": 58
+            },
+            {
+              "tier": 3,
+              "level": 71
+            },
+            {
+              "tier": 4,
+              "level": 84
+            },
+            {
+              "tier": 5,
+              "level": 97
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "SCH",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 78
+            },
+            {
+              "tier": 2,
+              "level": 88
+            },
+            {
+              "tier": 3,
+              "level": 98
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "BLM",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 85
+            },
+            {
+              "tier": 2,
+              "level": 95
+            }
+          ],
+          "jobPointGift": []
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Converts a certain percentage of MP cost for damaging elemental or dark magic into TP.\n** Does not work with spells that don't do damage (Aspirs, Absorbs, Elemental debuffs, etc.)\n** Spells must deal at least 1 damage to the primary target in order to generate TP.\n** Only applies to spells which use Elemental Magic skill, or Dark Magic skill.\n** Is affected by Store TP.\n** This is calculated before MP Cost reductions like Manafont, Dark Arts, Parsimony, or Conserve MP.\n* Calculation is as follows:\n** TP Gain = floor(original MP cost × Occult Acumen × (1 + (total Store TP/100))/100)\n*** Occult Acumen = trait TP value + gear stat total"
+    },
+    {
+      "id": "Inquartata",
+      "name": "Inquartata",
+      "url": "https://www.bg-wiki.com/ffxi/Inquartata",
+      "revid": 775608,
+      "stat": "ParryingRate",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 5,
+          "valueText": "+5% Parrying Rate"
+        },
+        {
+          "tier": 2,
+          "value": 7,
+          "valueText": "+7% Parrying Rate"
+        },
+        {
+          "tier": 3,
+          "value": 9,
+          "valueText": "+9% Parrying Rate"
+        },
+        {
+          "tier": 4,
+          "value": 11,
+          "valueText": "+11% Parrying Rate"
+        },
+        {
+          "tier": 5,
+          "value": 13,
+          "valueText": "+13% Parrying Rate"
+        },
+        {
+          "tier": 6,
+          "value": 15,
+          "valueText": "+15% Parrying Rate"
+        },
+        {
+          "tier": 7,
+          "value": 17,
+          "valueText": "+17% Parrying Rate"
+        },
+        {
+          "tier": 8,
+          "value": 19,
+          "valueText": "+19% Parrying Rate"
+        }
+      ],
+      "grants": [
+        {
+          "job": "RUN",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 15
+            },
+            {
+              "tier": 2,
+              "level": 45
+            },
+            {
+              "tier": 3,
+              "level": 75
+            },
+            {
+              "tier": 4,
+              "level": 90
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 5,
+              "jobPoints": 150
+            },
+            {
+              "tier": 6,
+              "jobPoints": 500
+            },
+            {
+              "tier": 7,
+              "jobPoints": 1125
+            },
+            {
+              "tier": 8,
+              "jobPoints": 2000
+            }
+          ]
+        },
+        {
+          "job": "BLU",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 99
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 2,
+              "jobPoints": 100
+            },
+            {
+              "tier": 3,
+              "jobPoints": 1200
+            }
+          ],
+          "requiresSetSpells": true
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* The boost to parrying rate via this trait is always fully applied to the player's base parry rate regardless of the level of the target."
+    },
+    {
+      "id": "TandemStrike",
+      "name": "Tandem Strike",
+      "url": "https://www.bg-wiki.com/ffxi/Tandem_Strike",
+      "revid": 601511,
+      "stat": "TandemStrike",
+      "alsoStats": [],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 10,
+          "valueText": "10",
+          "verification": true
+        },
+        {
+          "tier": 2,
+          "value": 20,
+          "valueText": "20",
+          "verification": true
+        },
+        {
+          "tier": 3,
+          "value": 30,
+          "valueText": "30",
+          "verification": true
+        },
+        {
+          "tier": 4,
+          "value": 40,
+          "valueText": "40",
+          "verification": true
+        },
+        {
+          "tier": 5,
+          "value": 50,
+          "valueText": "50"
+        }
+      ],
+      "grants": [
+        {
+          "job": "BST",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 30
+            },
+            {
+              "tier": 2,
+              "level": 45
+            },
+            {
+              "tier": 3,
+              "level": 60
+            },
+            {
+              "tier": 4,
+              "level": 75
+            },
+            {
+              "tier": 5,
+              "level": 90
+            }
+          ],
+          "jobPointGift": []
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "*Grants a boost to both Accuracy and Magic Accuracy for the player and the player's pet.\n**This only is applied when attacking the same enemy as your pet.\n**This does '''''not''''' show up in /checkparam in the same way Laevateinn/Nirvana/Tupsimati's Accuracy bonus does not before the iLv121 version."
+    },
+    {
+      "id": "TandemBlow",
+      "name": "Tandem Blow",
+      "url": "https://www.bg-wiki.com/ffxi/Tandem_Blow",
+      "revid": 603023,
+      "stat": "TandemBlow",
+      "alsoStats": [],
+      "unit": "flat",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 5,
+          "valueText": "5",
+          "verification": true
+        },
+        {
+          "tier": 2,
+          "value": 10,
+          "valueText": "10",
+          "verification": true
+        },
+        {
+          "tier": 3,
+          "value": 15,
+          "valueText": "15"
+        }
+      ],
+      "grants": [
+        {
+          "job": "BST",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 40
+            },
+            {
+              "tier": 2,
+              "level": 60
+            },
+            {
+              "tier": 3,
+              "level": 80
+            }
+          ],
+          "jobPointGift": []
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "*Applies Subtle Blow II to both the player and the player's pet\n*Subtle Blow also reduces the TP given to enemies from damaging spells and Ready Moves.\n{{:Subtle Blow}}\n*[https://www.ffxiah.com/forum/topic/45830/killer-instinct-the-beastmaster-compendium/112/#3536712 Tandem Blow Effect (Quetzalcoatl.Xilkk, FFXIAH)]"
+    },
+    {
+      "id": "NinjaToolExpertise",
+      "name": "Ninja Tool Expertise",
+      "url": "https://www.bg-wiki.com/ffxi/Ninja_Tool_Expertise",
+      "revid": 716637,
+      "stat": "NinjaToolExpertise",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [],
+      "grants": [],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Base proc rate with one merit is 5%, meaning 5 merits is a 25% proc rate.\n* If this job trait activates, no tool will be consumed.\n* This trait is enhanced by the job ability Yonin\n** This ability gives +30% proc rate initially, which decays to +10% over the duration).\n* The equipment below stacks with but does not depend on Ninja Tool Expertise acquired with merits.",
+      "merit": {
+        "effect": "Proc rate increases by 5% per merit level.",
+        "perLevel": 1,
+        "maxLevels": 5,
+        "job": "NIN"
+      }
+    },
+    {
+      "id": "Daken",
+      "name": "Daken",
+      "url": "https://www.bg-wiki.com/ffxi/Daken",
+      "revid": 764521,
+      "stat": "Daken",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": 20,
+          "valueText": "20%"
+        },
+        {
+          "tier": 2,
+          "value": 25,
+          "valueText": "25%"
+        },
+        {
+          "tier": 3,
+          "value": 30,
+          "valueText": "30%"
+        },
+        {
+          "tier": 4,
+          "value": 35,
+          "valueText": "35%"
+        },
+        {
+          "tier": 5,
+          "value": 40,
+          "valueText": "40%"
+        },
+        {
+          "tier": 6,
+          "value": 42,
+          "valueText": "42%"
+        },
+        {
+          "tier": 7,
+          "value": 45,
+          "valueText": "45%"
+        },
+        {
+          "tier": 8,
+          "value": 49,
+          "valueText": "49%"
+        },
+        {
+          "tier": 9,
+          "value": 54,
+          "valueText": "54%"
+        }
+      ],
+      "grants": [
+        {
+          "job": "NIN",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 25
+            },
+            {
+              "tier": 2,
+              "level": 40
+            },
+            {
+              "tier": 3,
+              "level": 55
+            },
+            {
+              "tier": 4,
+              "level": 70
+            },
+            {
+              "tier": 5,
+              "level": 95
+            }
+          ],
+          "jobPointGift": [
+            {
+              "tier": 6,
+              "jobPoints": 150
+            },
+            {
+              "tier": 7,
+              "jobPoints": 500
+            },
+            {
+              "tier": 8,
+              "jobPoints": 1125
+            },
+            {
+              "tier": 9,
+              "jobPoints": 2000
+            }
+          ]
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "*Daken procs receive a ranged accuracy bonus of approximately +100.\n**This is assumed to stack with the bonus from Sange, but has not been tested.\n*Pieces of gear that enhance this effect directly raise it by the percentage listed. [http://forum.square-enix.com/ffxi/threads/353-%E6%95%99%E3%81%88%E3%81%A6%EF%BC%81%E9%96%8B%E7%99%BA%E3%81%95%E3%82%93%EF%BC%81?p=607108#post607108]\n**For example, Ninja Nodowa +2 has a \"Daken\"+25 augment and raises the proc rate by 25%.\n**All Daken+ equipment stacks additively and has no known cap.\n*Shuriken thrown by Daken are not consumed.\n**Shuriken will be consumed by Daken while Sange is active.\n*See Shurikens for a full list.\n*Daken does not feed TP\n*Damage Type of Daken procs are {{piercing}} Piercing, not {{ranged}} Ranged.\n**Shuriken are normally {{ranged}} Ranged damage when thrown with the '''/ra ''' command.\n*Throwing skill can be increased.\n*Giv"
+    },
+    {
+      "id": "ElementalCelerity",
+      "name": "Elemental Celerity",
+      "url": "https://www.bg-wiki.com/ffxi/Elemental_Celerity",
+      "revid": 665984,
+      "stat": "ElementalCelerity",
+      "alsoStats": [],
+      "unit": "pct",
+      "tiers": [
+        {
+          "tier": 1,
+          "value": -10,
+          "valueText": "-10% Casting Time"
+        },
+        {
+          "tier": 2,
+          "value": -15,
+          "valueText": "-15% Casting Time"
+        },
+        {
+          "tier": 3,
+          "value": -20,
+          "valueText": "-20% Casting Time"
+        },
+        {
+          "tier": 4,
+          "value": -25,
+          "valueText": "-25% Casting Time"
+        },
+        {
+          "tier": 5,
+          "value": -30,
+          "valueText": "-30% Casting Time"
+        }
+      ],
+      "grants": [
+        {
+          "job": "BLM",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 50
+            },
+            {
+              "tier": 2,
+              "level": 60
+            },
+            {
+              "tier": 3,
+              "level": 70
+            },
+            {
+              "tier": 4,
+              "level": 80
+            },
+            {
+              "tier": 5,
+              "level": 90
+            }
+          ],
+          "jobPointGift": []
+        },
+        {
+          "job": "GEO",
+          "levels": [
+            {
+              "tier": 1,
+              "level": 55
+            }
+          ],
+          "jobPointGift": []
+        }
+      ],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "* Exact trait progression and potency is unclear and difficult to test.\n* Contributes towards the 80% Casting Time reduction cap, but does not affect recast.\n* Further tests using AutoExec have shown that the value is roughly 30% (See References).\n* Stacks additively with Fast Cast.\n* Via BLM Gifts, an additional 8% is obtainable."
+    },
+    {
+      "id": "Stormsurge",
+      "name": "Stormsurge",
+      "url": "https://www.bg-wiki.com/ffxi/Stormsurge",
+      "revid": 731267,
+      "stat": "Stormsurge",
+      "alsoStats": [],
+      "unit": "flat",
+      "tiers": [],
+      "grants": [],
+      "subJobRule": "Stacking a higher and lower tier through sub jobs always just results in the highest trait level available (Category:Job Traits, revid 237024).",
+      "notes": "{| width=880px style=\"border: 1px solid #6ea9e5;\" cellpadding=\"1\" cellspacing=\"2\"\n|- bgcolor=\"#cee0f2\"\n! Element\n! T1 Lvl\n! T1 Spell\n! T2 {{JobPoint Icon}} Spell\n! 1/5 {{Merit Icon}} +Base Stat\n! 4/5 {{Merit Icon}} +Base Stat\n! 5/5 {{Merit Icon}} +Base Stat\n|- align=\"center\"\n| {{earth}}\n| 41\n| Sandstorm\n| Sandstorm II\n| {{H:text|+4 with Relic Feet Augment|+3 VIT}}\n| {{H:text|+10 with Relic Feet Augment|+6 VIT}}\n| {{H:text|+12 with Relic Feet Augment|+7 VIT}}\n|- align=\"center\" BGCOLOR=ECECEC\n| {{water}}\n| 42\n| Rainstorm\n| Rainstorm II\n| {{H:text|+4 with Relic Feet Augment|+3 MND}}\n| {{H:text|+10 with Relic Feet Augment|+6 MND}}\n| {{H:text|+12 with Relic Feet Augment|+7 MND}}\n|- align=\"center\"\n| {{wind}}\n| 43\n| Windstorm\n| Windstorm II\n| {{H:text|+4 with Relic Feet Augment|+3 AGI}}\n| {{H:text|+10 with Relic Feet Augment|+6 AGI}}\n| {{H:text|+12 with Relic Feet Augment|+7 AGI}}\n|- align=\"cen",
+      "merit": {
+        "effect": "Increases attributes granted. See below.",
+        "perLevel": 2,
+        "maxLevels": 5,
+        "job": "SCH"
+      }
+    },
+    {
+      "id": "ResistAmnesia",
+      "name": "Resist Amnesia",
+      "url": "https://www.bg-wiki.com/ffxi/Resist_Amnesia",
+      "revid": 709960,
+      "excluded": true,
+      "tiers": [],
+      "grants": []
+    },
+    {
+      "id": "ResistBind",
+      "name": "Resist Bind",
+      "url": "https://www.bg-wiki.com/ffxi/Resist_Bind",
+      "revid": 735412,
+      "excluded": true,
+      "tiers": [],
+      "grants": []
+    },
+    {
+      "id": "ResistBlind",
+      "name": "Resist Blind",
+      "url": "https://www.bg-wiki.com/ffxi/Resist_Blind",
+      "revid": 719843,
+      "excluded": true,
+      "tiers": [],
+      "grants": []
+    },
+    {
+      "id": "ResistCharm",
+      "name": "Resist Charm",
+      "url": "https://www.bg-wiki.com/ffxi/Resist_Charm",
+      "revid": 719840,
+      "excluded": true,
+      "tiers": [],
+      "grants": []
+    },
+    {
+      "id": "ResistCurse",
+      "name": "Resist Curse",
+      "url": "https://www.bg-wiki.com/ffxi/Resist_Curse",
+      "revid": 735407,
+      "excluded": true,
+      "tiers": [],
+      "grants": []
+    },
+    {
+      "id": "ResistDeath",
+      "name": "Resist Death",
+      "url": "https://www.bg-wiki.com/ffxi/Resist_Death",
+      "revid": 681207,
+      "excluded": true,
+      "tiers": [],
+      "grants": []
+    },
+    {
+      "id": "ResistGravity",
+      "name": "Resist Gravity",
+      "url": "https://www.bg-wiki.com/ffxi/Resist_Gravity",
+      "revid": 735411,
+      "excluded": true,
+      "tiers": [],
+      "grants": []
+    },
+    {
+      "id": "ResistParalyze",
+      "name": "Resist Paralyze",
+      "url": "https://www.bg-wiki.com/ffxi/Resist_Paralyze",
+      "revid": 719845,
+      "excluded": true,
+      "tiers": [],
+      "grants": []
+    },
+    {
+      "id": "ResistPetrify",
+      "name": "Resist Petrify",
+      "url": "https://www.bg-wiki.com/ffxi/Resist_Petrify",
+      "revid": 735409,
+      "excluded": true,
+      "tiers": [],
+      "grants": []
+    },
+    {
+      "id": "ResistPoison",
+      "name": "Resist Poison",
+      "url": "https://www.bg-wiki.com/ffxi/Resist_Poison",
+      "revid": 719847,
+      "excluded": true,
+      "tiers": [],
+      "grants": []
+    },
+    {
+      "id": "ResistSilence",
+      "name": "Resist Silence",
+      "url": "https://www.bg-wiki.com/ffxi/Resist_Silence",
+      "revid": 719841,
+      "excluded": true,
+      "tiers": [],
+      "grants": []
+    },
+    {
+      "id": "ResistSleep",
+      "name": "Resist Sleep",
+      "url": "https://www.bg-wiki.com/ffxi/Resist_Sleep",
+      "revid": 719838,
+      "excluded": true,
+      "tiers": [],
+      "grants": []
+    },
+    {
+      "id": "ResistSlow",
+      "name": "Resist Slow",
+      "url": "https://www.bg-wiki.com/ffxi/Resist_Slow",
+      "revid": 709968,
+      "excluded": true,
+      "tiers": [],
+      "grants": []
+    },
+    {
+      "id": "ResistStun",
+      "name": "Resist Stun",
+      "url": "https://www.bg-wiki.com/ffxi/Resist_Stun",
+      "revid": 719837,
+      "excluded": true,
+      "tiers": [],
+      "grants": []
+    },
+    {
+      "id": "ResistTerror",
+      "name": "Resist Terror",
+      "url": "https://www.bg-wiki.com/ffxi/Resist_Terror",
+      "revid": 719224,
+      "excluded": true,
+      "tiers": [],
+      "grants": []
+    },
+    {
+      "id": "ResistVirus",
+      "name": "Resist Virus",
+      "url": "https://www.bg-wiki.com/ffxi/Resist_Virus",
+      "revid": 735408,
+      "excluded": true,
+      "tiers": [],
+      "grants": []
+    }
+  ]
+}

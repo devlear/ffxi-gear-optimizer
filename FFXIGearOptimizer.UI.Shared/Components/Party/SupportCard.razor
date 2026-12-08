@@ -1,0 +1,77 @@
+@using FFXIGearOptimizer.Core.Combat.Models
+@using FFXIGearOptimizer.Core.Mechanics.Models
+@using FFXIGearOptimizer.Core.Mechanics.Services
+@using FFXIGearOptimizer.Core.PlayerConfig
+@inject OptimizerState OptimizerState
+
+<div class="buff-card">
+    <div class="card-header-mini d-flex align-items-center gap-1">
+        <span>@Member.MainJob.ToUpper()</span>
+        <select class="support-sub-select" value="@(Member.SubJob ?? "None")" @onchange="OnSubJobChanged">
+            <option value="None">No Sub</option>
+            @foreach (var job in AllJobs) {
+                <option value="@job" selected="@(Member.SubJob == job)">@job.ToUpper()</option>
+            }
+        </select>
+        <button type="button" class="support-close-btn ms-auto" @onclick="Remove">✕</button>
+    </div>
+    <div class="card-body-mini">
+        @foreach (var buff in GetAvailableBuffs())
+        {
+            bool active = Member.GetValue(buff.PropertyName, false);
+            <div class="job-buff-row @(active ? "active" : "")" @onclick="() => ToggleBuff(buff.PropertyName)">
+                <div class="job-buff-dot"></div>
+                <span class="support-buff-label">@buff.Name</span>
+            </div>
+        }
+        @if (!GetAvailableBuffs().Any())
+        {
+            <span class="support-buff-label text-muted fst-italic">No buffs available</span>
+        }
+    </div>
+</div>
+
+<style>
+    .support-sub-select {
+        font-size: 0.6rem;
+        padding: 1px 4px;
+        height: 18px;
+        flex: 1;
+        min-width: 0;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        background: #fff;
+        color: #555;
+    }
+
+</style>
+
+@code {
+    [Parameter] public PartyMemberState Member { get; set; }
+    private string[] AllJobs = { "war", "whm", "rdm", "pld", "drk", "rng", "sam", "nin", "drg", "cor", "brd", "smn", "blu", "dnc", "sch", "geo", "run" };
+
+    private void Remove() => OptimizerState.RemovePartyMember(Member.Id);
+
+    private void OnSubJobChanged(ChangeEventArgs e) {
+        var subJob = e.Value?.ToString() ?? "None";
+        OptimizerState.UpdatePartyMemberSubJob(Member.Id, subJob);
+    }
+
+    private void ToggleBuff(string propName) {
+        bool current = Member.GetValue(propName, false);
+        OptimizerState.SetPartyMemberSelection(Member.Id, propName, !current);
+    }
+
+    private List<BuffDefinition> GetAvailableBuffs() {
+        var list = BuffRegistry.GetAvailableBuffs(Member.MainJob, true);
+        if (!string.IsNullOrEmpty(Member.SubJob) && Member.SubJob != "None") {
+            var subBuffs = BuffRegistry.GetAvailableBuffs(Member.SubJob, false);
+            foreach (var sb in subBuffs) {
+                if (!list.Any(lb => lb.PropertyName == sb.PropertyName)) {
+                    list.Add(sb);
+                }
+            }
+        }
+        return list;
+    }
+}

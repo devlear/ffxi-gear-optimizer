@@ -1,0 +1,255 @@
+@using System.Text.Json
+@using System.Text.Json.Serialization
+@using FFXIGearOptimizer.Core.PlayerConfig
+@* Not rendered anywhere (Settings shows "not available"): it edited the app's shipped data through the API, which
+   neither the static website nor the packaged desktop app can change. Kept for a later decision. *@
+
+<div class="gear-files">
+    <div class="files-list">
+        <h4>Data Files</h4>
+        @if (LoadingFiles)
+        {
+            <div>Loading...</div>
+        }
+        else if (!string.IsNullOrEmpty(ErrorMessage))
+        {
+            <div class="alert alert-danger">@ErrorMessage</div>
+            <button class="btn btn-sm btn-secondary" @onclick="LoadFiles">Retry</button>
+        }
+        else if (Files == null || Files.Count == 0)
+        {
+            <div>No data files found.</div>
+            <button class="btn btn-sm btn-secondary" @onclick="LoadFiles">Refresh</button>
+        }
+        else
+        {
+            @foreach (var f in Files)
+            {
+                <div class="file-entry" @onclick="() => LoadFile(f.Key)">@f.Key</div>
+            }
+        }
+    </div>
+
+    <div class="file-contents">
+        @if (CurrentItems == null)
+        {
+            <div>Select a file to view contents</div>
+        }
+        else
+        {
+            <div class="file-actions">
+                <button @onclick="AddNewItem">Add Item</button>
+                <button @onclick="SaveChanges">Save Changes</button>
+                <button @onclick="MassEdit">Mass Edit</button>
+            </div>
+
+            <div class="items-list">
+                @foreach (var item in CurrentItems)
+                {
+                    <div class="item-entry">
+                        <div class="item-main" @onclick="() => SelectItem(item)">
+                            <img class="item-icon" src="~/favicon.png" />
+                            @GetDisplayName(item)
+                        </div>
+                        <div class="item-details">
+                            <h5>@GetItemDetails(item)</h5>
+                        </div>
+                        <div class="item-actions">
+                            <button @onclick="() => EditItem(item)">Edit</button>
+                            <button @onclick="() => DeleteItem(item)">Delete</button>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            @if (SelectedItem != null)
+            {
+                <div class="editor">
+                    <h5>Editing: @GetDisplayName(SelectedItem.Value)</h5>
+                    <textarea style="width:100%;height:300px" @bind="SelectedItemJson"></textarea>
+                    <div class="editor-actions">
+                        <button @onclick="ApplyEdit">Apply</button>
+                        <button @onclick="CancelEdit">Cancel</button>
+                    </div>
+                </div>
+            }
+
+            @if (ShowMassEdit)
+            {
+                <div class="mass-editor">
+                    <h5>Mass Edit (JSON array)</h5>
+                    <textarea style="width:100%;height:400px" @bind="MassEditJson"></textarea>
+                    <div class="editor-actions">
+                        <button @onclick="ApplyMassEdit">Apply Mass Edit</button>
+                        <button @onclick="() => ShowMassEdit = false">Cancel</button>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+@code {
+    private const string NotAvailable = "Editing gear data files isn't available yet.";
+
+    private List<DataFileInfo>? Files;
+    private List<JsonElement>? CurrentItems;
+    private JsonElement? SelectedItem;
+    private string SelectedItemJson { get; set; } = string.Empty;
+    private string MassEditJson { get; set; } = string.Empty;
+    private bool ShowMassEdit { get; set; }
+    private string? ActiveFileKey { get; set; }
+    private string? ErrorMessage { get; set; }
+    private bool LoadingFiles { get; set; }
+
+    protected override void OnInitialized()
+    {
+        LoadFiles();
+    }
+
+    private void LoadFiles()
+    {
+        LoadingFiles = false;
+        Files = new List<DataFileInfo>();
+        ErrorMessage = NotAvailable;
+    }
+
+    private void LoadFile(string key)
+    {
+        ActiveFileKey = key;
+        CurrentItems = null;
+        SelectedItem = null;
+        ErrorMessage = NotAvailable;
+    }
+
+    private string GetDisplayName(JsonElement el)
+    {
+        if (el.ValueKind != JsonValueKind.Object) return el.ToString();
+        if (el.TryGetProperty("Name2", out var p2)) return p2.GetString() ?? el.ToString();
+        if (el.TryGetProperty("Name", out var p)) return p.GetString() ?? el.ToString();
+        return el.ToString();
+    }
+
+    private string GetItemDetails(JsonElement el)
+    {
+        if (el.TryGetProperty("Type", out var p2)) return p2.GetString() ?? "";
+        return "";
+    }
+
+    private void SelectItem(JsonElement item)
+    {
+        SelectedItem = item;
+        SelectedItemJson = JsonSerializer.Serialize(item, new JsonSerializerOptions { WriteIndented = true });
+    }
+
+    private void EditItem(JsonElement item)
+    {
+        SelectItem(item);
+    }
+
+    private async Task DeleteItem(JsonElement item)
+    {
+        if (CurrentItems == null) return;
+        CurrentItems.Remove(item);
+        await SaveCurrent();
+    }
+
+    private async Task AddNewItem()
+    {
+        var newItem = JsonDocument.Parse("{}").RootElement.Clone();
+        CurrentItems ??= new List<JsonElement>();
+        CurrentItems.Add(newItem);
+        SelectedItem = newItem;
+        SelectedItemJson = "{}";
+    }
+
+    private void CancelEdit()
+    {
+        SelectedItem = null;
+        SelectedItemJson = string.Empty;
+    }
+
+    private async Task ApplyEdit()
+    {
+        if (CurrentItems == null || SelectedItem == null) return;
+        try
+        {
+            var parsed = JsonDocument.Parse(SelectedItemJson).RootElement.Clone();
+            // replace the selected item in the current list
+            for (int i = 0; i < CurrentItems.Count; i++)
+            {
+                if (JsonElementEquals(CurrentItems[i], SelectedItem.Value))
+                {
+                    CurrentItems[i] = parsed;
+                    break;
+                }
+            }
+
+            SelectedItem = parsed;
+            SelectedItemJson = JsonSerializer.Serialize(parsed, new JsonSerializerOptions { WriteIndented = true });
+            await SaveCurrent();
+        }
+        catch (JsonException)
+        {
+            // ignore invalid JSON
+            ErrorMessage = "Invalid JSON in editor.";
+        }
+    }
+
+    private async Task SaveChanges()
+    {
+        await SaveCurrent();
+    }
+
+    private Task SaveCurrent()
+    {
+        ErrorMessage = NotAvailable;
+        return Task.CompletedTask;
+    }
+
+    private void MassEdit()
+    {
+        if (CurrentItems == null) return;
+        MassEditJson = JsonSerializer.Serialize(CurrentItems, new JsonSerializerOptions { WriteIndented = true });
+        ShowMassEdit = true;
+    }
+
+    private async Task ApplyMassEdit()
+    {
+        try
+        {
+            using var doc = JsonDocument.Parse(MassEditJson);
+            if (doc.RootElement.ValueKind != JsonValueKind.Array) return;
+            CurrentItems = doc.RootElement.EnumerateArray().ToList();
+            ShowMassEdit = false;
+            await SaveCurrent();
+        }
+        catch (JsonException)
+        {
+            // ignore
+            ErrorMessage = "Invalid JSON in mass editor.";
+        }
+    }
+
+    private static bool JsonElementEquals(JsonElement a, JsonElement b)
+    {
+        return a.GetRawText() == b.GetRawText();
+    }
+
+    private record DataFileInfo(string Key, string Path);
+}
+
+<style>
+.gear-files { display:flex; gap:1rem; }
+.files-list { width:220px; border-right:1px solid #ccc; padding-right:1rem; }
+.file-entry { padding:0.4rem; cursor:pointer; border:1px solid transparent; }
+.file-entry:hover { background:#f8f9fa; }
+.file-contents { flex:1; }
+.item-entry { display:flex; justify-content:space-between; padding:0.3rem 0; border-bottom:1px solid #eee; }
+.item-main { cursor:pointer; }
+.editor { margin-top:1rem; }
+.mass-editor { margin-top:1rem; }
+.alert { color: #842029; background-color: #f8d7da; padding: 0.4rem; border-radius: 4px; }
+.btn { padding: 0.3rem 0.5rem; border-radius: 4px; border: 1px solid #ccc; background: #f8f9fa; cursor: pointer; }
+.btn-sm { font-size: 0.85rem; }
+</style>

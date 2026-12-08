@@ -1,0 +1,134 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-android;net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
+    <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
+    <!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
+    <!-- <TargetFrameworks>$(TargetFrameworks);net9.0-tizen</TargetFrameworks> -->
+
+    <!-- Note for MacCatalyst:
+      The default runtime is maccatalyst-x64, except in Release config, in which case the default is maccatalyst-x64;maccatalyst-arm64.
+      When specifying both architectures, use the plural <RuntimeIdentifiers> instead of the singular <RuntimeIdentifier>.
+      The Mac App Store will NOT accept apps with ONLY maccatalyst-arm64 indicated;
+      either BOTH runtimes must be indicated or ONLY macatalyst-x64. -->
+    <!-- For example: <RuntimeIdentifiers>maccatalyst-x64;maccatalyst-arm64</RuntimeIdentifiers> -->
+
+    <OutputType>Exe</OutputType>
+    <RootNamespace>FFXIGearOptimizer.UI.Desktop</RootNamespace>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultCssItems>false</EnableDefaultCssItems>
+    <Nullable>enable</Nullable>
+
+    <!-- Display name -->
+    <ApplicationTitle>FFXIGearOptimizer.UI</ApplicationTitle>
+
+    <!-- App Identifier -->
+    <ApplicationId>com.companyname.FFXIGearOptimizer.UI</ApplicationId>
+
+    <!-- Versions -->
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+
+    <!-- To develop, package, and publish an app to the Microsoft Store, see: https://aka.ms/MauiTemplateUnpackaged -->
+    <WindowsPackageType>None</WindowsPackageType>
+
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+    <TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'tizen'">6.5</SupportedOSPlatformVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- App Icon: the crossed sword and bow, on a transparent background. -->
+    <MauiIcon Include="Resources\AppIcon\appicon.png" />
+
+    <!-- Splash Screen: shown by the phone apps only; the unpackaged Windows app has none. -->
+    <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128"
+                      Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'windows'" />
+
+    <!-- Custom Fonts -->
+    <MauiFont Include="Resources\Fonts\*" />
+  </ItemGroup>
+
+  <!-- Static game data, packaged as app assets at GameData\<path> (the StaticDataManifest layout) and read by
+       MauiAssetStaticDataSource. Sourced from the same repo files as the GameData Link items in
+       FFXIGearOptimizer.Data.csproj; keep the two in step. -->
+  <ItemGroup>
+    <MauiAsset Include="..\FFXIGearOptimizer.Data\data\*.json" LogicalName="GameData\data\%(Filename)%(Extension)" />
+    <MauiAsset Include="..\FFXIGearOptimizer.Data\StaticData\gear-sets.json" LogicalName="GameData\static\gear-sets.json" />
+    <MauiAsset Include="..\docs\engine-specs\data\*.json" LogicalName="GameData\engine\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.70" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" Version="10.0.70" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.8" />
+    <PackageReference Include="MudBlazor" Version="9.5.0" />
+  </ItemGroup>
+
+  <!-- MAUI references the whole Windows App SDK, which since 1.8 also brings Windows AI (on-device models, content
+       safety), Windows ML (ONNX Runtime, DirectML, NPU detection) and Widgets. The app uses none of them. Excluding
+       the packages drops their .NET projections and their registrations in the app manifest; their native files also
+       ship inside the Windows App Runtime bundle, so TrimWindowsPublish drops those by name (WindowsAppSdkUnusedFiles).
+       The versions match what Microsoft.WindowsAppSDK 1.8.251106002 pins. -->
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
+    <PackageReference Include="Microsoft.WindowsAppSDK.AI" Version="1.8.39" ExcludeAssets="all" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.ML" Version="1.8.2109" ExcludeAssets="all" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Widgets" Version="1.8.250904007" ExcludeAssets="all" />
+  </ItemGroup>
+
+  <!-- The files those three packages contribute (their runtimes-framework\win-x64\native and metadata folders), less
+       the DLLs the generated app manifest still registers WinRT classes and proxy stubs against (it is built from the
+       runtime bundle's own manifest): Microsoft.Graphics.Imaging, Microsoft.Windows.AI.ContentSafety/Imaging/
+       MachineLearning/Text, Microsoft.Windows.Widgets, Microsoft.Windows.Workloads and SessionHandleIPCProxyStub
+       (about 5 MB). Every registration must point at a shipped file; the build that dropped them crashed on Windows 10
+       with 0x80070002 (file not found). -->
+  <PropertyGroup>
+    <WindowsAppSdkUnusedFiles>;Microsoft.Graphics.Imaging.winmd;Microsoft.Graphics.ImagingInternal.ImageObjectRemover.winmd;Microsoft.Graphics.ImagingInternal.winmd;Microsoft.Graphics.Internal.Imaging.winmd;Microsoft.Windows.AI.ContentModerationInternal.winmd;Microsoft.Windows.AI.ContentSafety.winmd;Microsoft.Windows.AI.Foundation.winmd;Microsoft.Windows.AI.FoundationInternal.winmd;Microsoft.Windows.AI.GenerativeInternal.winmd;Microsoft.Windows.AI.Imaging.winmd;Microsoft.Windows.AI.Text.winmd;Microsoft.Windows.AI.winmd;Microsoft.Windows.Internal.AI.ContentModeration.winmd;Microsoft.Windows.Internal.AI.Generative.winmd;Microsoft.Windows.Internal.Vision.winmd;Microsoft.Windows.Private.Workloads.SessionManager.winmd;Microsoft.Windows.PrivateCommon.winmd;Microsoft.Windows.SemanticSearch.winmd;Microsoft.Windows.Vision.winmd;Microsoft.Windows.VisionInternal.winmd;Microsoft.Windows.Workloads.Resources.dll;Microsoft.Windows.Workloads.Resources_ec.dll;Microsoft.Windows.Workloads.pri;Microsoft.Windows.Workloads.winmd;NPUDetect.dll;workloads.365.json;workloads.json;workloads.lnl.json;workloads.qnn.json;workloads.stx.json;DirectML.dll;Microsoft.Windows.AI.MachineLearning.winmd;onnxruntime.dll;onnxruntime_providers_shared.dll;Microsoft.Windows.Widgets.winmd;Microsoft.Windows.Widgets.xml;</WindowsAppSdkUnusedFiles>
+  </PropertyGroup>
+
+  <!-- Publish trims unused code from the libraries that declare themselves trim-safe (.NET, the Windows SDK projection,
+       Blazor, MudBlazor): zip 97 -> 59 MB. "partial" leaves the rest whole, including this app's own assemblies, so
+       the reflection over its models still finds everything. Trimming turns off reflection-based System.Text.Json by
+       default; the game data and saved data use it (the IL2026 warnings on publish), so it stays on. -->
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+  </PropertyGroup>
+
+  <!-- English only: no translated .NET resource folders (cs, de, ...). The .exe icon is appicon.ico (16-256 px)
+       rather than the single 64 px icon MAUI generates from appicon.png. -->
+  <PropertyGroup>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <ApplicationIcon Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">Resources\AppIcon\appicon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <!-- Publish only what the unpackaged Windows app runs on: the Windows UI library's English strings (en-us\*.mui,
+       not its 100+ other languages), no Start-menu tile images (those are for Store packages), no debug symbols or
+       symbol reader, and
+       none of the unused Windows App SDK parts (WindowsAppSdkUnusedFiles). -->
+  <Target Name="TrimWindowsPublish" AfterTargets="ComputeResolvedFilesToPublishList"
+          Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+                             Condition="'%(Extension)' == '.mui' and !$([System.String]::Copy('%(RelativePath)').StartsWith('en-us', System.StringComparison.OrdinalIgnoreCase))" />
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+                             Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(Filename)', '^appicon(Large|Medium|Small|Wide)Tile|^appicon(Store)?Logo'))" />
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" />
+      <!-- The symbol reader only adds file and line numbers to stack traces, which need the .pdb files dropped above. -->
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Filename)' == 'Microsoft.DiaSymReader.Native.amd64'" />
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+                             Condition="$(WindowsAppSdkUnusedFiles.Contains(';%(Filename)%(Extension);'))" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FFXIGearOptimizer.UI.Shared\FFXIGearOptimizer.UI.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

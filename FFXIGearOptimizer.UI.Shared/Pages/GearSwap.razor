@@ -1,0 +1,570 @@
+@page "/gearswap"
+@using FFXIGearOptimizer.Core.GearSwap.Models
+@using FFXIGearOptimizer.UI.Shared.Services
+@using FFXIGearOptimizer.UI.Shared.Services.GearSwap
+@using FFXIGearOptimizer.UI.Shared.Components.GearSwap
+@inject IGearSwapSource Source
+@inject IGearSwapFolderPicker FolderPicker
+
+<PageTitle>GearSwap Browser - FFXI Gear Optimizer</PageTitle>
+
+@if (_initError != null)
+{
+    <MudAlert Severity="Severity.Error" Class="mb-3">@_initError</MudAlert>
+}
+
+@if (_loadingSettings)
+{
+    <div class="d-flex justify-content-center mt-5">
+        <MudProgressCircular Indeterminate="true" />
+    </div>
+}
+else if (!_folderConfigured)
+{
+    <!-- State 1: No folder configured -->
+    <div class="container mt-4" style="max-width:600px;">
+        @if (Source.Mode == GearSwapSourceMode.PickedFiles)
+        {
+            <MudText Typo="Typo.h5" Class="mb-3">Load GearSwap Files</MudText>
+            <MudText Typo="Typo.body1" Class="mb-4">
+                Choose or drop your GearSwap .lua files, or paste a file's contents below.
+            </MudText>
+        }
+        else
+        {
+            <MudText Typo="Typo.h5" Class="mb-3">Configure GearSwap Folder</MudText>
+            <MudText Typo="Typo.body1" Class="mb-4">
+                Select the folder where your GearSwap Lua files are stored.
+            </MudText>
+        }
+
+        @if (Source.Mode == GearSwapSourceMode.PickedFiles)
+        {
+            <!-- Browser: pick or drop .lua files; they are read locally -->
+            <GearSwapFilePicker OnPicked="OnFilesPickedAsync" />
+        }
+        else if (FolderPicker.SupportsFolderPicker)
+        {
+            <!-- Desktop: folder path + native picker -->
+            <div class="d-flex gap-2 align-items-start mb-2">
+                <MudTextField @bind-Value="_folderPath"
+                              Label="GearSwap Folder Path"
+                              Placeholder="e.g. C:\Users\you\Documents\GearSwap\data"
+                              FullWidth="true"
+                              Variant="Variant.Outlined"
+                              Class="flex-grow-1" />
+                <MudButton Variant="Variant.Outlined"
+                           OnClick="BrowseFolderAsync"
+                           Class="mt-1"
+                           Style="white-space:nowrap;">
+                    Browse...
+                </MudButton>
+            </div>
+
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       OnClick="LoadFolderAsync"
+                       Disabled="_savingFolder"
+                       Class="mt-2">
+                @if (_savingFolder)
+                {
+                    <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="me-2" />
+                }
+                Load Folder
+            </MudButton>
+        }
+
+        @if (Source.Mode == GearSwapSourceMode.PickedFiles || !FolderPicker.SupportsFolderPicker)
+        {
+            <!-- Browser (below the picker) and hosts without a folder picker: paste Lua file contents directly -->
+            <div class="@(Source.Mode == GearSwapSourceMode.PickedFiles ? "mt-4" : "")">
+                <MudTextField @bind-Value="_pasteFileName"
+                              Label="File name (optional)"
+                              HelperText="e.g. Staesse_Rdm_Gear.lua"
+                              Variant="Variant.Outlined"
+                              Immediate="true"
+                              Class="mb-2" />
+                <MudTextField @bind-Value="_pasteContent"
+                              Label="Paste Lua file contents"
+                              HelperText="Paste the contents of your GearSwap Lua file here..."
+                              Variant="Variant.Outlined"
+                              Lines="10"
+                              FullWidth="true"
+                              Immediate="true"
+                              Class="mb-2" />
+
+                <MudButton Variant="Variant.Filled"
+                           Color="Color.Primary"
+                           OnClick="ParsePastedContentAsync"
+                           Disabled="_savingFolder"
+                           Class="mt-2">
+                    @if (_savingFolder)
+                    {
+                        <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="me-2" />
+                    }
+                    Parse File
+                </MudButton>
+            </div>
+        }
+
+        @if (_folderError != null)
+        {
+            <MudAlert Severity="Severity.Error" Class="mt-3">@_folderError</MudAlert>
+        }
+    </div>
+}
+else
+{
+    <!-- State 2: Folder configured, browsing -->
+    <MudGrid Class="mt-2" Spacing="2">
+
+        <!-- Column 1: File list -->
+        <MudItem xs="3">
+            <MudPaper Elevation="1" Class="pa-2" Style="height:100%;min-height:600px;">
+                <MudText Typo="Typo.subtitle2" Class="mb-2">Lua Files</MudText>
+
+                @if (_pickMessage != null)
+                {
+                    <MudAlert Severity="Severity.Warning" Dense="true" Class="mb-2">@_pickMessage</MudAlert>
+                }
+
+                @if (_loadingFiles)
+                {
+                    <MudProgressCircular Indeterminate="true" Size="Size.Small" />
+                }
+                else if (_filesError != null)
+                {
+                    <MudAlert Severity="Severity.Error">@_filesError</MudAlert>
+                }
+                else if (_luaFiles.Count == 0)
+                {
+                    <MudAlert Severity="Severity.Info">No Lua files found in this folder.</MudAlert>
+                }
+                else
+                {
+                    <MudList T="string" Dense="true">
+                        @foreach (var file in _luaFiles)
+                        {
+                            <MudListItem T="string"
+                                         OnClick="() => SelectFileAsync(file)"
+                                         Class="@(_selectedFile == file ? "selected-file" : "")">
+                                @System.IO.Path.GetFileName(file)
+                            </MudListItem>
+                        }
+                    </MudList>
+                }
+
+                <div class="mt-3 d-flex gap-1">
+                    @if (Source.Mode == GearSwapSourceMode.Folder && FolderPicker.SupportsFolderPicker)
+                    {
+                        <MudButton Variant="Variant.Text"
+                                   Size="Size.Small"
+                                   StartIcon="@Icons.Material.Filled.FolderOpen"
+                                   OnClick="BrowseAndReloadAsync">
+                            Browse...
+                        </MudButton>
+                    }
+                    <MudButton Variant="Variant.Text"
+                               Size="Size.Small"
+                               OnClick="ClearFolder">
+                        @(Source.Mode == GearSwapSourceMode.PickedFiles || FolderPicker.SupportsFolderPicker ? "Change..." : "Paste New...")
+                    </MudButton>
+                </div>
+            </MudPaper>
+        </MudItem>
+
+        <!-- Column 2: Set tree -->
+        <MudItem xs="3">
+            <MudPaper Elevation="1" Class="pa-2" Style="height:100%;min-height:600px;">
+                <MudText Typo="Typo.subtitle2" Class="mb-2">Sets</MudText>
+
+                @if (_loadingFile)
+                {
+                    <MudProgressCircular Indeterminate="true" Size="Size.Small" />
+                }
+                else if (_fileParseError != null)
+                {
+                    <MudAlert Severity="Severity.Error">@_fileParseError</MudAlert>
+                }
+                else if (_selectedFile == null)
+                {
+                    <MudText Typo="Typo.body2" Color="Color.Secondary">Select a file to browse sets.</MudText>
+                }
+                else if (_currentFile == null || _currentFile.Sets.Count == 0)
+                {
+                    <MudText Typo="Typo.body2" Color="Color.Secondary">No sets found in this file.</MudText>
+                }
+                else
+                {
+                    <MudExpansionPanels MultiExpansion="true" Dense="true">
+                        @foreach (var group in _groupedSets!)
+                        {
+                            <MudExpansionPanel Text="@group.Key" Dense="true" IsInitiallyExpanded="true">
+                                @foreach (var parentSet in group.Value.Where(s => !IsVariant(s)))
+                                {
+                                    var variants = group.Value.Where(v => IsVariantOf(v, parentSet)).ToList();
+
+                                    <div class="set-item @(_selectedSet?.Name == parentSet.Name ? "selected-set" : "")"
+                                         @onclick="() => SelectSet(parentSet)">
+                                        <MudText Typo="Typo.body2">@GetDisplayName(parentSet.Name)</MudText>
+                                    </div>
+
+                                    @foreach (var variant in variants)
+                                    {
+                                        <div class="set-item set-variant @(_selectedSet?.Name == variant.Name ? "selected-set" : "")"
+                                             @onclick="() => SelectSet(variant)">
+                                            <MudText Typo="Typo.caption">@GetVariantLabel(variant.Name)</MudText>
+                                        </div>
+                                    }
+                                }
+                            </MudExpansionPanel>
+                        }
+                    </MudExpansionPanels>
+                }
+            </MudPaper>
+        </MudItem>
+
+        <!-- Column 3: Detail view -->
+        <MudItem xs="6">
+            <MudPaper Elevation="1" Class="pa-3" Style="height:100%;min-height:600px;">
+                @if (_selectedSet == null)
+                {
+                    <MudText Typo="Typo.body2" Color="Color.Secondary">Select a set to view its gear.</MudText>
+                }
+                else
+                {
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <MudText Typo="Typo.subtitle1">@_selectedSet.Name</MudText>
+                        @if (_selectedSet.IsPartial)
+                        {
+                            <MudChip T="string" Color="Color.Warning" Size="Size.Small" Icon="@Icons.Material.Filled.Warning">
+                                Partial
+                            </MudChip>
+                        }
+                    </div>
+
+                    <GearSwapPaperDoll Slots="_selectedSet.Slots" />
+
+                    @if (_selectedSet.StatTotals.Count > 0)
+                    {
+                        <div class="mt-3">
+                            <MudText Typo="Typo.subtitle2" Class="mb-1">Stat Totals</MudText>
+                            <div class="d-flex flex-wrap gap-1">
+                                @foreach (var stat in _selectedSet.StatTotals)
+                                {
+                                    <MudChip T="string"
+                                             Size="Size.Small"
+                                             Color="@(stat.Value > 0 ? Color.Success : Color.Error)"
+                                             Variant="Variant.Outlined">
+                                        @($"{stat.Key} {(stat.Value > 0 ? "+" : "")}{stat.Value}")
+                                    </MudChip>
+                                }
+                            </div>
+                        </div>
+                    }
+                }
+            </MudPaper>
+        </MudItem>
+
+    </MudGrid>
+}
+
+@code {
+    // --- Compiled regex ---
+    private static readonly System.Text.RegularExpressions.Regex VariantRegex =
+        new(@"\['.+?'\]", System.Text.RegularExpressions.RegexOptions.Compiled);
+    private static readonly System.Text.RegularExpressions.Regex VariantBaseRegex =
+        new(@"^(.+?)\['.+?'\]", System.Text.RegularExpressions.RegexOptions.Compiled);
+    private static readonly System.Text.RegularExpressions.Regex VariantLabelRegex =
+        new(@"\['(.+?)'\]", System.Text.RegularExpressions.RegexOptions.Compiled);
+
+    // --- Settings/folder state ---
+    private bool _loadingSettings = true;
+    private bool _folderConfigured = false;
+    private string _folderPath = string.Empty;
+    private string? _folderError;
+    private string? _initError;
+    private bool _savingFolder = false;
+
+    // --- Picked-files state (browser) ---
+    private string? _pickMessage;
+
+    // --- Server-site paste state ---
+    string _pasteContent = string.Empty;
+    string _pasteFileName = string.Empty;
+
+    // --- File list state ---
+    private bool _loadingFiles = false;
+    private List<string> _luaFiles = new();
+    private string? _selectedFile;
+    private string? _filesError;
+
+    // --- Parsed file state ---
+    private bool _loadingFile = false;
+    private GearSwapFile? _currentFile;
+    private string? _fileParseError;
+
+    // --- Grouped sets cache ---
+    private Dictionary<string, List<GearSwapSet>>? _groupedSets;
+
+    // --- Selected set ---
+    private GearSwapSet? _selectedSet;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            if (Source.Mode == GearSwapSourceMode.PickedFiles)
+            {
+                // Files picked earlier in this session (e.g. from a character's gear scan) are still here.
+                if (Source is PickedFilesGearSwapSource { Count: > 0 })
+                {
+                    _folderConfigured = true;
+                    await LoadFilesAsync();
+                }
+            }
+            else
+            {
+                var folder = await Source.GetDefaultFolderAsync();
+                if (!string.IsNullOrWhiteSpace(folder))
+                {
+                    _folderConfigured = true;
+                    _folderPath = folder;
+                    await LoadFilesAsync();
+                }
+            }
+        }
+        catch (Exception)
+        {
+            _initError = "An unexpected error occurred while loading settings.";
+        }
+        finally
+        {
+            _loadingSettings = false;
+        }
+    }
+
+    private async Task OnFilesPickedAsync(GearSwapPickResult result)
+    {
+        _folderError = null;
+        _pickMessage = result.SkippedMessage;
+        if (result.Loaded == 0)
+        {
+            _folderError = _pickMessage ?? "No .lua files were picked.";
+            _pickMessage = null;
+            return;
+        }
+
+        _folderConfigured = true;
+        await LoadFilesAsync();
+    }
+
+    private async Task BrowseFolderAsync()
+    {
+        var path = await FolderPicker.PickFolderAsync();
+        if (path != null)
+            _folderPath = path;
+    }
+
+    private async Task BrowseAndReloadAsync()
+    {
+        var path = await FolderPicker.PickFolderAsync();
+        if (path == null) return;
+
+        _folderPath = path;
+        try
+        {
+            await Source.SetDefaultFolderAsync(_folderPath);
+            await LoadFilesAsync();
+        }
+        catch (DirectoryNotFoundException)
+        {
+            _filesError = "Folder not found. Please check the path and try again.";
+        }
+        catch (Exception ex)
+        {
+            _filesError = $"Error saving settings: {ex.Message}";
+        }
+    }
+
+    private async Task ParsePastedContentAsync()
+    {
+        _folderError = null;
+        _savingFolder = true;
+        try
+        {
+            var fileName = string.IsNullOrWhiteSpace(_pasteFileName) ? "pasted.lua" : _pasteFileName;
+            var file = await Source.ParseContentAsync(_pasteContent, fileName);
+            _folderConfigured = true;
+            _currentFile = file;
+            _selectedFile = fileName;
+            _luaFiles = new List<string> { _selectedFile };
+            _groupedSets = GetGroupedSets();
+        }
+        catch (Exception ex)
+        {
+            _folderError = $"Failed to parse: {ex.Message}";
+        }
+        finally
+        {
+            _savingFolder = false;
+        }
+    }
+
+    private async Task LoadFolderAsync()
+    {
+        _folderError = null;
+        _savingFolder = true;
+        try
+        {
+            await Source.SetDefaultFolderAsync(_folderPath);
+            _folderConfigured = true;
+            await LoadFilesAsync();
+        }
+        catch (DirectoryNotFoundException)
+        {
+            _folderError = "Folder not found. Please check the path and try again.";
+        }
+        catch (Exception ex)
+        {
+            _folderError = $"Error saving settings: {ex.Message}";
+        }
+        finally
+        {
+            _savingFolder = false;
+        }
+    }
+
+    private async Task LoadFilesAsync()
+    {
+        _loadingFiles = true;
+        _luaFiles = new();
+        _selectedFile = null;
+        _currentFile = null;
+        _groupedSets = null;
+        _selectedSet = null;
+        _fileParseError = null;
+        _filesError = null;
+        try
+        {
+            _luaFiles = (await Source.ListFilesAsync()).ToList();
+        }
+        catch (Exception ex)
+        {
+            _luaFiles = new();
+            _filesError = $"Could not load files: {ex.Message}";
+        }
+        finally
+        {
+            _loadingFiles = false;
+        }
+    }
+
+    private async Task SelectFileAsync(string filename)
+    {
+        if (_selectedFile == filename) return;
+        _selectedFile = filename;
+        _currentFile = null;
+        _selectedSet = null;
+        _fileParseError = null;
+        _loadingFile = true;
+
+        try
+        {
+            _currentFile = await Source.ReadFileAsync(filename);
+            if (_currentFile == null)
+                _fileParseError = $"File not found: {filename}";
+            _groupedSets = GetGroupedSets();
+        }
+        catch (Exception ex)
+        {
+            _fileParseError = $"Failed to parse file: {ex.Message}";
+            _groupedSets = null;
+        }
+        finally
+        {
+            _loadingFile = false;
+        }
+    }
+
+    private void SelectSet(GearSwapSet set)
+    {
+        _selectedSet = set;
+    }
+
+    private void ClearFolder()
+    {
+        _folderConfigured = false;
+        _folderPath = string.Empty;
+        _pasteContent = string.Empty;
+        _pasteFileName = string.Empty;
+        _folderError = null;
+        _filesError = null;
+        _pickMessage = null;
+        _luaFiles = new();
+        _selectedFile = null;
+        _currentFile = null;
+        _groupedSets = null;
+        _selectedSet = null;
+    }
+
+    // --- Set grouping helpers ---
+
+    private Dictionary<string, List<GearSwapSet>> GetGroupedSets()
+    {
+        if (_currentFile == null) return new();
+        return _currentFile.Sets
+            .GroupBy(s => s.Category)
+            .OrderBy(g => g.Key)
+            .ToDictionary(g => g.Key, g => g.ToList());
+    }
+
+    // A variant has a name containing ['...'] e.g. sets.precast.WS['Requiescat']
+    private static bool IsVariant(GearSwapSet set)
+        => VariantRegex.IsMatch(set.Name);
+
+    // Checks whether `candidate` is a variant of `parent` (parent name is a prefix)
+    private static bool IsVariantOf(GearSwapSet candidate, GearSwapSet parent)
+    {
+        if (!IsVariant(candidate)) return false;
+        // The base name is everything before the ['...'] bracket
+        var match = VariantBaseRegex.Match(candidate.Name);
+        if (!match.Success) return false;
+        return match.Groups[1].Value.TrimEnd('.') == parent.Name.TrimEnd('.');
+    }
+
+    private static string GetDisplayName(string fullName)
+    {
+        // Return just the last segment after the final dot (for readability)
+        var parts = fullName.Split('.');
+        return parts.Length > 0 ? parts[^1] : fullName;
+    }
+
+    private static string GetVariantLabel(string fullName)
+    {
+        var match = VariantLabelRegex.Match(fullName);
+        return match.Success ? $"  └ {match.Groups[1].Value}" : fullName;
+    }
+}
+
+<style>
+    .set-item {
+        padding: 4px 8px;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: background 0.15s;
+    }
+    .set-item:hover {
+        background-color: var(--mud-palette-action-default-hover);
+    }
+    .selected-set {
+        background-color: var(--mud-palette-primary-hover) !important;
+    }
+    .set-variant {
+        padding-left: 20px;
+    }
+    .selected-file {
+        background-color: var(--mud-palette-primary-hover);
+        font-weight: 600;
+    }
+</style>

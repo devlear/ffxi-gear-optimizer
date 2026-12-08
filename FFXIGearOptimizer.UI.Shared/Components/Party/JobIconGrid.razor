@@ -1,0 +1,74 @@
+@using FFXIGearOptimizer.Core.PlayerConfig
+@inject OptimizerState State
+@implements IDisposable
+
+<div class="job-icon-grid d-flex flex-wrap gap-2 mb-4 p-3 bg-light rounded border">
+    @foreach (var job in Jobs)
+    {
+        <div class="job-icon-wrapper text-center" style="cursor: pointer;" @onclick="() => Toggle(job)">
+            <div class="job-icon @(IsActive(job) ? "active" : "")">
+                @job.ToUpper()
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .job-icon {
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eee;
+        border: 2px solid #ddd;
+        border-radius: 4px;
+        font-weight: 800;
+        font-size: 0.7rem;
+        color: #888;
+        transition: all 0.2s;
+        user-select: none;
+    }
+    .job-icon.active {
+        background: #594ae2;
+        border-color: #3f33b5;
+        color: white;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .job-icon:hover {
+        transform: translateY(-2px);
+        border-color: #594ae2;
+    }
+</style>
+
+@code {
+    private string[] Jobs = { "war", "whm", "rdm", "pld", "drk", "rng", "sam", "nin", "drg", "cor", "brd", "smn", "blu", "dnc", "sch", "geo", "run" };
+
+    protected override void OnInitialized()
+    {
+        State.StateChanged += OnStateChanged;
+    }
+
+    private void OnStateChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        State.StateChanged -= OnStateChanged;
+    }
+
+    private bool IsActive(string job) => State.ActivePartyMembers.Any(m => m.MainJob == job);
+
+    private void Toggle(string job)
+    {
+        if (IsActive(job))
+        {
+            // For now, removing via icon grid removes all instances of that job
+            var toRemove = State.ActivePartyMembers.Where(m => m.MainJob == job).ToList();
+            foreach (var m in toRemove) State.RemovePartyMember(m.Id);
+        }
+        else
+        {
+            State.AddPartyMember(job);
+        }
+    }
+}

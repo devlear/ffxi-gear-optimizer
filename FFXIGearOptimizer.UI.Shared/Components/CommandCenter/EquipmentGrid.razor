@@ -1,0 +1,155 @@
+@using System.ComponentModel
+@using FFXIGearOptimizer.Core.PlayerConfig
+@using FFXIGearOptimizer.UI.Shared.Services
+@implements IDisposable
+@using FFXIGearOptimizer.Core.Builder
+@inject PlayerState State
+@inject CharacterState CharacterState
+
+@* The 4x4 equipment grid in game order. Click (tap) selects a slot and pins its card; hover previews it;
+   double-click opens the gear browser for the slot. *@
+<section class="cc-panel cc-equipment" aria-labelledby="cc-equip-title">
+    <div class="cc-panel-head">
+        <h2 id="cc-equip-title" class="cc-panel-title">Equipment</h2>
+        <span class="cc-panel-hint">@Hint</span>
+    </div>
+    <div class="cc-slots" @onmouseleave="() => Hover(null)">
+        @foreach (var (slotKey, slotLabel) in EquipmentSlots.All)
+        {
+            var key = slotKey;
+            var label = slotLabel;
+            State.Equipment.TryGetValue(key, out var slotState);
+            var item = slotState?.EquippedItem;
+            var name = item != null ? ItemCardContent.DisplayName(item) : null;
+            <div class="cc-slot @(SelectedSlot == key ? "selected" : "") @(item == null ? "empty" : "")" @key="key">
+                <button type="button" class="cc-slot-btn"
+                        aria-label="@(name != null ? $"{label}: {name}" : $"{label}: empty")"
+                        aria-pressed="@(SelectedSlot == key ? "true" : "false")"
+                        title="@(name ?? $"{label}: empty")"
+                        @onclick="() => OnSelect.InvokeAsync(key)"
+                        @ondblclick="() => OnOpenBrowser.InvokeAsync(key)"
+                        @onmouseenter="() => Hover(key)">
+                    @if (item != null)
+                    {
+                        @* Not every item has an icon file: a missing one shows the item's initials instead. *@
+                        <img @key="item.IconId" class="cc-slot-icon" src="_content/FFXIGearOptimizer.UI.Shared/icon/@(item.IconId).png"
+                             onerror="this.hidden=true;this.nextElementSibling.hidden=false" alt="" />
+                        <span @key="(item.IconId, 0)" class="cc-slot-icon cc-slot-initials" hidden aria-hidden="true">@ItemCardContent.Initials(item)</span>
+                    }
+                    else
+                    {
+                        <span class="cc-slot-icon cc-slot-placeholder" aria-hidden="true"></span>
+                    }
+                    <span class="cc-slot-label">@label</span>
+                </button>
+                @if (slotState != null)
+                {
+                    <button type="button" class="cc-lock @(slotState.IsLocked ? "locked" : "")"
+                            aria-label="@(slotState.IsLocked ? $"Unlock {label}" : $"Lock {label}")"
+                            aria-pressed="@(slotState.IsLocked ? "true" : "false")"
+                            title="@(slotState.IsLocked ? "Locked: the optimizers keep this item" : "Lock this slot")"
+                            @onclick="() => ToggleLock(key)">
+                        <MudIcon Icon="@(slotState.IsLocked ? Icons.Material.Filled.Lock : Icons.Material.Filled.LockOpen)" Size="Size.Small" />
+                    </button>
+                }
+            </div>
+        }
+    </div>
+    <div class="cc-slot-name">@ActiveName()</div>
+</section>
+
+<style>
+    .cc-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .cc-slot { position: relative; min-width: 0; }
+    .cc-slot-btn {
+        width: 100%; height: 82px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 6px; border-radius: 8px; cursor: pointer; font: inherit; padding: 0 4px;
+        background: #fafbfd; border: 1px solid #dde2ea; color: inherit;
+    }
+    .cc-slot-btn:hover { border-color: #1d5fd1; }
+    .cc-slot-btn:focus-visible { outline: 2px solid #1d5fd1; outline-offset: 2px; }
+    .cc-slot.selected .cc-slot-btn { background: #eaf1ff; border-color: #1d5fd1; }
+    .cc-slot-icon { width: 40px; height: 40px; border-radius: 6px; image-rendering: pixelated; object-fit: contain; flex-shrink: 0; }
+    .cc-slot-initials { display: flex; align-items: center; justify-content: center; background: #4c5380; color: #eef0ff; font-size: 12px; font-weight: 600; }
+    .cc-slot-icon[hidden] { display: none; }
+    .cc-slot-placeholder { display: block; background: #eef1f6; border: 1px dashed #c3cad6; }
+    .cc-slot-label { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: #5a6576; white-space: nowrap; }
+    .cc-lock {
+        position: absolute; top: 3px; right: 3px; width: 24px; height: 24px; padding: 0;
+        display: flex; align-items: center; justify-content: center; border: 0; border-radius: 4px;
+        background: transparent; color: #9aa3b2; cursor: pointer;
+    }
+    .cc-lock .mud-icon-root { font-size: 16px; }
+    .cc-lock:hover { background: #e3e8f0; color: #1b2230; }
+    .cc-lock.locked { color: #c2185b; }
+    .cc-lock:focus-visible { outline: 2px solid #1d5fd1; outline-offset: 1px; }
+    .cc-slot-name { font-size: 13px; color: #5a6576; border-top: 1px solid #e3e7ee; padding-top: 10px; overflow-wrap: anywhere; }
+    .cc-slot-name strong { color: #1b2230; font-weight: 600; }
+
+    @@media (max-width: 700px) {
+        .cc-slots { gap: 6px; }
+        .cc-slot-btn { height: 72px; gap: 4px; }
+        .cc-slot-icon { width: 36px; height: 36px; }
+        .cc-slot-label { font-size: 9px; }
+    }
+    /* The lock looks small but takes a 44 px touch target. */
+    @@media (pointer: coarse), (max-width: 700px) {
+        .cc-lock::before { content: ""; position: absolute; inset: -10px; }
+    }
+</style>
+
+@code {
+    /// <summary>The selected (pinned) slot key, or null.</summary>
+    [Parameter] public string? SelectedSlot { get; set; }
+
+    /// <summary>The slot under the pointer, or null.</summary>
+    [Parameter] public string? HoveredSlot { get; set; }
+
+    [Parameter] public EventCallback<string> OnSelect { get; set; }
+    [Parameter] public EventCallback<string?> OnHover { get; set; }
+    [Parameter] public EventCallback<string> OnOpenBrowser { get; set; }
+
+    [Parameter] public string Hint { get; set; } = "Hover or select a slot to see its stats";
+
+    protected override void OnInitialized()
+    {
+        State.PropertyChanged += HandleStateChanged;
+        foreach (var slot in State.Equipment.Values)
+            slot.PropertyChanged += HandleStateChanged;
+    }
+
+    private void HandleStateChanged(object? sender, PropertyChangedEventArgs e) => InvokeAsync(StateHasChanged);
+
+    private Task Hover(string? key) => key == HoveredSlot ? Task.CompletedTask : OnHover.InvokeAsync(key);
+
+    private void ToggleLock(string slotKey)
+    {
+        if (State.Equipment.TryGetValue(slotKey, out var slot))
+            slot.IsLocked = !slot.IsLocked;
+    }
+
+    private RenderFragment ActiveName() => builder =>
+    {
+        var key = HoveredSlot ?? SelectedSlot;
+        if (key == null)
+        {
+            builder.AddContent(0, "Select a slot to see its item card.");
+            return;
+        }
+        var label = EquipmentSlots.Label(key);
+        var item = State.Equipment.TryGetValue(key, out var s) ? s.EquippedItem : null;
+        builder.AddContent(1, $"{label}: ");
+        builder.OpenElement(2, "strong");
+        builder.AddContent(3, item != null ? ItemCardContent.DisplayName(item) : "empty");
+        builder.CloseElement();
+        if (BuilderResultSummary.SuggestedRewardLabel(item, CharacterState.CurrentAvailability) is { } reward)
+            builder.AddContent(4, $" · {reward}");
+    };
+
+    public void Dispose()
+    {
+        State.PropertyChanged -= HandleStateChanged;
+        foreach (var slot in State.Equipment.Values)
+            slot.PropertyChanged -= HandleStateChanged;
+    }
+}

@@ -1,0 +1,36 @@
+@using FFXIGearOptimizer.Core.Engine
+
+@* What the engine could not take as picked (an unknown item, a goal with no engine stat, a weapon skill or spell with no
+   figure and why). Shown beside the numbers it affects, never swallowed. Renders nothing when there is nothing to say. *@
+@if (Warnings is { Count: > 0 } warnings)
+{
+    <div class="engine-warnings @Class" role="status">
+        @if (!string.IsNullOrEmpty(Title))
+        {
+            <div class="engine-warnings-title">@Title</div>
+        }
+        <ul class="engine-warnings-list">
+            @foreach (var w in warnings)
+            {
+                <li><span class="engine-warnings-subject">@w.Subject</span> @w.Message</li>
+            }
+        </ul>
+    </div>
+    <style>
+        .engine-warnings { background: #fdf0dc; color: #6b4100; border-radius: 6px; padding: 6px 10px; font-size: 12px; }
+        .engine-warnings-title { font-weight: 600; margin-bottom: 2px; }
+        .engine-warnings-list { margin: 0; padding-left: 16px; }
+        .engine-warnings-subject { font-weight: 600; }
+    </style>
+}
+
+@code {
+    /// <summary>The warnings to list; null or empty renders nothing.</summary>
+    [Parameter] public IReadOnlyList<EngineWarning>? Warnings { get; set; }
+
+    /// <summary>An optional line above the list.</summary>
+    [Parameter] public string? Title { get; set; }
+
+    /// <summary>Extra CSS classes for the box.</summary>
+    [Parameter] public string? Class { get; set; }
+}

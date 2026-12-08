@@ -1,0 +1,16 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.1.0">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>390cc32a-96df-44ef-a19a-5203cf86692c</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FFXIGearOptimizer.API\FFXIGearOptimizer.API.csproj" />
+    <ProjectReference Include="..\FFXIGearOptimizer.UI.Wasm\FFXIGearOptimizer.UI.Wasm.csproj" />
+  </ItemGroup>
+
+</Project>

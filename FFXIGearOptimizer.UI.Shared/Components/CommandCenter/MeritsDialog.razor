@@ -1,0 +1,57 @@
+@using FFXIGearOptimizer.Core.PlayerConfig
+@using FFXIGearOptimizer.UI.Shared.Services
+@inject PlayerState State
+@inject CharacterState CharacterState
+
+@* The General Merits editor (formerly folded into the Identity card), opened from the command bar's Merits button. *@
+<MudDialog>
+    <DialogContent>
+        <div class="cc-merits">
+            @if (Character is { } c)
+            {
+                <p class="cc-merits-note">@c.Name's merits (levels). Saved to the character.</p>
+            }
+            <div class="cc-merits-grid">
+                @foreach (var field in GeneralMeritEdit.Fields)
+                {
+                    var f = field;
+                    var max = GeneralMeritEdit.Max(f, Character);
+                    <label class="cc-field" @key="f.Key">
+                        <span>@f.Label (@max)</span>
+                        <input type="number" class="form-control form-control-sm"
+                               value="@GeneralMeritEdit.Get(f, State, Character)"
+                               @onchange="@(e => SetMerit(f, e.Value?.ToString()))"
+                               min="0" max="@max" />
+                    </label>
+                }
+            </div>
+        </div>
+    </DialogContent>
+    <DialogActions>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Close">Done</MudButton>
+    </DialogActions>
+</MudDialog>
+
+<style>
+    .cc-merits-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; }
+    .cc-merits .cc-field { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: #5a6576; margin: 0; }
+    .cc-merits .cc-field input { min-height: 36px; }
+    .cc-merits-note { margin: 0 0 10px; font-size: 13px; color: #5a6576; }
+    @@media (max-width: 420px) { .cc-merits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+
+@code {
+    [CascadingParameter] IMudDialogInstance MudDialog { get; set; } = default!;
+
+    // The active character's merits are edited when there is one (R12); otherwise the global values.
+    private Character? Character => CharacterState.ActiveCharacter;
+
+    private void Close() => MudDialog.Close(DialogResult.Ok(true));
+
+    private async Task SetMerit(GeneralMeritField field, string? val)
+    {
+        if (!int.TryParse(val, out var v)) return;
+        if (GeneralMeritEdit.Set(field, State, Character, v))
+            await CharacterState.SaveAsync();
+    }
+}

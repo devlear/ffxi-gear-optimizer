@@ -1,0 +1,11688 @@
+﻿[
+  {
+    "Name": "Andartia's Mantle",
+    "Name2": "Andartia's Mantle",
+    "Jobs": [
+      "nin"
+    ],
+    "IconId": 26258,
+    "Defense": 16,
+    "Aliases": []
+  },
+  {
+    "Name": "Andartia's Mantle (WS AGI Crit, Blade: Hi)",
+    "Name2": "Andartia's Mantle (WS AGI Crit, Blade: Hi)",
+    "Jobs": [
+      "nin"
+    ],
+    "IconId": 26258,
+    "Defense": 16,
+    "Aliases": [
+      "Andartia's Mantle AGI Crit Rate"
+    ],
+    "AGI": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Crit Rate": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Takaha Mantle",
+    "Accuracy": 15,
+    "Attack": 15,
+    "STR": 5,
+    "Store TP": 13,
+    "Zanshin": 5,
+    "Jobs": [
+      "sam"
+    ],
+    "Name2": "Takaha Mantle",
+    "IconId": 28628
+  },
+  {
+    "Name": "Null Shawl",
+    "Accuracy": 50,
+    "Ranged Accuracy": 50,
+    "Magic Accuracy": 50,
+    "Evasion": 50,
+    "Magic Evasion": 50,
+    "DA": 7,
+    "Store TP": 7,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Null Shawl",
+    "IconId": 26274
+  },
+  {
+    "Name": "Murky Mantle",
+    "Name2": "Murky Mantle R30",
+    "Magic Damage": 58,
+    "Magic Accuracy": 25,
+    "INT": 15,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "IconId": 26276
+  },
+  {
+    "Name": "Alabaster Mantle",
+    "Name2": "Alabaster Mantle R30",
+    "Weapon Skill Damage": 11,
+    "Accuracy": 25,
+    "Attack": 25,
+    "Ranged Accuracy": 25,
+    "Ranged Attack": 25,
+    "STR": 15,
+    "DEX": 15,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "IconId": 26275
+  },
+  {
+    "Name": "Eloquence Cape",
+    "MP": 20,
+    "INT": 4,
+    "MND": 4,
+    "Defense": 9,
+    "HP": -15,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Eloquence Cape",
+    "Aliases": [],
+    "IconId": 10964
+  },
+  {
+    "Name": "Eloquence Cape +1",
+    "MP": 25,
+    "INT": 5,
+    "MND": 5,
+    "Defense": 10,
+    "HP": -10,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Eloquence Cape +1",
+    "Aliases": [],
+    "IconId": 10965
+  },
+  {
+    "Name": "Aisance Mantle",
+    "AGI": 4,
+    "CHR": 4,
+    "Defense": 12,
+    "DEX": 4,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Aisance Mantle",
+    "Aliases": [],
+    "IconId": 10966
+  },
+  {
+    "Name": "Aisance Mantle +1",
+    "AGI": 5,
+    "CHR": 5,
+    "Defense": 13,
+    "DEX": 5,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Aisance Mantle +1",
+    "Aliases": [],
+    "IconId": 10967
+  },
+  {
+    "Name": "Vigilance Mantle",
+    "MP": -15,
+    "DEX": 4,
+    "STR": 4,
+    "Defense": 13,
+    "HP": 20,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Vigilance Mantle",
+    "Aliases": [],
+    "IconId": 10968
+  },
+  {
+    "Name": "Vigilance Mantle +1",
+    "MP": -10,
+    "DEX": 5,
+    "STR": 5,
+    "Defense": 14,
+    "HP": 25,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Vigilance Mantle +1",
+    "Aliases": [
+      "Vigilance Mantle+1"
+    ],
+    "IconId": 10969
+  },
+  {
+    "Name": "Scuta Cape",
+    "Defense": 20,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Scuta Cape",
+    "Aliases": [],
+    "IconId": 10970,
+    "Regen": 1
+  },
+  {
+    "Name": "Strendu Mantle",
+    "VIT": 3,
+    "Defense": 12,
+    "HP": 110,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk",
+      "bst",
+      "drg"
+    ],
+    "Name2": "Strendu Mantle",
+    "Aliases": [],
+    "IconId": 10971
+  },
+  {
+    "Name": "Oneiros Cappa",
+    "PDT": 0,
+    "VIT": 5,
+    "Defense": 14,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Oneiros Cappa",
+    "Aliases": [],
+    "IconId": 10972,
+    "Pet PDT": -3
+  },
+  {
+    "Name": "Oneiros Cape",
+    "Magic Accuracy": 5,
+    "Defense": 8,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Oneiros Cape",
+    "Aliases": [],
+    "IconId": 10973
+  },
+  {
+    "Name": "Mujin Mantle",
+    "Magic Evasion": 5,
+    "Defense": 9,
+    "Jobs": [
+      "war",
+      "mnk",
+      "thf",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "cor",
+      "pup",
+      "dnc"
+    ],
+    "Name2": "Mujin Mantle",
+    "Aliases": [],
+    "IconId": 10974,
+    "Ninjutsu Recast (s)": -1
+  },
+  {
+    "Name": "Archon Cape",
+    "Defense": 17,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Archon Cape",
+    "Aliases": [],
+    "IconId": 10975,
+    "WeatherStats": {
+      "Dark": {
+        "Accuracy": 13,
+        "Attack": 13
+      }
+    }
+  },
+  {
+    "Name": "Kaikias' Cape",
+    "Magic Accuracy": 4,
+    "MND": 6,
+    "Defense": 7,
+    "INT": 6,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Kaikias' Cape",
+    "Aliases": [],
+    "IconId": 10976
+  },
+  {
+    "Name": "Romanus Cape",
+    "INT": 4,
+    "Defense": 8,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Romanus Cape",
+    "Aliases": [],
+    "IconId": 10977,
+    "Magic Attack": 4
+  },
+  {
+    "Name": "Misuuchi Kappa",
+    "DA": 3,
+    "Store TP": 3,
+    "Defense": 12,
+    "Jobs": [
+      "mnk",
+      "sam",
+      "nin"
+    ],
+    "Name2": "Misuuchi Kappa",
+    "Aliases": [],
+    "IconId": 10978
+  },
+  {
+    "Name": "Balladeer's Cape",
+    "CHR": 9,
+    "Defense": 8,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Balladeer's Cape",
+    "Aliases": [],
+    "IconId": 10979
+  },
+  {
+    "Name": "Mollusca Mantle",
+    "Defense": 19,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Mollusca Mantle",
+    "Aliases": [],
+    "IconId": 10980,
+    "DT": -5
+  },
+  {
+    "Name": "Chela Cape",
+    "Magic Accuracy": 4,
+    "Defense": 10,
+    "MND": 4,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Chela Cape",
+    "Aliases": [],
+    "IconId": 10981
+  },
+  {
+    "Name": "Vimukti Mantle",
+    "Attack": 25,
+    "Subtle Blow": 3,
+    "Defense": 14,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Vimukti Mantle",
+    "Aliases": [],
+    "IconId": 10982
+  },
+  {
+    "Name": "Aife's Mantle",
+    "Accuracy": 8,
+    "AGI": 6,
+    "Defense": 13,
+    "DEX": 6,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Aife's Mantle",
+    "Aliases": [],
+    "IconId": 10983
+  },
+  {
+    "Name": "Tjukurrpa Mantle",
+    "AGI": 4,
+    "Defense": 9,
+    "Jobs": [
+      "thf",
+      "rng"
+    ],
+    "Name2": "Tjukurrpa Mantle",
+    "Aliases": [],
+    "IconId": 10984,
+    "Magic Attack": 4
+  },
+  {
+    "Name": "Moondoe Mantle",
+    "Ranged Attack": 9,
+    "Ranged Accuracy": 9,
+    "Defense": 11,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Moondoe Mantle",
+    "Aliases": [],
+    "IconId": 10985,
+    "Enmity": -5
+  },
+  {
+    "Name": "Oretania's Cape",
+    "HP": 20,
+    "Defense": 7,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Oretania's Cape",
+    "Aliases": [],
+    "IconId": 10986,
+    "Cure Potency": 4
+  },
+  {
+    "Name": "Meanagh Cape",
+    "AGI": 3,
+    "Ranged Accuracy": 7,
+    "Evasion": 7,
+    "Defense": 11,
+    "DEX": 3,
+    "Jobs": [
+      "mnk",
+      "thf",
+      "bst",
+      "rng",
+      "nin",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Meanagh Cape",
+    "Aliases": [],
+    "IconId": 10987
+  },
+  {
+    "Name": "Blithe Mantle",
+    "DA": 2,
+    "AGI": 5,
+    "Evasion": 5,
+    "Defense": 11,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Blithe Mantle",
+    "Aliases": [],
+    "IconId": 10988,
+    "Wind Resist": 15
+  },
+  {
+    "Name": "Tempered Cape",
+    "Defense": 9,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Tempered Cape",
+    "Aliases": [],
+    "IconId": 10989,
+    "Cure Potency": 4,
+    "Healing Magic Skill": 4
+  },
+  {
+    "Name": "Engulfer Cape",
+    "MP": 30,
+    "Defense": 10,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Engulfer Cape",
+    "Aliases": [],
+    "IconId": 10990,
+    "Absorb Magic Chance": 5
+  },
+  {
+    "Name": "Rancorous Mantle",
+    "Attack": 17,
+    "Defense": 15,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Rancorous Mantle",
+    "Aliases": [],
+    "IconId": 10991
+  },
+  {
+    "Name": "Vassal's Mantle",
+    "Attack": 25,
+    "Evasion": 5,
+    "Defense": 17,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Vassal's Mantle",
+    "Aliases": [],
+    "IconId": 10992
+  },
+  {
+    "Name": "Drachenblut Cape",
+    "HP": 30,
+    "Defense": 18,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Drachenblut Cape",
+    "Aliases": [],
+    "IconId": 10993,
+    "Fire Resist": 30,
+    "Absorb Fire Chance": 3
+  },
+  {
+    "Name": "Chuparrosa Mantle",
+    "Magic Accuracy": 5,
+    "Defense": 10,
+    "Jobs": [
+      "drk"
+    ],
+    "Name2": "Chuparrosa Mantle",
+    "Aliases": [],
+    "IconId": 10994
+  },
+  {
+    "Name": "Zaffre Cape",
+    "VIT": 3,
+    "STR": 3,
+    "Defense": 9,
+    "DEX": 3,
+    "Jobs": [
+      "blu"
+    ],
+    "Name2": "Zaffre Cape",
+    "Aliases": [],
+    "IconId": 10995
+  },
+  {
+    "Name": "Testudo Mantle",
+    "Attack": 5,
+    "Defense": 15,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Testudo Mantle",
+    "Aliases": [],
+    "IconId": 10996,
+    "Enmity": 5
+  },
+  {
+    "Name": "Testudo Mantle +1",
+    "Attack": 6,
+    "Defense": 16,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Testudo Mantle +1",
+    "Aliases": [],
+    "IconId": 10997,
+    "Enmity": 6
+  },
+  {
+    "Name": "Attacker's Mantle",
+    "Attack": 12,
+    "Accuracy": 12,
+    "Defense": 11,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Attacker's Mantle",
+    "Aliases": [],
+    "IconId": 10998
+  },
+  {
+    "Name": "Dauntless Mantle",
+    "Attack": 13,
+    "Accuracy": 13,
+    "Defense": 12,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Dauntless Mantle",
+    "Aliases": [],
+    "IconId": 10999
+  },
+  {
+    "Name": "Swith Cape",
+    "CHR": 5,
+    "MND": 5,
+    "Defense": 8,
+    "HP": -20,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Swith Cape",
+    "Aliases": [],
+    "IconId": 11000,
+    "Fast Cast": 3
+  },
+  {
+    "Name": "Swith Cape +1",
+    "CHR": 6,
+    "MND": 6,
+    "Defense": 9,
+    "HP": -25,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Swith Cape +1",
+    "Aliases": [],
+    "IconId": 11001,
+    "Fast Cast": 4
+  },
+  {
+    "Name": "Dragon Tank",
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Dragon Tank",
+    "Aliases": [],
+    "IconId": 11002
+  },
+  {
+    "Name": "Prodigious Mantle",
+    "MP": 20,
+    "VIT": 4,
+    "Defense": 20,
+    "HP": 80,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Prodigious Mantle",
+    "Aliases": [],
+    "IconId": 11003,
+    "Unquantified": [
+      "Resist Petrify"
+    ]
+  },
+  {
+    "Name": "Algidus Cape",
+    "INT": 6,
+    "Defense": 7,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Algidus Cape",
+    "Aliases": [],
+    "IconId": 11004,
+    "Enmity": -6,
+    "Ice Resist": 10,
+    "Unquantified": [
+      "Resist Paralyze"
+    ]
+  },
+  {
+    "Name": "Fierabras's Mantle",
+    "HP": 70,
+    "Defense": 15,
+    "Jobs": [
+      "war",
+      "pld"
+    ],
+    "Name2": "Fierabras's Mantle",
+    "Aliases": [],
+    "IconId": 11005,
+    "Cure Potency": 2,
+    "Enmity": 5
+  },
+  {
+    "Name": "Thall Mantle",
+    "Ranged Attack": 14,
+    "Ranged Accuracy": 9,
+    "Defense": 12,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Thall Mantle",
+    "Aliases": [],
+    "IconId": 11006
+  },
+  {
+    "Name": "Letalis Mantle",
+    "Attack": 5,
+    "Accuracy": 15,
+    "Defense": 16,
+    "DA": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Letalis Mantle",
+    "Aliases": [],
+    "IconId": 11007
+  },
+  {
+    "Name": "Medala Cape",
+    "Defense": 9,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Medala Cape",
+    "Aliases": [],
+    "IconId": 11008,
+    "Cure Potency": 2,
+    "Enmity": -2,
+    "Cure Spellcasting Time%": -5
+  },
+  {
+    "Name": "Shaper's Shawl",
+    "Defense": 1,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Shaper's Shawl",
+    "Aliases": [],
+    "IconId": 11009
+  },
+  {
+    "Name": "Feline Mantle",
+    "AGI": 3,
+    "Subtle Blow": 5,
+    "Defense": 10,
+    "DEX": 3,
+    "HP": 30,
+    "Accuracy": 10,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Feline Mantle",
+    "Aliases": [],
+    "IconId": 11010
+  },
+  {
+    "Name": "Gwyddion's Cape",
+    "MND": 6,
+    "Magic Accuracy": 2,
+    "CHR": 6,
+    "Defense": 8,
+    "INT": 6,
+    "MP": 30,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Gwyddion's Cape",
+    "Aliases": [],
+    "IconId": 11012,
+    "Conserve MP": 3
+  },
+  {
+    "Name": "Taubran Cape",
+    "Magic Accuracy": 3,
+    "Defense": 8,
+    "INT": 7,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Taubran Cape",
+    "Aliases": [],
+    "IconId": 11013,
+    "Magic Attack": 3
+  },
+  {
+    "Name": "Besieger Mantle",
+    "Attack": 2,
+    "Defense": 1,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Besieger Mantle",
+    "Aliases": [],
+    "IconId": 11528
+  },
+  {
+    "Name": "Frugal Cape",
+    "Defense": 1,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Frugal Cape",
+    "Aliases": [],
+    "IconId": 11529
+  },
+  {
+    "Name": "Exactitude Mantle",
+    "Accuracy": 1,
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Exactitude Mantle",
+    "Aliases": [],
+    "IconId": 11530
+  },
+  {
+    "Name": "Fidelity Mantle",
+    "Store TP": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Fidelity Mantle",
+    "Aliases": [],
+    "IconId": 11531
+  },
+  {
+    "Name": "Accura Cape",
+    "Accuracy": 3,
+    "Evasion": -3,
+    "Defense": 7,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Accura Cape",
+    "Aliases": [],
+    "IconId": 11532
+  },
+  {
+    "Name": "Lyricist's Gonnelle",
+    "Attack": 6,
+    "CHR": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Lyricist's Gonnelle",
+    "Aliases": [],
+    "IconId": 11533
+  },
+  {
+    "Name": "Echo Cape",
+    "Defense": 7,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Echo Cape",
+    "Aliases": [],
+    "IconId": 11534
+  },
+  {
+    "Name": "Fowler's Mantle",
+    "Ranged Attack": 12,
+    "AGI": 2,
+    "Defense": 7,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Fowler's Mantle",
+    "Aliases": [],
+    "IconId": 11535
+  },
+  {
+    "Name": "Wayang Kulit Mantle",
+    "Defense": 5,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Wayang Kulit Mantle",
+    "Aliases": [
+      "Wyg. Klt. Mantle"
+    ],
+    "IconId": 11536
+  },
+  {
+    "Name": "Kinesis Mantle",
+    "Evasion": 5,
+    "Defense": 6,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Kinesis Mantle",
+    "Aliases": [],
+    "IconId": 11537,
+    "Enmity": 1
+  },
+  {
+    "Name": "Nexus Cape",
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Nexus Cape",
+    "Aliases": [],
+    "IconId": 11538
+  },
+  {
+    "Name": "Exactitude Mantle +1",
+    "Accuracy": 2,
+    "Defense": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Exactitude Mantle +1",
+    "Aliases": [
+      "Exact. Mantle +1"
+    ],
+    "IconId": 11539
+  },
+  {
+    "Name": "Accura Cape +1",
+    "Accuracy": 4,
+    "Evasion": -4,
+    "Defense": 8,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Accura Cape +1",
+    "Aliases": [],
+    "IconId": 11540
+  },
+  {
+    "Name": "Fowler's Mantle +1",
+    "Ranged Attack": 15,
+    "AGI": 3,
+    "Defense": 8,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Fowler's Mantle +1",
+    "Aliases": [],
+    "IconId": 11541
+  },
+  {
+    "Name": "Kinesis Mantle +1",
+    "Evasion": 6,
+    "Defense": 7,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Kinesis Mantle +1",
+    "Aliases": [],
+    "IconId": 11542,
+    "Enmity": 2
+  },
+  {
+    "Name": "Hecate's Cape",
+    "MP": 7,
+    "Magic Accuracy": 3,
+    "Defense": 4,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Hecate's Cape",
+    "Aliases": [],
+    "IconId": 11543,
+    "Magic Attack": 3
+  },
+  {
+    "Name": "Veela Cape",
+    "MP": 10,
+    "Defense": 5,
+    "Jobs": [
+      "whm",
+      "blm",
+      "brd",
+      "smn",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Veela Cape",
+    "Aliases": [],
+    "IconId": 11544,
+    "Fast Cast": 1
+  },
+  {
+    "Name": "Fourth Division Mantle",
+    "Store TP": 2,
+    "Defense": 4,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Fourth Division Mantle",
+    "Aliases": [
+      "Fourth Mantle"
+    ],
+    "IconId": 11545
+  },
+  {
+    "Name": "Aesir Mantle",
+    "Attack": 8,
+    "DA": 1,
+    "Defense": 6,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Aesir Mantle",
+    "Aliases": [],
+    "IconId": 11546
+  },
+  {
+    "Name": "Colossus's Mantle",
+    "MP": 20,
+    "MDT": -2,
+    "Defense": 5,
+    "HP": 20,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Colossus's Mantle",
+    "Aliases": [],
+    "IconId": 11547
+  },
+  {
+    "Name": "Tactical Mantle",
+    "Attack": -15,
+    "Store TP": 6,
+    "Defense": 11,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Tactical Mantle",
+    "Aliases": [],
+    "IconId": 11548
+  },
+  {
+    "Name": "Terebellum Mantle",
+    "Ranged Attack": 20,
+    "Defense": 12,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Terebellum Mantle",
+    "Aliases": [],
+    "IconId": 11549,
+    "Enmity": -1
+  },
+  {
+    "Name": "Belenos' Mantle",
+    "Attack": 8,
+    "Accuracy": 8,
+    "Store TP": 2,
+    "Defense": 9,
+    "Jobs": [
+      "war",
+      "mnk",
+      "thf",
+      "bst",
+      "nin",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Belenos' Mantle",
+    "Aliases": [],
+    "IconId": 11550
+  },
+  {
+    "Name": "Metallon Mantle",
+    "PDT": -4,
+    "Evasion": -15,
+    "Defense": 11,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk",
+      "bst",
+      "sam",
+      "nin",
+      "drg"
+    ],
+    "Name2": "Metallon Mantle",
+    "Aliases": [],
+    "IconId": 11551
+  },
+  {
+    "Name": "Libeccio Mantle",
+    "Ranged Attack": 10,
+    "Ranged Accuracy": 10,
+    "Defense": 10,
+    "Jobs": [
+      "thf",
+      "rng",
+      "cor"
+    ],
+    "Name2": "Libeccio Mantle",
+    "Aliases": [],
+    "IconId": 11552
+  },
+  {
+    "Name": "Cavaros Mantle",
+    "Defense": 7,
+    "Jobs": [
+      "war",
+      "thf",
+      "drk",
+      "rng",
+      "nin",
+      "cor",
+      "pup",
+      "dnc"
+    ],
+    "Name2": "Cavaros Mantle",
+    "Aliases": [],
+    "IconId": 11553,
+    "Enmity": 2
+  },
+  {
+    "Name": "Orison Cape",
+    "MP": 10,
+    "Defense": 8,
+    "Jobs": [
+      "whm"
+    ],
+    "Name2": "Orison Cape",
+    "Aliases": [],
+    "IconId": 11554,
+    "Cure Potency": 3,
+    "Enmity": -4
+  },
+  {
+    "Name": "Ferine Mantle",
+    "Accuracy": 7,
+    "CHR": 4,
+    "DEX": 4,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Ferine Mantle",
+    "Aliases": [],
+    "IconId": 11555
+  },
+  {
+    "Name": "Sunbeam Cape",
+    "MP": -14,
+    "MND": 6,
+    "Defense": 7,
+    "HP": 14,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Sunbeam Cape",
+    "Aliases": [],
+    "IconId": 11556
+  },
+  {
+    "Name": "Fortis Mantle",
+    "Accuracy": -4,
+    "STR": 6,
+    "Defense": 13,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk",
+      "bst",
+      "sam",
+      "drg"
+    ],
+    "Name2": "Fortis Mantle",
+    "Aliases": [],
+    "IconId": 11557
+  },
+  {
+    "Name": "Nifty Mantle",
+    "Attack": 9,
+    "Defense": 12,
+    "DEX": 5,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Nifty Mantle",
+    "Aliases": [],
+    "IconId": 11558
+  },
+  {
+    "Name": "Ultion Mantle",
+    "Defense": 8,
+    "Jobs": [
+      "mnk"
+    ],
+    "Name2": "Ultion Mantle",
+    "Aliases": [],
+    "IconId": 11559
+  },
+  {
+    "Name": "Pedant Cape",
+    "Evasion": -6,
+    "Defense": 7,
+    "INT": 6,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Pedant Cape",
+    "Aliases": [],
+    "IconId": 11560
+  },
+  {
+    "Name": "Salvus Mantle",
+    "Magic Evasion": -5,
+    "Defense": 14,
+    "Magic Defense": 5,
+    "Jobs": [
+      "pld",
+      "drk",
+      "sam",
+      "drg"
+    ],
+    "Name2": "Salvus Mantle",
+    "Aliases": [],
+    "IconId": 11561
+  },
+  {
+    "Name": "Sharpeye Mantle",
+    "Accuracy": 12,
+    "Subtle Blow": -6,
+    "Defense": 11,
+    "Jobs": [
+      "mnk",
+      "thf",
+      "rng",
+      "nin",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Sharpeye Mantle",
+    "Aliases": [],
+    "IconId": 11562
+  },
+  {
+    "Name": "Mesmeric Cape",
+    "CHR": 8,
+    "Magic Accuracy": 4,
+    "Defense": 8,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Mesmeric Cape",
+    "Aliases": [],
+    "IconId": 11563
+  },
+  {
+    "Name": "Tiresias' Cape",
+    "Defense": 6,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Tiresias' Cape",
+    "Aliases": [],
+    "IconId": 11564
+  },
+  {
+    "Name": "Vellaunus' Mantle",
+    "Attack": 20,
+    "Subtle Blow": 5,
+    "Defense": 8,
+    "Jobs": [
+      "mnk",
+      "rdm",
+      "thf",
+      "bst",
+      "rng",
+      "nin",
+      "drg",
+      "cor",
+      "pup",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Vellaunus' Mantle",
+    "Aliases": [],
+    "IconId": 11565
+  },
+  {
+    "Name": "Vates Cape",
+    "Defense": 5,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Vates Cape",
+    "Aliases": [],
+    "IconId": 11566,
+    "Enmity": -7
+  },
+  {
+    "Name": "Aenotherus Mantle",
+    "MP": -30,
+    "Defense": 4,
+    "HP": 95,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "pld",
+      "drk",
+      "smn",
+      "blu",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Aenotherus Mantle",
+    "Aliases": [],
+    "IconId": 11567
+  },
+  {
+    "Name": "Felicitas Cape",
+    "Magic Evasion": 3,
+    "Defense": 6,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Felicitas Cape",
+    "Aliases": [],
+    "IconId": 11568
+  },
+  {
+    "Name": "Fugacity Mantle",
+    "AGI": 3,
+    "Evasion": 11,
+    "Defense": 10,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Fugacity Mantle",
+    "Aliases": [],
+    "IconId": 11569
+  },
+  {
+    "Name": "Forban Cape",
+    "AGI": 4,
+    "Defense": 9,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Forban Cape",
+    "Aliases": [],
+    "IconId": 11570,
+    "Magic Attack": 3
+  },
+  {
+    "Name": "Karagoz Mantle",
+    "Accuracy": 6,
+    "Defense": 8,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Karagoz Mantle",
+    "Aliases": [],
+    "IconId": 11571
+  },
+  {
+    "Name": "Vita Cape",
+    "MP": 25,
+    "Defense": 8,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Vita Cape",
+    "Aliases": [],
+    "IconId": 11572,
+    "Conserve MP": 3
+  },
+  {
+    "Name": "Blur Mantle",
+    "AGI": 4,
+    "Evasion": 8,
+    "Defense": 10,
+    "Jobs": [
+      "thf",
+      "nin",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Blur Mantle",
+    "Aliases": [],
+    "IconId": 11573,
+    "Wind Resist": 10
+  },
+  {
+    "Name": "Potentia Cape",
+    "STR": 6,
+    "Defense": 10,
+    "INT": 6,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Potentia Cape",
+    "Aliases": [],
+    "IconId": 11574
+  },
+  {
+    "Name": "Grapevine Cape",
+    "MND": 3,
+    "Defense": 7,
+    "INT": 3,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Grapevine Cape",
+    "Aliases": [],
+    "IconId": 11575
+  },
+  {
+    "Name": "Bond Cape",
+    "MP": 15,
+    "Defense": 8,
+    "MND": 4,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Bond Cape",
+    "Aliases": [],
+    "IconId": 11576
+  },
+  {
+    "Name": "Ram Mantle",
+    "Defense": 5,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Ram Mantle",
+    "Aliases": [],
+    "IconId": 13570,
+    "Ice Resist": 5
+  },
+  {
+    "Name": "Wolf Mantle",
+    "Defense": 4,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Wolf Mantle",
+    "Aliases": [],
+    "IconId": 13571,
+    "Light Resist": 4
+  },
+  {
+    "Name": "Fenrir's Cape",
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Fenrir's Cape",
+    "Aliases": [],
+    "IconId": 13572
+  },
+  {
+    "Name": "Searing Cape",
+    "Defense": 6,
+    "Jobs": [
+      "whm",
+      "blm",
+      "smn",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Searing Cape",
+    "Aliases": [],
+    "IconId": 13573,
+    "Enmity": 5,
+    "Magic Attack": 5
+  },
+  {
+    "Name": "Ram Mantle +1",
+    "Defense": 6,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Ram Mantle +1",
+    "Aliases": [],
+    "IconId": 13575,
+    "Ice Resist": 6
+  },
+  {
+    "Name": "Night Cape",
+    "Evasion": 3,
+    "Defense": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Night Cape",
+    "Aliases": [],
+    "IconId": 13576,
+    "Dark Resist": 3
+  },
+  {
+    "Name": "Black Cape",
+    "INT": 2,
+    "Defense": 3,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Black Cape",
+    "Aliases": [],
+    "IconId": 13577
+  },
+  {
+    "Name": "Blue Cape",
+    "MP": 15,
+    "Defense": 6,
+    "Jobs": [
+      "whm",
+      "blm",
+      "brd",
+      "rng",
+      "smn",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Blue Cape",
+    "Aliases": [],
+    "IconId": 13578,
+    "Fire Resist": -10,
+    "Ice Resist": 5,
+    "Wind Resist": 5,
+    "Earth Resist": 5,
+    "Lightning Resist": -10,
+    "Water Resist": 5,
+    "Light Resist": 5,
+    "Dark Resist": 5
+  },
+  {
+    "Name": "Jester's Cape",
+    "CHR": 7,
+    "Defense": 5,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Jester's Cape",
+    "Aliases": [],
+    "IconId": 13579
+  },
+  {
+    "Name": "Royal Army Mantle",
+    "STR": 2,
+    "Defense": 9,
+    "MND": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Royal Army Mantle",
+    "Aliases": [
+      "Ryl. Army Mantle"
+    ],
+    "IconId": 13580
+  },
+  {
+    "Name": "Federal Army Mantle",
+    "MP": 6,
+    "AGI": 2,
+    "Defense": 6,
+    "INT": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Federal Army Mantle",
+    "Aliases": [
+      "Fed. Army Mantle"
+    ],
+    "IconId": 13581
+  },
+  {
+    "Name": "Republican Army Mantle",
+    "DEX": 2,
+    "VIT": 2,
+    "Defense": 6,
+    "HP": 6,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Republican Army Mantle",
+    "Aliases": [
+      "Rep. Army Mantle"
+    ],
+    "IconId": 13582
+  },
+  {
+    "Name": "Cape",
+    "Defense": 1,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Cape",
+    "Aliases": [],
+    "IconId": 13583
+  },
+  {
+    "Name": "Cotton Cape",
+    "Defense": 2,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Cotton Cape",
+    "Aliases": [],
+    "IconId": 13584
+  },
+  {
+    "Name": "White Cape",
+    "MND": 2,
+    "Defense": 3,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "White Cape",
+    "Aliases": [],
+    "IconId": 13585
+  },
+  {
+    "Name": "Red Cape",
+    "MND": 2,
+    "Defense": 4,
+    "INT": 2,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Red Cape",
+    "Aliases": [],
+    "IconId": 13586
+  },
+  {
+    "Name": "Rainbow Cape",
+    "MND": 3,
+    "CHR": 3,
+    "Defense": 7,
+    "INT": 3,
+    "HP": 9,
+    "MP": 9,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Rainbow Cape",
+    "Aliases": [],
+    "IconId": 13587
+  },
+  {
+    "Name": "Dhalmel Mantle",
+    "Defense": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Dhalmel Mantle",
+    "Aliases": [],
+    "IconId": 13588
+  },
+  {
+    "Name": "Tiger Mantle",
+    "Defense": 9,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Tiger Mantle",
+    "Aliases": [],
+    "IconId": 13589
+  },
+  {
+    "Name": "Behemoth Mantle",
+    "Attack": 5,
+    "Defense": 12,
+    "HP": 20,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Behemoth Mantle",
+    "Aliases": [],
+    "IconId": 13591
+  },
+  {
+    "Name": "Lizard Mantle",
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Lizard Mantle",
+    "Aliases": [],
+    "IconId": 13592
+  },
+  {
+    "Name": "Raptor Mantle",
+    "Defense": 6,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Raptor Mantle",
+    "Aliases": [],
+    "IconId": 13593,
+    "Fire Resist": 3,
+    "Water Resist": -1
+  },
+  {
+    "Name": "Rabbit Mantle",
+    "Defense": 1,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Rabbit Mantle",
+    "Aliases": [],
+    "IconId": 13594
+  },
+  {
+    "Name": "Coeurl Mantle",
+    "Evasion": 3,
+    "Defense": 8,
+    "Jobs": [
+      "thf",
+      "bst",
+      "rng",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Coeurl Mantle",
+    "Aliases": [],
+    "IconId": 13595,
+    "HP%": -1
+  },
+  {
+    "Name": "Green Cape",
+    "Defense": 4,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Green Cape",
+    "Aliases": [],
+    "IconId": 13596,
+    "Ice Resist": 3,
+    "Wind Resist": 3,
+    "Earth Resist": 3,
+    "Water Resist": 3
+  },
+  {
+    "Name": "Beak Mantle",
+    "VIT": 1,
+    "Defense": 8,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Beak Mantle",
+    "Aliases": [],
+    "IconId": 13597,
+    "Earth Resist": 5
+  },
+  {
+    "Name": "Bat Cape",
+    "Evasion": 5,
+    "Defense": 6,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Bat Cape",
+    "Aliases": [],
+    "IconId": 13598,
+    "Dark Resist": 5
+  },
+  {
+    "Name": "Rabbit Mantle +1",
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Rabbit Mantle +1",
+    "Aliases": [],
+    "IconId": 13599
+  },
+  {
+    "Name": "Dhalmel Mantle +1",
+    "Defense": 4,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Dhalmel Mantle +1",
+    "Aliases": [],
+    "IconId": 13600
+  },
+  {
+    "Name": "Cotton Cape +1",
+    "Defense": 3,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Cotton Cape +1",
+    "Aliases": [],
+    "IconId": 13601
+  },
+  {
+    "Name": "Feral Mantle",
+    "Defense": 10,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Feral Mantle",
+    "Aliases": [],
+    "IconId": 13602
+  },
+  {
+    "Name": "Torama Mantle",
+    "Evasion": 4,
+    "Defense": 9,
+    "Jobs": [
+      "rdm",
+      "thf",
+      "bst",
+      "rng",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Torama Mantle",
+    "Aliases": [],
+    "IconId": 13603,
+    "HP%": -1
+  },
+  {
+    "Name": "Behemoth Mantle +1",
+    "Attack": 10,
+    "Defense": 13,
+    "HP": 30,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Behemoth Mantle +1",
+    "Aliases": [
+      "Behem. Mantle +1"
+    ],
+    "IconId": 13604
+  },
+  {
+    "Name": "Cape +1",
+    "Defense": 2,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Cape +1",
+    "Aliases": [],
+    "IconId": 13605
+  },
+  {
+    "Name": "Judge's Cape",
+    "Defense": 30,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Judge's Cape",
+    "Aliases": [],
+    "IconId": 13606
+  },
+  {
+    "Name": "Mist Silk Cape",
+    "MND": 1,
+    "Defense": 3,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Mist Silk Cape",
+    "Aliases": [],
+    "IconId": 13607,
+    "Light Resist": 3
+  },
+  {
+    "Name": "Lizard Mantle +1",
+    "Defense": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Lizard Mantle +1",
+    "Aliases": [],
+    "IconId": 13608
+  },
+  {
+    "Name": "Wolf Mantle +1",
+    "Defense": 5,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Wolf Mantle +1",
+    "Aliases": [],
+    "IconId": 13609,
+    "Fire Resist": 3,
+    "Ice Resist": 3,
+    "Wind Resist": 3,
+    "Earth Resist": 3,
+    "Lightning Resist": 3,
+    "Water Resist": 3,
+    "Light Resist": 3
+  },
+  {
+    "Name": "Black Cape +1",
+    "INT": 3,
+    "Defense": 4,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Black Cape +1",
+    "Aliases": [],
+    "IconId": 13610
+  },
+  {
+    "Name": "Red Cape +1",
+    "MND": 3,
+    "Defense": 5,
+    "INT": 3,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Red Cape +1",
+    "Aliases": [],
+    "IconId": 13611
+  },
+  {
+    "Name": "Dino Mantle",
+    "Defense": 7,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Dino Mantle",
+    "Aliases": [],
+    "IconId": 13612,
+    "Fire Resist": 4,
+    "Water Resist": -1
+  },
+  {
+    "Name": "Traveler's Mantle",
+    "Evasion": 3,
+    "Defense": 1,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Traveler's Mantle",
+    "Aliases": [],
+    "IconId": 13613
+  },
+  {
+    "Name": "Bonze Cape",
+    "MP": 3,
+    "Defense": 2,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Bonze Cape",
+    "Aliases": [],
+    "IconId": 13614
+  },
+  {
+    "Name": "Sentinel's Mantle",
+    "Evasion": -5,
+    "Defense": 6,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Sentinel's Mantle",
+    "Aliases": [],
+    "IconId": 13615
+  },
+  {
+    "Name": "Dodge Cape",
+    "Evasion": 5,
+    "Defense": 4,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Dodge Cape",
+    "Aliases": [],
+    "IconId": 13616
+  },
+  {
+    "Name": "Lightning Mantle",
+    "Defense": 7,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Lightning Mantle",
+    "Aliases": [],
+    "IconId": 13617,
+    "Lightning Resist": 6
+  },
+  {
+    "Name": "White Cape +1",
+    "MND": 3,
+    "Defense": 4,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "White Cape +1",
+    "Aliases": [],
+    "IconId": 13618
+  },
+  {
+    "Name": "Tern Cape",
+    "VIT": 2,
+    "Gear Haste": 6,
+    "Defense": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Tern Cape",
+    "Aliases": [],
+    "IconId": 13619
+  },
+  {
+    "Name": "Jester's Cape +1",
+    "CHR": 10,
+    "Defense": 6,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Jester's Cape +1",
+    "Aliases": [],
+    "IconId": 13620
+  },
+  {
+    "Name": "Beak Mantle +1",
+    "VIT": 2,
+    "Defense": 9,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Beak Mantle +1",
+    "Aliases": [],
+    "IconId": 13621,
+    "Earth Resist": 7
+  },
+  {
+    "Name": "Amity Cape",
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Amity Cape",
+    "Aliases": [],
+    "IconId": 13622,
+    "Enmity": -3
+  },
+  {
+    "Name": "Earth Mantle",
+    "VIT": 1,
+    "Defense": 6,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk",
+      "bst",
+      "drg"
+    ],
+    "Name2": "Earth Mantle",
+    "Aliases": [],
+    "IconId": 13623,
+    "Earth Resist": 5,
+    "Lightning Resist": 5
+  },
+  {
+    "Name": "Enhancing Mantle",
+    "MP": 10,
+    "Defense": 8,
+    "HP": 10,
+    "Jobs": [
+      "mnk",
+      "whm",
+      "rdm",
+      "thf",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Enhancing Mantle",
+    "Aliases": [],
+    "IconId": 13624
+  },
+  {
+    "Name": "Tundra Mantle",
+    "MP": 5,
+    "Defense": 4,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "rng",
+      "nin",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Tundra Mantle",
+    "Aliases": [],
+    "IconId": 13625,
+    "Ice Resist": 5,
+    "Wind Resist": 5
+  },
+  {
+    "Name": "Blue Cape +1",
+    "MP": 20,
+    "Defense": 7,
+    "Jobs": [
+      "whm",
+      "blm",
+      "brd",
+      "rng",
+      "smn",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Blue Cape +1",
+    "Aliases": [],
+    "IconId": 13626,
+    "Fire Resist": -8,
+    "Ice Resist": 7,
+    "Wind Resist": 7,
+    "Earth Resist": 7,
+    "Lightning Resist": -8,
+    "Water Resist": 7,
+    "Light Resist": 7,
+    "Dark Resist": 7
+  },
+  {
+    "Name": "Prism Cape",
+    "MND": 4,
+    "CHR": 4,
+    "Defense": 8,
+    "INT": 4,
+    "HP": 10,
+    "MP": 10,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Prism Cape",
+    "Aliases": [],
+    "IconId": 13627
+  },
+  {
+    "Name": "Hexerei Cape",
+    "MP": 8,
+    "Defense": 5,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Hexerei Cape",
+    "Aliases": [],
+    "IconId": 13628,
+    "DT": -3
+  },
+  {
+    "Name": "Peace Cape",
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Peace Cape",
+    "Aliases": [],
+    "IconId": 13629,
+    "Enmity": -4
+  },
+  {
+    "Name": "Peace Cape +1",
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Peace Cape +1",
+    "Aliases": [],
+    "IconId": 13630,
+    "Enmity": -5
+  },
+  {
+    "Name": "Nomad's Mantle",
+    "AGI": 1,
+    "Evasion": 3,
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Nomad's Mantle",
+    "Aliases": [],
+    "IconId": 13631
+  },
+  {
+    "Name": "Nomad's Mantle +1",
+    "AGI": 2,
+    "Evasion": 3,
+    "Defense": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Nomad's Mantle +1",
+    "Aliases": [],
+    "IconId": 13632
+  },
+  {
+    "Name": "Empowering Mantle",
+    "MP": 10,
+    "Defense": 9,
+    "HP": 10,
+    "Jobs": [
+      "mnk",
+      "whm",
+      "rdm",
+      "thf",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Empowering Mantle",
+    "Aliases": [
+      "Empwr. Mantle"
+    ],
+    "IconId": 13633,
+    "HP%": 1,
+    "MP%": 1
+  },
+  {
+    "Name": "Empowering Mantle +1",
+    "MP": 15,
+    "Defense": 10,
+    "HP": 15,
+    "Jobs": [
+      "mnk",
+      "whm",
+      "rdm",
+      "thf",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Empowering Mantle +1",
+    "Aliases": [
+      "Empwr. Mantle +1"
+    ],
+    "IconId": 13634,
+    "HP%": 1,
+    "MP%": 1
+  },
+  {
+    "Name": "Cavalier's Mantle",
+    "VIT": 2,
+    "Evasion": -10,
+    "Defense": 8,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Cavalier's Mantle",
+    "Aliases": [
+      "Cvl. Mantle"
+    ],
+    "IconId": 13635
+  },
+  {
+    "Name": "Cavalier's Mantle +1",
+    "VIT": 3,
+    "Evasion": -10,
+    "Defense": 9,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Cavalier's Mantle +1",
+    "Aliases": [
+      "Cvl. Mantle +1"
+    ],
+    "IconId": 13636
+  },
+  {
+    "Name": "Gaia Mantle",
+    "VIT": 1,
+    "Defense": 7,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk",
+      "bst",
+      "drg"
+    ],
+    "Name2": "Gaia Mantle",
+    "Aliases": [],
+    "IconId": 13637,
+    "Earth Resist": 10,
+    "Lightning Resist": 10
+  },
+  {
+    "Name": "Gaia Mantle +1",
+    "VIT": 2,
+    "Defense": 8,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk",
+      "bst",
+      "drg"
+    ],
+    "Name2": "Gaia Mantle +1",
+    "Aliases": [],
+    "IconId": 13638,
+    "Earth Resist": 12,
+    "Lightning Resist": 12
+  },
+  {
+    "Name": "Aurora Mantle",
+    "MP": 10,
+    "Defense": 5,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "rng",
+      "nin",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Aurora Mantle",
+    "Aliases": [],
+    "IconId": 13639,
+    "Ice Resist": 7,
+    "Wind Resist": 7
+  },
+  {
+    "Name": "Aurora Mantle +1",
+    "MP": 12,
+    "Defense": 6,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "rng",
+      "nin",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Aurora Mantle +1",
+    "Aliases": [],
+    "IconId": 13640,
+    "Ice Resist": 8,
+    "Wind Resist": 8
+  },
+  {
+    "Name": "Black Mantle",
+    "STR": 1,
+    "Defense": 9,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Black Mantle",
+    "Aliases": [],
+    "IconId": 13641,
+    "Dark Resist": 8
+  },
+  {
+    "Name": "Black Mantle +1",
+    "STR": 1,
+    "Defense": 10,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Black Mantle +1",
+    "Aliases": [],
+    "IconId": 13642,
+    "Dark Resist": 10
+  },
+  {
+    "Name": "Sarcenet Cape",
+    "Evasion": 3,
+    "Defense": 3,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Sarcenet Cape",
+    "Aliases": [],
+    "IconId": 13643,
+    "Dark Resist": 5
+  },
+  {
+    "Name": "Midnight Cape",
+    "Evasion": 4,
+    "Defense": 4,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Midnight Cape",
+    "Aliases": [],
+    "IconId": 13644,
+    "Dark Resist": 6
+  },
+  {
+    "Name": "Amemet Mantle",
+    "Attack": 10,
+    "Ranged Attack": 10,
+    "STR": 1,
+    "Defense": 7,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Amemet Mantle",
+    "Aliases": [],
+    "IconId": 13645
+  },
+  {
+    "Name": "Amemet Mantle +1",
+    "Attack": 15,
+    "Ranged Attack": 15,
+    "STR": 2,
+    "Defense": 8,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Amemet Mantle +1",
+    "Aliases": [],
+    "IconId": 13646
+  },
+  {
+    "Name": "Settler's Cape",
+    "Attack": -10,
+    "Accuracy": 10,
+    "Defense": 5,
+    "HP": -30,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk",
+      "bst",
+      "drg"
+    ],
+    "Name2": "Settler's Cape",
+    "Aliases": [],
+    "IconId": 13647
+  },
+  {
+    "Name": "Gigant Mantle",
+    "HP": 80,
+    "Defense": 4,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Gigant Mantle",
+    "Aliases": [],
+    "IconId": 13648
+  },
+  {
+    "Name": "Taffeta Cape",
+    "Evasion": 4,
+    "Defense": 5,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Taffeta Cape",
+    "Aliases": [],
+    "IconId": 13649,
+    "Dark Resist": 13
+  },
+  {
+    "Name": "Taffeta Cape +1",
+    "Evasion": 5,
+    "Defense": 6,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Taffeta Cape +1",
+    "Aliases": [],
+    "IconId": 13650,
+    "Dark Resist": 14
+  },
+  {
+    "Name": "Cheviot Cape",
+    "PDT": -5,
+    "Defense": 5,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Cheviot Cape",
+    "Aliases": [],
+    "IconId": 13651,
+    "Dark Resist": 13
+  },
+  {
+    "Name": "Umbra Cape",
+    "PDT": -6,
+    "Defense": 6,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Umbra Cape",
+    "Aliases": [],
+    "IconId": 13652,
+    "Dark Resist": 14
+  },
+  {
+    "Name": "Desert Mantle",
+    "Defense": 8,
+    "HP": 10,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Desert Mantle",
+    "Aliases": [],
+    "IconId": 13653
+  },
+  {
+    "Name": "Desert Mantle +1",
+    "Defense": 9,
+    "HP": 15,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Desert Mantle +1",
+    "Aliases": [],
+    "IconId": 13654
+  },
+  {
+    "Name": "Sand Mantle",
+    "Attack": 5,
+    "PDT": -20,
+    "Defense": 8,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Sand Mantle",
+    "Aliases": [],
+    "IconId": 13655
+  },
+  {
+    "Name": "Errant Cape",
+    "MP": 30,
+    "Defense": 9,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Errant Cape",
+    "Aliases": [],
+    "IconId": 13656,
+    "Enmity": -5
+  },
+  {
+    "Name": "Mahatma Cape",
+    "MP": 32,
+    "Defense": 10,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Mahatma Cape",
+    "Aliases": [],
+    "IconId": 13657,
+    "Enmity": -6
+  },
+  {
+    "Name": "Shadow Mantle",
+    "Defense": 15,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Shadow Mantle",
+    "Aliases": [],
+    "IconId": 13658,
+    "Annul Physical Chance": 6
+  },
+  {
+    "Name": "Mercenary Mantle",
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Mercenary Mantle",
+    "Aliases": [
+      "Mercen. Mantle"
+    ],
+    "IconId": 13659
+  },
+  {
+    "Name": "Wrestler's Mantle",
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Wrestler's Mantle",
+    "Aliases": [],
+    "IconId": 13660
+  },
+  {
+    "Name": "Healer's Mantle",
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Healer's Mantle",
+    "Aliases": [],
+    "IconId": 13661
+  },
+  {
+    "Name": "Wizard's Mantle",
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Wizard's Mantle",
+    "Aliases": [],
+    "IconId": 13662
+  },
+  {
+    "Name": "Warlock's Mantle",
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Warlock's Mantle",
+    "Aliases": [],
+    "IconId": 13663
+  },
+  {
+    "Name": "Pilferer's Mantle",
+    "Evasion": 4,
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Pilferer's Mantle",
+    "Aliases": [],
+    "IconId": 13664
+  },
+  {
+    "Name": "Esquire's Mantle",
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Esquire's Mantle",
+    "Aliases": [],
+    "IconId": 13665
+  },
+  {
+    "Name": "Killer Mantle",
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Killer Mantle",
+    "Aliases": [],
+    "IconId": 13666
+  },
+  {
+    "Name": "Trimmer's Mantle",
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Trimmer's Mantle",
+    "Aliases": [],
+    "IconId": 13667
+  },
+  {
+    "Name": "Singer's Mantle",
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Singer's Mantle",
+    "Aliases": [],
+    "IconId": 13668
+  },
+  {
+    "Name": "Beater's Mantle",
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Beater's Mantle",
+    "Aliases": [],
+    "IconId": 13669
+  },
+  {
+    "Name": "Ashigaru Mantle",
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Ashigaru Mantle",
+    "Aliases": [],
+    "IconId": 13670
+  },
+  {
+    "Name": "Genin Mantle",
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Genin Mantle",
+    "Aliases": [],
+    "IconId": 13671
+  },
+  {
+    "Name": "Wyvern Mantle",
+    "Attack": 6,
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Wyvern Mantle",
+    "Aliases": [],
+    "IconId": 13672
+  },
+  {
+    "Name": "Magician's Mantle",
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Magician's Mantle",
+    "Aliases": [],
+    "IconId": 13673
+  },
+  {
+    "Name": "Agile Mantle",
+    "Accuracy": 1,
+    "AGI": 1,
+    "Defense": 5,
+    "Jobs": [
+      "war",
+      "thf",
+      "rng",
+      "sam",
+      "nin"
+    ],
+    "Name2": "Agile Mantle",
+    "Aliases": [],
+    "IconId": 13674
+  },
+  {
+    "Name": "Rearguard Mantle",
+    "VIT": 1,
+    "STR": 1,
+    "Defense": 4,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Rearguard Mantle",
+    "Aliases": [],
+    "IconId": 13675
+  },
+  {
+    "Name": "Heavy Mantle",
+    "Defense": 9,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk",
+      "bst",
+      "drg"
+    ],
+    "Name2": "Heavy Mantle",
+    "Aliases": [],
+    "IconId": 13676
+  },
+  {
+    "Name": "Esoteric Mantle",
+    "MP": 7,
+    "Defense": 2,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Esoteric Mantle",
+    "Aliases": [],
+    "IconId": 13677,
+    "Enmity": -1
+  },
+  {
+    "Name": "Sniper's Mantle",
+    "Attack": 2,
+    "Ranged Attack": 1,
+    "Defense": 4,
+    "Jobs": [
+      "war",
+      "thf",
+      "rng",
+      "sam",
+      "nin"
+    ],
+    "Name2": "Sniper's Mantle",
+    "Aliases": [],
+    "IconId": 13678
+  },
+  {
+    "Name": "Templar's Mantle",
+    "MP": 20,
+    "Defense": 5,
+    "Jobs": [
+      "pld",
+      "drk"
+    ],
+    "Name2": "Templar's Mantle",
+    "Aliases": [],
+    "IconId": 13679
+  },
+  {
+    "Name": "Variable Mantle",
+    "Defense": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Variable Mantle",
+    "Aliases": [],
+    "IconId": 13680
+  },
+  {
+    "Name": "Variable Cape",
+    "MP": 3,
+    "Defense": 2,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Variable Cape",
+    "Aliases": [],
+    "IconId": 13681
+  },
+  {
+    "Name": "Ether Tank",
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Ether Tank",
+    "Aliases": [],
+    "IconId": 13682
+  },
+  {
+    "Name": "Water Tank",
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Water Tank",
+    "Aliases": [],
+    "IconId": 13683
+  },
+  {
+    "Name": "Potion Tank",
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Potion Tank",
+    "Aliases": [],
+    "IconId": 13684
+  },
+  {
+    "Name": "Invisible Mantle",
+    "Defense": 4,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Invisible Mantle",
+    "Aliases": [],
+    "IconId": 13685,
+    "Light Resist": 4
+  },
+  {
+    "Name": "Jaguar Mantle",
+    "Attack": 3,
+    "Evasion": 1,
+    "Defense": 4,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Jaguar Mantle",
+    "Aliases": [],
+    "IconId": 13686
+  },
+  {
+    "Name": "Sapient Cape",
+    "MND": 2,
+    "Defense": 4,
+    "INT": 2,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Sapient Cape",
+    "Aliases": [],
+    "IconId": 13687,
+    "Enmity": -2
+  },
+  {
+    "Name": "Hi-Potion Tank",
+    "Defense": 1,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Hi-Potion Tank",
+    "Aliases": [],
+    "IconId": 13688
+  },
+  {
+    "Name": "Hi-Ether Tank",
+    "Defense": 1,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Hi-Ether Tank",
+    "Aliases": [],
+    "IconId": 13689
+  },
+  {
+    "Name": "Forager's Mantle",
+    "Attack": 15,
+    "STR": 3,
+    "Defense": 7,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Forager's Mantle",
+    "Aliases": [],
+    "IconId": 13690
+  },
+  {
+    "Name": "Knightly Mantle",
+    "VIT": 4,
+    "Defense": 12,
+    "Jobs": [
+      "war",
+      "pld"
+    ],
+    "Name2": "Knightly Mantle",
+    "Aliases": [],
+    "IconId": 13691
+  },
+  {
+    "Name": "Skulker's Cape",
+    "Defense": 4,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "smn",
+      "blu",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Skulker's Cape",
+    "Aliases": [],
+    "IconId": 13692
+  },
+  {
+    "Name": "Aries Mantle",
+    "Defense": 6,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Aries Mantle",
+    "Aliases": [],
+    "IconId": 13693
+  },
+  {
+    "Name": "Psilos Mantle",
+    "Attack": 12,
+    "Ranged Attack": 12,
+    "Accuracy": 1,
+    "Ranged Accuracy": 1,
+    "Defense": 6,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Psilos Mantle",
+    "Aliases": [],
+    "IconId": 13694
+  },
+  {
+    "Name": "Commander's Cape",
+    "AGI": 3,
+    "STR": 3,
+    "Defense": 8,
+    "DEX": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Commander's Cape",
+    "Aliases": [],
+    "IconId": 13695
+  },
+  {
+    "Name": "Safety Mantle",
+    "Defense": 8,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk",
+      "bst",
+      "drg"
+    ],
+    "Name2": "Safety Mantle",
+    "Aliases": [],
+    "IconId": 15463
+  },
+  {
+    "Name": "Corse Cape",
+    "Evasion": 7,
+    "Defense": 9,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Corse Cape",
+    "Aliases": [],
+    "IconId": 15464,
+    "Dark Resist": 7
+  },
+  {
+    "Name": "Toreador's Cape",
+    "Evasion": 9,
+    "Defense": 7,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Toreador's Cape",
+    "Aliases": [],
+    "IconId": 15465,
+    "Enmity": 4
+  },
+  {
+    "Name": "Birdman Cape",
+    "MP": 30,
+    "CHR": 9,
+    "Defense": 7,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Birdman Cape",
+    "Aliases": [],
+    "IconId": 15466,
+    "Unquantified": [
+      "Resist Paralyze"
+    ]
+  },
+  {
+    "Name": "Lucent Cape",
+    "MP": 7,
+    "CHR": 3,
+    "Defense": 5,
+    "HP": 7,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Lucent Cape",
+    "Aliases": [],
+    "IconId": 15467
+  },
+  {
+    "Name": "Resentment Cape",
+    "Defense": 8,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Resentment Cape",
+    "Aliases": [],
+    "IconId": 15468,
+    "Enmity": 2
+  },
+  {
+    "Name": "Bellicose Mantle",
+    "Attack": 6,
+    "Defense": 3,
+    "HP": -10,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Bellicose Mantle",
+    "Aliases": [],
+    "IconId": 15469
+  },
+  {
+    "Name": "Gramary Cape",
+    "Magic Accuracy": 1,
+    "Defense": 2,
+    "Magic Defense": 2,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "rng",
+      "nin",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Gramary Cape",
+    "Aliases": [],
+    "IconId": 15470
+  },
+  {
+    "Name": "Merciful Cape",
+    "MP": 25,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Merciful Cape",
+    "Aliases": [],
+    "IconId": 15471
+  },
+  {
+    "Name": "Altruistic Cape",
+    "MP": 25,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Altruistic Cape",
+    "Aliases": [],
+    "IconId": 15472,
+    "Healing Magic Skill": 5
+  },
+  {
+    "Name": "Astute Cape",
+    "MP": 25,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Astute Cape",
+    "Aliases": [],
+    "IconId": 15473
+  },
+  {
+    "Name": "Harmony Cape",
+    "Defense": 6,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Harmony Cape",
+    "Aliases": [],
+    "IconId": 15474,
+    "Light Resist": 10,
+    "Song Recast (s)": -3
+  },
+  {
+    "Name": "Charger Mantle",
+    "Attack": 20,
+    "Ranged Attack": -10,
+    "Ranged Accuracy": -10,
+    "Defense": 7,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Charger Mantle",
+    "Aliases": [],
+    "IconId": 15475
+  },
+  {
+    "Name": "Jaeger Mantle",
+    "Attack": -10,
+    "Ranged Attack": -10,
+    "Ranged Accuracy": 20,
+    "Defense": 7,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Jaeger Mantle",
+    "Aliases": [],
+    "IconId": 15476
+  },
+  {
+    "Name": "Boxer's Mantle",
+    "Defense": 8,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Boxer's Mantle",
+    "Aliases": [],
+    "IconId": 15477
+  },
+  {
+    "Name": "Melee Cape",
+    "VIT": 5,
+    "Defense": 8,
+    "MND": 5,
+    "Jobs": [
+      "mnk"
+    ],
+    "Name2": "Melee Cape",
+    "Aliases": [],
+    "IconId": 15478
+  },
+  {
+    "Name": "Abyss Cape",
+    "Accuracy": 7,
+    "Magic Accuracy": 7,
+    "Defense": 6,
+    "Jobs": [
+      "drk"
+    ],
+    "Name2": "Abyss Cape",
+    "Aliases": [],
+    "IconId": 15479
+  },
+  {
+    "Name": "Assassin's Cape",
+    "AGI": 4,
+    "Defense": 7,
+    "DEX": 4,
+    "Jobs": [
+      "thf"
+    ],
+    "Name2": "Assassin's Cape",
+    "Aliases": [],
+    "IconId": 15480,
+    "Enmity": 5
+  },
+  {
+    "Name": "Valor Cape",
+    "VIT": 6,
+    "Defense": 16,
+    "HP": 40,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Valor Cape",
+    "Aliases": [],
+    "IconId": 15481,
+    "Enmity": 3
+  },
+  {
+    "Name": "Bard's Cape",
+    "Accuracy": 7,
+    "CHR": 7,
+    "Evasion": 7,
+    "Defense": 6,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Bard's Cape",
+    "Aliases": [],
+    "IconId": 15482
+  },
+  {
+    "Name": "Storm Mantle",
+    "HP": 30,
+    "Defense": 5,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Storm Mantle",
+    "Aliases": [],
+    "IconId": 15483
+  },
+  {
+    "Name": "Summoner's Cape",
+    "MP": 30,
+    "Defense": 6,
+    "HP": 30,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Summoner's Cape",
+    "Aliases": [],
+    "IconId": 15484,
+    "Enmity": -1
+  },
+  {
+    "Name": "Talisman Cape",
+    "Defense": 2,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Talisman Cape",
+    "Aliases": [],
+    "IconId": 15485
+  },
+  {
+    "Name": "Breath Mantle",
+    "Defense": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Breath Mantle",
+    "Aliases": [],
+    "IconId": 15486
+  },
+  {
+    "Name": "High Breath Mantle",
+    "Defense": 5,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "High Breath Mantle",
+    "Aliases": [
+      "High Brth. Mantle"
+    ],
+    "IconId": 15487,
+    "Ice Resist": 5
+  },
+  {
+    "Name": "Gunner's Mantle",
+    "Attack": -10,
+    "Ranged Attack": 20,
+    "Ranged Accuracy": -10,
+    "Defense": 7,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Gunner's Mantle",
+    "Aliases": [],
+    "IconId": 15488
+  },
+  {
+    "Name": "Storm Cape",
+    "MP": 30,
+    "Defense": 4,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Storm Cape",
+    "Aliases": [],
+    "IconId": 15489
+  },
+  {
+    "Name": "Miraculous Cape",
+    "MP": 15,
+    "CHR": 3,
+    "Defense": 5,
+    "MND": 3,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Miraculous Cape",
+    "Aliases": [],
+    "IconId": 15490,
+    "Enmity": -1
+  },
+  {
+    "Name": "Bullseye Cape",
+    "Ranged Attack": 12,
+    "AGI": 1,
+    "Defense": 7,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Bullseye Cape",
+    "Aliases": [],
+    "IconId": 15491
+  },
+  {
+    "Name": "Intensifying Cape",
+    "MP": 30,
+    "Defense": 5,
+    "HP": 30,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Intensifying Cape",
+    "Aliases": [],
+    "IconId": 15492
+  },
+  {
+    "Name": "Bushido Cape",
+    "Store TP": 1,
+    "Subtle Blow": 1,
+    "Evasion": 1,
+    "Defense": 7,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Bushido Cape",
+    "Aliases": [],
+    "IconId": 15493
+  },
+  {
+    "Name": "Invigorating Cape",
+    "Evasion": 3,
+    "Defense": 5,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Invigorating Cape",
+    "Aliases": [],
+    "IconId": 15494,
+    "MP%": 1
+  },
+  {
+    "Name": "Goetia Mantle",
+    "MP": 10,
+    "Defense": 7,
+    "INT": 7,
+    "Jobs": [
+      "blm"
+    ],
+    "Name2": "Goetia Mantle",
+    "Aliases": [],
+    "IconId": 16203
+  },
+  {
+    "Name": "Estoqueur's Cape",
+    "MND": 5,
+    "Defense": 8,
+    "Jobs": [
+      "rdm"
+    ],
+    "Name2": "Estoqueur's Cape",
+    "Aliases": [],
+    "IconId": 16204
+  },
+  {
+    "Name": "Sylvan Chlamys",
+    "AGI": 6,
+    "STR": 6,
+    "Store TP": 5,
+    "Defense": 9,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Sylvan Chlamys",
+    "Aliases": [],
+    "IconId": 16205,
+    "Enmity": -3
+  },
+  {
+    "Name": "Unkai Sugemino",
+    "Attack": 14,
+    "STR": 5,
+    "Defense": 14,
+    "Jobs": [
+      "sam"
+    ],
+    "Name2": "Unkai Sugemino",
+    "Aliases": [],
+    "IconId": 16206
+  },
+  {
+    "Name": "Iga Dochugappa",
+    "Crit Rate": 3,
+    "Store TP": 5,
+    "Defense": 10,
+    "DEX": 5,
+    "Jobs": [
+      "nin"
+    ],
+    "Name2": "Iga Dochugappa",
+    "Aliases": [],
+    "IconId": 16207
+  },
+  {
+    "Name": "Lancer's Pelerine",
+    "Accuracy": 5,
+    "Gear Haste": 1,
+    "Defense": 9,
+    "HP": 30,
+    "Jobs": [
+      "drg"
+    ],
+    "Name2": "Lancer's Pelerine",
+    "Aliases": [],
+    "IconId": 16208
+  },
+  {
+    "Name": "Navarch's Mantle",
+    "Magic Accuracy": 7,
+    "Ranged Accuracy": 7,
+    "Defense": 9,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Navarch's Mantle",
+    "Aliases": [],
+    "IconId": 16209
+  },
+  {
+    "Name": "Ebullient Cape",
+    "MP": 45,
+    "Defense": 6,
+    "HP": 45,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Ebullient Cape",
+    "Aliases": [],
+    "IconId": 16210,
+    "Light Resist": 20,
+    "Dark Resist": 20
+  },
+  {
+    "Name": "Marid Mantle",
+    "Ranged Attack": 10,
+    "Defense": 10,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Marid Mantle",
+    "Aliases": [],
+    "IconId": 16211,
+    "HP%": 2
+  },
+  {
+    "Name": "Cerberus Mantle",
+    "Attack": 12,
+    "STR": 3,
+    "Defense": 12,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Cerberus Mantle",
+    "Aliases": [],
+    "IconId": 16212,
+    "Enmity": 3,
+    "Fire Resist": 10
+  },
+  {
+    "Name": "Lamia Mantle",
+    "MP": 24,
+    "Defense": 8,
+    "Magic Defense": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Lamia Mantle",
+    "Aliases": [],
+    "IconId": 16213
+  },
+  {
+    "Name": "Lamia Mantle +1",
+    "MP": 26,
+    "Defense": 9,
+    "Magic Defense": 4,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Lamia Mantle +1",
+    "Aliases": [],
+    "IconId": 16214
+  },
+  {
+    "Name": "Marid Mantle +1",
+    "Ranged Attack": 11,
+    "Defense": 11,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Marid Mantle +1",
+    "Aliases": [],
+    "IconId": 16215,
+    "HP%": 3
+  },
+  {
+    "Name": "Cerberus Mantle +1",
+    "Attack": 15,
+    "STR": 4,
+    "Defense": 13,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Cerberus Mantle +1",
+    "Aliases": [
+      "Cerb. Mantle +1"
+    ],
+    "IconId": 16216,
+    "Enmity": 4,
+    "Fire Resist": 12
+  },
+  {
+    "Name": "Immortal's Cape",
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Immortal's Cape",
+    "Aliases": [],
+    "IconId": 16217
+  },
+  {
+    "Name": "Pirate's Cape",
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Pirate's Cape",
+    "Aliases": [],
+    "IconId": 16218
+  },
+  {
+    "Name": "Busker's Cape",
+    "Defense": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Busker's Cape",
+    "Aliases": [],
+    "IconId": 16219
+  },
+  {
+    "Name": "Volitional Mantle",
+    "VIT": 10,
+    "Defense": 6,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Volitional Mantle",
+    "Aliases": [],
+    "IconId": 16220
+  },
+  {
+    "Name": "Aileron Mantle",
+    "Accuracy": 6,
+    "Ranged Accuracy": 6,
+    "Defense": 5,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "drk",
+      "nin",
+      "cor",
+      "run"
+    ],
+    "Name2": "Aileron Mantle",
+    "Aliases": [],
+    "IconId": 16221
+  },
+  {
+    "Name": "Mercenary's Mantle",
+    "Defense": 7,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Mercenary's Mantle",
+    "Aliases": [
+      "Mrc. Mantle"
+    ],
+    "IconId": 16222,
+    "Unquantified": [
+      "Resist Stun"
+    ]
+  },
+  {
+    "Name": "Orange Au Lait Tank",
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Orange Au Lait Tank",
+    "Aliases": [
+      "Orange Tank"
+    ],
+    "IconId": 16223
+  },
+  {
+    "Name": "Apple Au Lait Tank",
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Apple Au Lait Tank",
+    "Aliases": [
+      "Apple Tank"
+    ],
+    "IconId": 16224
+  },
+  {
+    "Name": "Pear Au Lait Tank",
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Pear Au Lait Tank",
+    "Aliases": [
+      "Pear Tank"
+    ],
+    "IconId": 16225
+  },
+  {
+    "Name": "Pamama Au Lait Tank",
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Pamama Au Lait Tank",
+    "Aliases": [
+      "Pamama Tank"
+    ],
+    "IconId": 16226
+  },
+  {
+    "Name": "Persikos Au Lait Tank",
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Persikos Au Lait Tank",
+    "Aliases": [
+      "Persikos Tank"
+    ],
+    "IconId": 16227
+  },
+  {
+    "Name": "Aslan Cape",
+    "MP": 20,
+    "CHR": -5,
+    "MND": 5,
+    "Defense": 7,
+    "HP": -20,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Aslan Cape",
+    "Aliases": [],
+    "IconId": 16228
+  },
+  {
+    "Name": "Gleeman's Cape",
+    "MP": -20,
+    "VIT": -5,
+    "INT": 5,
+    "Defense": 7,
+    "HP": 20,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Gleeman's Cape",
+    "Aliases": [],
+    "IconId": 16229
+  },
+  {
+    "Name": "Lieutenant's Cape",
+    "MP": 20,
+    "Defense": 8,
+    "HP": 40,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Lieutenant's Cape",
+    "Aliases": [],
+    "IconId": 16230
+  },
+  {
+    "Name": "Smilodon Mantle",
+    "STR": 4,
+    "Defense": 9,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Smilodon Mantle",
+    "Aliases": [],
+    "IconId": 16231
+  },
+  {
+    "Name": "Smilodon Mantle +1",
+    "STR": 5,
+    "Defense": 10,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Smilodon Mantle +1",
+    "Aliases": [
+      "Smilod. Mantle +1"
+    ],
+    "IconId": 16232
+  },
+  {
+    "Name": "Peiste Mantle",
+    "Defense": 7,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Peiste Mantle",
+    "Aliases": [],
+    "IconId": 16233,
+    "Unquantified": [
+      "Resist Poison",
+      "Resist Paralyze",
+      "Resist Petrify"
+    ]
+  },
+  {
+    "Name": "Peiste Mantle +1",
+    "Defense": 8,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Peiste Mantle +1",
+    "Aliases": [],
+    "IconId": 16234,
+    "Unquantified": [
+      "Resist Poison",
+      "Resist Paralyze",
+      "Resist Petrify"
+    ]
+  },
+  {
+    "Name": "Lynx Mantle",
+    "Ranged Accuracy": 5,
+    "Evasion": 5,
+    "Defense": 8,
+    "Jobs": [
+      "thf",
+      "bst",
+      "rng",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Lynx Mantle",
+    "Aliases": [],
+    "IconId": 16235,
+    "HP%": -1
+  },
+  {
+    "Name": "Lynx Mantle +1",
+    "Ranged Accuracy": 6,
+    "Evasion": 6,
+    "Defense": 9,
+    "Jobs": [
+      "rdm",
+      "thf",
+      "bst",
+      "rng",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Lynx Mantle +1",
+    "Aliases": [],
+    "IconId": 16236,
+    "HP%": -1
+  },
+  {
+    "Name": "Thunderer's Mantle",
+    "Ranged Accuracy": 4,
+    "Evasion": 4,
+    "Defense": 7,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Thunderer's Mantle",
+    "Aliases": [],
+    "IconId": 16237,
+    "HP%": -1
+  },
+  {
+    "Name": "Poison Taster's Cape",
+    "MP": 20,
+    "Defense": 7,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Poison Taster's Cape",
+    "Aliases": [
+      "Taster's Cape"
+    ],
+    "IconId": 16238
+  },
+  {
+    "Name": "Solitaire Cape",
+    "HP": -20,
+    "Defense": 6,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Solitaire Cape",
+    "Aliases": [],
+    "IconId": 16239,
+    "SIRD": 8,
+    "Magic Attack": 2
+  },
+  {
+    "Name": "Erato's Cape",
+    "MP": 18,
+    "Defense": 6,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Erato's Cape",
+    "Aliases": [],
+    "IconId": 16240
+  },
+  {
+    "Name": "Cuchulain's Mantle",
+    "Accuracy": 5,
+    "STR": 4,
+    "Defense": 8,
+    "DEX": 4,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Cuchulain's Mantle",
+    "Aliases": [],
+    "IconId": 16241
+  },
+  {
+    "Name": "Ixion Cape",
+    "STR": -5,
+    "VIT": -5,
+    "MND": 5,
+    "CHR": 5,
+    "Defense": 5,
+    "AGI": -5,
+    "DEX": -5,
+    "INT": 5,
+    "Jobs": [
+      "whm",
+      "blm",
+      "brd",
+      "smn",
+      "geo"
+    ],
+    "Name2": "Ixion Cape",
+    "Aliases": [],
+    "IconId": 16242,
+    "Enmity": -2
+  },
+  {
+    "Name": "Drover's Mantle",
+    "Defense": 1,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Drover's Mantle",
+    "Aliases": [],
+    "IconId": 16243
+  },
+  {
+    "Name": "Mirage Mantle",
+    "MP": 20,
+    "Accuracy": 7,
+    "Magic Accuracy": 3,
+    "Defense": 6,
+    "Jobs": [
+      "blu"
+    ],
+    "Name2": "Mirage Mantle",
+    "Aliases": [],
+    "IconId": 16244
+  },
+  {
+    "Name": "Pantin Cape",
+    "Attack": 15,
+    "Defense": 6,
+    "DEX": 5,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Pantin Cape",
+    "Aliases": [],
+    "IconId": 16245
+  },
+  {
+    "Name": "Viator Cape",
+    "MP": 15,
+    "Defense": 9,
+    "HP": 15,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Viator Cape",
+    "Aliases": [],
+    "IconId": 16246
+  },
+  {
+    "Name": "Caloyer Cape",
+    "MP": 10,
+    "Defense": 6,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Caloyer Cape",
+    "Aliases": [],
+    "IconId": 16247,
+    "Magic Attack": 1
+  },
+  {
+    "Name": "Etoile Cape",
+    "Accuracy": 5,
+    "CHR": 5,
+    "Evasion": 5,
+    "Defense": 5,
+    "DEX": 5,
+    "Jobs": [
+      "dnc"
+    ],
+    "Name2": "Etoile Cape",
+    "Aliases": [],
+    "IconId": 16248
+  },
+  {
+    "Name": "Elixir Tank",
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Elixir Tank",
+    "Aliases": [],
+    "IconId": 16249
+  },
+  {
+    "Name": "Mamool Ja Mantle",
+    "Ranged Attack": 10,
+    "Ranged Accuracy": 5,
+    "Defense": 6,
+    "Jobs": [
+      "thf",
+      "rng",
+      "nin",
+      "cor"
+    ],
+    "Name2": "Mamool Ja Mantle",
+    "Aliases": [],
+    "IconId": 16250
+  },
+  {
+    "Name": "Casaba Melon Tank",
+    "Defense": 6,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Casaba Melon Tank",
+    "Aliases": [
+      "C. Melon Tank"
+    ],
+    "IconId": 16251,
+    "Fire Resist": 7
+  },
+  {
+    "Name": "Resilient Mantle",
+    "Defense": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Resilient Mantle",
+    "Aliases": [],
+    "IconId": 16252
+  },
+  {
+    "Name": "Chiffon Cape",
+    "Defense": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Chiffon Cape",
+    "Aliases": [],
+    "IconId": 16253
+  },
+  {
+    "Name": "Altius Mantle",
+    "Defense": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Altius Mantle",
+    "Aliases": [],
+    "IconId": 16254
+  },
+  {
+    "Name": "Cortege Cape",
+    "Defense": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Cortege Cape",
+    "Aliases": [],
+    "IconId": 16255
+  },
+  {
+    "Name": "Rugged Mantle",
+    "Defense": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Rugged Mantle",
+    "Aliases": [],
+    "IconId": 16256
+  },
+  {
+    "Name": "Ghost Cape",
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Ghost Cape",
+    "Aliases": [],
+    "IconId": 16257
+  },
+  {
+    "Name": "Arrestor Mantle",
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Arrestor Mantle",
+    "Aliases": [],
+    "IconId": 16258
+  },
+  {
+    "Name": "Twilight Cape",
+    "MP": 25,
+    "Defense": 7,
+    "HP": 25,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Twilight Cape",
+    "Aliases": [],
+    "IconId": 16259
+  },
+  {
+    "Name": "Atheling Mantle",
+    "Attack": 20,
+    "DA": 3,
+    "Defense": 15,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Atheling Mantle",
+    "Aliases": [],
+    "IconId": 16260
+  },
+  {
+    "Name": "Tantalic Cape",
+    "IconId": 26240,
+    "Defense": 17,
+    "HP": 50,
+    "MP": 50,
+    "STR": 4,
+    "DEX": 4,
+    "VIT": 4,
+    "AGI": 4,
+    "INT": 4,
+    "MND": 4,
+    "CHR": 4,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Tantalic Cape",
+    "Aliases": [],
+    "Rare": true,
+    "Resist Poison": 15,
+    "Resist Stun": 15
+  },
+  {
+    "Name": "Scintillating Cape",
+    "IconId": 26241,
+    "Defense": 15,
+    "Attack": 16,
+    "Crit Rate": 3,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Scintillating Cape",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Phalangite Mantle",
+    "IconId": 26242,
+    "Defense": 21,
+    "STR": 5,
+    "Attack": 25,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Phalangite Mantle",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": 5
+  },
+  {
+    "Name": "Perimede Cape",
+    "IconId": 26243,
+    "Defense": 17,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Perimede Cape",
+    "Aliases": [],
+    "Rare": true,
+    "Quick Cast%": 4
+  },
+  {
+    "Name": "Agema Cape",
+    "IconId": 26244,
+    "Defense": 18,
+    "HP": 40,
+    "MP": 40,
+    "Accuracy": 20,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Agema Cape",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": 5,
+    "DT": -3
+  },
+  {
+    "Name": "Solemnity Cape",
+    "IconId": 26245,
+    "Defense": 17,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Solemnity Cape",
+    "Aliases": [],
+    "Rare": true,
+    "Cure Potency": 7,
+    "Conserve MP": 5,
+    "DT": -4,
+    "Resist Charm": 15
+  },
+  {
+    "Name": "Cichol's Mantle",
+    "IconId": 26246,
+    "Defense": 18,
+    "Jobs": [
+      "war"
+    ],
+    "Name2": "Cichol's Mantle",
+    "Aliases": []
+  },
+  {
+    "Name": "Segomo's Mantle",
+    "IconId": 26247,
+    "Defense": 16,
+    "Jobs": [
+      "mnk"
+    ],
+    "Name2": "Segomo's Mantle",
+    "Aliases": []
+  },
+  {
+    "Name": "Alaunus's Cape",
+    "IconId": 26248,
+    "Defense": 15,
+    "Jobs": [
+      "whm"
+    ],
+    "Name2": "Alaunus's Cape",
+    "Aliases": []
+  },
+  {
+    "Name": "Taranus's Cape",
+    "IconId": 26249,
+    "Defense": 15,
+    "Jobs": [
+      "blm"
+    ],
+    "Name2": "Taranus's Cape",
+    "Aliases": []
+  },
+  {
+    "Name": "Sucellos's Cape",
+    "IconId": 26250,
+    "Defense": 15,
+    "Jobs": [
+      "rdm"
+    ],
+    "Name2": "Sucellos's Cape",
+    "Aliases": [],
+    "Enhancing Magic Duration": 20
+  },
+  {
+    "Name": "Toutatis's Cape",
+    "IconId": 26251,
+    "Defense": 16,
+    "Jobs": [
+      "thf"
+    ],
+    "Name2": "Toutatis's Cape",
+    "Aliases": []
+  },
+  {
+    "Name": "Rudianos's Mantle",
+    "IconId": 26252,
+    "Defense": 20,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Rudianos's Mantle",
+    "Aliases": []
+  },
+  {
+    "Name": "Ankou's Mantle",
+    "IconId": 26253,
+    "Defense": 18,
+    "Jobs": [
+      "drk"
+    ],
+    "Name2": "Ankou's Mantle",
+    "Aliases": []
+  },
+  {
+    "Name": "Artio's Mantle",
+    "IconId": 26254,
+    "Defense": 18,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Artio's Mantle",
+    "Aliases": []
+  },
+  {
+    "Name": "Intarabus's Cape",
+    "IconId": 26255,
+    "Defense": 15,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Intarabus's Cape",
+    "Aliases": []
+  },
+  {
+    "Name": "Belenus's Cape",
+    "IconId": 26256,
+    "Defense": 16,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Belenus's Cape",
+    "Aliases": []
+  },
+  {
+    "Name": "Smertrios's Mantle",
+    "IconId": 26257,
+    "Defense": 18,
+    "Jobs": [
+      "sam"
+    ],
+    "Name2": "Smertrios's Mantle",
+    "Aliases": []
+  },
+  {
+    "Name": "Brigantia's Mantle",
+    "IconId": 26259,
+    "Defense": 18,
+    "Jobs": [
+      "drg"
+    ],
+    "Name2": "Brigantia's Mantle",
+    "Aliases": [],
+    "AbilityStats": {
+      "All Jumps": {
+        "DA": 20
+      }
+    }
+  },
+  {
+    "Name": "Campestres's Cape",
+    "IconId": 26260,
+    "Defense": 15,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Campestres's Cape",
+    "Aliases": []
+  },
+  {
+    "Name": "Rosmerta's Cape",
+    "IconId": 26261,
+    "Defense": 16,
+    "Jobs": [
+      "blu"
+    ],
+    "Name2": "Rosmerta's Cape",
+    "Aliases": []
+  },
+  {
+    "Name": "Camulus's Mantle",
+    "IconId": 26262,
+    "Defense": 16,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Camulus's Mantle",
+    "Aliases": []
+  },
+  {
+    "Name": "Visucius's Mantle",
+    "IconId": 26263,
+    "Defense": 16,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Visucius's Mantle",
+    "Aliases": []
+  },
+  {
+    "Name": "Senuna's Mantle",
+    "IconId": 26264,
+    "Defense": 16,
+    "Jobs": [
+      "dnc"
+    ],
+    "Name2": "Senuna's Mantle",
+    "Aliases": []
+  },
+  {
+    "Name": "Lugh's Cape",
+    "IconId": 26265,
+    "Defense": 15,
+    "Jobs": [
+      "sch"
+    ],
+    "Name2": "Lugh's Cape",
+    "Aliases": [],
+    "Regen Duration": 15
+  },
+  {
+    "Name": "Nantosuelta's Cape",
+    "IconId": 26266,
+    "Defense": 15,
+    "Jobs": [
+      "geo"
+    ],
+    "Name2": "Nantosuelta's Cape",
+    "Aliases": []
+  },
+  {
+    "Name": "Ogma's Cape",
+    "IconId": 26267,
+    "Defense": 18,
+    "Jobs": [
+      "run"
+    ],
+    "Name2": "Ogma's Cape",
+    "Aliases": []
+  },
+  {
+    "Name": "Moonbeam Cape",
+    "IconId": 26268,
+    "Defense": 30,
+    "HP": 250,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Moonbeam Cape",
+    "Aliases": [],
+    "DT": -5
+  },
+  {
+    "Name": "Moonlight Cape",
+    "IconId": 26269,
+    "Defense": 35,
+    "HP": 275,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Moonlight Cape",
+    "Aliases": [],
+    "DT": -6
+  },
+  {
+    "Name": "Sacro Mantle",
+    "IconId": 26270,
+    "DEX": 25,
+    "AGI": 25,
+    "Magic Accuracy": 20,
+    "Ranged Accuracy": 20,
+    "Ranged Attack": 20,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Jobs": [
+      "mnk",
+      "thf",
+      "bst",
+      "nin",
+      "pup",
+      "dnc"
+    ],
+    "Name2": "Sacro Mantle",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Annealed Mantle",
+    "IconId": 27594,
+    "Defense": 13,
+    "STR": 5,
+    "DA": 4,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Annealed Mantle",
+    "Aliases": [],
+    "Rare": true,
+    "WeatherStats": {
+      "Fire": {
+        "Attack": 20
+      }
+    }
+  },
+  {
+    "Name": "Argochampsa Mantle",
+    "IconId": 27595,
+    "Defense": 13,
+    "Ranged Attack": 12,
+    "Attack": 12,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Argochampsa Mantle",
+    "Aliases": [
+      "Argocham. Mantle"
+    ],
+    "Rare": true,
+    "Magic Attack": 12
+  },
+  {
+    "Name": "Mecistopins Mantle",
+    "IconId": 27596,
+    "Defense": 1,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Mecistopins Mantle",
+    "Aliases": [
+      "Mecisto. Mantle"
+    ]
+  },
+  {
+    "Name": "Bleating Mantle",
+    "IconId": 27600,
+    "Defense": 16,
+    "Attack": 20,
+    "Evasion": -10,
+    "TA": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Bleating Mantle",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Grounded Mantle",
+    "IconId": 27601,
+    "Defense": 20,
+    "DEX": 7,
+    "Accuracy": 20,
+    "Gear Haste": 1,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Grounded Mantle",
+    "Aliases": [],
+    "Rare": true,
+    "Lightning Resist": 15
+  },
+  {
+    "Name": "Grounded Mantle +1",
+    "IconId": 27602,
+    "Defense": 21,
+    "DEX": 7,
+    "Accuracy": 21,
+    "Gear Haste": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Grounded Mantle +1",
+    "Aliases": [
+      "Ground. Mantle +1"
+    ],
+    "Rare": true,
+    "Lightning Resist": 20
+  },
+  {
+    "Name": "Aptitude Mantle",
+    "IconId": 27603,
+    "Defense": 13,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Aptitude Mantle",
+    "Aliases": []
+  },
+  {
+    "Name": "Aptitude Mantle +1",
+    "IconId": 27604,
+    "Defense": 14,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Aptitude Mantle +1",
+    "Aliases": []
+  },
+  {
+    "Name": "Penetrating Cape",
+    "IconId": 27605,
+    "Defense": 17,
+    "Ranged Attack": 20,
+    "Attack": 20,
+    "Store TP": 4,
+    "Gear Haste": 2,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Penetrating Cape",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Disperser's Cape",
+    "IconId": 27606,
+    "Defense": 10,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Disperser's Cape",
+    "Aliases": [],
+    "Rare": true,
+    "Resist Paralyze": 20,
+    "Healing Magic Spellcasting Time%": -5
+  },
+  {
+    "Name": "Thaumaturge's Cape",
+    "IconId": 27607,
+    "MP": 25,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Thaumaturge's Cape",
+    "Aliases": [
+      "Thauma. Cape"
+    ],
+    "Rare": true,
+    "Conserve MP": 4,
+    "Enmity": -10
+  },
+  {
+    "Name": "Lupine Cape",
+    "IconId": 27608,
+    "Defense": 19,
+    "STR": 5,
+    "AGI": 5,
+    "Accuracy": 15,
+    "Evasion": 15,
+    "Store TP": 4,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Lupine Cape",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": -5
+  },
+  {
+    "Name": "Fi Follet Cape",
+    "IconId": 27609,
+    "MP": 40,
+    "MND": 5,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Fi Follet Cape",
+    "Aliases": [],
+    "Rare": true,
+    "Conserve MP": 4
+  },
+  {
+    "Name": "Fi Follet Cape +1",
+    "IconId": 27610,
+    "MP": 45,
+    "MND": 5,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Fi Follet Cape +1",
+    "Aliases": [],
+    "Rare": true,
+    "Conserve MP": 5
+  },
+  {
+    "Name": "Philidor Mantle",
+    "IconId": 27611,
+    "Defense": 18,
+    "Jobs": [
+      "war",
+      "pld"
+    ],
+    "Name2": "Philidor Mantle",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": 5,
+    "DT": -5
+  },
+  {
+    "Name": "Sokolski Mantle",
+    "IconId": 27612,
+    "Defense": 15,
+    "HP": 70,
+    "Ranged Accuracy": 15,
+    "Accuracy": 15,
+    "Subtle Blow": 5,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Sokolski Mantle",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": -3
+  },
+  {
+    "Name": "Quarrel Mantle",
+    "IconId": 27613,
+    "Defense": 14,
+    "AGI": 4,
+    "Ranged Accuracy": 18,
+    "Jobs": [
+      "thf",
+      "bst",
+      "rng",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Quarrel Mantle",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": -3
+  },
+  {
+    "Name": "Xucau Mantle",
+    "IconId": 27614,
+    "Defense": 20,
+    "HP": 100,
+    "MP": 100,
+    "Accuracy": 5,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Xucau Mantle",
+    "Aliases": [],
+    "Rare": true,
+    "DT": -3
+  },
+  {
+    "Name": "Reiki Cloak",
+    "IconId": 27615,
+    "Defense": 19,
+    "HP": 130,
+    "MDT": -8,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Reiki Cloak",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": 6
+  },
+  {
+    "Name": "Izdubar Mantle",
+    "IconId": 27616,
+    "Defense": 12,
+    "MP": 25,
+    "Magic Accuracy": 5,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Izdubar Mantle",
+    "Aliases": [],
+    "Rare": true,
+    "Conserve MP": 2,
+    "Magic Attack": 10
+  },
+  {
+    "Name": "Enuma Mantle",
+    "IconId": 27617,
+    "Defense": 17,
+    "Accuracy": 20,
+    "Store TP": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Enuma Mantle",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": 6,
+    "Dark Resist": 15
+  },
+  {
+    "Name": "Laic Mantle",
+    "IconId": 27618,
+    "Defense": 19,
+    "STR": 6,
+    "DEX": 4,
+    "VIT": 6,
+    "AGI": 4,
+    "INT": 4,
+    "MND": 4,
+    "CHR": 4,
+    "Attack": 15,
+    "Store TP": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Laic Mantle",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Aurist's Cape",
+    "IconId": 27619,
+    "Defense": 16,
+    "MP": 40,
+    "INT": 7,
+    "MND": 7,
+    "Magic Accuracy": 7,
+    "Accuracy": 7,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Aurist's Cape",
+    "Aliases": [],
+    "Rare": true,
+    "Conserve MP": 5
+  },
+  {
+    "Name": "Aurist's Cape +1",
+    "IconId": 27620,
+    "Defense": 17,
+    "MP": 45,
+    "INT": 8,
+    "MND": 8,
+    "Magic Accuracy": 8,
+    "Accuracy": 8,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Aurist's Cape +1",
+    "Aliases": [],
+    "Rare": true,
+    "Conserve MP": 5
+  },
+  {
+    "Name": "Relucent Cape",
+    "IconId": 27621,
+    "Defense": 20,
+    "Accuracy": 10,
+    "Evasion": 20,
+    "DA": 3,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Relucent Cape",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Impassive Mantle",
+    "IconId": 27622,
+    "Defense": 19,
+    "Accuracy": 3,
+    "Jobs": [
+      "war",
+      "pld",
+      "drk",
+      "bst",
+      "drg"
+    ],
+    "Name2": "Impassive Mantle",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": 3,
+    "DT": -4
+  },
+  {
+    "Name": "Karagoz Mantle +1",
+    "IconId": 28588,
+    "Defense": 17,
+    "Accuracy": 9,
+    "Attack": 15,
+    "Evasion": 10,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Karagoz Mantle +1",
+    "Aliases": []
+  },
+  {
+    "Name": "Felicitas Cape +1",
+    "IconId": 28589,
+    "Defense": 16,
+    "MP": 15,
+    "Magic Accuracy": 8,
+    "Magic Evasion": 10,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Felicitas Cape +1",
+    "Aliases": []
+  },
+  {
+    "Name": "Vates Cape +1",
+    "IconId": 28590,
+    "Defense": 10,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Vates Cape +1",
+    "Aliases": [],
+    "Healing Magic Skill": 6,
+    "Enmity": -8
+  },
+  {
+    "Name": "Aenotherus Mantle +1",
+    "IconId": 28591,
+    "Defense": 14,
+    "HP": 120,
+    "MP": -50,
+    "CHR": 10,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "pld",
+      "drk",
+      "smn",
+      "blu",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Aenotherus Mantle +1",
+    "Aliases": [
+      "Aenoth. Mantle +1"
+    ],
+    "Resist Charm": 10
+  },
+  {
+    "Name": "Forban Cape +1",
+    "IconId": 28592,
+    "Defense": 12,
+    "AGI": 10,
+    "Store TP": 5,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Forban Cape +1",
+    "Aliases": [],
+    "Magic Attack": 5
+  },
+  {
+    "Name": "Fugacity Mantle +1",
+    "IconId": 28593,
+    "Defense": 15,
+    "AGI": 7,
+    "Magic Evasion": 12,
+    "Evasion": 12,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Fugacity Mantle +1",
+    "Aliases": []
+  },
+  {
+    "Name": "Vellaunus' Mantle +1",
+    "IconId": 28594,
+    "Defense": 13,
+    "AGI": 5,
+    "Attack": 25,
+    "Dual Wield": 2,
+    "Subtle Blow": 6,
+    "Jobs": [
+      "mnk",
+      "rdm",
+      "thf",
+      "bst",
+      "rng",
+      "nin",
+      "drg",
+      "cor",
+      "pup",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Vellaunus' Mantle +1",
+    "Aliases": [
+      "Vell. Mantle +1"
+    ]
+  },
+  {
+    "Name": "Moondoe Mantle +1",
+    "IconId": 28595,
+    "Defense": 15,
+    "Ranged Accuracy": 12,
+    "Ranged Attack": 12,
+    "Accuracy": 12,
+    "Attack": 12,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Moondoe Mantle +1",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": -6
+  },
+  {
+    "Name": "Oretania's Cape +1",
+    "IconId": 28596,
+    "Defense": 10,
+    "HP": 30,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Oretania's Cape +1",
+    "Aliases": [
+      "Oretan. Cape +1"
+    ],
+    "Rare": true,
+    "Cure Potency": 6
+  },
+  {
+    "Name": "Meanagh Cape +1",
+    "IconId": 28597,
+    "Defense": 14,
+    "HP": 20,
+    "DEX": 7,
+    "AGI": 7,
+    "Accuracy": 10,
+    "Evasion": 10,
+    "Jobs": [
+      "mnk",
+      "thf",
+      "bst",
+      "rng",
+      "nin",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Meanagh Cape +1",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Tempered Cape +1",
+    "IconId": 28598,
+    "Defense": 10,
+    "MP": 30,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Tempered Cape +1",
+    "Aliases": [],
+    "Rare": true,
+    "Cure Potency": 6,
+    "Healing Magic Skill": 8
+  },
+  {
+    "Name": "Engulfer Cape +1",
+    "IconId": 28599,
+    "Defense": 16,
+    "HP": 30,
+    "MP": 30,
+    "MDT": -4,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Engulfer Cape +1",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Trepidity Mantle",
+    "IconId": 28600,
+    "Defense": 20,
+    "HP": 100,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Trepidity Mantle",
+    "Aliases": [],
+    "Rare": true,
+    "Dark Resist": 25
+  },
+  {
+    "Name": "Seshaw Cape",
+    "IconId": 28601,
+    "Defense": 16,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Seshaw Cape",
+    "Aliases": [],
+    "Conserve MP": 3,
+    "Magic Attack": 11
+  },
+  {
+    "Name": "Seshaw Cape +1",
+    "IconId": 28602,
+    "Defense": 17,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Seshaw Cape +1",
+    "Aliases": [],
+    "Conserve MP": 4,
+    "Magic Attack": 12
+  },
+  {
+    "Name": "Kumbira Cape",
+    "IconId": 28603,
+    "Defense": 13,
+    "CHR": 15,
+    "Magic Accuracy": 7,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Kumbira Cape",
+    "Aliases": [],
+    "Rare": true,
+    "Regen": 1
+  },
+  {
+    "Name": "Mubvumbamiri Mantle",
+    "IconId": 28604,
+    "Defense": 18,
+    "Magic Evasion": 10,
+    "MDT": -6,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Mubvumbamiri Mantle",
+    "Aliases": [
+      "Mubvum. Mantle"
+    ],
+    "Rare": true,
+    "Enmity": 5
+  },
+  {
+    "Name": "Samanisi Cape",
+    "IconId": 28605,
+    "Defense": 10,
+    "Magic Accuracy": 7,
+    "Accuracy": 7,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Samanisi Cape",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Aput Mantle",
+    "IconId": 28606,
+    "Defense": 20,
+    "MP": 25,
+    "Magic Accuracy": 8,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Aput Mantle",
+    "Aliases": [],
+    "Ice Resist": 10,
+    "Magic Damage": 10
+  },
+  {
+    "Name": "Aput Mantle +1",
+    "IconId": 28607,
+    "Defense": 21,
+    "MP": 30,
+    "Magic Accuracy": 9,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Aput Mantle +1",
+    "Aliases": [],
+    "Ice Resist": 11,
+    "Magic Damage": 15
+  },
+  {
+    "Name": "Earthcry Mantle",
+    "IconId": 28608,
+    "Defense": 18,
+    "HP": 30,
+    "VIT": 7,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Earthcry Mantle",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": 7,
+    "Earth Resist": 25
+  },
+  {
+    "Name": "Savior Mantle",
+    "IconId": 28609,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Savior Mantle",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Ik Cape",
+    "IconId": 28610,
+    "Defense": 10,
+    "AGI": 8,
+    "Evasion": 8,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Ik Cape",
+    "Aliases": [],
+    "Rare": true,
+    "Wind Resist": 20,
+    "Absorb Wind Chance": 5
+  },
+  {
+    "Name": "Tuilha Cape",
+    "IconId": 28611,
+    "Defense": 10,
+    "MND": 8,
+    "Magic Defense": 4,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Tuilha Cape",
+    "Aliases": [],
+    "Rare": true,
+    "Water Resist": 20,
+    "Absorb Water Chance": 5
+  },
+  {
+    "Name": "Buquwik Cape",
+    "IconId": 28612,
+    "Defense": 10,
+    "STR": 8,
+    "Ranged Attack": 10,
+    "Attack": 10,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Buquwik Cape",
+    "Aliases": [],
+    "Rare": true,
+    "Fire Resist": 20,
+    "Absorb Fire Chance": 5
+  },
+  {
+    "Name": "Kayapa Cape",
+    "IconId": 28613,
+    "Defense": 10,
+    "DEX": 8,
+    "Ranged Accuracy": 10,
+    "Accuracy": 10,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Kayapa Cape",
+    "Aliases": [],
+    "Rare": true,
+    "Lightning Resist": 20,
+    "Absorb Lightning Chance": 5
+  },
+  {
+    "Name": "Iximulew Cape",
+    "IconId": 28614,
+    "Defense": 10,
+    "VIT": 8,
+    "PDT": -4,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Iximulew Cape",
+    "Aliases": [],
+    "Rare": true,
+    "Earth Resist": 20,
+    "Absorb Earth Chance": 5
+  },
+  {
+    "Name": "Toro Cape",
+    "IconId": 28615,
+    "Defense": 10,
+    "INT": 8,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Toro Cape",
+    "Aliases": [],
+    "Rare": true,
+    "Ice Resist": 20,
+    "Absorb Ice Chance": 5,
+    "Magic Attack": 10
+  },
+  {
+    "Name": "Fravashi Mantle",
+    "IconId": 28616,
+    "Defense": 19,
+    "HP": 40,
+    "Evasion": 15,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Fravashi Mantle",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": 6,
+    "Resist Gravity": 15
+  },
+  {
+    "Name": "Mauler's Mantle",
+    "IconId": 28617,
+    "Defense": 17,
+    "STR": 5,
+    "Accuracy": 13,
+    "Attack": 13,
+    "DA": 3,
+    "Jobs": [
+      "war"
+    ],
+    "Name2": "Mauler's Mantle",
+    "Aliases": []
+  },
+  {
+    "Name": "Anchoret's Mantle",
+    "IconId": 28618,
+    "Defense": 16,
+    "HP": 80,
+    "VIT": 5,
+    "Accuracy": 20,
+    "Attack": 15,
+    "Jobs": [
+      "mnk"
+    ],
+    "Name2": "Anchoret's Mantle",
+    "Aliases": []
+  },
+  {
+    "Name": "Mending Cape",
+    "IconId": 28619,
+    "Defense": 13,
+    "Jobs": [
+      "whm"
+    ],
+    "Name2": "Mending Cape",
+    "Aliases": [],
+    "Enmity": -6
+  },
+  {
+    "Name": "Bane Cape",
+    "IconId": 28620,
+    "Defense": 13,
+    "MP": 90,
+    "Magic Accuracy": 10,
+    "Jobs": [
+      "blm"
+    ],
+    "Name2": "Bane Cape",
+    "Aliases": [],
+    "Enmity": -2,
+    "Magic Damage": 10
+  },
+  {
+    "Name": "Ghostfyre Cape",
+    "IconId": 28621,
+    "Defense": 13,
+    "Jobs": [
+      "rdm"
+    ],
+    "Name2": "Ghostfyre Cape",
+    "Aliases": [],
+    "Cure Potency": 6,
+    "Magic Damage": 6
+  },
+  {
+    "Name": "Canny Cape",
+    "IconId": 28622,
+    "Defense": 16,
+    "AGI": 6,
+    "Accuracy": 10,
+    "Evasion": 15,
+    "TA": 2,
+    "Jobs": [
+      "thf"
+    ],
+    "Name2": "Canny Cape",
+    "Aliases": []
+  },
+  {
+    "Name": "Weard Mantle",
+    "IconId": 28623,
+    "Defense": 20,
+    "HP": 40,
+    "MP": 40,
+    "Accuracy": 15,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Weard Mantle",
+    "Aliases": [],
+    "DT": -3
+  },
+  {
+    "Name": "Niht Mantle",
+    "IconId": 28624,
+    "Defense": 16,
+    "STR": 5,
+    "Attack": 35,
+    "Jobs": [
+      "drk"
+    ],
+    "Name2": "Niht Mantle",
+    "Aliases": []
+  },
+  {
+    "Name": "Pastoralist's Mantle",
+    "IconId": 28625,
+    "Defense": 16,
+    "MND": 10,
+    "Accuracy": 10,
+    "Attack": 20,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Pastoralist's Mantle",
+    "Aliases": []
+  },
+  {
+    "Name": "Rhapsode's Cape",
+    "IconId": 28626,
+    "Defense": 13,
+    "MP": 50,
+    "Magic Accuracy": 13,
+    "Magic Defense": 5,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Rhapsode's Cape",
+    "Aliases": []
+  },
+  {
+    "Name": "Lutian Cape",
+    "IconId": 28627,
+    "Defense": 13,
+    "HP": 50,
+    "Ranged Accuracy": 15,
+    "Ranged Attack": 15,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Lutian Cape",
+    "Aliases": [],
+    "Enmity": -5
+  },
+  {
+    "Name": "Yokaze Mantle",
+    "IconId": 28629,
+    "Defense": 16,
+    "HP": 50,
+    "Magic Accuracy": 15,
+    "Ranged Accuracy": 15,
+    "Accuracy": 15,
+    "Attack": 15,
+    "Evasion": 15,
+    "DA": 2,
+    "Jobs": [
+      "nin"
+    ],
+    "Name2": "Yokaze Mantle",
+    "Aliases": []
+  },
+  {
+    "Name": "Updraft Mantle",
+    "IconId": 28630,
+    "Defense": 16,
+    "HP": 100,
+    "VIT": 8,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Jobs": [
+      "drg"
+    ],
+    "Name2": "Updraft Mantle",
+    "Aliases": []
+  },
+  {
+    "Name": "Conveyance Cape",
+    "IconId": 28631,
+    "Defense": 13,
+    "MP": 100,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Conveyance Cape",
+    "Aliases": []
+  },
+  {
+    "Name": "Cornflower Cape",
+    "IconId": 28632,
+    "Defense": 16,
+    "STR": 5,
+    "INT": 5,
+    "MND": 5,
+    "Magic Accuracy": 15,
+    "Jobs": [
+      "blu"
+    ],
+    "Name2": "Cornflower Cape",
+    "Aliases": [],
+    "Magic Attack": 15
+  },
+  {
+    "Name": "Gunslinger's Cape",
+    "IconId": 28633,
+    "Defense": 16,
+    "Magic Accuracy": 10,
+    "Ranged Accuracy": 20,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Gunslinger's Cape",
+    "Aliases": [],
+    "Magic Attack": 10
+  },
+  {
+    "Name": "Dispersal Mantle",
+    "IconId": 28634,
+    "Defense": 16,
+    "Accuracy": 15,
+    "Attack": 15,
+    "Evasion": 10,
+    "Subtle Blow": 4,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Dispersal Mantle",
+    "Aliases": []
+  },
+  {
+    "Name": "Toetapper Mantle",
+    "IconId": 28635,
+    "Defense": 16,
+    "Accuracy": 20,
+    "Evasion": 10,
+    "Subtle Blow": 10,
+    "Jobs": [
+      "dnc"
+    ],
+    "Name2": "Toetapper Mantle",
+    "Aliases": []
+  },
+  {
+    "Name": "Bookworm's Cape",
+    "IconId": 28636,
+    "Defense": 13,
+    "Jobs": [
+      "sch"
+    ],
+    "Name2": "Bookworm's Cape",
+    "Aliases": [],
+    "Magic Attack": 10,
+    "Magic Damage": 10
+  },
+  {
+    "Name": "Lifestream Cape",
+    "IconId": 28637,
+    "Defense": 13,
+    "HP": 50,
+    "MP": 50,
+    "Jobs": [
+      "geo"
+    ],
+    "Name2": "Lifestream Cape",
+    "Aliases": [],
+    "Unquantified": [
+      "Fast Cast"
+    ]
+  },
+  {
+    "Name": "Evasionist's Cape",
+    "IconId": 28638,
+    "Defense": 16,
+    "Accuracy": 15,
+    "Evasion": 15,
+    "PDT": -3,
+    "Jobs": [
+      "run"
+    ],
+    "Name2": "Evasionist's Cape",
+    "Aliases": [],
+    "Magic Attack": 10
+  },
+  {
+    "Name": "Repulse Mantle",
+    "IconId": 28639,
+    "Defense": 17,
+    "HP": 30,
+    "PDT": -4,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Repulse Mantle",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Pahtli Cape",
+    "IconId": 28640,
+    "Defense": 16,
+    "MP": 50,
+    "MND": 8,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Pahtli Cape",
+    "Aliases": [],
+    "Rare": true,
+    "Cure Spellcasting Time%": -8
+  },
+  {
+    "Name": "Vespid Mantle",
+    "IconId": 28641,
+    "Defense": 20,
+    "Accuracy": 10,
+    "Attack": 35,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Vespid Mantle",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Contriver's Cape",
+    "IconId": 28642,
+    "Defense": 17,
+    "Evasion": 10,
+    "Magic Defense": 4,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Contriver's Cape",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Refraction Cape",
+    "IconId": 28643,
+    "Defense": 16,
+    "INT": 8,
+    "MND": 8,
+    "CHR": 8,
+    "Magic Accuracy": 3,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Refraction Cape",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Ogapepo Cape",
+    "IconId": 28644,
+    "Defense": 19,
+    "Magic Accuracy": 10,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Ogapepo Cape",
+    "Aliases": [],
+    "Quick Cast%": 2
+  },
+  {
+    "Name": "Ogapepo Cape +1",
+    "IconId": 28645,
+    "Defense": 20,
+    "Magic Accuracy": 11,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Ogapepo Cape +1",
+    "Aliases": [],
+    "Quick Cast%": 3
+  },
+  {
+    "Name": "Radical Mantle",
+    "IconId": 28646,
+    "Defense": 10,
+    "Ranged Accuracy": 9,
+    "Accuracy": 9,
+    "Evasion": 7,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Radical Mantle",
+    "Aliases": []
+  },
+  {
+    "Name": "Radical Mantle +1",
+    "IconId": 28647,
+    "Defense": 11,
+    "Ranged Accuracy": 10,
+    "Accuracy": 10,
+    "Evasion": 8,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Radical Mantle +1",
+    "Aliases": []
+  },
+  {
+    "Name": "Aurist's Cape +1 (Augmented)",
+    "IconId": 27620,
+    "Defense": 17,
+    "MP": 45,
+    "INT": 33,
+    "MND": 33,
+    "Magic Accuracy": 33,
+    "Accuracy": 33,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Aurist's Cape +1 (Augmented)",
+    "Aliases": [],
+    "Rare": true,
+    "Conserve MP": 5
+  },
+  {
+    "Name": "Fi Follet Cape +1 (Augmented)",
+    "IconId": 27610,
+    "MP": 45,
+    "MND": 5,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "blu",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Fi Follet Cape +1 (Augmented)",
+    "Aliases": [],
+    "Rare": true,
+    "Conserve MP": 5,
+    "Fast Cast": 10,
+    "SIRD": 5
+  },
+  {
+    "Name": "Grounded Mantle +1 (Augmented)",
+    "IconId": 27602,
+    "Defense": 21,
+    "DEX": 17,
+    "Accuracy": 36,
+    "Gear Haste": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Grounded Mantle +1 (Augmented)",
+    "Aliases": [],
+    "Rare": true,
+    "Lightning Resist": 20
+  },
+  {
+    "Name": "Cichol's Mantle (TP)",
+    "IconId": 26246,
+    "Defense": 18,
+    "Jobs": [
+      "war"
+    ],
+    "Name2": "Cichol's Mantle (TP)",
+    "Aliases": [],
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "DA": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Cichol's Mantle (TP STP)",
+    "IconId": 26246,
+    "Defense": 18,
+    "Jobs": [
+      "war"
+    ],
+    "Name2": "Cichol's Mantle (TP STP)",
+    "Aliases": [],
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "Store TP": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Cichol's Mantle (WS STR)",
+    "IconId": 26246,
+    "Defense": 18,
+    "Jobs": [
+      "war"
+    ],
+    "Name2": "Cichol's Mantle (WS STR)",
+    "Aliases": [],
+    "STR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Cichol's Mantle (WS VIT, Upheaval)",
+    "IconId": 26246,
+    "Defense": 18,
+    "Jobs": [
+      "war"
+    ],
+    "Name2": "Cichol's Mantle (WS VIT, Upheaval)",
+    "Aliases": [],
+    "VIT": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Cichol's Mantle (WS STR Crit, Ukko's Fury)",
+    "IconId": 26246,
+    "Defense": 18,
+    "Jobs": [
+      "war"
+    ],
+    "Name2": "Cichol's Mantle (WS STR Crit, Ukko's Fury)",
+    "Aliases": [],
+    "STR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Crit Rate": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Segomo's Mantle (TP)",
+    "IconId": 26247,
+    "Defense": 16,
+    "Jobs": [
+      "mnk"
+    ],
+    "Name2": "Segomo's Mantle (TP)",
+    "Aliases": [],
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "DA": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Segomo's Mantle (TP STP)",
+    "IconId": 26247,
+    "Defense": 16,
+    "Jobs": [
+      "mnk"
+    ],
+    "Name2": "Segomo's Mantle (TP STP)",
+    "Aliases": [],
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "Store TP": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Segomo's Mantle (WS STR Crit, Victory Smite)",
+    "IconId": 26247,
+    "Defense": 16,
+    "Jobs": [
+      "mnk"
+    ],
+    "Name2": "Segomo's Mantle (WS STR Crit, Victory Smite)",
+    "Aliases": [],
+    "STR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Crit Rate": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Segomo's Mantle (WS STR DA, Ascetic's Fury/Raging Fists)",
+    "IconId": 26247,
+    "Defense": 16,
+    "Jobs": [
+      "mnk"
+    ],
+    "Name2": "Segomo's Mantle (WS STR DA, Ascetic's Fury/Raging Fists)",
+    "Aliases": [],
+    "STR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "DA": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Segomo's Mantle (WS VIT, Final Heaven)",
+    "IconId": 26247,
+    "Defense": 16,
+    "Jobs": [
+      "mnk"
+    ],
+    "Name2": "Segomo's Mantle (WS VIT, Final Heaven)",
+    "Aliases": [],
+    "VIT": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Alaunus's Cape (Cure)",
+    "IconId": 26248,
+    "Defense": 15,
+    "Jobs": [
+      "whm"
+    ],
+    "Name2": "Alaunus's Cape (Cure)",
+    "Aliases": [],
+    "MND": 30,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Cure Potency": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Alaunus's Cape (FC)",
+    "IconId": 26248,
+    "Defense": 15,
+    "Jobs": [
+      "whm"
+    ],
+    "Name2": "Alaunus's Cape (FC)",
+    "Aliases": [],
+    "HP": 80,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Fast Cast": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Alaunus's Cape (Idle)",
+    "IconId": 26248,
+    "Defense": 15,
+    "Jobs": [
+      "whm"
+    ],
+    "Name2": "Alaunus's Cape (Idle)",
+    "Aliases": [],
+    "MND": 30,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Enmity": -10,
+    "PDT": -10
+  },
+  {
+    "Name": "Alaunus's Cape (Enfeebling/Holy)",
+    "IconId": 26248,
+    "Defense": 15,
+    "Jobs": [
+      "whm"
+    ],
+    "Name2": "Alaunus's Cape (Enfeebling/Holy)",
+    "Aliases": [],
+    "MND": 20,
+    "Magic Accuracy": 30,
+    "Magic Damage": 20,
+    "Magic Attack": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Alaunus's Cape (WS MND, Black Halo)",
+    "IconId": 26248,
+    "Defense": 15,
+    "Jobs": [
+      "whm"
+    ],
+    "Name2": "Alaunus's Cape (WS MND, Black Halo)",
+    "Aliases": [],
+    "MND": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Taranus's Cape (Nuke)",
+    "IconId": 26249,
+    "Defense": 15,
+    "Jobs": [
+      "blm"
+    ],
+    "Name2": "Taranus's Cape (Nuke)",
+    "Aliases": [],
+    "INT": 30,
+    "Magic Accuracy": 20,
+    "Magic Damage": 20,
+    "Magic Attack": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Taranus's Cape (FC)",
+    "IconId": 26249,
+    "Defense": 15,
+    "Jobs": [
+      "blm"
+    ],
+    "Name2": "Taranus's Cape (FC)",
+    "Aliases": [],
+    "HP": 80,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Fast Cast": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Taranus's Cape (Death)",
+    "IconId": 26249,
+    "Defense": 15,
+    "Jobs": [
+      "blm"
+    ],
+    "Name2": "Taranus's Cape (Death)",
+    "Aliases": [],
+    "MP": 80,
+    "Magic Accuracy": 20,
+    "Magic Damage": 20,
+    "Magic Attack": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Taranus's Cape (Idle)",
+    "IconId": 26249,
+    "Defense": 15,
+    "Jobs": [
+      "blm"
+    ],
+    "Name2": "Taranus's Cape (Idle)",
+    "Aliases": [],
+    "HP": 80,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Enmity": -10,
+    "PDT": -10
+  },
+  {
+    "Name": "Taranus's Cape (WS Magical INT, Vidohunir/Cataclysm)",
+    "IconId": 26249,
+    "Defense": 15,
+    "Jobs": [
+      "blm"
+    ],
+    "Name2": "Taranus's Cape (WS Magical INT, Vidohunir/Cataclysm)",
+    "Aliases": [],
+    "INT": 30,
+    "Magic Accuracy": 20,
+    "Magic Damage": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Sucellos's Cape (Enfeebling MND)",
+    "IconId": 26250,
+    "Defense": 15,
+    "Jobs": [
+      "rdm"
+    ],
+    "Name2": "Sucellos's Cape (Enfeebling MND)",
+    "Aliases": [],
+    "Enhancing Magic Duration": 20,
+    "MND": 30,
+    "Magic Accuracy": 20,
+    "Magic Damage": 20,
+    "Fast Cast": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Sucellos's Cape (Nuke)",
+    "IconId": 26250,
+    "Defense": 15,
+    "Jobs": [
+      "rdm"
+    ],
+    "Name2": "Sucellos's Cape (Nuke)",
+    "Aliases": [],
+    "Enhancing Magic Duration": 20,
+    "INT": 30,
+    "Magic Accuracy": 20,
+    "Magic Damage": 20,
+    "Magic Attack": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Sucellos's Cape (FC)",
+    "IconId": 26250,
+    "Defense": 15,
+    "Jobs": [
+      "rdm"
+    ],
+    "Name2": "Sucellos's Cape (FC)",
+    "Aliases": [],
+    "Enhancing Magic Duration": 20,
+    "HP": 80,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Fast Cast": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Sucellos's Cape (TP)",
+    "IconId": 26250,
+    "Defense": 15,
+    "Jobs": [
+      "rdm"
+    ],
+    "Name2": "Sucellos's Cape (TP)",
+    "Aliases": [],
+    "Enhancing Magic Duration": 20,
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "DA": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Sucellos's Cape (TP DW)",
+    "IconId": 26250,
+    "Defense": 15,
+    "Jobs": [
+      "rdm"
+    ],
+    "Name2": "Sucellos's Cape (TP DW)",
+    "Aliases": [],
+    "Enhancing Magic Duration": 20,
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "Dual Wield": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Sucellos's Cape (WS STR, Savage Blade)",
+    "IconId": 26250,
+    "Defense": 15,
+    "Jobs": [
+      "rdm"
+    ],
+    "Name2": "Sucellos's Cape (WS STR, Savage Blade)",
+    "Aliases": [],
+    "Enhancing Magic Duration": 20,
+    "STR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Sucellos's Cape (WS Magical MND, Sanguine/Seraph Blade)",
+    "IconId": 26250,
+    "Defense": 15,
+    "Jobs": [
+      "rdm"
+    ],
+    "Name2": "Sucellos's Cape (WS Magical MND, Sanguine/Seraph Blade)",
+    "Aliases": [],
+    "Enhancing Magic Duration": 20,
+    "MND": 30,
+    "Magic Accuracy": 20,
+    "Magic Damage": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Toutatis's Cape (TP STP)",
+    "IconId": 26251,
+    "Defense": 16,
+    "Jobs": [
+      "thf"
+    ],
+    "Name2": "Toutatis's Cape (TP STP)",
+    "Aliases": [],
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "Store TP": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Toutatis's Cape (TP)",
+    "IconId": 26251,
+    "Defense": 16,
+    "Jobs": [
+      "thf"
+    ],
+    "Name2": "Toutatis's Cape (TP)",
+    "Aliases": [],
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "DA": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Toutatis's Cape (WS DEX, Rudra's Storm)",
+    "IconId": 26251,
+    "Defense": 16,
+    "Jobs": [
+      "thf"
+    ],
+    "Name2": "Toutatis's Cape (WS DEX, Rudra's Storm)",
+    "Aliases": [],
+    "DEX": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Toutatis's Cape (WS DEX Crit, Evisceration)",
+    "IconId": 26251,
+    "Defense": 16,
+    "Jobs": [
+      "thf"
+    ],
+    "Name2": "Toutatis's Cape (WS DEX Crit, Evisceration)",
+    "Aliases": [],
+    "DEX": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Crit Rate": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Toutatis's Cape (WS Magical INT, Aeolian Edge)",
+    "IconId": 26251,
+    "Defense": 16,
+    "Jobs": [
+      "thf"
+    ],
+    "Name2": "Toutatis's Cape (WS Magical INT, Aeolian Edge)",
+    "Aliases": [],
+    "INT": 30,
+    "Magic Accuracy": 20,
+    "Magic Damage": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Rudianos's Mantle (Enmity)",
+    "IconId": 26252,
+    "Defense": 20,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Rudianos's Mantle (Enmity)",
+    "Aliases": [],
+    "HP": 80,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Enmity": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Rudianos's Mantle (Enmity Block)",
+    "IconId": 26252,
+    "Defense": 20,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Rudianos's Mantle (Enmity Block)",
+    "Aliases": [],
+    "HP": 80,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Enmity": 10,
+    "Shield Block Rate": 5
+  },
+  {
+    "Name": "Rudianos's Mantle (FC)",
+    "IconId": 26252,
+    "Defense": 20,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Rudianos's Mantle (FC)",
+    "Aliases": [],
+    "HP": 80,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Fast Cast": 10,
+    "SIRD": 10
+  },
+  {
+    "Name": "Rudianos's Mantle (Cure)",
+    "IconId": 26252,
+    "Defense": 20,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Rudianos's Mantle (Cure)",
+    "Aliases": [],
+    "HP": 80,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Cure Potency": 10,
+    "SIRD": 10
+  },
+  {
+    "Name": "Rudianos's Mantle (WS STR, Savage Blade)",
+    "IconId": 26252,
+    "Defense": 20,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Rudianos's Mantle (WS STR, Savage Blade)",
+    "Aliases": [],
+    "STR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Rudianos's Mantle (TP)",
+    "IconId": 26252,
+    "Defense": 20,
+    "Jobs": [
+      "pld"
+    ],
+    "Name2": "Rudianos's Mantle (TP)",
+    "Aliases": [],
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "DA": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Ankou's Mantle (TP)",
+    "IconId": 26253,
+    "Defense": 18,
+    "Jobs": [
+      "drk"
+    ],
+    "Name2": "Ankou's Mantle (TP)",
+    "Aliases": [],
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "DA": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Ankou's Mantle (TP STP)",
+    "IconId": 26253,
+    "Defense": 18,
+    "Jobs": [
+      "drk"
+    ],
+    "Name2": "Ankou's Mantle (TP STP)",
+    "Aliases": [],
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "Store TP": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Ankou's Mantle (WS STR, Cross Reaper/Insurgency)",
+    "IconId": 26253,
+    "Defense": 18,
+    "Jobs": [
+      "drk"
+    ],
+    "Name2": "Ankou's Mantle (WS STR, Cross Reaper/Insurgency)",
+    "Aliases": [],
+    "STR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Ankou's Mantle (WS STR DA, Resolution)",
+    "IconId": 26253,
+    "Defense": 18,
+    "Jobs": [
+      "drk"
+    ],
+    "Name2": "Ankou's Mantle (WS STR DA, Resolution)",
+    "Aliases": [],
+    "STR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "DA": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Ankou's Mantle (WS VIT, Torcleaver)",
+    "IconId": 26253,
+    "Defense": 18,
+    "Jobs": [
+      "drk"
+    ],
+    "Name2": "Ankou's Mantle (WS VIT, Torcleaver)",
+    "Aliases": [],
+    "VIT": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Ankou's Mantle (Magic Accuracy)",
+    "IconId": 26253,
+    "Defense": 18,
+    "Jobs": [
+      "drk"
+    ],
+    "Name2": "Ankou's Mantle (Magic Accuracy)",
+    "Aliases": [],
+    "INT": 20,
+    "Magic Accuracy": 30,
+    "Magic Damage": 20,
+    "Fast Cast": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Artio's Mantle (Pet Physical)",
+    "IconId": 26254,
+    "Defense": 18,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Artio's Mantle (Pet Physical)",
+    "Aliases": [],
+    "Pet Accuracy": 20,
+    "Pet Ranged Accuracy": 20,
+    "Pet Attack": 30,
+    "Pet Ranged Attack": 30,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Pet Haste%": 10,
+    "Pet DT": -5
+  },
+  {
+    "Name": "Artio's Mantle (Pet Magical)",
+    "IconId": 26254,
+    "Defense": 18,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Artio's Mantle (Pet Magical)",
+    "Aliases": [],
+    "Pet Magic Accuracy": 30,
+    "Pet Magic Damage": 20,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Pet Haste%": 10,
+    "Pet DT": -5
+  },
+  {
+    "Name": "Artio's Mantle (TP)",
+    "IconId": 26254,
+    "Defense": 18,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Artio's Mantle (TP)",
+    "Aliases": [],
+    "STR": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "DA": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Artio's Mantle (WS STR, Mistral Axe/Decimation)",
+    "IconId": 26254,
+    "Defense": 18,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Artio's Mantle (WS STR, Mistral Axe/Decimation)",
+    "Aliases": [],
+    "STR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Artio's Mantle (WS Magical CHR, Primal Rend)",
+    "IconId": 26254,
+    "Defense": 18,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Artio's Mantle (WS Magical CHR, Primal Rend)",
+    "Aliases": [],
+    "CHR": 30,
+    "Magic Accuracy": 20,
+    "Magic Damage": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Artio's Mantle (WS Magical STR, Cloudsplitter)",
+    "IconId": 26254,
+    "Defense": 18,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Artio's Mantle (WS Magical STR, Cloudsplitter)",
+    "Aliases": [],
+    "STR": 30,
+    "Magic Accuracy": 20,
+    "Magic Damage": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Intarabus's Cape (Songs)",
+    "IconId": 26255,
+    "Defense": 15,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Intarabus's Cape (Songs)",
+    "Aliases": [],
+    "CHR": 20,
+    "Magic Accuracy": 30,
+    "Magic Damage": 20,
+    "Fast Cast": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Intarabus's Cape (FC)",
+    "IconId": 26255,
+    "Defense": 15,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Intarabus's Cape (FC)",
+    "Aliases": [],
+    "HP": 80,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Fast Cast": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Intarabus's Cape (Idle)",
+    "IconId": 26255,
+    "Defense": 15,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Intarabus's Cape (Idle)",
+    "Aliases": [],
+    "HP": 80,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Enmity": -10,
+    "PDT": -10
+  },
+  {
+    "Name": "Intarabus's Cape (TP)",
+    "IconId": 26255,
+    "Defense": 15,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Intarabus's Cape (TP)",
+    "Aliases": [],
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "DA": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Intarabus's Cape (WS STR, Savage Blade)",
+    "IconId": 26255,
+    "Defense": 15,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Intarabus's Cape (WS STR, Savage Blade)",
+    "Aliases": [],
+    "STR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Intarabus's Cape (WS DEX, Rudra's Storm)",
+    "IconId": 26255,
+    "Defense": 15,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Intarabus's Cape (WS DEX, Rudra's Storm)",
+    "Aliases": [],
+    "DEX": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Intarabus's Cape (WS CHR, Mordant Rime)",
+    "IconId": 26255,
+    "Defense": 15,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Intarabus's Cape (WS CHR, Mordant Rime)",
+    "Aliases": [],
+    "CHR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Belenus's Cape (RA TP)",
+    "IconId": 26256,
+    "Defense": 16,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Belenus's Cape (RA TP)",
+    "Aliases": [],
+    "AGI": 20,
+    "Ranged Accuracy": 30,
+    "Ranged Attack": 20,
+    "Store TP": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Belenus's Cape (Snapshot)",
+    "IconId": 26256,
+    "Defense": 16,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Belenus's Cape (Snapshot)",
+    "Aliases": [],
+    "AGI": 30,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Snapshot": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Belenus's Cape (RA WS AGI, Last Stand)",
+    "IconId": 26256,
+    "Defense": 16,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Belenus's Cape (RA WS AGI, Last Stand)",
+    "Aliases": [],
+    "AGI": 30,
+    "Ranged Accuracy": 20,
+    "Ranged Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Belenus's Cape (RA WS DEX Crit, Jishnu's Radiance)",
+    "IconId": 26256,
+    "Defense": 16,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Belenus's Cape (RA WS DEX Crit, Jishnu's Radiance)",
+    "Aliases": [],
+    "DEX": 30,
+    "Ranged Accuracy": 20,
+    "Ranged Attack": 20,
+    "Crit Rate": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Belenus's Cape (RA WS Magical AGI, Trueflight/Wildfire)",
+    "IconId": 26256,
+    "Defense": 16,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Belenus's Cape (RA WS Magical AGI, Trueflight/Wildfire)",
+    "Aliases": [],
+    "AGI": 30,
+    "Magic Accuracy": 20,
+    "Magic Damage": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Belenus's Cape (WS STR, Savage Blade)",
+    "IconId": 26256,
+    "Defense": 16,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Belenus's Cape (WS STR, Savage Blade)",
+    "Aliases": [],
+    "STR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Smertrios's Mantle (TP)",
+    "IconId": 26257,
+    "Defense": 18,
+    "Jobs": [
+      "sam"
+    ],
+    "Name2": "Smertrios's Mantle (TP)",
+    "Aliases": [],
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "DA": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Smertrios's Mantle (TP STP)",
+    "IconId": 26257,
+    "Defense": 18,
+    "Jobs": [
+      "sam"
+    ],
+    "Name2": "Smertrios's Mantle (TP STP)",
+    "Aliases": [],
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "Store TP": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Smertrios's Mantle (WS STR, Tachi: Fudo/Kasha/Shoha)",
+    "IconId": 26257,
+    "Defense": 18,
+    "Jobs": [
+      "sam"
+    ],
+    "Name2": "Smertrios's Mantle (WS STR, Tachi: Fudo/Kasha/Shoha)",
+    "Aliases": [],
+    "STR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Smertrios's Mantle (WS Magical STR, Tachi: Jinpu/Kagero)",
+    "IconId": 26257,
+    "Defense": 18,
+    "Jobs": [
+      "sam"
+    ],
+    "Name2": "Smertrios's Mantle (WS Magical STR, Tachi: Jinpu/Kagero)",
+    "Aliases": [],
+    "STR": 30,
+    "Magic Accuracy": 20,
+    "Magic Damage": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Smertrios's Mantle (RA WS STR, Apex Arrow/Namas Arrow)",
+    "IconId": 26257,
+    "Defense": 18,
+    "Jobs": [
+      "sam"
+    ],
+    "Name2": "Smertrios's Mantle (RA WS STR, Apex Arrow/Namas Arrow)",
+    "Aliases": [],
+    "STR": 30,
+    "Ranged Accuracy": 20,
+    "Ranged Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Andartia's Mantle (TP)",
+    "Name2": "Andartia's Mantle (TP)",
+    "Jobs": [
+      "nin"
+    ],
+    "IconId": 26258,
+    "Defense": 16,
+    "Aliases": [],
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "DA": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Andartia's Mantle (TP STP)",
+    "Name2": "Andartia's Mantle (TP STP)",
+    "Jobs": [
+      "nin"
+    ],
+    "IconId": 26258,
+    "Defense": 16,
+    "Aliases": [],
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "Store TP": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Andartia's Mantle (WS DEX, Blade: Metsu)",
+    "Name2": "Andartia's Mantle (WS DEX, Blade: Metsu)",
+    "Jobs": [
+      "nin"
+    ],
+    "IconId": 26258,
+    "Defense": 16,
+    "Aliases": [],
+    "DEX": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Andartia's Mantle (WS Magical STR, Blade: Chi/Teki/To)",
+    "Name2": "Andartia's Mantle (WS Magical STR, Blade: Chi/Teki/To)",
+    "Jobs": [
+      "nin"
+    ],
+    "IconId": 26258,
+    "Defense": 16,
+    "Aliases": [],
+    "STR": 30,
+    "Magic Accuracy": 20,
+    "Magic Damage": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Andartia's Mantle (Nuke)",
+    "Name2": "Andartia's Mantle (Nuke)",
+    "Jobs": [
+      "nin"
+    ],
+    "IconId": 26258,
+    "Defense": 16,
+    "Aliases": [],
+    "INT": 30,
+    "Magic Accuracy": 20,
+    "Magic Damage": 20,
+    "Magic Attack": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Andartia's Mantle (Evasion Tank)",
+    "Name2": "Andartia's Mantle (Evasion Tank)",
+    "Jobs": [
+      "nin"
+    ],
+    "IconId": 26258,
+    "Defense": 16,
+    "Aliases": [],
+    "AGI": 30,
+    "Evasion": 35,
+    "Magic Evasion": 20,
+    "Enmity": 10
+  },
+  {
+    "Name": "Brigantia's Mantle (TP)",
+    "IconId": 26259,
+    "Defense": 18,
+    "Jobs": [
+      "drg"
+    ],
+    "Name2": "Brigantia's Mantle (TP)",
+    "Aliases": [],
+    "AbilityStats": {
+      "All Jumps": {
+        "DA": 20
+      }
+    },
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "DA": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Brigantia's Mantle (TP STP)",
+    "IconId": 26259,
+    "Defense": 18,
+    "Jobs": [
+      "drg"
+    ],
+    "Name2": "Brigantia's Mantle (TP STP)",
+    "Aliases": [],
+    "AbilityStats": {
+      "All Jumps": {
+        "DA": 20
+      }
+    },
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "Store TP": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Brigantia's Mantle (WS STR, Camlann's Torment/Savage Blade)",
+    "IconId": 26259,
+    "Defense": 18,
+    "Jobs": [
+      "drg"
+    ],
+    "Name2": "Brigantia's Mantle (WS STR, Camlann's Torment/Savage Blade)",
+    "Aliases": [],
+    "AbilityStats": {
+      "All Jumps": {
+        "DA": 20
+      }
+    },
+    "STR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Brigantia's Mantle (WS STR DA, Stardiver)",
+    "IconId": 26259,
+    "Defense": 18,
+    "Jobs": [
+      "drg"
+    ],
+    "Name2": "Brigantia's Mantle (WS STR DA, Stardiver)",
+    "Aliases": [],
+    "AbilityStats": {
+      "All Jumps": {
+        "DA": 20
+      }
+    },
+    "STR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "DA": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Brigantia's Mantle (WS STR Crit, Drakesbane)",
+    "IconId": 26259,
+    "Defense": 18,
+    "Jobs": [
+      "drg"
+    ],
+    "Name2": "Brigantia's Mantle (WS STR Crit, Drakesbane)",
+    "Aliases": [],
+    "AbilityStats": {
+      "All Jumps": {
+        "DA": 20
+      }
+    },
+    "STR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Crit Rate": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Campestres's Cape (BP Physical)",
+    "IconId": 26260,
+    "Defense": 15,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Campestres's Cape (BP Physical)",
+    "Aliases": [],
+    "Pet Accuracy": 20,
+    "Pet Ranged Accuracy": 20,
+    "Pet Attack": 30,
+    "Pet Ranged Attack": 30,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Pet Haste%": 10,
+    "Pet DT": -5
+  },
+  {
+    "Name": "Campestres's Cape (BP Magical)",
+    "IconId": 26260,
+    "Defense": 15,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Campestres's Cape (BP Magical)",
+    "Aliases": [],
+    "Pet Magic Accuracy": 20,
+    "Pet Magic Damage": 30,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Pet Haste%": 10,
+    "Pet DT": -5
+  },
+  {
+    "Name": "Campestres's Cape (FC)",
+    "IconId": 26260,
+    "Defense": 15,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Campestres's Cape (FC)",
+    "Aliases": [],
+    "HP": 80,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Fast Cast": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Campestres's Cape (Idle/Perp)",
+    "IconId": 26260,
+    "Defense": 15,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Campestres's Cape (Idle/Perp)",
+    "Aliases": [],
+    "HP": 80,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Pet Regen": 10,
+    "Pet DT": -5
+  },
+  {
+    "Name": "Rosmerta's Cape (TP)",
+    "IconId": 26261,
+    "Defense": 16,
+    "Jobs": [
+      "blu"
+    ],
+    "Name2": "Rosmerta's Cape (TP)",
+    "Aliases": [],
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "DA": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Rosmerta's Cape (TP STP)",
+    "IconId": 26261,
+    "Defense": 16,
+    "Jobs": [
+      "blu"
+    ],
+    "Name2": "Rosmerta's Cape (TP STP)",
+    "Aliases": [],
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "Store TP": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Rosmerta's Cape (WS STR, Savage Blade/Expiacion)",
+    "IconId": 26261,
+    "Defense": 16,
+    "Jobs": [
+      "blu"
+    ],
+    "Name2": "Rosmerta's Cape (WS STR, Savage Blade/Expiacion)",
+    "Aliases": [],
+    "STR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Rosmerta's Cape (WS DEX Crit, Chant du Cygne)",
+    "IconId": 26261,
+    "Defense": 16,
+    "Jobs": [
+      "blu"
+    ],
+    "Name2": "Rosmerta's Cape (WS DEX Crit, Chant du Cygne)",
+    "Aliases": [],
+    "DEX": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Crit Rate": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Rosmerta's Cape (Nuke)",
+    "IconId": 26261,
+    "Defense": 16,
+    "Jobs": [
+      "blu"
+    ],
+    "Name2": "Rosmerta's Cape (Nuke)",
+    "Aliases": [],
+    "INT": 30,
+    "Magic Accuracy": 20,
+    "Magic Damage": 20,
+    "Magic Attack": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Rosmerta's Cape (FC)",
+    "IconId": 26261,
+    "Defense": 16,
+    "Jobs": [
+      "blu"
+    ],
+    "Name2": "Rosmerta's Cape (FC)",
+    "Aliases": [],
+    "HP": 80,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Fast Cast": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Camulus's Mantle (RA TP)",
+    "IconId": 26262,
+    "Defense": 16,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Camulus's Mantle (RA TP)",
+    "Aliases": [],
+    "AGI": 20,
+    "Ranged Accuracy": 30,
+    "Ranged Attack": 20,
+    "Store TP": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Camulus's Mantle (Snapshot)",
+    "IconId": 26262,
+    "Defense": 16,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Camulus's Mantle (Snapshot)",
+    "Aliases": [],
+    "AGI": 30,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Snapshot": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Camulus's Mantle (RA WS AGI, Last Stand)",
+    "IconId": 26262,
+    "Defense": 16,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Camulus's Mantle (RA WS AGI, Last Stand)",
+    "Aliases": [],
+    "AGI": 30,
+    "Ranged Accuracy": 20,
+    "Ranged Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Camulus's Mantle (WS Magical AGI, Leaden Salute/Wildfire)",
+    "IconId": 26262,
+    "Defense": 16,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Camulus's Mantle (WS Magical AGI, Leaden Salute/Wildfire)",
+    "Aliases": [],
+    "AGI": 30,
+    "Magic Accuracy": 20,
+    "Magic Damage": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Camulus's Mantle (TP)",
+    "IconId": 26262,
+    "Defense": 16,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Camulus's Mantle (TP)",
+    "Aliases": [],
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "DA": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Camulus's Mantle (WS STR, Savage Blade)",
+    "IconId": 26262,
+    "Defense": 16,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Camulus's Mantle (WS STR, Savage Blade)",
+    "Aliases": [],
+    "STR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Visucius's Mantle (Pet Melee/Ranged)",
+    "IconId": 26263,
+    "Defense": 16,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Visucius's Mantle (Pet Melee/Ranged)",
+    "Aliases": [],
+    "Pet Accuracy": 30,
+    "Pet Ranged Accuracy": 30,
+    "Pet Attack": 20,
+    "Pet Ranged Attack": 20,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Pet Haste%": 10,
+    "Pet DT": -5
+  },
+  {
+    "Name": "Visucius's Mantle (Pet Magical)",
+    "IconId": 26263,
+    "Defense": 16,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Visucius's Mantle (Pet Magical)",
+    "Aliases": [],
+    "Pet Magic Accuracy": 30,
+    "Pet Magic Damage": 20,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Pet Haste%": 10,
+    "Pet DT": -5
+  },
+  {
+    "Name": "Visucius's Mantle (Pet Tank)",
+    "IconId": 26263,
+    "Defense": 16,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Visucius's Mantle (Pet Tank)",
+    "Aliases": [],
+    "Pet Accuracy": 30,
+    "Pet Ranged Accuracy": 30,
+    "Pet Attack": 20,
+    "Pet Ranged Attack": 20,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Pet Regen": 10,
+    "Pet DT": -5
+  },
+  {
+    "Name": "Visucius's Mantle (TP)",
+    "IconId": 26263,
+    "Defense": 16,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Visucius's Mantle (TP)",
+    "Aliases": [],
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "DA": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Visucius's Mantle (WS STR Crit, Victory Smite)",
+    "IconId": 26263,
+    "Defense": 16,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Visucius's Mantle (WS STR Crit, Victory Smite)",
+    "Aliases": [],
+    "STR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Crit Rate": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Visucius's Mantle (WS STR DA, Howling Fist/Shijin Spiral)",
+    "IconId": 26263,
+    "Defense": 16,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Visucius's Mantle (WS STR DA, Howling Fist/Shijin Spiral)",
+    "Aliases": [],
+    "STR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "DA": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Senuna's Mantle (TP)",
+    "IconId": 26264,
+    "Defense": 16,
+    "Jobs": [
+      "dnc"
+    ],
+    "Name2": "Senuna's Mantle (TP)",
+    "Aliases": [],
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "DA": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Senuna's Mantle (TP STP)",
+    "IconId": 26264,
+    "Defense": 16,
+    "Jobs": [
+      "dnc"
+    ],
+    "Name2": "Senuna's Mantle (TP STP)",
+    "Aliases": [],
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "Store TP": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Senuna's Mantle (WS DEX, Rudra's Storm)",
+    "IconId": 26264,
+    "Defense": 16,
+    "Jobs": [
+      "dnc"
+    ],
+    "Name2": "Senuna's Mantle (WS DEX, Rudra's Storm)",
+    "Aliases": [],
+    "DEX": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Senuna's Mantle (WS DEX Crit, Evisceration)",
+    "IconId": 26264,
+    "Defense": 16,
+    "Jobs": [
+      "dnc"
+    ],
+    "Name2": "Senuna's Mantle (WS DEX Crit, Evisceration)",
+    "Aliases": [],
+    "DEX": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Crit Rate": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Senuna's Mantle (WS STR DA, Pyrrhic Kleos)",
+    "IconId": 26264,
+    "Defense": 16,
+    "Jobs": [
+      "dnc"
+    ],
+    "Name2": "Senuna's Mantle (WS STR DA, Pyrrhic Kleos)",
+    "Aliases": [],
+    "STR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "DA": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Senuna's Mantle (Waltz)",
+    "IconId": 26264,
+    "Defense": 16,
+    "Jobs": [
+      "dnc"
+    ],
+    "Name2": "Senuna's Mantle (Waltz)",
+    "Aliases": [],
+    "CHR": 30,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Waltz Potency": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Lugh's Cape (Nuke)",
+    "IconId": 26265,
+    "Defense": 15,
+    "Jobs": [
+      "sch"
+    ],
+    "Name2": "Lugh's Cape (Nuke)",
+    "Aliases": [],
+    "Regen Duration": 15,
+    "INT": 30,
+    "Magic Accuracy": 20,
+    "Magic Damage": 20,
+    "Magic Attack": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Lugh's Cape (FC)",
+    "IconId": 26265,
+    "Defense": 15,
+    "Jobs": [
+      "sch"
+    ],
+    "Name2": "Lugh's Cape (FC)",
+    "Aliases": [],
+    "Regen Duration": 15,
+    "HP": 80,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Fast Cast": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Lugh's Cape (Cure)",
+    "IconId": 26265,
+    "Defense": 15,
+    "Jobs": [
+      "sch"
+    ],
+    "Name2": "Lugh's Cape (Cure)",
+    "Aliases": [],
+    "Regen Duration": 15,
+    "MND": 30,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Cure Potency": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Lugh's Cape (Enfeebling)",
+    "IconId": 26265,
+    "Defense": 15,
+    "Jobs": [
+      "sch"
+    ],
+    "Name2": "Lugh's Cape (Enfeebling)",
+    "Aliases": [],
+    "Regen Duration": 15,
+    "MND": 20,
+    "Magic Accuracy": 30,
+    "Magic Damage": 20,
+    "Fast Cast": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Lugh's Cape (Idle)",
+    "IconId": 26265,
+    "Defense": 15,
+    "Jobs": [
+      "sch"
+    ],
+    "Name2": "Lugh's Cape (Idle)",
+    "Aliases": [],
+    "Regen Duration": 15,
+    "HP": 80,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Enmity": -10,
+    "PDT": -10
+  },
+  {
+    "Name": "Nantosuelta's Cape (Luopan)",
+    "IconId": 26266,
+    "Defense": 15,
+    "Jobs": [
+      "geo"
+    ],
+    "Name2": "Nantosuelta's Cape (Luopan)",
+    "Aliases": [],
+    "HP": 80,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Pet Regen": 15
+  },
+  {
+    "Name": "Nantosuelta's Cape (Nuke)",
+    "IconId": 26266,
+    "Defense": 15,
+    "Jobs": [
+      "geo"
+    ],
+    "Name2": "Nantosuelta's Cape (Nuke)",
+    "Aliases": [],
+    "INT": 30,
+    "Magic Accuracy": 20,
+    "Magic Damage": 20,
+    "Magic Attack": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Nantosuelta's Cape (FC)",
+    "IconId": 26266,
+    "Defense": 15,
+    "Jobs": [
+      "geo"
+    ],
+    "Name2": "Nantosuelta's Cape (FC)",
+    "Aliases": [],
+    "HP": 80,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Fast Cast": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Nantosuelta's Cape (WS MND, Black Halo/Exudation)",
+    "IconId": 26266,
+    "Defense": 15,
+    "Jobs": [
+      "geo"
+    ],
+    "Name2": "Nantosuelta's Cape (WS MND, Black Halo/Exudation)",
+    "Aliases": [],
+    "MND": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Ogma's Cape (Enmity)",
+    "IconId": 26267,
+    "Defense": 18,
+    "Jobs": [
+      "run"
+    ],
+    "Name2": "Ogma's Cape (Enmity)",
+    "Aliases": [],
+    "HP": 80,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Enmity": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Ogma's Cape (Enmity Parry)",
+    "IconId": 26267,
+    "Defense": 18,
+    "Jobs": [
+      "run"
+    ],
+    "Name2": "Ogma's Cape (Enmity Parry)",
+    "Aliases": [],
+    "HP": 80,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Enmity": 10,
+    "Parrying Rate": 5
+  },
+  {
+    "Name": "Ogma's Cape (FC)",
+    "IconId": 26267,
+    "Defense": 18,
+    "Jobs": [
+      "run"
+    ],
+    "Name2": "Ogma's Cape (FC)",
+    "Aliases": [],
+    "HP": 80,
+    "Evasion": 20,
+    "Magic Evasion": 20,
+    "Fast Cast": 10,
+    "SIRD": 10
+  },
+  {
+    "Name": "Ogma's Cape (TP)",
+    "IconId": 26267,
+    "Defense": 18,
+    "Jobs": [
+      "run"
+    ],
+    "Name2": "Ogma's Cape (TP)",
+    "Aliases": [],
+    "DEX": 20,
+    "Accuracy": 30,
+    "Attack": 20,
+    "DA": 10,
+    "DT": -5
+  },
+  {
+    "Name": "Ogma's Cape (WS DEX, Dimidiation)",
+    "IconId": 26267,
+    "Defense": 18,
+    "Jobs": [
+      "run"
+    ],
+    "Name2": "Ogma's Cape (WS DEX, Dimidiation)",
+    "Aliases": [],
+    "DEX": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "Weapon Skill Damage": 10,
+    "PDT": -10
+  },
+  {
+    "Name": "Ogma's Cape (WS STR DA, Resolution)",
+    "IconId": 26267,
+    "Defense": 18,
+    "Jobs": [
+      "run"
+    ],
+    "Name2": "Ogma's Cape (WS STR DA, Resolution)",
+    "Aliases": [],
+    "STR": 30,
+    "Accuracy": 20,
+    "Attack": 20,
+    "DA": 10,
+    "PDT": -10
+  }
+]

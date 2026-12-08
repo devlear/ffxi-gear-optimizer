@@ -1,0 +1,333 @@
+@using GearItem = FFXIGearOptimizer.Core.Models.GearItem
+@using FFXIGearOptimizer.Core.Gear
+@using FFXIGearOptimizer.Core.Gear.Services
+@using FFXIGearOptimizer.Core.PlayerConfig
+@using FFXIGearOptimizer.UI.Shared.Services
+@using FFXIGearOptimizer.Core.Builder
+@using System.Text.Json
+@inject IGearService GearService
+@inject ISetBonusService SetBonusService
+@inject PlayerState PlayerState
+
+@* The item card in the game's tooltip style, with pages: 1 stats, then augments (variants only), then set bonus (set pieces only). *@
+<div class="cc-card-wrap">
+    <section class="cc-card" aria-label="@(Item != null ? $"Item card: {ItemCardContent.DisplayName(Item)}" : "Item card")">
+        @if (Item == null)
+        {
+            <div class="cc-card-head">
+                <span class="cc-card-icon cc-card-icon-empty" aria-hidden="true"></span>
+                <div class="cc-card-titles">
+                    <div class="cc-card-name">@(SlotLabel != null ? $"{SlotLabel} (empty)" : "No item")</div>
+                    <div class="cc-card-kind">Nothing equipped</div>
+                </div>
+            </div>
+            <div class="cc-card-body">@EmptyText</div>
+        }
+        else
+        {
+            var pages = Pages();
+            var page = pages.Contains(_page) ? _page : CardPage.Stats;
+            <div class="cc-card-head">
+                <img @key="Item.IconId" class="cc-card-icon" src="_content/FFXIGearOptimizer.UI.Shared/icon/@(Item.IconId).png"
+                     onerror="this.hidden=true;this.nextElementSibling.hidden=false" alt="" />
+                <span @key="(Item.IconId, 0)" class="cc-card-icon cc-card-initials" hidden aria-hidden="true">@ItemCardContent.Initials(Item)</span>
+                <div class="cc-card-titles">
+                    <div class="cc-card-name">@ItemCardContent.DisplayName(Item)</div>
+                    <div class="cc-card-kind">@KindLine()</div>
+                </div>
+                @if (Item.Rare || RewardLabel != null)
+                {
+                    <div class="cc-card-tags">
+                        @if (Item.Rare)
+                        {
+                            <span class="cc-tag cc-tag-rare">Rare</span>
+                        }
+                        @if (RewardLabel != null)
+                        {
+                            <span class="cc-tag cc-tag-reward">@RewardLabel</span>
+                        }
+                    </div>
+                }
+            </div>
+
+            @* Every page is rendered in the same grid cell and only the open one is visible, so the card is as tall as its
+               tallest page on every page and the page buttons below never move. *@
+            <div class="cc-card-pagestack">
+                @foreach (var p in pages)
+                {
+                    var open = p == page;
+                    @switch (p)
+                    {
+                        case CardPage.Augments:
+                            <div class="cc-card-body cc-card-augments @(open ? "" : "cc-card-page-off")" aria-hidden="@(open ? null : "true")">
+                                @foreach (var line in _augments)
+                                {
+                                    <div>@line</div>
+                                }
+                            </div>
+                            break;
+                        case CardPage.Set:
+                            <div class="cc-card-body @(open ? "" : "cc-card-page-off")" aria-hidden="@(open ? null : "true")">
+                                @foreach (var set in _setPage)
+                                {
+                                    <div class="cc-set">
+                                        <div class="cc-set-text">Set: @set.Text</div>
+                                        <div class="cc-set-count">@set.Equipped equipped</div>
+                                        @foreach (var tier in set.Tiers)
+                                        {
+                                            <div class="cc-set-tier @(tier.Reached ? "reached" : "")">
+                                                <span class="cc-set-pieces">@tier.Pieces pcs</span>
+                                                <span>@tier.Bonus</span>
+                                            </div>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                            break;
+                        default:
+                            <div class="cc-card-body @(open ? "" : "cc-card-page-off")" aria-hidden="@(open ? null : "true")">
+                                @if (WeaponLine() is { } weapon)
+                                {
+                                    <div>@weapon</div>
+                                }
+                                @foreach (var line in StatLines())
+                                {
+                                    <div>@line</div>
+                                }
+                            </div>
+                            break;
+                    }
+                }
+            </div>
+
+            <div class="cc-card-foot">
+                <span>@JobsLine()</span>
+                @if (ItemLevel() is { } ilvl)
+                {
+                    <span>&lt;Item Level: @ilvl&gt;</span>
+                }
+            </div>
+
+            @if (pages.Count > 1)
+            {
+                <div class="cc-card-pages" role="tablist" aria-label="Item card pages">
+                    @for (var i = 0; i < pages.Count; i++)
+                    {
+                        var p = pages[i];
+                        <button type="button" role="tab" class="cc-pg @(p == page ? "active" : "")"
+                                aria-selected="@(p == page ? "true" : "false")"
+                                aria-label="Page @(i + 1): @PageName(p)" title="@PageName(p)"
+                                @onclick="() => _page = p">@(i + 1)</button>
+                    }
+                </div>
+            }
+        }
+    </section>
+
+    @if (OnChangeItem.HasDelegate)
+    {
+        <button type="button" class="cc-card-action" @onclick="OnChangeItem">@(Item == null ? "Choose item" : "Change item")</button>
+    }
+
+    @if (ShowEquipButton && Item != null)
+    {
+        <div class="cc-card-equip">
+            @if (IsEquipDisabled)
+            {
+                <MudButton Variant="Variant.Filled" Color="Color.Surface" FullWidth="true" Disabled="true">@DisabledReason</MudButton>
+            }
+            else
+            {
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" FullWidth="true"
+                           OnClick="OnEquip" StartIcon="@Icons.Material.Filled.AddCircle">Equip item</MudButton>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    .cc-card-wrap { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .cc-card {
+        background: linear-gradient(180deg, #262b45 0%, #1a1e33 100%);
+        border: 1px solid #5b6290; border-radius: 6px; box-shadow: inset 0 0 0 1px #0f1222;
+        padding: 14px 16px; color: #f2f2f2; font-family: Arial, Helvetica, sans-serif;
+        font-size: 13px; line-height: 1.45; display: flex; flex-direction: column; gap: 6px; min-width: 0;
+    }
+    .cc-card-head { display: flex; gap: 12px; align-items: flex-start; }
+    .cc-card-icon {
+        width: 40px; height: 40px; border-radius: 4px; background: #49507a; border: 1px solid #8a90bd;
+        flex-shrink: 0; image-rendering: pixelated; object-fit: contain;
+    }
+    .cc-card-initials { display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #e7e9ff; }
+    .cc-card-icon[hidden] { display: none; }
+    .cc-card-icon-empty { background: transparent; border: 1px dashed #8a90bd; }
+    .cc-card-titles { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .cc-card-name { font-size: 15px; font-weight: 700; color: #fff; overflow-wrap: anywhere; }
+    .cc-card-kind { color: #d6d8ec; }
+    .cc-card-tags { margin-left: auto; display: flex; gap: 4px; flex-shrink: 0; }
+    .cc-tag { font-size: 10px; padding: 1px 5px; border-radius: 3px; }
+    .cc-tag-rare { background: #7a2b2b; color: #ffdede; }
+    .cc-tag-reward { background: #4b2f7a; color: #efe6ff; }
+    .cc-card-body { min-height: 7.5em; overflow-wrap: anywhere; }
+    .cc-card-pagestack { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .cc-card-pagestack > .cc-card-body { grid-area: 1 / 1; min-width: 0; }
+    .cc-card-page-off { visibility: hidden; }
+    .cc-card-augments { color: #9fe0a6; }
+    .cc-card-foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; color: #d6d8ec; }
+    .cc-card-foot > span { min-width: 0; overflow-wrap: anywhere; }
+    .cc-card-pages { display: flex; gap: 6px; justify-content: center; padding-top: 4px; }
+    .cc-pg {
+        width: 28px; height: 28px; border-radius: 4px; cursor: pointer; font: 600 12px Arial, sans-serif;
+        color: #d6d8ec; background: transparent; border: 1px solid #8a90bd; padding: 0;
+    }
+    .cc-pg.active { color: #1a1e33; background: #d6d8ec; }
+    .cc-pg:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .cc-set + .cc-set { margin-top: 8px; padding-top: 8px; border-top: 1px solid #3d4366; }
+    .cc-set-text { color: #fff; }
+    .cc-set-count { color: #d6d8ec; font-size: 12px; margin-bottom: 4px; }
+    .cc-set-tier { display: flex; gap: 10px; color: #a9adc8; }
+    .cc-set-tier.reached { color: #9fe0a6; font-weight: 700; }
+    .cc-set-pieces { min-width: 3.2em; }
+    .cc-card-action {
+        align-self: flex-start; height: 36px; padding: 0 14px; border: 1px solid #1d5fd1; border-radius: 6px;
+        background: #fff; color: #143f8c; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .cc-card-action:hover { background: #eaf1ff; }
+    .cc-card-action:focus-visible { outline: 2px solid #1d5fd1; outline-offset: 2px; }
+    @@media (max-width: 700px) {
+        .cc-pg { width: 44px; height: 44px; }
+        .cc-card-action { height: 44px; align-self: stretch; }
+    }
+</style>
+
+@code {
+    private enum CardPage { Stats, Augments, Set }
+
+    /// <summary>The item to show; null shows the empty-slot card.</summary>
+    [Parameter] public GearItem? Item { get; set; }
+
+    /// <summary>The slot's label ("Head", "Ring 1"), shown as "[Head]".</summary>
+    [Parameter] public string? SlotLabel { get; set; }
+
+    /// <summary>A tag shown next to Rare, e.g. "Suggested reward" (<see cref="BuilderResultSummary.SuggestedRewardLabel"/>).</summary>
+    [Parameter] public string? RewardLabel { get; set; }
+
+    [Parameter] public string EmptyText { get; set; } = "Pick an item from the gear browser.";
+
+    /// <summary>When set, the card shows a "Change item" button (it opens the gear browser for the slot).</summary>
+    [Parameter] public EventCallback OnChangeItem { get; set; }
+
+    [Parameter] public bool ShowEquipButton { get; set; }
+    [Parameter] public bool IsEquipDisabled { get; set; }
+    [Parameter] public string DisabledReason { get; set; } = "Cannot Equip";
+    [Parameter] public EventCallback OnEquip { get; set; }
+
+    private CardPage _page = CardPage.Stats;
+    private GearItem? _shownItem;
+    private List<GearItem>? _all;
+    private GearItem? _base;
+    private IReadOnlyList<string> _augments = [];
+    private IReadOnlyList<SetPageEntry> _setPage = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            // The full list finds a variant's base item (the repositories cache it).
+            _all = (await GearService.GetAllEquipment()).ToList();
+        }
+        catch
+        {
+            _all = [];
+        }
+        ComputeItem();
+        ComputeSet();
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (!ReferenceEquals(_shownItem, Item))
+        {
+            _shownItem = Item;
+            _page = CardPage.Stats;
+            ComputeItem();
+        }
+        ComputeSet(); // the equipped piece count changes with the gear
+    }
+
+    private void ComputeItem()
+    {
+        _base = Item != null && _all != null ? ItemCardContent.FindBase(Item, _all) : null;
+        _augments = Item != null ? ItemCardContent.Augments(Item, _base) : [];
+    }
+
+    private void ComputeSet()
+    {
+        var equipped = PlayerState.Equipment.Values.Select(s => s.EquippedItem?.Name);
+        _setPage = Item != null ? ItemCardContent.SetPage(SetBonusService.Catalog, Item.Name, equipped) : [];
+    }
+
+    private List<CardPage> Pages()
+    {
+        var pages = new List<CardPage> { CardPage.Stats };
+        if (_augments.Count > 0) pages.Add(CardPage.Augments);
+        if (_setPage.Count > 0) pages.Add(CardPage.Set);
+        return pages;
+    }
+
+    private static string PageName(CardPage page) => page switch
+    {
+        CardPage.Augments => "Augments",
+        CardPage.Set => "Set bonus",
+        _ => "Stats",
+    };
+
+    /// <summary>Page 1 shows the item's own text: for a variant with augments, its base item's stats (as in game).</summary>
+    private IEnumerable<string> StatLines()
+    {
+        var source = _augments.Count > 0 && _base != null ? _base : Item!;
+        var text = Formatter.FormatDescription(source);
+        return string.IsNullOrEmpty(text) ? [] : text.Split('\n');
+    }
+
+    private static readonly GearStatFormatter Formatter = new();
+
+    private string? WeaponLine()
+    {
+        var parts = new List<string>();
+        if (Item!.DMG > 0) parts.Add($"DMG:{Item.DMG}");
+        if (Item.Delay > 0) parts.Add($"Delay:{Item.Delay}");
+        return parts.Count > 0 ? string.Join(" ", parts) : null;
+    }
+
+    private string KindLine()
+    {
+        var parts = new List<string>();
+        if (!string.IsNullOrEmpty(SlotLabel)) parts.Add($"[{SlotLabel}]");
+        if (!string.IsNullOrEmpty(Item!.SkillType)) parts.Add($"({Item.SkillType})");
+        return parts.Count > 0 ? string.Join("  ", parts) : "";
+    }
+
+    private string JobsLine()
+    {
+        var level = NumberField("Level") ?? 99;
+        var jobs = Item!.Jobs.Count == 0 || Item.Jobs.Count >= AllJobsCount
+                   || Item.Jobs.Any(j => string.Equals(j, "All", StringComparison.OrdinalIgnoreCase))
+            ? "All Jobs"
+            : string.Join("/", Item.Jobs.Select(j => j.ToUpperInvariant()));
+        return $"Lv.{level} {jobs}";
+    }
+
+    private const int AllJobsCount = 22;
+
+    private int? ItemLevel() => NumberField("Item Level");
+
+    private int? NumberField(string key)
+    {
+        if (Item?.AdditionalData is not { } data) return null;
+        foreach (var (k, v) in data)
+            if (string.Equals(k, key, StringComparison.OrdinalIgnoreCase) && v.ValueKind == JsonValueKind.Number && v.TryGetInt32(out var n))
+                return n;
+        return null;
+    }
+}

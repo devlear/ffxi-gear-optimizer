@@ -1,0 +1,41 @@
+@page "/equipment"
+@using FFXIGearOptimizer.UI.Shared.Components.Equipment
+@using FFXIGearOptimizer.UI.Shared.Components.Identity
+
+<PageTitle>Equipment - FFXI Gear Optimizer</PageTitle>
+
+<div class="container-fluid mt-3">
+    <h1>Equipment & Stats</h1>
+    
+    <div class="row">
+        <div class="col-lg-4">
+            <SlotSelector @bind-SelectedSlot="SelectedSlot" />
+        </div>
+        <div class="col-lg-8">
+            <EquipmentList SelectedSlot="@SelectedSlot" />
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-12">
+            <StatsDisplay />
+        </div>
+    </div>
+</div>
+
+@code {
+    private string? SelectedSlot { get; set; }
+}
+
+<style>
+    .container-fluid {
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+    }
+</style>

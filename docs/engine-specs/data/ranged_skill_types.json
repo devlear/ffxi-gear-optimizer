@@ -1,0 +1,777 @@
+{
+  "_meta": {
+    "generated": "2026-12-02",
+    "source": "BG Wiki item pages, {{weapon}} template field \"weapon skill\"",
+    "gaps": [
+      {
+        "item": "Animator Z",
+        "page": "Animator Z",
+        "url": "https://www.bg-wiki.com/ffxi/Animator_Z",
+        "revid": 777472,
+        "note": "weapon skill is \"None\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Neo Animator",
+        "page": "Neo Animator",
+        "url": "https://www.bg-wiki.com/ffxi/Neo_Animator",
+        "revid": 777476,
+        "note": "weapon skill is \"None\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Divinator",
+        "page": "Divinator",
+        "url": "https://www.bg-wiki.com/ffxi/Divinator",
+        "revid": 778452,
+        "note": "weapon skill is \"None\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Animator P",
+        "page": "Animator P",
+        "url": "https://www.bg-wiki.com/ffxi/Animator_P",
+        "revid": 777473,
+        "note": "weapon skill is \"None\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Animator P +1",
+        "page": "Animator P +1",
+        "url": "https://www.bg-wiki.com/ffxi/Animator_P_%2B1",
+        "revid": 777474,
+        "note": "weapon skill is \"None\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Animator P II",
+        "page": "Animator P II",
+        "url": "https://www.bg-wiki.com/ffxi/Animator_P_II",
+        "revid": 576580,
+        "note": "weapon skill is \"None\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Animator P II +1",
+        "page": "Animator P II +1",
+        "url": "https://www.bg-wiki.com/ffxi/Animator_P_II_%2B1",
+        "revid": 576579,
+        "note": "weapon skill is \"None\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Teller",
+        "page": "Teller",
+        "url": "https://www.bg-wiki.com/ffxi/Teller",
+        "revid": 600977,
+        "note": "weapon skill is \"Ranged\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Steinthor",
+        "page": "Steinthor",
+        "url": "https://www.bg-wiki.com/ffxi/Steinthor",
+        "revid": 586796,
+        "note": "weapon skill is \"Ranged\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Divinator II",
+        "page": "Divinator II",
+        "url": "https://www.bg-wiki.com/ffxi/Divinator_II",
+        "revid": 434966,
+        "note": "weapon skill is \"None\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Mass Chalemie",
+        "page": "Mass Chalemie",
+        "url": "https://www.bg-wiki.com/ffxi/Mass_Chalemie",
+        "revid": 751877,
+        "note": "weapon skill is \"Wind Instrument\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Daurdabla",
+        "page": "Daurdabla",
+        "url": "https://www.bg-wiki.com/ffxi/Daurdabla",
+        "revid": 423609,
+        "note": "page has no weapon skill (not a ranged weapon: instrument, animator, bell, ...)"
+      },
+      {
+        "item": "Gjallarhorn",
+        "page": "Gjallarhorn",
+        "url": "https://www.bg-wiki.com/ffxi/Gjallarhorn",
+        "revid": 422778,
+        "note": "page has no weapon skill (not a ranged weapon: instrument, animator, bell, ...)"
+      },
+      {
+        "item": "Dunna",
+        "page": "Dunna",
+        "url": "https://www.bg-wiki.com/ffxi/Dunna",
+        "revid": 665999,
+        "note": "weapon skill is \"Handbell\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Magneto",
+        "page": "Magneto",
+        "url": "https://www.bg-wiki.com/ffxi/Magneto",
+        "revid": 777470,
+        "note": "weapon skill is \"None\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Marsyas",
+        "page": "Marsyas",
+        "url": "https://www.bg-wiki.com/ffxi/Marsyas",
+        "revid": 582739,
+        "note": "weapon skill is \"Wind Instrument\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Nibiru Harp",
+        "page": "Nibiru Harp",
+        "url": "https://www.bg-wiki.com/ffxi/Nibiru_Harp",
+        "revid": 600807,
+        "note": "weapon skill is \"String Instrument\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Blurred Harp",
+        "page": "Blurred Harp",
+        "url": "https://www.bg-wiki.com/ffxi/Blurred_Harp",
+        "revid": 428506,
+        "note": "weapon skill is \"String Instrument\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Blurred Harp +1",
+        "page": "Blurred Harp +1",
+        "url": "https://www.bg-wiki.com/ffxi/Blurred_Harp_%2B1",
+        "revid": 428512,
+        "note": "weapon skill is \"String Instrument\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Damani Horn",
+        "page": "Damani Horn",
+        "url": "https://www.bg-wiki.com/ffxi/Damani_Horn",
+        "revid": 757613,
+        "note": "weapon skill is \"Wind Instrument\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Damani Horn +1",
+        "page": "Damani Horn +1",
+        "url": "https://www.bg-wiki.com/ffxi/Damani_Horn_%2B1",
+        "revid": 757614,
+        "note": "weapon skill is \"Wind Instrument\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Eminent Flute",
+        "page": "Eminent Flute",
+        "url": "https://www.bg-wiki.com/ffxi/Eminent_Flute",
+        "revid": 582391,
+        "note": "weapon skill is \"Wind Instrument\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Homestead Flute",
+        "page": "Homestead Flute",
+        "url": "https://www.bg-wiki.com/ffxi/Homestead_Flute",
+        "revid": 529285,
+        "note": "weapon skill is \"Wind Instrument\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Terpander",
+        "page": "Terpander",
+        "url": "https://www.bg-wiki.com/ffxi/Terpander",
+        "revid": 621359,
+        "note": "weapon skill is \"String Instrument\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Camaraderie Harp",
+        "page": "Cama. Harp",
+        "url": "https://www.bg-wiki.com/ffxi/Cama._Harp",
+        "revid": 529268,
+        "note": "weapon skill is \"String Instrument\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Forefront Flute",
+        "page": "Forefront Flute",
+        "url": "https://www.bg-wiki.com/ffxi/Forefront_Flute",
+        "revid": 529249,
+        "note": "weapon skill is \"Wind Instrument\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Eminent Animator",
+        "page": "Em. Animator",
+        "url": "https://www.bg-wiki.com/ffxi/Em._Animator",
+        "revid": 777469,
+        "note": "weapon skill is \"None\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Forefront Animator",
+        "page": "F. Animator",
+        "url": "https://www.bg-wiki.com/ffxi/F._Animator",
+        "revid": 777467,
+        "note": "weapon skill is \"None\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Alternator",
+        "page": "Alternator",
+        "url": "https://www.bg-wiki.com/ffxi/Alternator",
+        "revid": 777468,
+        "note": "weapon skill is \"None\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Filiae Bell",
+        "page": "Filiae Bell",
+        "url": "https://www.bg-wiki.com/ffxi/Filiae_Bell",
+        "revid": 559956,
+        "note": "weapon skill is \"Handbell\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Eminent Bell",
+        "page": "Eminent Bell",
+        "url": "https://www.bg-wiki.com/ffxi/Eminent_Bell",
+        "revid": 582389,
+        "note": "weapon skill is \"Handbell\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Nepote Bell",
+        "page": "Nepote Bell",
+        "url": "https://www.bg-wiki.com/ffxi/Nepote_Bell",
+        "revid": 654528,
+        "note": "weapon skill is \"Handbell\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Miracle Cheer",
+        "page": "Miracle Cheer",
+        "url": "https://www.bg-wiki.com/ffxi/Miracle_Cheer",
+        "revid": 782085,
+        "note": "weapon skill is \"Wind Instrument\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Eminent Animator II",
+        "page": "E. Animator II",
+        "url": "https://www.bg-wiki.com/ffxi/E._Animator_II",
+        "revid": 582388,
+        "note": "weapon skill is \"None\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Prime Horn",
+        "page": "Prime Horn",
+        "url": "https://www.bg-wiki.com/ffxi/Prime_Horn",
+        "revid": 680814,
+        "note": "weapon skill is \"Wind Instrument\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Loughnashade",
+        "page": "Loughnashade",
+        "url": "https://www.bg-wiki.com/ffxi/Loughnashade",
+        "revid": 680754,
+        "note": "page has no weapon skill (not a ranged weapon: instrument, animator, bell, ...)"
+      },
+      {
+        "item": "Terpander R15",
+        "page": "Terpander",
+        "url": "https://www.bg-wiki.com/ffxi/Terpander",
+        "revid": 621359,
+        "note": "weapon skill is \"String Instrument\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Dunna R15",
+        "page": "Dunna",
+        "url": "https://www.bg-wiki.com/ffxi/Dunna",
+        "revid": 665999,
+        "note": "weapon skill is \"Handbell\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Nibiru Harp (Path A)",
+        "page": "Nibiru Harp",
+        "url": "https://www.bg-wiki.com/ffxi/Nibiru_Harp",
+        "revid": 600807,
+        "note": "weapon skill is \"String Instrument\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Nibiru Harp (Path B)",
+        "page": "Nibiru Harp",
+        "url": "https://www.bg-wiki.com/ffxi/Nibiru_Harp",
+        "revid": 600807,
+        "note": "weapon skill is \"String Instrument\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Nibiru Harp (Path C)",
+        "page": "Nibiru Harp",
+        "url": "https://www.bg-wiki.com/ffxi/Nibiru_Harp",
+        "revid": 600807,
+        "note": "weapon skill is \"String Instrument\" (not a ranged combat skill)"
+      },
+      {
+        "item": "Nibiru Harp (Path D)",
+        "page": "Nibiru Harp",
+        "url": "https://www.bg-wiki.com/ffxi/Nibiru_Harp",
+        "revid": 600807,
+        "note": "weapon skill is \"String Instrument\" (not a ranged combat skill)"
+      }
+    ]
+  },
+  "Nobility": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Nobility",
+    "revid": 729204
+  },
+  "Vijaya Bow": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Vijaya_Bow",
+    "revid": 590218
+  },
+  "Nibiru Bow": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Nibiru_Bow",
+    "revid": 600802
+  },
+  "Blurred Bow": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Blurred_Bow",
+    "revid": 428482
+  },
+  "Blurred Bow +1": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Blurred_Bow_%2B1",
+    "revid": 428488
+  },
+  "Paloma Bow": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Paloma_Bow",
+    "revid": 775239
+  },
+  "Paloma Bow +1": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Paloma_Bow_%2B1",
+    "revid": 775240
+  },
+  "Brahmastra": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Brahmastra",
+    "revid": 446065
+  },
+  "Mengado": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Mengado",
+    "revid": 751948
+  },
+  "Mengado +1": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Mengado_%2B1",
+    "revid": 751949
+  },
+  "Phaosphaelia": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Phaosphaelia",
+    "revid": 623843
+  },
+  "Homestead Bow": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Homestead_Bow",
+    "revid": 529282
+  },
+  "Hangaku-No-Yumi": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Hangaku-no-Yumi",
+    "revid": 586869
+  },
+  "Falubeza": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Falubeza",
+    "revid": 746927
+  },
+  "Cibitshavore": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Cibitshavore",
+    "revid": 444733
+  },
+  "Bocluamni +2": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Bocluamni_%2B2",
+    "revid": 623799
+  },
+  "Homestead Bowgun": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Home._Bowgun",
+    "revid": 529283
+  },
+  "Illapa": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Illapa",
+    "revid": 582283
+  },
+  "Nibiru Gun": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Nibiru_Gun",
+    "revid": 600806
+  },
+  "Homestead Gun": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Homestead_Gun",
+    "revid": 529284
+  },
+  "Pulfanxa": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Pulfanxa",
+    "revid": 444736
+  },
+  "Lionsquall": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Lionsquall",
+    "revid": 582419
+  },
+  "Deathlocke": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Deathlocke",
+    "revid": 582422
+  },
+  "Hgafircian +2": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Hgafircian_%2B2",
+    "revid": 623810
+  },
+  "Vanir Gun": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Vanir_Gun",
+    "revid": 586893
+  },
+  "Wingcutter": {
+    "skillType": "Throwing",
+    "url": "https://www.bg-wiki.com/ffxi/Wingcutter",
+    "revid": 724265
+  },
+  "Wingcutter +1": {
+    "skillType": "Throwing",
+    "url": "https://www.bg-wiki.com/ffxi/Wingcutter_%2B1",
+    "revid": 745842
+  },
+  "Bestas Bane": {
+    "skillType": "Throwing",
+    "url": "https://www.bg-wiki.com/ffxi/Bestas_Bane",
+    "revid": 586895
+  },
+  "Albin Bane": {
+    "skillType": "Throwing",
+    "url": "https://www.bg-wiki.com/ffxi/Albin_Bane",
+    "revid": 585609
+  },
+  "Doomsday": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Doomsday",
+    "revid": 773411
+  },
+  "Atalanta": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Atalanta",
+    "revid": 749335
+  },
+  "Tsoabichi Crossbow": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Tsoa._Crossbow",
+    "revid": 450248
+  },
+  "Blurred Crossbow": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Blurred_Crossbow",
+    "revid": 428494
+  },
+  "Blurred Crossbow +1": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Blurred_Cross._%2B1",
+    "revid": 428500
+  },
+  "Compensator": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Compensator",
+    "revid": 590225
+  },
+  "Malison": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Malison",
+    "revid": 747892
+  },
+  "Malison +1": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Malison_%2B1",
+    "revid": 747895
+  },
+  "Tokko Bow": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Tokko_Bow",
+    "revid": 574276
+  },
+  "Ajja Bow": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Ajja_Bow",
+    "revid": 574262
+  },
+  "Eletta Bow": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Eletta_Bow",
+    "revid": 574248
+  },
+  "Kaja Bow": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Kaja_Bow",
+    "revid": 574234
+  },
+  "Venery Bow": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Venery_Bow",
+    "revid": 605237
+  },
+  "Wochowsen": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Wochowsen",
+    "revid": 586797
+  },
+  "Imati": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Imati",
+    "revid": 749883
+  },
+  "Imati +1": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Imati_%2B1",
+    "revid": 711927
+  },
+  "Arasy Bow": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Arasy_Bow",
+    "revid": 434717
+  },
+  "Arasy Bow +1": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Arasy_Bow_%2B1",
+    "revid": 424151
+  },
+  "Exalted Bow": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Exalted_Bow",
+    "revid": 523797
+  },
+  "Exalted Bow +1": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Exalted_Bow_%2B1",
+    "revid": 523798
+  },
+  "Raetic Bow": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Raetic_Bow",
+    "revid": 526901
+  },
+  "Raetic Bow +1": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Raetic_Bow_%2B1",
+    "revid": 526902
+  },
+  "Voluspa Bow": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Voluspa_Bow",
+    "revid": 592900
+  },
+  "Holliday": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Holliday",
+    "revid": 600972
+  },
+  "Arasy Gun": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Arasy_Gun",
+    "revid": 557051
+  },
+  "Arasy Gun +1": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Arasy_Gun_%2B1",
+    "revid": 557052
+  },
+  "Exalted Crossbow": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Exalted_C.bow",
+    "revid": 523857
+  },
+  "Voluspa Gun": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Voluspa_Gun",
+    "revid": 592901
+  },
+  "Artemis's Bow +2": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Artemis's_Bow_%2B2",
+    "revid": 769984
+  },
+  "Scout's Crossbow": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Scout's_Crossbow",
+    "revid": 646314
+  },
+  "Arke Crossbow": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Arke_Crossbow",
+    "revid": 646291
+  },
+  "Sharanga": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Sharanga",
+    "revid": 622405
+  },
+  "Exeter": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Exeter",
+    "revid": 770001
+  },
+  "Prime Bow": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Prime_Bow",
+    "revid": 680816
+  },
+  "Prime Gun": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Prime_Gun",
+    "revid": 680815
+  },
+  "Dathaba Bow": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Dathaba_Bow",
+    "revid": 746510
+  },
+  "Dathaba Crossbow": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Dathaba_Crossbow",
+    "revid": 746512
+  },
+  "Antitail": {
+    "skillType": "Throwing",
+    "url": "https://www.bg-wiki.com/ffxi/Antitail",
+    "revid": 744120
+  },
+  "Telopanos Bow": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Telopanos_Bow",
+    "revid": 768682
+  },
+  "Sharanga R25A": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Sharanga",
+    "revid": 622405
+  },
+  "Sharanga R25B": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Sharanga",
+    "revid": 622405
+  },
+  "Sharanga R25C": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Sharanga",
+    "revid": 622405
+  },
+  "Lionsquall R15": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Lionsquall",
+    "revid": 582419
+  },
+  "Deathlocke R15": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Deathlocke",
+    "revid": 582422
+  },
+  "Telopanos Bow (Augmented)": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Telopanos_Bow",
+    "revid": 768682
+  },
+  "Imati +1 (Augmented)": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Imati_%2B1",
+    "revid": 711927
+  },
+  "Malison +1 (Augmented)": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Malison_%2B1",
+    "revid": 747895
+  },
+  "Mengado +1 (Augmented)": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Mengado_%2B1",
+    "revid": 751949
+  },
+  "Wingcutter +1 (Augmented)": {
+    "skillType": "Throwing",
+    "url": "https://www.bg-wiki.com/ffxi/Wingcutter_%2B1",
+    "revid": 745842
+  },
+  "Nibiru Bow (Path A)": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Nibiru_Bow",
+    "revid": 600802
+  },
+  "Nibiru Bow (Path B)": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Nibiru_Bow",
+    "revid": 600802
+  },
+  "Nibiru Bow (Path C)": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Nibiru_Bow",
+    "revid": 600802
+  },
+  "Nibiru Bow (Path D)": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Nibiru_Bow",
+    "revid": 600802
+  },
+  "Nibiru Gun (Path A)": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Nibiru_Gun",
+    "revid": 600806
+  },
+  "Nibiru Gun (Path B)": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Nibiru_Gun",
+    "revid": 600806
+  },
+  "Nibiru Gun (Path C)": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Nibiru_Gun",
+    "revid": 600806
+  },
+  "Nibiru Gun (Path D)": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Nibiru_Gun",
+    "revid": 600806
+  },
+  "Compensator (Path A)": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Compensator",
+    "revid": 590225
+  },
+  "Compensator (Path B)": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Compensator",
+    "revid": 590225
+  },
+  "Compensator (Path C)": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Compensator",
+    "revid": 590225
+  },
+  "Compensator (Path D)": {
+    "skillType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Compensator",
+    "revid": 590225
+  },
+  "Vijaya Bow (Path A)": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Vijaya_Bow",
+    "revid": 590218
+  },
+  "Vijaya Bow (Path B)": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Vijaya_Bow",
+    "revid": 590218
+  },
+  "Vijaya Bow (Path C)": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Vijaya_Bow",
+    "revid": 590218
+  },
+  "Vijaya Bow (Path D)": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Vijaya_Bow",
+    "revid": 590218
+  },
+  "Nobility (Best Roll)": {
+    "skillType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Nobility",
+    "revid": 729204
+  }
+}

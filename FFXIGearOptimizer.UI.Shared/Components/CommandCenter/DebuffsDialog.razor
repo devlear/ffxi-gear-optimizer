@@ -1,0 +1,134 @@
+@using FFXIGearOptimizer.Core.Enemies.Models
+@using FFXIGearOptimizer.Core.PlayerConfig
+@using FFXIGearOptimizer.Core.Mechanics.Interfaces
+@using FFXIGearOptimizer.Core.Combat.Models
+@using FFXIGearOptimizer.Core.Engine
+@inject OptimizerState OptimizerState
+@inject IDebuffService DebuffService
+
+@* The target's debuff controls (formerly the Target & Debuffs card), opened from the command bar's Debuffs button. *@
+<MudDialog>
+    <DialogContent>
+        <div class="cc-debuffs">
+            @if (Enemy != null)
+            {
+                var def = GetModifiedStat("Defense");
+                var eva = GetModifiedStat("Evasion");
+                <div class="cc-debuff-target">
+                    <div class="cc-debuff-target-name">@Enemy.Name (Level @Enemy.Level)</div>
+                    <div class="cc-debuff-row">
+                        <span>DEF</span>
+                        <span>@def.Original <span class="@(def.ChangePercent < 0 ? "text-danger" : "")">(@def.ChangePercent.ToString("F1")%)</span> <strong class="text-primary">@def.Current.ToString("F0")</strong></span>
+                    </div>
+                    <div class="cc-debuff-row">
+                        <span>EVA</span>
+                        <span>@eva.Original <span class="@(eva.ChangePercent < 0 ? "text-danger" : "")">(@eva.ChangePercent.ToString("F1")%)</span> <strong class="text-success">@eva.Current.ToString("F0")</strong></span>
+                    </div>
+                    <div class="cc-debuff-row"><span>VIT</span><span class="text-danger">@Enemy.VIT</span></div>
+                </div>
+            }
+            else
+            {
+                <p class="cc-debuff-hint">No target selected. Pick one from the Target list to see its defense and evasion after debuffs.</p>
+            }
+
+            <MudSelect T="string" Label="Dia Level" @bind-Value="OptimizerState.Debuffs.DiaLevel" Dense="true" Margin="Margin.Dense" @bind-Value:after="NotifyChanged">
+                <MudSelectItem Value='@("None")'>None</MudSelectItem>
+                @foreach (var (dia, label) in _diaOptions)
+                {
+                    <MudSelectItem Value="@dia">@label</MudSelectItem>
+                }
+            </MudSelect>
+            <MudSelect T="string" Label="Defense Down" @bind-Value="OptimizerState.Debuffs.DefenseDownEffect" Dense="true" Margin="Margin.Dense" @bind-Value:after="NotifyChanged">
+                <MudSelectItem Value='@("None")'>None</MudSelectItem>
+                @foreach (var (dd, label) in _defenseDownOptions)
+                {
+                    <MudSelectItem Value="@dd">@label</MudSelectItem>
+                }
+            </MudSelect>
+            <MudSelect T="int" Label="Box Step Level" @bind-Value="OptimizerState.Debuffs.BoxStepLevel" Dense="true" Margin="Margin.Dense" @bind-Value:after="NotifyChanged">
+                <MudSelectItem Value="0">None</MudSelectItem>
+                @for (int i = 1; i <= 10; i++)
+                {
+                    var level = i; // the item's text renders later; a copy keeps its own number
+                    <MudSelectItem Value="@level">Level @level</MudSelectItem>
+                }
+            </MudSelect>
+            <MudSelect T="string" Label="Evasion Down" @bind-Value="OptimizerState.Debuffs.EvasionDownEffect" Dense="true" Margin="Margin.Dense" @bind-Value:after="NotifyChanged">
+                <MudSelectItem Value='@("None")'>None</MudSelectItem>
+                @foreach (var (ed, label) in _evasionDownOptions)
+                {
+                    <MudSelectItem Value="@ed">@label</MudSelectItem>
+                }
+            </MudSelect>
+            @if (OptimizerState.ActivePartyMembers.Any(m => m.MainJob.ToLower() == "cor"))
+            {
+                <MudSwitch @bind-Value="OptimizerState.Debuffs.LightShot" Label="Light Shot (+2.7%)" Color="Color.Warning" T="bool" @bind-Value:after="NotifyChanged" />
+            }
+
+            <div class="cc-debuff-total">
+                <span>Total DEF reduction</span>
+                <strong class="text-danger">@((DebuffService.GetTotalDefenseReduction(OptimizerState.Debuffs, OptimizerState.Buffs) * 100).ToString("F1"))%</strong>
+            </div>
+            @* Picks the engine cannot apply as chosen (Dia IV from an older save, Light Shot without Dia, an unknown effect). *@
+            <EngineWarningList Warnings="DebuffService.GetWarnings(OptimizerState.Debuffs, OptimizerState.Buffs)" Title="Not applied as picked:" Class="mt-2" />
+        </div>
+    </DialogContent>
+    <DialogActions>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Close">Done</MudButton>
+    </DialogActions>
+</MudDialog>
+
+<style>
+    .cc-debuffs { display: flex; flex-direction: column; gap: 4px; }
+    .cc-debuff-target { background: #f3f5f9; border-radius: 6px; padding: 8px 10px; font-size: 13px; margin-bottom: 4px; }
+    .cc-debuff-target-name { font-weight: 600; margin-bottom: 4px; }
+    .cc-debuff-row { display: flex; justify-content: space-between; gap: 12px; }
+    .cc-debuff-row > span:first-child { color: #5a6576; font-weight: 600; }
+    .cc-debuff-hint { font-size: 13px; color: #5a6576; margin: 0 0 4px; }
+    .cc-debuff-total { display: flex; justify-content: space-between; border-top: 1px solid #e3e7ee; padding-top: 8px; margin-top: 8px; font-size: 13px; }
+</style>
+
+@code {
+    [CascadingParameter] IMudDialogInstance MudDialog { get; set; } = default!;
+
+    /// <summary>The selected target, for its stats after debuffs; null when none is selected.</summary>
+    [Parameter] public EnemyDto? Enemy { get; set; }
+
+    private void Close() => MudDialog.Close(DialogResult.Ok(true));
+
+    // The engine's own debuffs (spec 03), each labelled with what it takes off on its own.
+    private (string Value, string Label)[] _diaOptions = [];
+    private (string Value, string Label)[] _defenseDownOptions = [];
+    private (string Value, string Label)[] _evasionDownOptions = [];
+
+    protected override void OnInitialized()
+    {
+        _diaOptions = EngineMapping.DiaOptions
+            .Select(n => (n, $"{n} (-{Percent(DebuffService.GetTotalDefenseReduction(new DebuffState { DiaLevel = n }))}%)")).ToArray();
+        _defenseDownOptions = EngineMapping.DefenseDownOptions
+            .Select(n => (n, $"{n} (-{Percent(DebuffService.GetTotalDefenseReduction(new DebuffState { DefenseDownEffect = n }))}%)")).ToArray();
+        _evasionDownOptions = EngineMapping.EvasionDownOptions
+            .Select(n => (n, $"{n} (-{DebuffService.GetTotalEvasionReduction(new DebuffState { EvasionDownEffect = n }):0.#})")).ToArray();
+    }
+
+    private static string Percent(double fraction) => (fraction * 100).ToString("F1");
+
+    private void NotifyChanged() => OptimizerState.NotifyChanged();
+
+    private (int Original, double ChangePercent, double Current) GetModifiedStat(string statName)
+    {
+        if (Enemy == null) return (0, 0, 0);
+
+        if (statName == "Defense")
+        {
+            double reductionPercent = DebuffService.GetTotalDefenseReduction(OptimizerState.Debuffs, OptimizerState.Buffs) * 100;
+            double current = Enemy.Defense * (1 - reductionPercent / 100.0);
+            return (Enemy.Defense, -reductionPercent, current);
+        }
+
+        double reduction = DebuffService.GetTotalEvasionReduction(OptimizerState.Debuffs, OptimizerState.Buffs);
+        double changePercent = Enemy.Evasion > 0 ? (reduction / Enemy.Evasion) * 100 : 0;
+        return (Enemy.Evasion, -changePercent, Enemy.Evasion - reduction);
+    }
+}

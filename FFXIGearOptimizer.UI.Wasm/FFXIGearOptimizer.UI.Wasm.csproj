@@ -1,0 +1,86 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- Static game data, served at GameData\<path> (the StaticDataManifest layout) and fetched by HttpStaticDataSource.
+       Sourced from the same repo files as the GameData MauiAsset items in FFXIGearOptimizer.UI.Desktop.csproj
+       (and the GameData Link items in FFXIGearOptimizer.Data.csproj); keep them in step.
+       ContentRoot is each file's real folder: without it the dev server (dotnet run, Aspire) looks for the file at
+       wwwroot\GameData\<path>, which does not exist, and serves it empty. Publish copies the files either way. -->
+  <PropertyGroup>
+    <GameDataDataRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\FFXIGearOptimizer.Data\data\'))</GameDataDataRoot>
+    <GameDataStaticRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\FFXIGearOptimizer.Data\StaticData\'))</GameDataStaticRoot>
+    <GameDataEngineRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\docs\engine-specs\data\'))</GameDataEngineRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="..\FFXIGearOptimizer.Data\data\*.json" Link="wwwroot\GameData\data\%(Filename)%(Extension)" ContentRoot="$(GameDataDataRoot)" CopyToOutputDirectory="Never" />
+    <Content Include="..\FFXIGearOptimizer.Data\StaticData\gear-sets.json" Link="wwwroot\GameData\static\gear-sets.json" ContentRoot="$(GameDataStaticRoot)" CopyToOutputDirectory="Never" />
+    <Content Include="..\docs\engine-specs\data\*.json" Link="wwwroot\GameData\engine\%(Filename)%(Extension)" ContentRoot="$(GameDataEngineRoot)" CopyToOutputDirectory="Never" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.8" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.8" PrivateAssets="all" />
+    <PackageReference Include="MudBlazor" Version="9.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FFXIGearOptimizer.UI.Shared\FFXIGearOptimizer.UI.Shared.csproj" />
+  </ItemGroup>
+
+  <!-- The hill-climb worker app (FFXIGearOptimizer.UI.Wasm.Worker), served at worker/_framework/ beside the site's own
+       _framework and booted by wwwroot/js/searchWorker.js in each Web Worker. StageSearchWorker builds it (under dotnet publish,
+       which sets _IsPublishing: publishes it, trimmed) and mirrors its _framework into wwwroot\worker\ (git-ignored), then adds those files as
+       Content so the dev server (dotnet run, Aspire) and publish both serve them like any other wwwroot file. Compressed
+       copies (.gz/.br) are left out: this project compresses its static assets itself. -->
+  <PropertyGroup>
+    <SearchWorkerProject>$(MSBuildThisFileDirectory)..\FFXIGearOptimizer.UI.Wasm.Worker\FFXIGearOptimizer.UI.Wasm.Worker.csproj</SearchWorkerProject>
+    <SearchWorkerPublishDir>$(MSBuildThisFileDirectory)$(BaseIntermediateOutputPath)search-worker\$(Configuration)\</SearchWorkerPublishDir>
+    <!-- dotnet build -o X (or a solution build with -o) sets these as global properties, which the MSBuild task passes on:
+         the worker would then build into the site's output folder and the two apps' _framework/dotnet.js and boot config
+         would overwrite each other. The worker keeps its own bin folder. -->
+    <_SearchWorkerRemoveProperties>OutputPath;OutDir;_CommandLineDefinedOutputPath</_SearchWorkerRemoveProperties>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Whatever an earlier build left there; StageSearchWorker re-adds the current files. -->
+    <Content Remove="wwwroot\worker\**" />
+  </ItemGroup>
+
+  <!-- After ResolveReferences (Core and Data are built by then), before anything reads Content. -->
+  <Target Name="StageSearchWorker" AfterTargets="ResolveReferences" BeforeTargets="PrepareResources" Condition="'$(DesignTimeBuild)' != 'true'">
+    <MSBuild Projects="$(SearchWorkerProject)" Targets="Build" RemoveProperties="$(_SearchWorkerRemoveProperties)" Condition="'$(_IsPublishing)' != 'true'">
+      <Output TaskParameter="TargetOutputs" ItemName="_SearchWorkerTarget" />
+    </MSBuild>
+    <!-- A fresh folder each publish: publishing over an earlier one can keep a stale file under the same fingerprinted name. -->
+    <RemoveDir Directories="$(SearchWorkerPublishDir)" Condition="'$(_IsPublishing)' == 'true'" />
+    <MSBuild Projects="$(SearchWorkerProject)" Targets="Publish" RemoveProperties="$(_SearchWorkerRemoveProperties)" Properties="PublishDir=$(SearchWorkerPublishDir)" Condition="'$(_IsPublishing)' == 'true'" />
+
+    <PropertyGroup>
+      <_SearchWorkerFramework Condition="'$(_IsPublishing)' != 'true'">@(_SearchWorkerTarget->'%(RootDir)%(Directory)')wwwroot\_framework\</_SearchWorkerFramework>
+      <_SearchWorkerFramework Condition="'$(_IsPublishing)' == 'true'">$(SearchWorkerPublishDir)wwwroot\_framework\</_SearchWorkerFramework>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(_SearchWorkerFramework)dotnet.js')" Text="The search worker app has no $(_SearchWorkerFramework)dotnet.js." />
+
+    <ItemGroup>
+      <_SearchWorkerSource Include="$(_SearchWorkerFramework)**" Exclude="$(_SearchWorkerFramework)**\*.gz;$(_SearchWorkerFramework)**\*.br" />
+      <_SearchWorkerDest Include="@(_SearchWorkerSource->'wwwroot\worker\_framework\%(RecursiveDir)%(Filename)%(Extension)')" />
+      <_SearchWorkerStale Include="wwwroot\worker\**" Exclude="@(_SearchWorkerDest)" />
+    </ItemGroup>
+    <Delete Files="@(_SearchWorkerStale)" />
+    <Copy SourceFiles="@(_SearchWorkerSource)" DestinationFiles="@(_SearchWorkerDest)" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <Content Include="@(_SearchWorkerDest)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Static hosts (GitHub Pages and the like) serve 404.html for unknown paths; a copy of index.html lets
+       deep links such as /optimizer start the app, which then routes client-side. -->
+  <Target Name="CopyIndexTo404" AfterTargets="Publish">
+    <Copy SourceFiles="$(PublishDir)wwwroot\index.html" DestinationFiles="$(PublishDir)wwwroot\404.html" />
+  </Target>
+
+</Project>

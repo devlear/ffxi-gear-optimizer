@@ -1,0 +1,254 @@
+@page "/calculator"
+@using FFXIGearOptimizer.Core.PlayerConfig
+@using System.ComponentModel
+@using FFXIGearOptimizer.UI.Shared.Components.CommandCenter
+@using FFXIGearOptimizer.UI.Shared.Components.Equipment
+@using FFXIGearOptimizer.UI.Shared.Components.HillClimbing
+@using FFXIGearOptimizer.UI.Shared.Components.Builder
+@using FFXIGearOptimizer.UI.Shared.Components.Party
+@implements IDisposable
+@using FFXIGearOptimizer.Core.Builder
+@inject PlayerState PlayerState
+@inject CharacterState CharacterState
+
+<PageTitle>Command Center</PageTitle>
+
+<div class="cc-page">
+    <CommandBar />
+
+    <div class="cc-main">
+        @if (PlayerState.ValidationErrors.Any())
+        {
+            <div class="alert alert-warning shadow-sm mb-0">
+                <h6 class="alert-heading small fw-bold mb-1"><i class="bi bi-exclamation-triangle-fill me-2"></i>Equipment Conflicts</h6>
+                <ul class="mb-0 small ps-3">
+                    @foreach (var error in PlayerState.ValidationErrors)
+                    {
+                        <li>@error</li>
+                    }
+                </ul>
+            </div>
+        }
+
+        <div class="cc-grid @(_browsingSlot != null ? "browsing" : "")">
+            <div class="cc-area-equip">
+                <EquipmentGrid SelectedSlot="@_selectedSlot" HoveredSlot="@_hoveredSlot"
+                               OnSelect="SelectSlot" OnHover="HoverSlot" OnOpenBrowser="OpenBrowser" />
+            </div>
+            <div class="cc-area-card">
+                @if (_browsingSlot != null)
+                {
+                    <GearBrowser @key="_browsingSlot" SlotName="@_browsingSlot" OnClose="CloseBrowser" />
+                }
+                else
+                {
+                    var cardSlot = _hoveredSlot ?? _selectedSlot;
+                    if (cardSlot != null)
+                    {
+                        <ItemCard Item="@EquippedIn(cardSlot)" SlotLabel="@EquipmentSlots.CardLabel(cardSlot)"
+                                  RewardLabel="@BuilderResultSummary.SuggestedRewardLabel(EquippedIn(cardSlot), CharacterState.CurrentAvailability)"
+                                  OnChangeItem="() => OpenBrowser(cardSlot)" />
+                    }
+                    else
+                    {
+                        <div class="cc-card-placeholder">
+                            <ItemCard Item="null" EmptyText="Hover over a slot, or select one, to see its item card." />
+                        </div>
+                    }
+                }
+            </div>
+            <div class="cc-area-stats">
+                <StatsPanel />
+            </div>
+        </div>
+
+        <section class="cc-panel cc-optimize" aria-labelledby="cc-optimize-title">
+            <div class="cc-optimize-head">
+                <h2 id="cc-optimize-title" class="cc-panel-title">Optimize</h2>
+                <div class="cc-tabs" role="tablist" aria-label="Optimize">
+                    @for (var i = 0; i < TabNames.Length; i++)
+                    {
+                        var tab = i;
+                        <button type="button" role="tab" id="cc-tab-@tab" class="cc-tab @(ActiveTab == tab ? "active" : "")"
+                                aria-selected="@(ActiveTab == tab ? "true" : "false")" aria-controls="cc-tabpanel-@tab"
+                                @onclick="() => ActiveTab = tab">@TabNames[tab]</button>
+                    }
+                </div>
+            </div>
+
+            @* Panels stay alive once built (hidden, not removed), so a running optimizer keeps its state across tabs. *@
+            <div id="cc-tabpanel-0" role="tabpanel" aria-labelledby="cc-tab-0" hidden="@(ActiveTab != HillClimbTab)">
+                <OptimizationCommandRow />
+            </div>
+            <div id="cc-tabpanel-1" role="tabpanel" aria-labelledby="cc-tab-1" hidden="@(ActiveTab != BuilderTab)">
+                @* Built the first time its tab opens (most of the page's markup, so not on page load), then kept alive. *@
+                @if (_builderOpened)
+                {
+                    <GearBuilderPanel />
+                }
+            </div>
+            <div id="cc-tabpanel-2" role="tabpanel" aria-labelledby="cc-tab-2" hidden="@(ActiveTab != PartyTab)">
+                <ActiveBuffs />
+            </div>
+        </section>
+    </div>
+</div>
+
+@code {
+    private const int HillClimbTab = 0;
+    private const int BuilderTab = 1;
+    private const int PartyTab = 2;
+    private static readonly string[] TabNames = ["Hill climb", "Builder", "Party & buffs"];
+
+    private int _activeTab;
+    private bool _builderOpened;
+    private string? _selectedSlot = "head";
+    private string? _hoveredSlot;
+    private string? _browsingSlot;
+
+    private int ActiveTab
+    {
+        get => _activeTab;
+        set
+        {
+            _activeTab = value;
+            if (value == BuilderTab) _builderOpened = true;
+        }
+    }
+
+    protected override void OnInitialized()
+    {
+        PlayerState.PropertyChanged += HandlePropertyChanged;
+        foreach (var slot in PlayerState.Equipment.Values)
+            slot.PropertyChanged += HandleSlotChanged;
+        CharacterState.OnChanged += HandleCharacterChanged; // the item card's "Suggested reward" tag follows the mode
+    }
+
+    private void HandleCharacterChanged() => InvokeAsync(StateHasChanged);
+
+    private FFXIGearOptimizer.Core.Models.GearItem? EquippedIn(string slot) =>
+        PlayerState.Equipment.TryGetValue(slot, out var s) ? s.EquippedItem : null;
+
+    private void SelectSlot(string slot)
+    {
+        _selectedSlot = slot;
+        _hoveredSlot = null;
+        if (_browsingSlot != null && _browsingSlot != slot) _browsingSlot = slot; // follow the selection while browsing
+    }
+
+    private void HoverSlot(string? slot) => _hoveredSlot = slot;
+
+    private void OpenBrowser(string slot)
+    {
+        _selectedSlot = slot;
+        _hoveredSlot = null;
+        _browsingSlot = slot;
+    }
+
+    private void CloseBrowser() => _browsingSlot = null;
+
+    private void HandlePropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(PlayerState.ValidationErrors) || e.PropertyName == nameof(PlayerState.FinalStats))
+        {
+            InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private void HandleSlotChanged(object? sender, PropertyChangedEventArgs e) => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        PlayerState.PropertyChanged -= HandlePropertyChanged;
+        foreach (var slot in PlayerState.Equipment.Values)
+            slot.PropertyChanged -= HandleSlotChanged;
+        CharacterState.OnChanged -= HandleCharacterChanged;
+    }
+}
+
+<style>
+    /* The page sits flush in the layout's content area. */
+    .content {
+        padding-top: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .cc-page {
+        min-height: 100vh;
+        background: #eef1f6;
+        color: #1b2230;
+        font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+        padding-bottom: 24px;
+    }
+    .cc-main {
+        container-type: inline-size;
+        display: flex; flex-direction: column; gap: 20px;
+        padding: 20px 20px 0;
+    }
+
+    .cc-panel {
+        background: #fff; border: 1px solid #d9dee8; border-radius: 10px; padding: 16px;
+        display: flex; flex-direction: column; gap: 12px; min-width: 0;
+    }
+    .cc-panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .cc-panel-title { margin: 0; font-size: 15px; font-weight: 600; color: #1b2230; }
+    .cc-panel-hint { font-size: 12px; color: #5a6576; }
+
+    /* Main grid: one column on a phone, two (card under equipment) when narrower than about 900 px of content,
+       three side by side above that. Every area is as tall as its content (align-items: start). */
+    .cc-grid {
+        display: grid; gap: 20px; align-items: start;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "equip" "card" "stats";
+    }
+    .cc-area-equip { grid-area: equip; min-width: 0; }
+    .cc-area-card { grid-area: card; min-width: 0; }
+    .cc-area-stats { grid-area: stats; min-width: 0; }
+
+    @@container (min-width: 640px) {
+        .cc-grid {
+            grid-template-columns: minmax(280px, 404px) minmax(300px, 1fr);
+            grid-template-areas: "equip stats" "card stats";
+        }
+        .cc-grid.browsing { grid-template-areas: "equip stats" "card card"; }
+    }
+    @@container (min-width: 880px) {
+        .cc-grid {
+            grid-template-columns: minmax(280px, 404px) minmax(280px, 380px) minmax(280px, 1fr);
+            grid-template-areas: "equip card stats";
+        }
+        .cc-grid.browsing { grid-template-areas: "equip card card" "stats card card"; }
+    }
+
+    .cc-optimize { gap: 0; padding: 0; }
+    .cc-optimize-head { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 14px 16px; border-bottom: 1px solid #e3e7ee; }
+    .cc-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+    .cc-tab {
+        height: 36px; padding: 0 14px; border: 1px solid #c9d0dc; border-radius: 6px; background: #fff;
+        font: inherit; font-size: 14px; color: #1b2230; cursor: pointer;
+    }
+    .cc-tab:hover { border-color: #1d5fd1; }
+    .cc-tab.active { border-color: #1d5fd1; background: #eaf1ff; color: #143f8c; font-weight: 600; }
+    .cc-tab:focus-visible { outline: 2px solid #1d5fd1; outline-offset: 2px; }
+    .cc-optimize [role=tabpanel] > * { border-top: 0 !important; border-radius: 0 0 10px 10px; }
+    .cc-optimize .active-buffs { border: 0 !important; box-shadow: none !important; }
+
+    @@media (max-width: 700px) {
+        .cc-main { padding: 12px 16px 0; gap: 12px; }
+        .cc-grid { gap: 12px; }
+        .cc-panel { padding: 12px; gap: 10px; }
+        .cc-optimize { padding: 0; }
+        .cc-optimize-head { padding: 12px; }
+        .cc-tab { height: 44px; flex: 1 1 auto; }
+        .cc-page { padding-bottom: 96px; }
+
+        /* The Run (or Build) button of the open optimizer stays at the bottom of the screen while scrolling. */
+        .cc-page .cc-run-pin {
+            position: fixed; left: 0; right: 0; bottom: 0; z-index: 1050;
+            padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+            background: #fff; border-top: 1px solid #d9dee8; box-shadow: 0 -4px 12px rgba(27, 34, 48, 0.08);
+        }
+        .cc-page .cc-run-pin .mud-button-root { width: 100%; min-height: 48px; }
+    }
+</style>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>FFXIGearOptimizer .UI .Desktop</title>
+    <base href="/" />
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet" />
+    <link href="_content/MudBlazor/MudBlazor.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="_content/FFXIGearOptimizer.UI.Shared/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="_content/FFXIGearOptimizer.UI.Shared/app.css" />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="FFXIGearOptimizer.UI.Desktop.styles.css" />
+    <link rel="icon" type="image/png" href="_content/FFXIGearOptimizer.UI.Shared/app-icon.png" />
+</head>
+
+<body>
+
+    <div class="status-bar-safe-area"></div>
+
+    <div id="app">
+        <div class="boot-shell" role="status">
+            <div class="boot-shell-sidebar"><div class="boot-shell-brand">FFXIGearOptimizer</div></div>
+            <main class="boot-shell-main">
+                <img class="boot-galka" src="_content/FFXIGearOptimizer.UI.Shared/images/galka-loading.gif" alt="" />
+            </main>
+            <span class="visually-hidden">Loading…</span>
+        </div>
+    </div>
+
+    <script src="_framework/blazor.webview.js" autostart="false"></script>
+    <script src="_content/MudBlazor/MudBlazor.min.js"></script>
+</body>
+
+</html>

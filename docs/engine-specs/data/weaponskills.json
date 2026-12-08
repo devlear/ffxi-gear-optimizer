@@ -1,0 +1,7962 @@
+[
+  {
+    "name": "Ascetic's Fury",
+    "weaponType": "Hand-to-Hand",
+    "url": "https://www.bg-wiki.com/ffxi/Ascetic's_Fury",
+    "revid": 750655,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": true,
+    "hits": 2,
+    "wsc": {
+      "STR": 0.5,
+      "VIT": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Fusion",
+      "Transfixion"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          20.0,
+          30.0,
+          50.0
+        ]
+      },
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          2.0,
+          2.0,
+          2.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [],
+    "notes": "Template atkmod reads '>2.0'; recorded 2. Equipment: Glanzfaust: Mythic Aftermath; Glanzfaust (Level 90), Glanzfaust (Level 95): Ascetic's Fury damage +15%; Glanzfaust (Level 99), Glanzfaust (Level 99 II): Ascetic's Fury damage +30%. Page marks as unverified: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Asuran Fists",
+    "weaponType": "Hand-to-Hand",
+    "url": "https://www.bg-wiki.com/ffxi/Asuran_Fists",
+    "revid": 740989,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.25,
+      1.25,
+      1.25
+    ],
+    "ftpReplicates": true,
+    "hits": 8,
+    "wsc": {
+      "STR": 0.15,
+      "VIT": 0.15
+    },
+    "element": null,
+    "skillchain": [
+      "Gravitation",
+      "Liquefaction"
+    ],
+    "effects": [
+      {
+        "type": "accuracy",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Accuracy' page text, 1000/2000/3000 TP: +? / +? / +?. Equipment: Kaja Knuckles, Karambit: \"Asuran Fists\" damage +50%. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Backhand Blow",
+    "weaponType": "Hand-to-Hand",
+    "url": "https://www.bg-wiki.com/ffxi/Backhand_Blow",
+    "revid": 740986,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": true,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.5,
+      "DEX": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Detonation"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          40.0,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Critical Hit Rate' page text, 1000/2000/3000 TP: +40% / ? / ?. Page has no value (question mark / Information Needed / blank) for: effect[1], effect[2]."
+  },
+  {
+    "name": "Combo",
+    "weaponType": "Hand-to-Hand",
+    "url": "https://www.bg-wiki.com/ffxi/Combo",
+    "revid": 740980,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      3.75,
+      5.5
+    ],
+    "ftpReplicates": true,
+    "hits": 3,
+    "wsc": {
+      "STR": 0.3,
+      "DEX": 0.3
+    },
+    "element": null,
+    "skillchain": [
+      "Impaction"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": ""
+  },
+  {
+    "name": "Dragon Blow",
+    "weaponType": "Hand-to-Hand",
+    "url": "https://www.bg-wiki.com/ffxi/Dragon_Blow",
+    "revid": 735097,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      3.675,
+      7.0,
+      10.4375
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "DEX": 0.85
+    },
+    "element": null,
+    "skillchain": [
+      "Distortion"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Equipment: Dragon Fangs: Weapon skill access."
+  },
+  {
+    "name": "Dragon Kick",
+    "weaponType": "Hand-to-Hand",
+    "url": "https://www.bg-wiki.com/ffxi/Dragon_Kick",
+    "revid": 740978,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.7,
+      3.0,
+      5.0
+    ],
+    "ftpReplicates": true,
+    "hits": 2,
+    "wsc": {
+      "STR": 0.5,
+      "VIT": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Fragmentation"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": ""
+  },
+  {
+    "name": "Final Heaven",
+    "weaponType": "Hand-to-Hand",
+    "url": "https://www.bg-wiki.com/ffxi/Final_Heaven",
+    "revid": 707961,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "VIT": 0.8
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Fusion"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          20.0,
+          40.0,
+          60.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Aftermath (+10 Subtle Blow)' (effect type other), 1000/2000/3000 TP: 20 seconds / 40 seconds / 60 seconds. Equipment: Caestus: In Dynamis: Weapon skill access, Relic Aftermath; Heofon Knuckles: Weapon skill access after performing 13 other weapon skills."
+  },
+  {
+    "name": "Howling Fist",
+    "weaponType": "Hand-to-Hand",
+    "url": "https://www.bg-wiki.com/ffxi/Howling_Fist",
+    "revid": 741054,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      2.05,
+      3.55,
+      5.75
+    ],
+    "ftpReplicates": true,
+    "hits": 2,
+    "wsc": {
+      "VIT": 0.5,
+      "STR": 0.2
+    },
+    "element": null,
+    "skillchain": [
+      "Transfixion",
+      "Impaction"
+    ],
+    "effects": [
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          1.5,
+          1.5,
+          1.5
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [],
+    "notes": ""
+  },
+  {
+    "name": "Maru Kala",
+    "weaponType": "Hand-to-Hand",
+    "url": "https://www.bg-wiki.com/ffxi/Maru_Kala",
+    "revid": 781812,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      3.128,
+      7.273,
+      11.414
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "STR": 0.4175,
+      "DEX": 0.4175
+    },
+    "element": null,
+    "skillchain": [
+      "Detonation",
+      "Compression",
+      "Distortion"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Equipment: Varga Purnikawa (Level 119): In Sortie: Weapon skill access, Prime Aftermath; Varga Purnikawa (Level 119 II), Varga Purnikawa (Level 119 III): Weapon skill access, Prime Aftermath."
+  },
+  {
+    "name": "One Inch Punch",
+    "weaponType": "Hand-to-Hand",
+    "url": "https://www.bg-wiki.com/ffxi/One_Inch_Punch",
+    "revid": 740985,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": true,
+    "hits": 1,
+    "wsc": {
+      "VIT": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Compression"
+    ],
+    "effects": [
+      {
+        "type": "defenseIgnored",
+        "byTp": [
+          0.0,
+          0.25,
+          0.5
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Page marks as unverified: effect[1], effect[2]."
+  },
+  {
+    "name": "Raging Fists",
+    "weaponType": "Hand-to-Hand",
+    "url": "https://www.bg-wiki.com/ffxi/Raging_Fists",
+    "revid": 740987,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      2.1875,
+      3.75
+    ],
+    "ftpReplicates": true,
+    "hits": 5,
+    "wsc": {
+      "STR": 0.3,
+      "DEX": 0.3
+    },
+    "element": null,
+    "skillchain": [
+      "Impaction"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": ""
+  },
+  {
+    "name": "Shijin Spiral",
+    "weaponType": "Hand-to-Hand",
+    "url": "https://www.bg-wiki.com/ffxi/Shijin_Spiral",
+    "revid": 741055,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.5,
+      1.5,
+      1.5
+    ],
+    "ftpReplicates": true,
+    "hits": 5,
+    "wsc": {
+      "DEX": 0.85
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Fusion",
+      "Reverberation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "wscMaxMerit",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Effect Accuracy' (effect type other), 1000/2000/3000 TP: ? / ? / ?. WSC recorded at 5/5 merits. Page: 73% DEX mod on 1st merit, +3% for 2nd-5th merits. 85% DEX mod at 5/5. Page: one skillchain property is only available under Aeonic Aftermath. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Shoulder Tackle",
+    "weaponType": "Hand-to-Hand",
+    "url": "https://www.bg-wiki.com/ffxi/Shoulder_Tackle",
+    "revid": 740983,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": true,
+    "hits": 1,
+    "wsc": {
+      "VIT": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Impaction",
+      "Reverberation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Effect Accuracy' (effect type other), 1000/2000/3000 TP: ? / ? / ?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Spinning Attack",
+    "weaponType": "Hand-to-Hand",
+    "url": "https://www.bg-wiki.com/ffxi/Spinning_Attack",
+    "revid": 753794,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": true,
+    "hits": 2,
+    "wsc": {
+      "STR": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Liquefaction",
+      "Impaction"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          4.0,
+          4.0,
+          5.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [],
+    "notes": "TP-scaled 'Radius of Attack' (effect type other), 1000/2000/3000 TP: 4y / 4y / 5y."
+  },
+  {
+    "name": "Stringing Pummel",
+    "weaponType": "Hand-to-Hand",
+    "url": "https://www.bg-wiki.com/ffxi/Stringing_Pummel",
+    "revid": 741058,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": true,
+    "hits": 6,
+    "wsc": {
+      "STR": 0.32,
+      "VIT": 0.32
+    },
+    "element": null,
+    "skillchain": [
+      "Gravitation",
+      "Liquefaction"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          15.0,
+          null,
+          45.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Critical Hit Rate' page text, 1000/2000/3000 TP: +<15% / +%? / +<45%. Equipment: Kenkonken: Mythic Aftermath; Kenkonken (Level 90), Kenkonken (Level 95): Stringing Pummel damage +15%; Kenkonken (Level 99), Kenkonken (Level 99 II): Stringing Pummel damage +30%. Page has no value (question mark / Information Needed / blank) for: effect[1]."
+  },
+  {
+    "name": "Tornado Kick",
+    "weaponType": "Hand-to-Hand",
+    "url": "https://www.bg-wiki.com/ffxi/Tornado_Kick",
+    "revid": 740990,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.7,
+      2.8,
+      4.5
+    ],
+    "ftpReplicates": true,
+    "hits": 3,
+    "wsc": {
+      "STR": 0.4,
+      "VIT": 0.4
+    },
+    "element": null,
+    "skillchain": [
+      "Induration",
+      "Impaction",
+      "Detonation"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": ""
+  },
+  {
+    "name": "Victory Smite",
+    "weaponType": "Hand-to-Hand",
+    "url": "https://www.bg-wiki.com/ffxi/Victory_Smite",
+    "revid": 741056,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.5,
+      1.5,
+      1.5
+    ],
+    "ftpReplicates": true,
+    "hits": 4,
+    "wsc": {
+      "STR": 0.8
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Fragmentation"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          10.0,
+          25.0,
+          45.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [],
+    "notes": "Equipment: Verethragna: Empyrean Aftermath."
+  },
+  {
+    "name": "Aeolian Edge",
+    "weaponType": "Dagger",
+    "url": "https://www.bg-wiki.com/ffxi/Aeolian_Edge",
+    "revid": 741007,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      2.0,
+      3.0,
+      4.5
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "DEX": 0.4,
+      "INT": 0.4
+    },
+    "element": "Wind",
+    "skillchain": [
+      "Scission",
+      "Detonation",
+      "Impaction"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 0.5,
+        "offset": 8,
+        "cap": 32,
+        "text": "(pINT-mINT)/2 + 8"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": ""
+  },
+  {
+    "name": "Cyclone",
+    "weaponType": "Dagger",
+    "url": "https://www.bg-wiki.com/ffxi/Cyclone",
+    "revid": 741169,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      2.375,
+      3.75
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "DEX": 0.4,
+      "INT": 0.4
+    },
+    "element": "Wind",
+    "skillchain": [
+      "Detonation",
+      "Impaction"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 0.5,
+        "offset": 8,
+        "cap": 32,
+        "text": "(pINT-mINT)/2 + 8"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Page marks as unverified: ftp[2]."
+  },
+  {
+    "name": "Dancing Edge",
+    "weaponType": "Dagger",
+    "url": "https://www.bg-wiki.com/ffxi/Dancing_Edge",
+    "revid": 741059,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.1875,
+      1.1875,
+      1.1875
+    ],
+    "ftpReplicates": true,
+    "hits": 5,
+    "wsc": {
+      "DEX": 0.4,
+      "CHR": 0.4
+    },
+    "element": null,
+    "skillchain": [
+      "Scission",
+      "Detonation"
+    ],
+    "effects": [
+      {
+        "type": "accuracy",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Accuracy' page text, 1000/2000/3000 TP: ? / ? / ?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Energy Drain",
+    "weaponType": "Dagger",
+    "url": "https://www.bg-wiki.com/ffxi/Energy_Drain",
+    "revid": 743787,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      null,
+      null,
+      null
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "MND": 1.0
+    },
+    "element": "Dark",
+    "skillchain": [],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          1.25,
+          2.5,
+          4.125
+        ]
+      }
+    ],
+    "magical": {
+      "dstat": null,
+      "baseFromWeaponLevel": null,
+      "notes": "Page shows dSTAT as 'N/A' (cap 'N/A'); recorded as no dSTAT. The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Template fTP field reads 'N/A'; not a single number, so ftp is null. TP-scaled 'MP Multiplier' (effect type other), 1000/2000/3000 TP: 1.25 / 2.5 / 4.125."
+  },
+  {
+    "name": "Energy Steal",
+    "weaponType": "Dagger",
+    "url": "https://www.bg-wiki.com/ffxi/Energy_Steal",
+    "revid": 740997,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      null,
+      null,
+      null
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "MND": 1.0
+    },
+    "element": "Dark",
+    "skillchain": [],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          1.0,
+          2.1,
+          3.4
+        ]
+      }
+    ],
+    "magical": {
+      "dstat": null,
+      "baseFromWeaponLevel": null,
+      "notes": "Page shows dSTAT as 'N/A' (cap 'N/A'); recorded as no dSTAT. The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Template fTP field reads 'N/A'; not a single number, so ftp is null. TP-scaled 'MP Multiplier' (effect type other), 1000/2000/3000 TP: 1.0 / 2.1 / 3.4."
+  },
+  {
+    "name": "Evisceration",
+    "weaponType": "Dagger",
+    "url": "https://www.bg-wiki.com/ffxi/Evisceration",
+    "revid": 779951,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.25,
+      1.25,
+      1.25
+    ],
+    "ftpReplicates": true,
+    "hits": 5,
+    "wsc": {
+      "DEX": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Gravitation",
+      "Transfixion"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          10.0,
+          25.0,
+          50.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [],
+    "notes": "Equipment: Kaja Knife, Tauret: Main hand: \"Evisceration\" damage +50%. Page marks as unverified: effect[1], effect[2]."
+  },
+  {
+    "name": "Exenterator",
+    "weaponType": "Dagger",
+    "url": "https://www.bg-wiki.com/ffxi/Exenterator",
+    "revid": 741060,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.1875,
+      1.1875,
+      1.1875
+    ],
+    "ftpReplicates": true,
+    "hits": 4,
+    "wsc": {
+      "AGI": 0.85
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Fragmentation",
+      "Scission"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          90.0,
+          180.0,
+          270.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "wscMaxMerit"
+    ],
+    "notes": "TP-scaled 'Effect duration' (effect type other), 1000/2000/3000 TP: 90 seconds / 180 seconds / 270 seconds. WSC recorded at 5/5 merits. Page: 73% AGI mod on 1st merit, +3% for 2nd-5th merits. 85% AGI mod at 5/5. Page: one skillchain property is only available under Aeonic Aftermath. Page marks as unverified: effect[1], effect[2]."
+  },
+  {
+    "name": "Gust Slash",
+    "weaponType": "Dagger",
+    "url": "https://www.bg-wiki.com/ffxi/Gust_Slash",
+    "revid": 740993,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "DEX": 0.4,
+      "INT": 0.4
+    },
+    "element": "Wind",
+    "skillchain": [
+      "Detonation"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 0.5,
+        "offset": 8,
+        "cap": 32,
+        "text": "(pINT-mINT)/2 + 8"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Page marks as unverified: ftp[2]."
+  },
+  {
+    "name": "Mandalic Stab",
+    "weaponType": "Dagger",
+    "url": "https://www.bg-wiki.com/ffxi/Mandalic_Stab",
+    "revid": 741062,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      4.0,
+      6.09,
+      8.5
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "DEX": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Fusion",
+      "Compression"
+    ],
+    "effects": [
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          1.75,
+          1.75,
+          1.75
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Vajra: Mythic Aftermath; Vajra (Level 90), Vajra (Level 95): Mandalic Stab damage +15%; Vajra (Level 99), Vajra (Level 99 II): Mandalic Stab damage +30%."
+  },
+  {
+    "name": "Mercy Stroke",
+    "weaponType": "Dagger",
+    "url": "https://www.bg-wiki.com/ffxi/Mercy_Stroke",
+    "revid": 741009,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      5.0,
+      5.0,
+      5.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.8
+    },
+    "element": null,
+    "skillchain": [
+      "Darkness",
+      "Gravitation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          20.0,
+          40.0,
+          60.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Aftermath (+5% Critical Hit Rate)' (effect type other), 1000/2000/3000 TP: 20 seconds / 40 seconds / 60 seconds. Equipment: Batardeau: In Dynamis: Weapon skill access, Relic Aftermath; Clement Skean: Weapon skill access after performing 13 other weapon skills; Mandau: Weapon skill access, Relic Aftermath; Mandau (Level 119 III): Mercy Stroke damage +68% at Rank 15 (Max) Augment."
+  },
+  {
+    "name": "Mordant Rime",
+    "weaponType": "Dagger",
+    "url": "https://www.bg-wiki.com/ffxi/Mordant_Rime",
+    "revid": 741063,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      5.0,
+      5.0,
+      5.0
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "CHR": 0.7,
+      "DEX": 0.3
+    },
+    "element": null,
+    "skillchain": [
+      "Fragmentation",
+      "Distortion"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Effect accuracy' (effect type other), 1000/2000/3000 TP: ? / ? / ?. Equipment: Carnwenhan: Mythic Aftermath; Carnwenhan (Level 90), Carnwenhan (Level 95): Mordant Rime damage +15%; Carnwenhan (Level 99), Carnwenhan (Level 99 II): Mordant Rime damage +30%. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Pyrrhic Kleos",
+    "weaponType": "Dagger",
+    "url": "https://www.bg-wiki.com/ffxi/Pyrrhic_Kleos",
+    "revid": 741065,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.75,
+      1.75,
+      1.75
+    ],
+    "ftpReplicates": true,
+    "hits": 4,
+    "wsc": {
+      "STR": 0.4,
+      "DEX": 0.4
+    },
+    "element": null,
+    "skillchain": [
+      "Distortion",
+      "Scission"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [],
+    "notes": "TP-scaled 'Effect duration' (effect type other), 1000/2000/3000 TP: 60 seconds / 120 seconds / 180 seconds. Equipment: Terpsichore: Mythic Aftermath; Terpsichore (Level 90), Terpsichore (Level 95): Pyrrhic Kleos damage +15%; Terpsichore (Level 99), Terpsichore (Level 99 II): Pyrrhic Kleos damage +30%."
+  },
+  {
+    "name": "Rudra's Storm",
+    "weaponType": "Dagger",
+    "url": "https://www.bg-wiki.com/ffxi/Rudra's_Storm",
+    "revid": 776638,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      5.0,
+      10.19,
+      13.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "DEX": 0.8
+    },
+    "element": null,
+    "skillchain": [
+      "Darkness",
+      "Distortion"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Twashtar: Empyrean Aftermath."
+  },
+  {
+    "name": "Ruthless Stroke",
+    "weaponType": "Dagger",
+    "url": "https://www.bg-wiki.com/ffxi/Ruthless_Stroke",
+    "revid": 696714,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      5.375,
+      14.0,
+      23.0
+    ],
+    "ftpReplicates": false,
+    "hits": 4,
+    "wsc": {
+      "DEX": 0.25,
+      "AGI": 0.25
+    },
+    "element": null,
+    "skillchain": [
+      "Liquefaction",
+      "Impaction",
+      "Fragmentation"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Equipment: Mpu Gandring (Level 119): In Sortie: Weapon skill access, Prime Aftermath; Mpu Gandring (Level 119 II), Mpu Gandring (Level 119 III): Weapon skill access, Prime Aftermath. Page marks as unverified: ftp[0]."
+  },
+  {
+    "name": "Shadowstitch",
+    "weaponType": "Dagger",
+    "url": "https://www.bg-wiki.com/ffxi/Shadowstitch",
+    "revid": 740994,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "CHR": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Reverberation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Effect accuracy' (effect type other), 1000/2000/3000 TP: ? / ? / ?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Shark Bite",
+    "weaponType": "Dagger",
+    "url": "https://www.bg-wiki.com/ffxi/Shark_Bite",
+    "revid": 740965,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      4.5,
+      6.8,
+      8.5
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "DEX": 0.4,
+      "AGI": 0.4
+    },
+    "element": null,
+    "skillchain": [
+      "Fragmentation"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": ""
+  },
+  {
+    "name": "Viper Bite",
+    "weaponType": "Dagger",
+    "url": "https://www.bg-wiki.com/ffxi/Viper_Bite",
+    "revid": 746610,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "DEX": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Scission"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          90.0,
+          120.0,
+          180.0
+        ]
+      },
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          2.0,
+          2.0,
+          2.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Effect duration' (effect type other), 1000/2000/3000 TP: 90 seconds / 120 seconds / 180 seconds."
+  },
+  {
+    "name": "Wasp Sting",
+    "weaponType": "Dagger",
+    "url": "https://www.bg-wiki.com/ffxi/Wasp_Sting",
+    "revid": 740992,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "DEX": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Scission"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          90.0,
+          105.0,
+          135.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Effect duration' (effect type other), 1000/2000/3000 TP: 90 seconds / 105 seconds / 135 seconds."
+  },
+  {
+    "name": "Atonement",
+    "weaponType": "Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Atonement",
+    "revid": 741075,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      null,
+      null,
+      null
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {},
+    "element": null,
+    "skillchain": [
+      "Fusion",
+      "Reverberation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          1.0,
+          1.5,
+          2.0
+        ]
+      }
+    ],
+    "magical": {
+      "dstat": null,
+      "baseFromWeaponLevel": null,
+      "notes": "The page gives no dSTAT. The page does not state the base damage."
+    },
+    "flags": [],
+    "notes": "Page class is 'Breath' (not physical/magical/hybrid); recorded as kind 'magical' because the request has no breath kind. See the page notes for its special damage rules. Template fTP field reads 'see formula below'; not a single number, so ftp is null. TP-scaled 'Enmity multiplier' (effect type other), 1000/2000/3000 TP: 1.0 / 1.5 / 2.0. Template statmod reads 'Enmity'; no attribute fractions recorded. Equipment: Burtgang: Mythic Aftermath; Burtgang (Level 90), Burtgang (Level 95): Atonement damage +15%; Burtgang (Level 99), Burtgang (Level 99 II), Burtgang (Level 119), Burtgang (Level 119 II): Atonement damage +30%; Burtgang (Level 119 III): Atonement damage +30% {{Aug|15. Page notes: deals Breath damage in two hits (one for CE, one for VE) whose damage depends on Enmity and is capped by the main-hand item level x 10; the ftp values are null because the template fTP reads 'see formula below', and the effect values shown are the page's enmity multiplier by TP."
+  },
+  {
+    "name": "Burning Blade",
+    "weaponType": "Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Burning_Blade",
+    "revid": 741013,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      2.09765625,
+      3.3984375
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "INT": 0.4
+    },
+    "element": "Fire",
+    "skillchain": [
+      "Liquefaction"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 0.5,
+        "offset": 8,
+        "cap": 32,
+        "text": "(pINT-mINT)/2 + 8"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": ""
+  },
+  {
+    "name": "Chant du Cygne",
+    "weaponType": "Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Chant_du_Cygne",
+    "revid": 741073,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.6328125,
+      1.6328125,
+      1.6328125
+    ],
+    "ftpReplicates": true,
+    "hits": 3,
+    "wsc": {
+      "DEX": 0.8
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Distortion"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          15.0,
+          25.0,
+          40.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [],
+    "notes": "Equipment: Almace: Empyrean Aftermath."
+  },
+  {
+    "name": "Circle Blade",
+    "weaponType": "Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Circle_Blade",
+    "revid": 753797,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Reverberation",
+      "Impaction"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          4.0,
+          4.0,
+          5.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Attack Radius' (effect type other), 1000/2000/3000 TP: 4y / 4y / 5y."
+  },
+  {
+    "name": "Death Blossom",
+    "weaponType": "Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Death_Blossom",
+    "revid": 741074,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      4.0,
+      4.0,
+      4.0
+    ],
+    "ftpReplicates": false,
+    "hits": 3,
+    "wsc": {
+      "MND": 0.5,
+      "STR": 0.3
+    },
+    "element": null,
+    "skillchain": [
+      "Fragmentation",
+      "Distortion"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Effect accuracy' (effect type other), 1000/2000/3000 TP: ? / ? / ?. Equipment: Murgleis: Mythic Aftermath; Murgleis (Level 90), Murgleis (Level 95): Death Blossom damage +15%; Murgleis (Level 99), Murgleis (Level 99 II): Death Blossom damage +30%. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Expiacion",
+    "weaponType": "Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Expiacion",
+    "revid": 741076,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      3.796875,
+      9.390625,
+      12.1875
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "STR": 0.3,
+      "DEX": 0.2,
+      "INT": 0.3
+    },
+    "element": null,
+    "skillchain": [
+      "Distortion",
+      "Scission"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Equipment: Tizona: Mythic Aftermath; Tizona (Level 90), Tizona (Level 95): Expiacion damage +15%; Tizona (Level 99), Tizona (Level 99 II), Tizona (Level 119 III): Expiacion damage +30%."
+  },
+  {
+    "name": "Fast Blade",
+    "weaponType": "Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Fast_Blade",
+    "revid": 741012,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      3.0,
+      5.0
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "STR": 0.4,
+      "DEX": 0.4
+    },
+    "element": null,
+    "skillchain": [
+      "Scission"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Page marks as unverified: ftp[1], ftp[2]."
+  },
+  {
+    "name": "Fast Blade II",
+    "weaponType": "Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Fast_Blade_II",
+    "revid": 741030,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.8,
+      3.5,
+      5.0
+    ],
+    "ftpReplicates": true,
+    "hits": 2,
+    "wsc": {
+      "DEX": 0.8
+    },
+    "element": null,
+    "skillchain": [
+      "Fusion"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Equipment: Onion Sword III: Weapon skill access."
+  },
+  {
+    "name": "Flat Blade",
+    "weaponType": "Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Flat_Blade",
+    "revid": 741017,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Impaction"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Effect accuracy' (effect type other), 1000/2000/3000 TP: ? / ? / ?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Imperator",
+    "weaponType": "Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Imperator",
+    "revid": 780242,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      6.6,
+      13.35,
+      20.1
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "DEX": 0.27,
+      "MND": 0.27
+    },
+    "element": null,
+    "skillchain": [
+      "Detonation",
+      "Compression",
+      "Distortion"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Caliburnus (Level 119): In Sortie: Weapon skill access, Prime Aftermath; Caliburnus (Level 119 II), Caliburnus (Level 119 III): Weapon skill access, Prime Aftermath. Page marks as unverified: ftp[0], ftp[1], ftp[2], wsc."
+  },
+  {
+    "name": "Knights of Round",
+    "weaponType": "Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Knights_of_Round",
+    "revid": 776407,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      5.0,
+      5.0,
+      5.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "MND": 0.4
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Fusion"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          20.0,
+          40.0,
+          60.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Aftermath 75-119 II (+10HP/tick Regen)' (effect type other), 1000/2000/3000 TP: 20 seconds / 40 seconds / 60 seconds. Equipment: Corbenic Sword: Weapon skill access after performing 13 other weapon skills; Caliburn: In Dynamis: Weapon skill access, Relic Aftermath; Excalibur: Weapon skill access, Relic Aftermath; Excalibur (Level 90), Excalibur (Level 95): Knights of Round damage +25%; Excalibur (Level 99), Excalibur (Level 99 II), Excalibur (Level 119), Excalibur (Level 119 II): Knights of Round damage +40%; Excalibur (Level 119 III): Knights of Round damage +40% (+68% {{Aug|15."
+  },
+  {
+    "name": "Red Lotus Blade",
+    "weaponType": "Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Red_Lotus_Blade",
+    "revid": 741016,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      2.3828125,
+      3.75
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "INT": 0.4
+    },
+    "element": "Fire",
+    "skillchain": [
+      "Liquefaction",
+      "Detonation"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 0.5,
+        "offset": 8,
+        "cap": 32,
+        "text": "(pINT-mINT)/2 + 8"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": ""
+  },
+  {
+    "name": "Requiescat",
+    "weaponType": "Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Requiescat",
+    "revid": 741072,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": true,
+    "hits": 5,
+    "wsc": {
+      "MND": 0.85
+    },
+    "element": null,
+    "skillchain": [
+      "Darkness",
+      "Gravitation",
+      "Scission"
+    ],
+    "effects": [
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          0.8,
+          0.9,
+          1.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "wscMaxMerit"
+    ],
+    "notes": "WSC recorded at 5/5 merits. Page: 73% MND mod on 1st merit, +3% for 2nd-5th merits. 85% MND mod at 5/5. Page: one skillchain property is only available under Aeonic Aftermath."
+  },
+  {
+    "name": "Sanguine Blade",
+    "weaponType": "Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Sanguine_Blade",
+    "revid": 741024,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      2.75,
+      2.75,
+      2.75
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "MND": 0.5,
+      "STR": 0.3
+    },
+    "element": "Dark",
+    "skillchain": [],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          50.0,
+          100.0,
+          160.0
+        ]
+      }
+    ],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 2.0,
+        "offset": 0,
+        "cap": null,
+        "text": "(pINT-mINT)*2"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'HP Drained' (effect type other), 1000/2000/3000 TP: 50% / 100% / 160%."
+  },
+  {
+    "name": "Savage Blade",
+    "weaponType": "Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Savage_Blade",
+    "revid": 741022,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      4.0,
+      10.25,
+      13.75
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "STR": 0.5,
+      "MND": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Fragmentation",
+      "Scission"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Kaja Sword / Naegling in the main hand: Savage Blade damage +15%, applies to all hits."
+  },
+  {
+    "name": "Seraph Blade",
+    "weaponType": "Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Seraph_Blade",
+    "revid": 740982,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      1.125,
+      2.625,
+      4.125
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "MND": 0.4
+    },
+    "element": "Light",
+    "skillchain": [
+      "Scission"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": null,
+      "baseFromWeaponLevel": null,
+      "notes": "Page shows dSTAT as '0' (cap 'N/A'); recorded as no dSTAT. The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": ""
+  },
+  {
+    "name": "Shining Blade",
+    "weaponType": "Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Shining_Blade",
+    "revid": 741018,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      1.125,
+      2.22265625,
+      3.5234375
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "MND": 0.4
+    },
+    "element": "Light",
+    "skillchain": [
+      "Scission"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": null,
+      "baseFromWeaponLevel": null,
+      "notes": "Page shows dSTAT as '0' (cap 'N/A'); recorded as no dSTAT. The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": ""
+  },
+  {
+    "name": "Spirits Within",
+    "weaponType": "Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Spirits_Within",
+    "revid": 777316,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      null,
+      null,
+      null
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {},
+    "element": "Light",
+    "skillchain": [],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          12.5,
+          50.0,
+          100.0
+        ]
+      }
+    ],
+    "magical": {
+      "dstat": null,
+      "baseFromWeaponLevel": null,
+      "notes": "The page gives no dSTAT. The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Page class is 'Breath' (not physical/magical/hybrid); recorded as kind 'magical' because the request has no breath kind. See the page notes for its special damage rules. Template fTP field reads 'N/A'; not a single number, so ftp is null. TP-scaled 'Damage' (effect type other), 1000/2000/3000 TP: 12.5% HP / 50% HP / 100% HP. Template statmod reads 'Current HP'; no attribute fractions recorded. Page: uses special damage equations that depend only on current HP and TP; the effect values shown are the page's percentage of current HP by TP."
+  },
+  {
+    "name": "Swift Blade",
+    "weaponType": "Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Swift_Blade",
+    "revid": 740966,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.5,
+      1.5,
+      1.5
+    ],
+    "ftpReplicates": true,
+    "hits": 3,
+    "wsc": {
+      "STR": 0.5,
+      "MND": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Gravitation"
+    ],
+    "effects": [
+      {
+        "type": "accuracy",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Accuracy' page text, 1000/2000/3000 TP: ? / ? / ?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Vorpal Blade",
+    "weaponType": "Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Vorpal_Blade",
+    "revid": 741021,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.375,
+      1.375,
+      1.375
+    ],
+    "ftpReplicates": true,
+    "hits": 4,
+    "wsc": {
+      "STR": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Scission",
+      "Impaction"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Critical Hit Rate' page text, 1000/2000/3000 TP: +%? / +%? / +%?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Crescent Moon",
+    "weaponType": "Great Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Crescent_Moon",
+    "revid": 701337,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      2.25,
+      4.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.8
+    },
+    "element": null,
+    "skillchain": [
+      "Scission"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Page marks as unverified: ftp[0], ftp[1], ftp[2]."
+  },
+  {
+    "name": "Dimidiation",
+    "weaponType": "Great Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Dimidiation",
+    "revid": 741079,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      2.25,
+      4.5,
+      6.75
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "DEX": 0.8
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Fragmentation"
+    ],
+    "effects": [
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          1.25,
+          1.25,
+          1.25
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [],
+    "notes": "Equipment: Epeolatry (Level 119): Aftermath."
+  },
+  {
+    "name": "Fimbulvetr",
+    "weaponType": "Great Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Fimbulvetr",
+    "revid": 695121,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      3.3,
+      6.6,
+      9.9
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.6,
+      "VIT": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Detonation",
+      "Compression",
+      "Distortion"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Helheim (Level 119): In Sortie: Weapon skill access, Prime Aftermath; Helheim (Level 119 II), Helheim (Level 119 III): Weapon skill access, Prime Aftermath."
+  },
+  {
+    "name": "Freezebite",
+    "weaponType": "Great Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Freezebite",
+    "revid": 701331,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      1.5,
+      3.5,
+      6.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "INT": 0.4
+    },
+    "element": "Ice",
+    "skillchain": [
+      "Induration",
+      "Detonation"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 0.5,
+        "offset": 8,
+        "cap": 32,
+        "text": "(pINT-mINT)/2 + 8"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": ""
+  },
+  {
+    "name": "Frostbite",
+    "weaponType": "Great Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Frostbite",
+    "revid": 701332,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      1.5,
+      3.25,
+      5.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "INT": 0.4
+    },
+    "element": "Ice",
+    "skillchain": [
+      "Induration"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 0.5,
+        "offset": 8,
+        "cap": 32,
+        "text": "(pINT-mINT)/2 + 8"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Page marks as unverified: ftp[0], ftp[1], ftp[2]."
+  },
+  {
+    "name": "Ground Strike",
+    "weaponType": "Great Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Ground_Strike",
+    "revid": 741034,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.5,
+      3.0,
+      5.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.5,
+      "INT": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Fragmentation",
+      "Distortion"
+    ],
+    "effects": [
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          1.75,
+          1.75,
+          1.75
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Kaja Claymore, Nandaka: \"Ground Strike\" damage +15%."
+  },
+  {
+    "name": "Hard Slash",
+    "weaponType": "Great Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Hard_Slash",
+    "revid": 741031,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.5,
+      2.5,
+      3.5
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Scission"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Page marks as unverified: ftp[1], ftp[2]."
+  },
+  {
+    "name": "Herculean Slash",
+    "weaponType": "Great Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Herculean_Slash",
+    "revid": 768921,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      3.5,
+      3.5,
+      3.5
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "VIT": 0.8
+    },
+    "element": "Ice",
+    "skillchain": [
+      "Induration",
+      "Impaction",
+      "Detonation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      }
+    ],
+    "magical": {
+      "dstat": null,
+      "baseFromWeaponLevel": null,
+      "notes": "Page shows dSTAT as '0' (cap 'N/A'); recorded as no dSTAT. The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Effect duration' (effect type other), 1000/2000/3000 TP: 60 seconds / 120 seconds / 180 seconds."
+  },
+  {
+    "name": "Power Slash",
+    "weaponType": "Great Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Power_Slash",
+    "revid": 701329,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.6,
+      "VIT": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Transfixion"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Critical Hit Rate' page text, 1000/2000/3000 TP: %? / %? / %?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Resolution",
+    "weaponType": "Great Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Resolution",
+    "revid": 741035,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      0.71875,
+      1.5,
+      2.25
+    ],
+    "ftpReplicates": true,
+    "hits": 5,
+    "wsc": {
+      "STR": 0.85
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Fragmentation",
+      "Scission"
+    ],
+    "effects": [
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          0.85,
+          0.85,
+          0.85
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "wscMaxMerit"
+    ],
+    "notes": "WSC recorded at 5/5 merits. Page: 73% STR mod on 1st merit, +3% for 2nd-5th merits. 85% STR mod at 5/5. Page: one skillchain property is only available under Aeonic Aftermath."
+  },
+  {
+    "name": "Scourge",
+    "weaponType": "Great Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Scourge",
+    "revid": 710041,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "VIT": 0.4
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Fusion"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          20.0,
+          40.0,
+          60.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Aftermath (+5% Critical Hit Rate)' (effect type other), 1000/2000/3000 TP: 20 seconds / 40 seconds / 60 seconds. Equipment: Valhalla: In Dynamis: Weapon skill access, Relic Aftermath; Khloros Blade: Weapon skill access after performing 13 other weapon skills; Ragnarok: Weapon skill access, Relic Aftermath."
+  },
+  {
+    "name": "Shockwave",
+    "weaponType": "Great Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Shockwave",
+    "revid": 701333,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.3,
+      "MND": 0.3
+    },
+    "element": null,
+    "skillchain": [
+      "Reverberation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          130.0,
+          230.0,
+          330.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Effect duration' (effect type other), 1000/2000/3000 TP: 130 seconds / >230 seconds / >330 seconds. Page marks as unverified: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Sickle Moon",
+    "weaponType": "Great Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Sickle_Moon",
+    "revid": 741077,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.5,
+      3.5,
+      6.5
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "STR": 0.4,
+      "AGI": 0.4
+    },
+    "element": null,
+    "skillchain": [
+      "Scission",
+      "Impaction"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Page marks as unverified: ftp[0], ftp[1], ftp[2]."
+  },
+  {
+    "name": "Spinning Slash",
+    "weaponType": "Great Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Spinning_Slash",
+    "revid": 741033,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      2.5,
+      5.0,
+      7.5
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.3,
+      "INT": 0.3
+    },
+    "element": null,
+    "skillchain": [
+      "Fragmentation"
+    ],
+    "effects": [
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          1.5,
+          1.5,
+          1.5
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Dervish Sword, Foreshock Sword: Spinning Slash damage +35%."
+  },
+  {
+    "name": "Torcleaver",
+    "weaponType": "Great Sword",
+    "url": "https://www.bg-wiki.com/ffxi/Torcleaver",
+    "revid": 781028,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      4.75,
+      7.5,
+      9.75
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "VIT": 0.8
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Distortion"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Caladbolg: Empyrean Aftermath."
+  },
+  {
+    "name": "Avalanche Axe",
+    "weaponType": "Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Avalanche_Axe",
+    "revid": 701479,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.5,
+      3.0,
+      5.5
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Scission",
+      "Impaction"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Page marks as unverified: ftp[1], ftp[2]."
+  },
+  {
+    "name": "Blitz",
+    "weaponType": "Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Blitz",
+    "revid": 689650,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.5,
+      7.0,
+      12.5
+    ],
+    "ftpReplicates": false,
+    "hits": 5,
+    "wsc": {
+      "STR": 0.32,
+      "DEX": 0.32
+    },
+    "element": null,
+    "skillchain": [
+      "Liquefaction",
+      "Impaction",
+      "Fragmentation"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Equipment: Spalirisos (Level 119): In Sortie: Weapon skill access, Prime Aftermath; Spalirisos (Level 119 II), Spalirisos (Level 119 III): Weapon skill access, Prime Aftermath."
+  },
+  {
+    "name": "Bora Axe",
+    "weaponType": "Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Bora_Axe",
+    "revid": 777217,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      4.5,
+      4.5,
+      4.5
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "DEX": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Scission",
+      "Detonation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Effect accuracy' (effect type other), 1000/2000/3000 TP: ? / ? / ?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Calamity",
+    "weaponType": "Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Calamity",
+    "revid": 741081,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      2.5,
+      6.5,
+      10.375
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.5,
+      "VIT": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Scission",
+      "Impaction"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": ""
+  },
+  {
+    "name": "Cloudsplitter",
+    "weaponType": "Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Cloudsplitter",
+    "revid": 741084,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      3.75,
+      6.69921875,
+      8.5
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "MND": 0.4
+    },
+    "element": "Thunder",
+    "skillchain": [
+      "Darkness",
+      "Fragmentation"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": null,
+      "baseFromWeaponLevel": null,
+      "notes": "Page shows dSTAT as '0' (cap 'N/A'); recorded as no dSTAT. The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Farsha: Empyrean Aftermath."
+  },
+  {
+    "name": "Decimation",
+    "weaponType": "Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Decimation",
+    "revid": 777216,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.75,
+      1.75,
+      1.75
+    ],
+    "ftpReplicates": true,
+    "hits": 3,
+    "wsc": {
+      "STR": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Fusion",
+      "Reverberation"
+    ],
+    "effects": [
+      {
+        "type": "accuracy",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Accuracy' page text, 1000/2000/3000 TP: ? / ? / ?. Equipment: Kaja Axe, Dolichenus: Main hand: \"Decimation\" damage +120%. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Gale Axe",
+    "weaponType": "Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Gale_Axe",
+    "revid": 701477,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Detonation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          60.0,
+          60.0,
+          60.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Effect duration' (effect type other), 1000/2000/3000 TP: 60 seconds / 60 seconds / 60 seconds."
+  },
+  {
+    "name": "Mistral Axe",
+    "weaponType": "Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Mistral_Axe",
+    "revid": 777215,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      4.0,
+      10.5,
+      13.625
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Fusion"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": ""
+  },
+  {
+    "name": "Onslaught",
+    "weaponType": "Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Onslaught",
+    "revid": 701487,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      null,
+      null,
+      null
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "DEX": 0.8
+    },
+    "element": null,
+    "skillchain": [
+      "Darkness",
+      "Gravitation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          20.0,
+          40.0,
+          60.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "Template fTP field reads '4.275~4.37' (a range, no single current value), so ftp is null. TP-scaled 'Aftermath (+10% Attack)' (effect type other), 1000/2000/3000 TP: 20 seconds / 40 seconds / 60 seconds. Equipment: Ogre Killer: In Dynamis: Weapon skill access, Relic Aftermath; Cleofun Axe: Weapon skill access after performing 13 other weapon skills; Guttler: Weapon skill access, Relic Aftermath; Guttler (Level 90), Guttler (Level 95): Onslaught damage +25%; Guttler (Level 99), Guttler (Level 99 II): Onslaught damage +40%. Page has no value (question mark / Information Needed / blank) for: ftp (page gives only a range)."
+  },
+  {
+    "name": "Primal Rend",
+    "weaponType": "Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Primal_Rend",
+    "revid": 741085,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      3.0625,
+      5.8359375,
+      7.5625
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "CHR": 0.6,
+      "DEX": 0.3
+    },
+    "element": "Light",
+    "skillchain": [
+      "Gravitation",
+      "Reverberation"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "CHR",
+        "monsterAttribute": "INT",
+        "coefficient": 1.5,
+        "offset": 0,
+        "cap": 651,
+        "text": "(pCHR-mINT)×1.5"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Aymur: Mythic Aftermath; Aymur (Level 90), Aymur (Level 95): Primal Rend damage +15%; Aymur (Level 99), Aymur (Level 99 II): Primal Rend damage +30%."
+  },
+  {
+    "name": "Raging Axe",
+    "weaponType": "Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Raging_Axe",
+    "revid": 741037,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      3.0,
+      6.0
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "STR": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Detonation",
+      "Impaction"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Page marks as unverified: ftp[1], ftp[2]."
+  },
+  {
+    "name": "Rampage",
+    "weaponType": "Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Rampage",
+    "revid": 741040,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": true,
+    "hits": 5,
+    "wsc": {
+      "STR": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Scission"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Critical Hit Rate' page text, 1000/2000/3000 TP: +0%? / +20%? / +40%?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Ruinator",
+    "weaponType": "Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Ruinator",
+    "revid": 777218,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.08,
+      1.08,
+      1.08
+    ],
+    "ftpReplicates": true,
+    "hits": 4,
+    "wsc": {
+      "STR": 0.85
+    },
+    "element": null,
+    "skillchain": [
+      "Darkness",
+      "Distortion",
+      "Detonation"
+    ],
+    "effects": [
+      {
+        "type": "accuracy",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          1.1,
+          1.1,
+          1.1
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "wscMaxMerit",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Accuracy' page text, 1000/2000/3000 TP: +? / +? / +?. Template atkmod reads '1.1 (+10% attack)'; recorded 1.1. WSC recorded at 5/5 merits. Page: 73% STR mod on 1st merit, +3% for 2nd-5th merits. 85% STR mod at 5/5. Page: one skillchain property is only available under Aeonic Aftermath. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Smash Axe",
+    "weaponType": "Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Smash_Axe",
+    "revid": 701471,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Induration",
+      "Reverberation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Effect accuracy' (effect type other), 1000/2000/3000 TP: ? / ? / ?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Spinning Axe",
+    "weaponType": "Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Spinning_Axe",
+    "revid": 752052,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      2.0,
+      4.0,
+      6.5
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Liquefaction",
+      "Scission",
+      "Impaction"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Page marks as unverified: ftp[1], ftp[2]."
+  },
+  {
+    "name": "Armor Break",
+    "weaponType": "Great Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Armor_Break",
+    "revid": 729462,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.6,
+      "VIT": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Impaction"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          180.0,
+          360.0,
+          540.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Effect duration' (effect type other), 1000/2000/3000 TP: 180 seconds / 360 seconds / 540 seconds."
+  },
+  {
+    "name": "Disaster",
+    "weaponType": "Great Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Disaster",
+    "revid": 688903,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      3.05,
+      null,
+      9.15
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.6,
+      "VIT": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Transfixion",
+      "Scission",
+      "Gravitation"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "Equipment: Laphria (Level 119): In Sortie: Weapon skill access, Prime Aftermath; Laphria (Level 119 II), Laphria (Level 119 III): Weapon skill access, Prime Aftermath. Page marks as unverified: ftp[0], ftp[2]. Page has no value (question mark / Information Needed / blank) for: ftp[1]."
+  },
+  {
+    "name": "Fell Cleave",
+    "weaponType": "Great Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Fell_Cleave",
+    "revid": 766401,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      2.75,
+      2.75,
+      2.75
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Scission",
+      "Detonation",
+      "Impaction"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          4.0,
+          4.0,
+          5.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Attack Radius' (effect type other), 1000/2000/3000 TP: 4y / 4y / 5y."
+  },
+  {
+    "name": "Full Break",
+    "weaponType": "Great Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Full_Break",
+    "revid": 740977,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.5,
+      "VIT": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Distortion"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          180.0,
+          360.0,
+          720.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Effect duration' (effect type other), 1000/2000/3000 TP: 180 seconds / 360 seconds / 720 seconds."
+  },
+  {
+    "name": "Iron Tempest",
+    "weaponType": "Great Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Iron_Tempest",
+    "revid": 702452,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Scission"
+    ],
+    "effects": [
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          1.0,
+          2.0,
+          3.5
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [],
+    "notes": "Page marks as unverified: effect[1], effect[2]."
+  },
+  {
+    "name": "Keen Edge",
+    "weaponType": "Great Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Keen_Edge",
+    "revid": 702457,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Compression"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Critical hit rate' page text, 1000/2000/3000 TP: +%? / +%? / +%?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "King's Justice",
+    "weaponType": "Great Axe",
+    "url": "https://www.bg-wiki.com/ffxi/King's_Justice",
+    "revid": 741088,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      3.0,
+      5.0
+    ],
+    "ftpReplicates": false,
+    "hits": 3,
+    "wsc": {
+      "STR": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Fragmentation",
+      "Scission"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Equipment: Conqueror: Mythic Aftermath; Conqueror (Level 90), Conqueror (Level 95): King's Justice damage +15%; Conqueror (Level 99), Conqueror (Level 99 II): King's Justice damage +30%."
+  },
+  {
+    "name": "Metatron Torment",
+    "weaponType": "Great Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Metatron_Torment",
+    "revid": 702462,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      2.75,
+      2.75,
+      2.75
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.8
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Fusion"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          20.0,
+          40.0,
+          60.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Aftermath (-20% Damage Taken)' (effect type other), 1000/2000/3000 TP: 20 seconds / 40 seconds / 60 seconds. Equipment: Abaddon Killer: In Dynamis: Weapon skill access, Relic Aftermath; Barbarus Bhuj: Weapon skill access after performing 13 other weapon skills; Bravura: Weapon skill access, Relic Aftermath; Bravura (Level 90), Bravura (Level 95): Metatron Torment damage +25%; Bravura (Level 99), Bravura (Level 99 II): Metatron Torment damage +40%. Page notes say 'Single hit, even though the animation looks like Two'; the description gives no hit count, so hits is 1 (inferred)."
+  },
+  {
+    "name": "Raging Rush",
+    "weaponType": "Great Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Raging_Rush",
+    "revid": 741086,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 3,
+    "wsc": {
+      "STR": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Induration",
+      "Reverberation"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          15.0,
+          30.0,
+          50.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [],
+    "notes": "Page marks as unverified: effect[1], effect[2]."
+  },
+  {
+    "name": "Shield Break",
+    "weaponType": "Great Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Shield_Break",
+    "revid": 741045,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.6,
+      "VIT": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Impaction"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          180.0,
+          240.0,
+          300.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Effect duration' (effect type other), 1000/2000/3000 TP: 180 seconds / 240 seconds / 300 seconds."
+  },
+  {
+    "name": "Steel Cyclone",
+    "weaponType": "Great Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Steel_Cyclone",
+    "revid": 741047,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.5,
+      2.5,
+      4.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.6,
+      "VIT": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Distortion",
+      "Detonation"
+    ],
+    "effects": [
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          1.5,
+          1.5,
+          1.5
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Kaja Chopper, Lycurgos: \"Steel Cyclone\" damage +30%."
+  },
+  {
+    "name": "Sturmwind",
+    "weaponType": "Great Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Sturmwind",
+    "revid": 741049,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "STR": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Reverberation",
+      "Scission"
+    ],
+    "effects": [
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          1.0,
+          2.0,
+          3.5
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [],
+    "notes": "Page marks as unverified: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Ukko's Fury",
+    "weaponType": "Great Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Ukko's_Fury",
+    "revid": 741087,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "STR": 0.8
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Fragmentation"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          20.0,
+          35.0,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Critical Hit Rate' page text, 1000/2000/3000 TP: +20% / +35% / +65%?. Equipment: Ukonvasara: Empyrean Aftermath. Page has no value (question mark / Information Needed / blank) for: effect[2]."
+  },
+  {
+    "name": "Upheaval",
+    "weaponType": "Great Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Upheaval",
+    "revid": 741052,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      3.5,
+      6.5
+    ],
+    "ftpReplicates": false,
+    "hits": 4,
+    "wsc": {
+      "VIT": 0.85
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Fusion",
+      "Compression"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [
+      "wscMaxMerit"
+    ],
+    "notes": "WSC recorded at 5/5 merits. Page: 73% VIT mod on 1st merit, +3% for 2nd-5th merits. 85% VIT mod at 5/5. Page: one skillchain property is only available under Aeonic Aftermath."
+  },
+  {
+    "name": "Weapon Break",
+    "weaponType": "Great Axe",
+    "url": "https://www.bg-wiki.com/ffxi/Weapon_Break",
+    "revid": 702458,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.6,
+      "VIT": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Impaction"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          180.0,
+          240.0,
+          300.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Effect duration' (effect type other), 1000/2000/3000 TP: 180 seconds / 240 seconds / 300 seconds."
+  },
+  {
+    "name": "Catastrophe",
+    "weaponType": "Scythe",
+    "url": "https://www.bg-wiki.com/ffxi/Catastrophe",
+    "revid": 743454,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      2.75,
+      2.75,
+      2.75
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "INT": 0.4
+    },
+    "element": null,
+    "skillchain": [
+      "Darkness",
+      "Gravitation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          20.0,
+          40.0,
+          60.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Aftermath (10% Haste)' (effect type other), 1000/2000/3000 TP: 20 seconds / 40 seconds / 60 seconds. Equipment: Bec de Faucon: In Dynamis: Weapon skill access, Relic Aftermath; Crisis Scythe: Weapon skill access after performing 13 other weapon skills; Apocalypse: Weapon skill access, Relic Aftermath; Apocalypse (Level 90), Apocalypse (Level 95): Catastrophe damage +25%; Apocalypse (Level 99), Apocalypse (Level 99 II): Catastrophe damage +40%."
+  },
+  {
+    "name": "Cross Reaper",
+    "weaponType": "Scythe",
+    "url": "https://www.bg-wiki.com/ffxi/Cross_Reaper",
+    "revid": 740979,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      2.0,
+      4.0,
+      7.0
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "STR": 0.6,
+      "MND": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Distortion"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": ""
+  },
+  {
+    "name": "Dark Harvest",
+    "weaponType": "Scythe",
+    "url": "https://www.bg-wiki.com/ffxi/Dark_Harvest",
+    "revid": 702470,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      3.54,
+      6.07
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "INT": 0.4
+    },
+    "element": "Dark",
+    "skillchain": [
+      "Reverberation"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 0.5,
+        "offset": 8,
+        "cap": 32,
+        "text": "(pINT-mINT)/2 + 8"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Page marks as unverified: ftp[1], ftp[2]."
+  },
+  {
+    "name": "Entropy",
+    "weaponType": "Scythe",
+    "url": "https://www.bg-wiki.com/ffxi/Entropy",
+    "revid": 741093,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      0.75,
+      1.25,
+      2.0
+    ],
+    "ftpReplicates": true,
+    "hits": 4,
+    "wsc": {
+      "INT": 0.85
+    },
+    "element": null,
+    "skillchain": [
+      "Darkness",
+      "Gravitation",
+      "Reverberation"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [
+      "wscMaxMerit"
+    ],
+    "notes": "WSC recorded at 5/5 merits. Page: 73% INT mod on 1st merit, +3% for 2nd-5th merits. 85% INT mod at 5/5. Page: one skillchain property is only available under Aeonic Aftermath."
+  },
+  {
+    "name": "Guillotine",
+    "weaponType": "Scythe",
+    "url": "https://www.bg-wiki.com/ffxi/Guillotine",
+    "revid": 741090,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      0.875,
+      0.875,
+      0.875
+    ],
+    "ftpReplicates": false,
+    "hits": 4,
+    "wsc": {
+      "MND": 0.5,
+      "STR": 0.3
+    },
+    "element": null,
+    "skillchain": [
+      "Induration"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [],
+    "notes": "TP-scaled 'Effect duration' (effect type other), 1000/2000/3000 TP: 60 seconds / 120 seconds / 180 seconds. Page marks as unverified: effect[1], effect[2]."
+  },
+  {
+    "name": "Infernal Scythe",
+    "weaponType": "Scythe",
+    "url": "https://www.bg-wiki.com/ffxi/Infernal_Scythe",
+    "revid": 741092,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      3.5,
+      3.5,
+      3.5
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "INT": 0.7,
+      "STR": 0.3
+    },
+    "element": "Dark",
+    "skillchain": [
+      "Compression",
+      "Reverberation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          180.0,
+          360.0,
+          540.0
+        ]
+      }
+    ],
+    "magical": {
+      "dstat": null,
+      "baseFromWeaponLevel": null,
+      "notes": "Page shows dSTAT as '0' (cap 'N/A'); recorded as no dSTAT. The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Effect Duration' (effect type other), 1000/2000/3000 TP: 180 seconds / 360 seconds / 540 seconds."
+  },
+  {
+    "name": "Insurgency",
+    "weaponType": "Scythe",
+    "url": "https://www.bg-wiki.com/ffxi/Insurgency",
+    "revid": 741095,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      0.5,
+      3.25,
+      6.0
+    ],
+    "ftpReplicates": false,
+    "hits": 4,
+    "wsc": {
+      "STR": 0.2,
+      "INT": 0.2
+    },
+    "element": null,
+    "skillchain": [
+      "Fusion",
+      "Compression"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Equipment: Liberator: Mythic Aftermath."
+  },
+  {
+    "name": "Nightmare Scythe",
+    "weaponType": "Scythe",
+    "url": "https://www.bg-wiki.com/ffxi/Nightmare_Scythe",
+    "revid": 702475,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.6,
+      "MND": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Compression",
+      "Scission"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Effect duration' (effect type other), 1000/2000/3000 TP: 60 seconds / 120 seconds / 180 seconds."
+  },
+  {
+    "name": "Origin",
+    "weaponType": "Scythe",
+    "url": "https://www.bg-wiki.com/ffxi/Origin",
+    "revid": 765887,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      3.0,
+      6.0,
+      9.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.6,
+      "INT": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Induration",
+      "Reverberation",
+      "Fusion"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Foenaria (Level 119): In Sortie: Weapon skill access, Prime Aftermath; Foenaria (Level 119 II), Foenaria (Level 119 III): Weapon skill access, Prime Aftermath."
+  },
+  {
+    "name": "Quietus",
+    "weaponType": "Scythe",
+    "url": "https://www.bg-wiki.com/ffxi/Quietus",
+    "revid": 741094,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.6,
+      "MND": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Darkness",
+      "Distortion"
+    ],
+    "effects": [
+      {
+        "type": "defenseIgnored",
+        "byTp": [
+          0.125,
+          0.375,
+          0.625
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Redemption: Empyrean Aftermath. Page marks as unverified: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Shadow of Death",
+    "weaponType": "Scythe",
+    "url": "https://www.bg-wiki.com/ffxi/Shadow_of_Death",
+    "revid": 741089,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      4.17,
+      8.6
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "INT": 0.4
+    },
+    "element": "Dark",
+    "skillchain": [
+      "Induration",
+      "Reverberation"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 0.5,
+        "offset": 8,
+        "cap": 32,
+        "text": "(pINT-mINT)/2 + 8"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": ""
+  },
+  {
+    "name": "Slice",
+    "weaponType": "Scythe",
+    "url": "https://www.bg-wiki.com/ffxi/Slice",
+    "revid": 777220,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      2.5,
+      4.125
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Scission"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Page marks as unverified: ftp[0], ftp[1], ftp[2]."
+  },
+  {
+    "name": "Spinning Scythe",
+    "weaponType": "Scythe",
+    "url": "https://www.bg-wiki.com/ffxi/Spinning_Scythe",
+    "revid": 753793,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Reverberation",
+      "Scission"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          4.0,
+          5.0,
+          6.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Attack radius' (effect type other), 1000/2000/3000 TP: 4 / 5 / 6."
+  },
+  {
+    "name": "Spiral Hell",
+    "weaponType": "Scythe",
+    "url": "https://www.bg-wiki.com/ffxi/Spiral_Hell",
+    "revid": 741091,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.375,
+      2.75,
+      4.75
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.5,
+      "INT": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Distortion",
+      "Scission"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Kaja Scythe, Drepanum: \"Spiral Hell\" damage +100%."
+  },
+  {
+    "name": "Vorpal Scythe",
+    "weaponType": "Scythe",
+    "url": "https://www.bg-wiki.com/ffxi/Vorpal_Scythe",
+    "revid": 702477,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Transfixion",
+      "Scission"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Critical hit rate' page text, 1000/2000/3000 TP: +%? / +%? / +%?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Camlann's Torment",
+    "weaponType": "Polearm",
+    "url": "https://www.bg-wiki.com/ffxi/Camlann's_Torment",
+    "revid": 741103,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.6,
+      "VIT": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Fragmentation"
+    ],
+    "effects": [
+      {
+        "type": "defenseIgnored",
+        "byTp": [
+          0.125,
+          0.375,
+          0.625
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Rhongomiant: Empyrean Aftermath. Page marks as unverified: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Diarmuid",
+    "weaponType": "Polearm",
+    "url": "https://www.bg-wiki.com/ffxi/Diarmuid",
+    "revid": 693622,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      2.17,
+      5.36,
+      8.55
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "STR": 0.55,
+      "VIT": 0.55
+    },
+    "element": null,
+    "skillchain": [
+      "Transfixion",
+      "Scission",
+      "Gravitation"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Equipment: Gae Buide (Level 119): In Sortie: Weapon skill access, Prime Aftermath; Gae Buide (Level 119 II), Gae Buide (Level 119 III): Weapon skill access, Prime Aftermath. Page marks as unverified: ftp[0], ftp[1], ftp[2], wsc."
+  },
+  {
+    "name": "Double Thrust",
+    "weaponType": "Polearm",
+    "url": "https://www.bg-wiki.com/ffxi/Double_Thrust",
+    "revid": 719922,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      2.5,
+      4.0
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "STR": 0.3,
+      "DEX": 0.3
+    },
+    "element": null,
+    "skillchain": [
+      "Transfixion"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": ""
+  },
+  {
+    "name": "Drakesbane",
+    "weaponType": "Polearm",
+    "url": "https://www.bg-wiki.com/ffxi/Drakesbane",
+    "revid": 741104,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 4,
+    "wsc": {
+      "STR": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Fusion",
+      "Transfixion"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          10.0,
+          25.0,
+          40.0
+        ]
+      },
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          0.8125,
+          0.8125,
+          0.8125
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [],
+    "notes": "Equipment: Ryunohige: Mythic Aftermath; Ryunohige (Level 90), Ryunohige (Level 95): Drakesbane damage +15%; Ryunohige (Level 99), Ryunohige (Level 99 II): Drakesbane damage +30%."
+  },
+  {
+    "name": "Geirskogul",
+    "weaponType": "Polearm",
+    "url": "https://www.bg-wiki.com/ffxi/Geirskogul",
+    "revid": 719933,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "DEX": 0.8
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Distortion"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          20.0,
+          40.0,
+          60.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Aftermath (Shock Spikes)' (effect type other), 1000/2000/3000 TP: 20 seconds / 40 seconds / 60 seconds. Equipment: Gae Assail: In Dynamis: Weapon skill access, Relic Aftermath; Skogul Lance: Weapon skill access after performing 13 other weapon skills; Gungnir: Weapon skill access, Relic Aftermath."
+  },
+  {
+    "name": "Impulse Drive",
+    "weaponType": "Polearm",
+    "url": "https://www.bg-wiki.com/ffxi/Impulse_Drive",
+    "revid": 741100,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      3.0,
+      5.5
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "STR": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Gravitation",
+      "Induration"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Equipment: Kaja Lance, Shining One: \"Impulse Drive\" damage +40%."
+  },
+  {
+    "name": "Leg Sweep",
+    "weaponType": "Polearm",
+    "url": "https://www.bg-wiki.com/ffxi/Leg_Sweep",
+    "revid": 741097,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Impaction"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Effect accuracy' (effect type other), 1000/2000/3000 TP: ? / ? / ?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Penta Thrust",
+    "weaponType": "Polearm",
+    "url": "https://www.bg-wiki.com/ffxi/Penta_Thrust",
+    "revid": 719929,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 5,
+    "wsc": {
+      "STR": 0.2,
+      "DEX": 0.2
+    },
+    "element": null,
+    "skillchain": [
+      "Compression"
+    ],
+    "effects": [
+      {
+        "type": "accuracy",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          0.875,
+          0.875,
+          0.875
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Accuracy' page text, 1000/2000/3000 TP: ? / ? / ?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Raiden Thrust",
+    "weaponType": "Polearm",
+    "url": "https://www.bg-wiki.com/ffxi/Raiden_Thrust",
+    "revid": 741096,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      3.91,
+      7.96
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "INT": 0.4
+    },
+    "element": "Thunder",
+    "skillchain": [
+      "Transfixion",
+      "Impaction"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 0.5,
+        "offset": 8,
+        "cap": 32,
+        "text": "(pINT-mINT)/2 + 8"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Page marks as unverified: ftp[1], ftp[2]."
+  },
+  {
+    "name": "Skewer",
+    "weaponType": "Polearm",
+    "url": "https://www.bg-wiki.com/ffxi/Skewer",
+    "revid": 741098,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 3,
+    "wsc": {
+      "STR": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Transfixion",
+      "Impaction"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Critical Hit Rate' page text, 1000/2000/3000 TP: +%? / +%? / +%?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Sonic Thrust",
+    "weaponType": "Polearm",
+    "url": "https://www.bg-wiki.com/ffxi/Sonic_Thrust",
+    "revid": 741101,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      3.0,
+      3.7,
+      4.5
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "DEX": 0.4
+    },
+    "element": null,
+    "skillchain": [
+      "Transfixion",
+      "Scission"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": ""
+  },
+  {
+    "name": "Stardiver",
+    "weaponType": "Polearm",
+    "url": "https://www.bg-wiki.com/ffxi/Stardiver",
+    "revid": 741102,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      0.75,
+      1.25,
+      1.75
+    ],
+    "ftpReplicates": true,
+    "hits": 4,
+    "wsc": {
+      "STR": 0.85
+    },
+    "element": null,
+    "skillchain": [
+      "Darkness",
+      "Gravitation",
+      "Transfixion"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [
+      "wscMaxMerit"
+    ],
+    "notes": "WSC recorded at 5/5 merits. Page: 73% STR mod on 1st merit, +3% for 2nd-5th merits. 85% STR mod at 5/5. Page: one skillchain property is only available under Aeonic Aftermath."
+  },
+  {
+    "name": "Thunder Thrust",
+    "weaponType": "Polearm",
+    "url": "https://www.bg-wiki.com/ffxi/Thunder_Thrust",
+    "revid": 719923,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      1.5,
+      3.28,
+      5.43
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "INT": 0.4
+    },
+    "element": "Thunder",
+    "skillchain": [
+      "Transfixion",
+      "Impaction"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 0.5,
+        "offset": 8,
+        "cap": 32,
+        "text": "(pINT-mINT)/2 + 8"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Page marks as unverified: ftp[1], ftp[2]."
+  },
+  {
+    "name": "Vorpal Thrust",
+    "weaponType": "Polearm",
+    "url": "https://www.bg-wiki.com/ffxi/Vorpal_Thrust",
+    "revid": 719928,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.5,
+      "AGI": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Reverberation",
+      "Transfixion"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Critical Hit Rate' page text, 1000/2000/3000 TP: +%? / +%? / +%?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Wheeling Thrust",
+    "weaponType": "Polearm",
+    "url": "https://www.bg-wiki.com/ffxi/Wheeling_Thrust",
+    "revid": 740976,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.75,
+      1.75,
+      1.75
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.8
+    },
+    "element": null,
+    "skillchain": [
+      "Fusion"
+    ],
+    "effects": [
+      {
+        "type": "defenseIgnored",
+        "byTp": [
+          0.5,
+          0.625,
+          0.75
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Page marks as unverified: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Blade: Chi",
+    "weaponType": "Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Blade:_Chi",
+    "revid": 574820,
+    "kind": "hybrid",
+    "ranged": false,
+    "ftp": [
+      0.5,
+      1.375,
+      2.25
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "STR": 0.3,
+      "INT": 0.3
+    },
+    "element": "Earth",
+    "skillchain": [
+      "Impaction",
+      "Transfixion"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": null,
+      "baseFromWeaponLevel": null,
+      "notes": "The page gives no dSTAT. The page does not state the base damage. The page does not state what the magical part is built on. General page https://www.bg-wiki.com/ffxi/Weapon_Skill_Damage (revid 766072) says hybrid WSs are physical WSs with a duplicated first hit that is magical."
+    },
+    "flags": [],
+    "notes": "Page writes these fTP values with a leading plus: '+0.5 / +1.375 / +2.25'; recorded as plain numbers."
+  },
+  {
+    "name": "Blade: Ei",
+    "weaponType": "Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Blade:_Ei",
+    "revid": 574099,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      3.0,
+      5.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "INT": 0.4
+    },
+    "element": "Dark",
+    "skillchain": [
+      "Compression"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 0.5,
+        "offset": 8,
+        "cap": 32,
+        "text": "(pINT-mINT)/2 + 8"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": ""
+  },
+  {
+    "name": "Blade: Hi",
+    "weaponType": "Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Blade:_Hi",
+    "revid": 741112,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      5.0,
+      5.0,
+      5.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "AGI": 0.8
+    },
+    "element": null,
+    "skillchain": [
+      "Darkness",
+      "Gravitation"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          15.0,
+          20.0,
+          25.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Kannagi: Empyrean Aftermath."
+  },
+  {
+    "name": "Blade: Jin",
+    "weaponType": "Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Blade:_Jin",
+    "revid": 741106,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.375,
+      1.375,
+      1.375
+    ],
+    "ftpReplicates": true,
+    "hits": 3,
+    "wsc": {
+      "STR": 0.3,
+      "DEX": 0.3
+    },
+    "element": null,
+    "skillchain": [
+      "Impaction",
+      "Detonation"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Critical Hit Rate' page text, 1000/2000/3000 TP: +%? / +%? / +%?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Blade: Kamu",
+    "weaponType": "Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Blade:_Kamu",
+    "revid": 741111,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.6,
+      "INT": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Fragmentation",
+      "Compression"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      },
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          3.0,
+          3.0,
+          3.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Effect duration' (effect type other), 1000/2000/3000 TP: 60 seconds / 120 seconds / 180 seconds. Template atkmod reads '~3.0 (see notes)'; recorded 3. Equipment: Nagi: Mythic Aftermath; Nagi (Level 90), Nagi (Level 95): Blade: Kamu damage +15%; Nagi (Level 99), Nagi (Level 99 II): Blade: Kamu damage +30%."
+  },
+  {
+    "name": "Blade: Ku",
+    "weaponType": "Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Blade:_Ku",
+    "revid": 741108,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.25,
+      1.25,
+      1.25
+    ],
+    "ftpReplicates": true,
+    "hits": 5,
+    "wsc": {
+      "STR": 0.3,
+      "DEX": 0.3
+    },
+    "element": null,
+    "skillchain": [
+      "Gravitation",
+      "Transfixion"
+    ],
+    "effects": [
+      {
+        "type": "accuracy",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Accuracy' page text, 1000/2000/3000 TP: ? / ? / ?. Equipment: Kaja Katana, Gokotai: Main hand: \"Blade: Ku\" damage +60%. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Blade: Metsu",
+    "weaponType": "Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Blade:_Metsu",
+    "revid": 605943,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      5.0,
+      5.0,
+      5.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "DEX": 0.8
+    },
+    "element": null,
+    "skillchain": [
+      "Darkness",
+      "Fragmentation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          20.0,
+          40.0,
+          60.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Aftermath (+10 Subtle Blow)' (effect type other), 1000/2000/3000 TP: 20 seconds / 40 seconds / 60 seconds. Equipment: Yoshimitsu: In Dynamis: Weapon skill access, Relic Aftermath; Sekirei: Weapon skill access after performing 13 other weapon skills; Kikoku: Weapon skill access, Relic Aftermath; Kikoku (Level 90), Kikoku (Level 95): Blade: Metsu damage +25%; Kikoku (Level 99), Kikoku (Level 99 II), Kikoku (Level 119), Kikoku (Level 119 II), Kikoku (Level 119 III): Blade: Metsu damage +40%."
+  },
+  {
+    "name": "Blade: Retsu",
+    "weaponType": "Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Blade:_Retsu",
+    "revid": 551416,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "DEX": 0.6,
+      "STR": 0.2
+    },
+    "element": null,
+    "skillchain": [
+      "Scission"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          30.0,
+          60.0,
+          120.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [],
+    "notes": "TP-scaled 'Effect duration' (effect type other), 1000/2000/3000 TP: 30 seconds / 60 seconds / 120 seconds."
+  },
+  {
+    "name": "Blade: Rin",
+    "weaponType": "Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Blade:_Rin",
+    "revid": 380403,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.6,
+      "DEX": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Transfixion"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          25.0,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Critical Hit Rate' page text, 1000/2000/3000 TP: ~25% / %? / %?. Page has no value (question mark / Information Needed / blank) for: effect[1], effect[2]."
+  },
+  {
+    "name": "Blade: Shun",
+    "weaponType": "Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Blade:_Shun",
+    "revid": 741110,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": true,
+    "hits": 5,
+    "wsc": {
+      "DEX": 0.85
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Fusion",
+      "Impaction"
+    ],
+    "effects": [
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          1.0,
+          2.0,
+          3.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "wscMaxMerit"
+    ],
+    "notes": "WSC recorded at 5/5 merits. Page: 73% DEX mod on 1st merit, +3% for 2nd-5th merits. 85% DEX mod at 5/5. Page: one skillchain property is only available under Aeonic Aftermath. Page marks as unverified: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Blade: Teki",
+    "weaponType": "Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Blade:_Teki",
+    "revid": 574822,
+    "kind": "hybrid",
+    "ranged": false,
+    "ftp": [
+      0.5,
+      1.375,
+      2.25
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.3,
+      "INT": 0.3
+    },
+    "element": "Water",
+    "skillchain": [
+      "Reverberation"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 0.5,
+        "offset": 8,
+        "cap": 32,
+        "text": "(pINT-mINT)/2 + 8"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "The page does not state the base damage. The page does not state what the magical part is built on. General page https://www.bg-wiki.com/ffxi/Weapon_Skill_Damage (revid 766072) says hybrid WSs are physical WSs with a duplicated first hit that is magical."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Page writes these fTP values with a leading plus: '+0.5 / +1.375 / +2.25'; recorded as plain numbers."
+  },
+  {
+    "name": "Blade: Ten",
+    "weaponType": "Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Blade:_Ten",
+    "revid": 741107,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      4.5,
+      11.5,
+      15.5
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.3,
+      "DEX": 0.3
+    },
+    "element": null,
+    "skillchain": [
+      "Gravitation"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": ""
+  },
+  {
+    "name": "Blade: To",
+    "weaponType": "Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Blade:_To",
+    "revid": 574821,
+    "kind": "hybrid",
+    "ranged": false,
+    "ftp": [
+      0.5,
+      1.5,
+      2.5
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "INT": 0.4
+    },
+    "element": "Ice",
+    "skillchain": [
+      "Induration",
+      "Detonation"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 0.5,
+        "offset": 8,
+        "cap": 32,
+        "text": "(pINT-mINT)/2 + 8"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "The page does not state the base damage. The page does not state what the magical part is built on. General page https://www.bg-wiki.com/ffxi/Weapon_Skill_Damage (revid 766072) says hybrid WSs are physical WSs with a duplicated first hit that is magical."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Page writes these fTP values with a leading plus: '+0.5 / +1.5 / +2.5'; recorded as plain numbers."
+  },
+  {
+    "name": "Blade: Yu",
+    "weaponType": "Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Blade:_Yu",
+    "revid": 741109,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "DEX": 0.4,
+      "INT": 0.4
+    },
+    "element": "Water",
+    "skillchain": [
+      "Reverberation",
+      "Scission"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          90.0,
+          180.0,
+          270.0
+        ]
+      }
+    ],
+    "magical": {
+      "dstat": null,
+      "baseFromWeaponLevel": null,
+      "notes": "Page shows dSTAT as 'None' (cap '0'); recorded as no dSTAT. The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Effect duration' (effect type other), 1000/2000/3000 TP: 90 seconds / 180 seconds / 270 seconds."
+  },
+  {
+    "name": "Zesho Meppo",
+    "weaponType": "Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Zesho_Meppo",
+    "revid": 689703,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      4.0,
+      null,
+      18.715
+    ],
+    "ftpReplicates": false,
+    "hits": 4,
+    "wsc": {
+      "DEX": 0.25,
+      "AGI": 0.25
+    },
+    "element": null,
+    "skillchain": [
+      "Induration",
+      "Reverberation",
+      "Fusion"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "Equipment: Dokoku (Level 119): In Sortie: Weapon skill access, Prime Aftermath; Dokoku (Level 119 II), Dokoku (Level 119 III): Weapon skill access, Prime Aftermath. Page has no value (question mark / Information Needed / blank) for: ftp[1]."
+  },
+  {
+    "name": "Tachi: Ageha",
+    "weaponType": "Great Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Tachi:_Ageha",
+    "revid": 551418,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      2.625,
+      2.625,
+      2.625
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "CHR": 0.6,
+      "STR": 0.4
+    },
+    "element": null,
+    "skillchain": [
+      "Compression",
+      "Scission"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Effect accuracy' (effect type other), 1000/2000/3000 TP: ? / ? / ?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Tachi: Enpi",
+    "weaponType": "Great Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Tachi:_Enpi",
+    "revid": 721158,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      2.0,
+      4.0
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "STR": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Transfixion",
+      "Scission"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": ""
+  },
+  {
+    "name": "Tachi: Fudo",
+    "weaponType": "Great Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Tachi:_Fudo",
+    "revid": 741116,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      3.75,
+      5.75,
+      8.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.8
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Distortion"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Masamune: Empyrean Aftermath."
+  },
+  {
+    "name": "Tachi: Gekko",
+    "weaponType": "Great Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Tachi:_Gekko",
+    "revid": 740973,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.5625,
+      2.6875,
+      4.125
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.75
+    },
+    "element": null,
+    "skillchain": [
+      "Distortion",
+      "Reverberation"
+    ],
+    "effects": [
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          2.0,
+          2.0,
+          2.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": ""
+  },
+  {
+    "name": "Tachi: Goten",
+    "weaponType": "Great Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Tachi:_Goten",
+    "revid": 574840,
+    "kind": "hybrid",
+    "ranged": false,
+    "ftp": [
+      0.5,
+      1.5,
+      2.5
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.6
+    },
+    "element": "Thunder",
+    "skillchain": [
+      "Transfixion",
+      "Impaction"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": null,
+      "baseFromWeaponLevel": null,
+      "notes": "The page gives no dSTAT. The page does not state the base damage. The page does not state what the magical part is built on. General page https://www.bg-wiki.com/ffxi/Weapon_Skill_Damage (revid 766072) says hybrid WSs are physical WSs with a duplicated first hit that is magical."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Page writes these fTP values with a leading plus: '+0.5 / +1.5 / +2.5'; recorded as plain numbers."
+  },
+  {
+    "name": "Tachi: Hobaku",
+    "weaponType": "Great Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Tachi:_Hobaku",
+    "revid": 380416,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Induration"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Effect accuracy' (effect type other), 1000/2000/3000 TP: ? / ? / ?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Tachi: Jinpu",
+    "weaponType": "Great Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Tachi:_Jinpu",
+    "revid": 574842,
+    "kind": "hybrid",
+    "ranged": false,
+    "ftp": [
+      0.5,
+      1.5,
+      2.5
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "STR": 0.3
+    },
+    "element": "Wind",
+    "skillchain": [
+      "Scission",
+      "Detonation"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": null,
+      "baseFromWeaponLevel": null,
+      "notes": "The page gives no dSTAT. The page does not state the base damage. The page does not state what the magical part is built on. General page https://www.bg-wiki.com/ffxi/Weapon_Skill_Damage (revid 766072) says hybrid WSs are physical WSs with a duplicated first hit that is magical."
+    },
+    "flags": [],
+    "notes": "Page writes these fTP values with a leading plus: '+0.5 / +1.5 / +2.5'; recorded as plain numbers."
+  },
+  {
+    "name": "Tachi: Kagero",
+    "weaponType": "Great Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Tachi:_Kagero",
+    "revid": 574841,
+    "kind": "hybrid",
+    "ranged": false,
+    "ftp": [
+      0.5,
+      1.5,
+      2.5
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.75
+    },
+    "element": "Fire",
+    "skillchain": [
+      "Liquefaction"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": null,
+      "baseFromWeaponLevel": null,
+      "notes": "The page gives no dSTAT. The page does not state the base damage. The page does not state what the magical part is built on. General page https://www.bg-wiki.com/ffxi/Weapon_Skill_Damage (revid 766072) says hybrid WSs are physical WSs with a duplicated first hit that is magical."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Page writes these fTP values with a leading plus: '+0.5 / +1.5 / +2.5'; recorded as plain numbers."
+  },
+  {
+    "name": "Tachi: Kaiten",
+    "weaponType": "Great Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Tachi:_Kaiten",
+    "revid": 776404,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.8
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Fragmentation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          20.0,
+          40.0,
+          60.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Aftermath 75-119/II (+10 Store TP)' (effect type other), 1000/2000/3000 TP: 20 seconds / 40 seconds / 60 seconds. Equipment: Ame-no-ohabari: Weapon skill access after performing 13 other weapon skills; Totsukanotsurugi: In Dynamis: Weapon skill access, Relic Aftermath; Amanomurakumo: Weapon skill access, Relic Aftermath; Amanomurakumo (Level 90), Amanomurakumo (Level 95): Tachi: Kaiten damage +25%; Amanomurakumo (Level 99), Amanomurakumo (Level 99 II), Amanomurakumo (Level 119), Amanomurakumo (Level 119 II): Tachi: Kaiten damage +40%; Amanomurakumo (Level 119 III): Tachi: Kaiten damage +40% (+68% {{Aug|15."
+  },
+  {
+    "name": "Tachi: Kasha",
+    "weaponType": "Great Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Tachi:_Kasha",
+    "revid": 741114,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.5625,
+      2.6875,
+      4.125
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.75
+    },
+    "element": null,
+    "skillchain": [
+      "Fusion",
+      "Compression"
+    ],
+    "effects": [
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          1.65,
+          1.65,
+          1.65
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Kaja Tachi, Hachimonji: \"Tachi: Kasha\" damage +25%."
+  },
+  {
+    "name": "Tachi: Koki",
+    "weaponType": "Great Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Tachi:_Koki",
+    "revid": 574839,
+    "kind": "hybrid",
+    "ranged": false,
+    "ftp": [
+      0.5,
+      1.5,
+      2.5
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.5,
+      "MND": 0.3
+    },
+    "element": "Light",
+    "skillchain": [
+      "Reverberation",
+      "Impaction"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": null,
+      "baseFromWeaponLevel": null,
+      "notes": "The page gives no dSTAT. The page does not state the base damage. The page does not state what the magical part is built on. General page https://www.bg-wiki.com/ffxi/Weapon_Skill_Damage (revid 766072) says hybrid WSs are physical WSs with a duplicated first hit that is magical."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Page writes these fTP values with a leading plus: '+0.5 / +1.5 / +2.5'; recorded as plain numbers."
+  },
+  {
+    "name": "Tachi: Mumei",
+    "weaponType": "Great Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Tachi:_Mumei",
+    "revid": 695113,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      3.66,
+      7.33,
+      11.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.5,
+      "DEX": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Detonation",
+      "Compression",
+      "Distortion"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Kusanagi (Level 119): In Sortie: Weapon skill access, Prime Aftermath; Kusanagi (Level 119 II), Kusanagi (Level 119 III): Weapon skill access, Prime Aftermath. Page marks as unverified: wsc."
+  },
+  {
+    "name": "Tachi: Rana",
+    "weaponType": "Great Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Tachi:_Rana",
+    "revid": 741117,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 3,
+    "wsc": {
+      "STR": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Gravitation",
+      "Induration"
+    ],
+    "effects": [
+      {
+        "type": "accuracy",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Accuracy' page text, 1000/2000/3000 TP: +? / +? / +?. Equipment: Kogarasumaru: Mythic Aftermath; Kogarasumaru (Level 90), Kogarasumaru (Level 95): Tachi: Rana damage +15%; Kogarasumaru (Level 99), Kogarasumaru (Level 99 II): Tachi: Rana damage +30%. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Tachi: Shoha",
+    "weaponType": "Great Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Tachi:_Shoha",
+    "revid": 741115,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.375,
+      3.25,
+      4.625
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "STR": 0.85
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Fragmentation",
+      "Compression"
+    ],
+    "effects": [
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          1.375,
+          1.375,
+          1.375
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "wscMaxMerit"
+    ],
+    "notes": "Template atkmod reads '1.35~1.45 (1.375)'; recorded 1.375. WSC recorded at 5/5 merits. Page: 73% STR mod on 1st merit, +3% for 2nd-5th merits. 85% STR mod at 5/5. Page: one skillchain property is only available under Aeonic Aftermath."
+  },
+  {
+    "name": "Tachi: Yukikaze",
+    "weaponType": "Great Katana",
+    "url": "https://www.bg-wiki.com/ffxi/Tachi:_Yukikaze",
+    "revid": 741113,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.5625,
+      2.6875,
+      4.125
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.75
+    },
+    "element": null,
+    "skillchain": [
+      "Induration",
+      "Detonation"
+    ],
+    "effects": [
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          1.5,
+          1.5,
+          1.5
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": ""
+  },
+  {
+    "name": "Black Halo",
+    "weaponType": "Club",
+    "url": "https://www.bg-wiki.com/ffxi/Black_Halo",
+    "revid": 741129,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      3.0,
+      7.25,
+      9.75
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "MND": 0.7,
+      "STR": 0.3
+    },
+    "element": null,
+    "skillchain": [
+      "Fragmentation",
+      "Compression"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Equipment: Kaja Rod, Maxentius: Main hand: \"Black Halo\" damage +50%."
+  },
+  {
+    "name": "Brainshaker",
+    "weaponType": "Club",
+    "url": "https://www.bg-wiki.com/ffxi/Brainshaker",
+    "revid": 741122,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Reverberation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Effect accuracy' (effect type other), 1000/2000/3000 TP: ? / ? / ?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Dagan",
+    "weaponType": "Club",
+    "url": "https://www.bg-wiki.com/ffxi/Dagan",
+    "revid": 741132,
+    "kind": "none",
+    "ranged": false,
+    "ftp": [
+      null,
+      null,
+      null
+    ],
+    "ftpReplicates": null,
+    "hits": null,
+    "wsc": {},
+    "element": null,
+    "skillchain": [],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [],
+    "notes": "TP-scaled 'HP/MP Restored' (effect type other), 1000/2000/3000 TP: 15% MP, 22% HP / 22% MP, 33% HP / 35% MP, 52% HP. Template statmod reads 'Max HP/MP'; no attribute fractions recorded. Equipment: Gambanteinn: Empyrean Aftermath."
+  },
+  {
+    "name": "Dagda",
+    "weaponType": "Club",
+    "url": "https://www.bg-wiki.com/ffxi/Dagda",
+    "revid": 696717,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      null,
+      null,
+      null
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "STR": null,
+      "MND": null
+    },
+    "element": null,
+    "skillchain": [
+      "Transfixion",
+      "Scission",
+      "Gravitation"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "Equipment: Lorg Mor (Level 119): In Sortie: Weapon skill access, Prime Aftermath; Lorg Mor (Level 119 II), Lorg Mor (Level 119 III): Weapon skill access, Prime Aftermath. Page has no value (question mark / Information Needed / blank) for: ftp[0], ftp[1], ftp[2], wsc.MND, wsc.STR."
+  },
+  {
+    "name": "Exudation",
+    "weaponType": "Club",
+    "url": "https://www.bg-wiki.com/ffxi/Exudation",
+    "revid": 741134,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      2.8,
+      2.8,
+      2.8
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "INT": 0.5,
+      "MND": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Darkness",
+      "Fragmentation"
+    ],
+    "effects": [
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          1.5,
+          3.625,
+          4.75
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Idris (Level 119): Aftermath."
+  },
+  {
+    "name": "Flash Nova",
+    "weaponType": "Club",
+    "url": "https://www.bg-wiki.com/ffxi/Flash_Nova",
+    "revid": 741174,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.5,
+      "MND": 0.5
+    },
+    "element": "Light",
+    "skillchain": [
+      "Reverberation",
+      "Induration"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 0.5,
+        "offset": 8,
+        "cap": 32,
+        "text": "(pINT-mINT)/2 + 8"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Effect accuracy' (effect type other), 1000/2000/3000 TP: ? / ? / ?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Hexa Strike",
+    "weaponType": "Club",
+    "url": "https://www.bg-wiki.com/ffxi/Hexa_Strike",
+    "revid": 740967,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.125,
+      1.125,
+      1.125
+    ],
+    "ftpReplicates": true,
+    "hits": 6,
+    "wsc": {
+      "STR": 0.3,
+      "MND": 0.3
+    },
+    "element": null,
+    "skillchain": [
+      "Fusion"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          10.0,
+          null,
+          25.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Critical Hit Rate' page text, 1000/2000/3000 TP: +10% / +%? / +>=25%. Page has no value (question mark / Information Needed / blank) for: effect[1]."
+  },
+  {
+    "name": "Judgment",
+    "weaponType": "Club",
+    "url": "https://www.bg-wiki.com/ffxi/Judgment",
+    "revid": 741173,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      3.5,
+      8.75,
+      12.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.5,
+      "MND": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Impaction"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": ""
+  },
+  {
+    "name": "Moonlight",
+    "weaponType": "Club",
+    "url": "https://www.bg-wiki.com/ffxi/Moonlight",
+    "revid": 741172,
+    "kind": "none",
+    "ranged": false,
+    "ftp": [
+      null,
+      null,
+      null
+    ],
+    "ftpReplicates": null,
+    "hits": null,
+    "wsc": {},
+    "element": null,
+    "skillchain": [],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          2.25,
+          3.5,
+          4.75
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [],
+    "notes": "TP-scaled 'MP Multiplier' (effect type other), 1000/2000/3000 TP: 2.25 / 3.5 / 4.75. Template statmod reads 'Club Skill'; no attribute fractions recorded."
+  },
+  {
+    "name": "Mystic Boon",
+    "weaponType": "Club",
+    "url": "https://www.bg-wiki.com/ffxi/Mystic_Boon",
+    "revid": 743546,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      2.5,
+      4.0,
+      7.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "MND": 0.7,
+      "STR": 0.3
+    },
+    "element": null,
+    "skillchain": [],
+    "effects": [],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Yagrush: Mythic Aftermath; Yagrush (Level 90), Yagrush (Level 95): Mystic Boon damage +15%; Yagrush (Level 99), Yagrush (Level 99 II): Mystic Boon damage +30%."
+  },
+  {
+    "name": "Randgrith",
+    "weaponType": "Club",
+    "url": "https://www.bg-wiki.com/ffxi/Randgrith",
+    "revid": 709680,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      4.25,
+      4.25,
+      4.25
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "MND": 0.4
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Fragmentation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          20.0,
+          40.0,
+          60.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Aftermath (+20 Accuracy)' (effect type other), 1000/2000/3000 TP: 20 seconds / 40 seconds / 60 seconds. Equipment: Gullintani: In Dynamis: Weapon skill access, Relic Aftermath; Molva Maul: Weapon skill access after performing 13 other weapon skills; Mjollnir: Weapon skill access, Relic Aftermath."
+  },
+  {
+    "name": "Realmrazer",
+    "weaponType": "Club",
+    "url": "https://www.bg-wiki.com/ffxi/Realmrazer",
+    "revid": 741131,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      0.9,
+      0.9,
+      0.9
+    ],
+    "ftpReplicates": true,
+    "hits": 7,
+    "wsc": {
+      "MND": 0.85
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Fusion",
+      "Impaction"
+    ],
+    "effects": [
+      {
+        "type": "accuracy",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "wscMaxMerit",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Accuracy' page text, 1000/2000/3000 TP: ? / ? / ?. WSC recorded at 5/5 merits. Page: 73% MND mod on 1st merit, +3% for 2nd-5th merits. 85% MND mod at 5/5. Page: one skillchain property is only available under Aeonic Aftermath. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Seraph Strike",
+    "weaponType": "Club",
+    "url": "https://www.bg-wiki.com/ffxi/Seraph_Strike",
+    "revid": 741171,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      2.125,
+      3.675,
+      6.125
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "MND": 0.4
+    },
+    "element": "Light",
+    "skillchain": [
+      "Impaction"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": null,
+      "baseFromWeaponLevel": null,
+      "notes": "Page shows dSTAT as '0' (cap 'N/A'); recorded as no dSTAT. The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": ""
+  },
+  {
+    "name": "Shining Strike",
+    "weaponType": "Club",
+    "url": "https://www.bg-wiki.com/ffxi/Shining_Strike",
+    "revid": 741118,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      1.625,
+      3.0,
+      4.625
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "MND": 0.4
+    },
+    "element": "Light",
+    "skillchain": [
+      "Impaction"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": null,
+      "baseFromWeaponLevel": null,
+      "notes": "Page shows dSTAT as '0' (cap 'N/A'); recorded as no dSTAT. The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": ""
+  },
+  {
+    "name": "Skullbreaker",
+    "weaponType": "Club",
+    "url": "https://www.bg-wiki.com/ffxi/Skullbreaker",
+    "revid": 741126,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Induration",
+      "Reverberation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Effect accuracy' (effect type other), 1000/2000/3000 TP: ? / ? / ?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Starlight",
+    "weaponType": "Club",
+    "url": "https://www.bg-wiki.com/ffxi/Starlight",
+    "revid": 741124,
+    "kind": "none",
+    "ranged": false,
+    "ftp": [
+      null,
+      null,
+      null
+    ],
+    "ftpReplicates": null,
+    "hits": null,
+    "wsc": {},
+    "element": null,
+    "skillchain": [],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          2.0,
+          3.0,
+          4.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [],
+    "notes": "TP-scaled 'MP Multiplier' (effect type other), 1000/2000/3000 TP: 2.0 / 3.0 / 4.0. Template statmod reads 'Club Skill'; no attribute fractions recorded. Equipment: Dukkha: Triples Starlight's potency.."
+  },
+  {
+    "name": "True Strike",
+    "weaponType": "Club",
+    "url": "https://www.bg-wiki.com/ffxi/True_Strike",
+    "revid": 741127,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Detonation",
+      "Impaction"
+    ],
+    "effects": [
+      {
+        "type": "accuracy",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          2.0,
+          2.0,
+          2.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Accuracy' page text, 1000/2000/3000 TP: Large Penalty? / ? / ?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Cataclysm",
+    "weaponType": "Staff",
+    "url": "https://www.bg-wiki.com/ffxi/Cataclysm",
+    "revid": 743610,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      1.75,
+      3.75,
+      6.5
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.3,
+      "INT": 0.3
+    },
+    "element": "Dark",
+    "skillchain": [
+      "Compression",
+      "Reverberation"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 0.5,
+        "offset": 8,
+        "cap": 32,
+        "text": "(pINT-mINT)/2 + 8"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": ""
+  },
+  {
+    "name": "Earth Crusher",
+    "weaponType": "Staff",
+    "url": "https://www.bg-wiki.com/ffxi/Earth_Crusher",
+    "revid": 743603,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      3.58,
+      6.16
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "INT": 0.4
+    },
+    "element": "Earth",
+    "skillchain": [
+      "Detonation",
+      "Impaction"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 1.0,
+        "offset": 0,
+        "cap": 32,
+        "text": "(pINT-mINT)*1"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": ""
+  },
+  {
+    "name": "Full Swing",
+    "weaponType": "Staff",
+    "url": "https://www.bg-wiki.com/ffxi/Full_Swing",
+    "revid": 701311,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      3.0,
+      9.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.5
+    },
+    "element": null,
+    "skillchain": [
+      "Liquefaction",
+      "Impaction"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Page marks as unverified: ftp[2]."
+  },
+  {
+    "name": "Garland of Bliss",
+    "weaponType": "Staff",
+    "url": "https://www.bg-wiki.com/ffxi/Garland_of_Bliss",
+    "revid": 741144,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      2.25,
+      2.25,
+      2.25
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "MND": 0.7,
+      "STR": 0.3
+    },
+    "element": "Light",
+    "skillchain": [
+      "Fusion",
+      "Reverberation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      }
+    ],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "MND",
+        "monsterAttribute": "MND",
+        "coefficient": 2.0,
+        "offset": 0,
+        "cap": null,
+        "text": "(pMND-mMND)×2"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "dSTAT cap shown as ? on the page. The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Effect duration' (effect type other), 1000/2000/3000 TP: 60 seconds / 120 seconds / 180 seconds. Equipment: Nirvana: Mythic Aftermath; Nirvana (Level 90), Nirvana (Level 95): Garland of Bliss damage +15%; Nirvana (Level 99), Nirvana (Level 99 II): Garland of Bliss damage +30%. Page has no value (question mark / Information Needed / blank) for: magical.cap."
+  },
+  {
+    "name": "Gate of Tartarus",
+    "weaponType": "Staff",
+    "url": "https://www.bg-wiki.com/ffxi/Gate_of_Tartarus",
+    "revid": 708007,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "INT": 0.8
+    },
+    "element": null,
+    "skillchain": [
+      "Darkness",
+      "Distortion"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "multipleVersions"
+    ],
+    "notes": "TP-scaled 'Aftermath (+8MP/tick Refresh)' (effect type other), 1000/2000/3000 TP: 75-119 II: 20 seconds 119 III: 60 seconds / 75-119 II: 40 seconds 119 III: 120 seconds / 75-119 II: 60 seconds 119 III: 180 seconds. Equipment: Thyrus: In Dynamis: Weapon skill access, Relic Aftermath; Chthonic Staff: Weapon skill access after performing 13 other weapon skills; Claustrum: Weapon skill access, Relic Aftermath. Page lists more than one version (labelled 75-119 II and 119 III) in the TP-scaled effect values above."
+  },
+  {
+    "name": "Heavy Swing",
+    "weaponType": "Staff",
+    "url": "https://www.bg-wiki.com/ffxi/Heavy_Swing",
+    "revid": 743605,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Impaction"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": ""
+  },
+  {
+    "name": "Myrkr",
+    "weaponType": "Staff",
+    "url": "https://www.bg-wiki.com/ffxi/Myrkr",
+    "revid": 741147,
+    "kind": "none",
+    "ranged": false,
+    "ftp": [
+      null,
+      null,
+      null
+    ],
+    "ftpReplicates": null,
+    "hits": null,
+    "wsc": {},
+    "element": null,
+    "skillchain": [],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          20.0,
+          40.0,
+          60.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [],
+    "notes": "TP-scaled 'MP Restored' (effect type other), 1000/2000/3000 TP: 20% MP / 40% MP / 60% MP. Template statmod reads 'Max MP'; no attribute fractions recorded. Equipment: Hvergelmir: Empyrean Aftermath."
+  },
+  {
+    "name": "Omniscience",
+    "weaponType": "Staff",
+    "url": "https://www.bg-wiki.com/ffxi/Omniscience",
+    "revid": 741145,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "MND": 0.8
+    },
+    "element": "Dark",
+    "skillchain": [
+      "Gravitation",
+      "Transfixion"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "MND",
+        "monsterAttribute": "MND",
+        "coefficient": 2.0,
+        "offset": 0,
+        "cap": null,
+        "text": "(pMND-mMND)×2"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "dSTAT cap shown as ? on the page. The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Effect duration' (effect type other), 1000/2000/3000 TP: 60 seconds? / 120 seconds? / 180 seconds?. Equipment: Tupsimati: Mythic Aftermath; Tupsimati (Level 90), Tupsimati (Level 95): Omniscience damage +15%; Tupsimati (Level 99), Tupsimati (Level 99 II): Omniscience damage +30%. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2], magical.cap."
+  },
+  {
+    "name": "Oshala",
+    "weaponType": "Staff",
+    "url": "https://www.bg-wiki.com/ffxi/Oshala",
+    "revid": 783103,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      3.95,
+      7.89,
+      11.84
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "MND": 0.45,
+      "INT": 0.45
+    },
+    "element": null,
+    "skillchain": [
+      "Induration",
+      "Reverberation",
+      "Fusion"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Opashoro (Level 119): In Sortie: Weapon skill access, Prime Aftermath; Opashoro (Level 119 II), Opashoro (Level 119 III): Weapon skill access, Prime Aftermath. Page marks as unverified: ftp[0] (marked Information Needed), ftp[1] (marked Information Needed), ftp[2] (marked Information Needed)."
+  },
+  {
+    "name": "Retribution",
+    "weaponType": "Staff",
+    "url": "https://www.bg-wiki.com/ffxi/Retribution",
+    "revid": 766402,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      2.0,
+      3.0,
+      5.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "MND": 0.5,
+      "STR": 0.3
+    },
+    "element": null,
+    "skillchain": [
+      "Gravitation",
+      "Reverberation"
+    ],
+    "effects": [
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          1.5,
+          1.5,
+          1.5
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Kaja Staff, Xoanon: \"Retribution\" damage +20%; Ultio Grip: Increases \"Retribution\" damage +10%{{Verification."
+  },
+  {
+    "name": "Rock Crusher",
+    "weaponType": "Staff",
+    "url": "https://www.bg-wiki.com/ffxi/Rock_Crusher",
+    "revid": 743606,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      3.27,
+      5.54
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "INT": 0.4
+    },
+    "element": "Earth",
+    "skillchain": [
+      "Impaction"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 0.5,
+        "offset": 8,
+        "cap": 32,
+        "text": "(pINT-mINT)/2 + 8"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": ""
+  },
+  {
+    "name": "Shattersoul",
+    "weaponType": "Staff",
+    "url": "https://www.bg-wiki.com/ffxi/Shattersoul",
+    "revid": 741143,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.375,
+      1.375,
+      1.375
+    ],
+    "ftpReplicates": false,
+    "hits": 3,
+    "wsc": {
+      "INT": 0.85
+    },
+    "element": null,
+    "skillchain": [
+      "Darkness",
+      "Gravitation",
+      "Induration"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          120.0,
+          120.0,
+          120.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "wscMaxMerit"
+    ],
+    "notes": "TP-scaled 'Duration of effect' (effect type other), 1000/2000/3000 TP: 120 seconds / 120 seconds / 120 seconds. WSC recorded at 5/5 merits. Page: 73% INT mod on 1st merit, +3% for 2nd-5th merits. 85% INT mod at 5/5. Page: one skillchain property is only available under Aeonic Aftermath."
+  },
+  {
+    "name": "Shell Crusher",
+    "weaponType": "Staff",
+    "url": "https://www.bg-wiki.com/ffxi/Shell_Crusher",
+    "revid": 774341,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 1.0
+    },
+    "element": null,
+    "skillchain": [
+      "Detonation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          180.0,
+          360.0,
+          540.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Effect duration' (effect type other), 1000/2000/3000 TP: 180 seconds / 360 seconds / 540 seconds."
+  },
+  {
+    "name": "Spirit Taker",
+    "weaponType": "Staff",
+    "url": "https://www.bg-wiki.com/ffxi/Spirit_Taker",
+    "revid": 743609,
+    "kind": "physical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "INT": 0.5,
+      "MND": 0.5
+    },
+    "element": null,
+    "skillchain": [],
+    "effects": [],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": ""
+  },
+  {
+    "name": "Starburst",
+    "weaponType": "Staff",
+    "url": "https://www.bg-wiki.com/ffxi/Starburst",
+    "revid": 743607,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      3.27,
+      5.54
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "MND": 0.4
+    },
+    "element": null,
+    "skillchain": [
+      "Compression",
+      "Reverberation"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 0.5,
+        "offset": 8,
+        "cap": 32,
+        "text": "(pINT-mINT)/2 + 8"
+      },
+      "baseFromWeaponLevel": false,
+      "notes": "Page states the base damage is your level + 2 and does not use the weapon's item level."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Page lists the element as Light or Dark (picked at random per the page notes); element left null."
+  },
+  {
+    "name": "Sunburst",
+    "weaponType": "Staff",
+    "url": "https://www.bg-wiki.com/ffxi/Sunburst",
+    "revid": 743608,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      1.0,
+      3.58,
+      6.16
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "MND": 0.4
+    },
+    "element": null,
+    "skillchain": [
+      "Compression",
+      "Reverberation"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 0.5,
+        "offset": 8,
+        "cap": 32,
+        "text": "(pINT-mINT)/2 + 8"
+      },
+      "baseFromWeaponLevel": false,
+      "notes": "Page states the base damage is your level + 2 and does not use the weapon's item level."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Page lists the element as Light or Dark (picked at random per the page notes); element left null."
+  },
+  {
+    "name": "Vidohunir",
+    "weaponType": "Staff",
+    "url": "https://www.bg-wiki.com/ffxi/Vidohunir",
+    "revid": 741146,
+    "kind": "magical",
+    "ranged": false,
+    "ftp": [
+      1.75,
+      1.75,
+      1.75
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "INT": 0.8
+    },
+    "element": "Dark",
+    "skillchain": [
+      "Fragmentation",
+      "Distortion"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      }
+    ],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "INT",
+        "monsterAttribute": "INT",
+        "coefficient": 2.0,
+        "offset": 0,
+        "cap": null,
+        "text": "(pINT-mINT)×2"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "dSTAT cap shown as ? on the page. The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Effect duration' (effect type other), 1000/2000/3000 TP: 60 seconds / 120 seconds / 180 seconds. Equipment: Laevateinn: Mythic Aftermath; Laevateinn (Level 90), Laevateinn (Level 95): Vidohunir damage +15%; Laevateinn (Level 99), Laevateinn (Level 99 II): Vidohunir damage +30%. Page has no value (question mark / Information Needed / blank) for: magical.cap."
+  },
+  {
+    "name": "Apex Arrow",
+    "weaponType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Apex_Arrow",
+    "revid": 741155,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "ftpReplicates": false,
+    "hits": 4,
+    "wsc": {
+      "AGI": 0.85
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Fragmentation",
+      "Transfixion"
+    ],
+    "effects": [
+      {
+        "type": "defenseIgnored",
+        "byTp": [
+          0.15,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "wscMaxMerit",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Defense ignored' page text, 1000/2000/3000 TP: 15% / %? / %?. WSC recorded at 5/5 merits. Page: 73% AGI mod on 1st merit, +3% for 2nd-5th merits. 85% AGI mod at 5/5. Page: one skillchain property is only available under Aeonic Aftermath. Page has no value (question mark / Information Needed / blank) for: effect[1], effect[2]. Conflict: description says '4x attack' (hits recorded as 4) but the page notes say it seems to be only a one-hit attack and that it is unclear what the 4x refers to."
+  },
+  {
+    "name": "Arching Arrow",
+    "weaponType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Arching_Arrow",
+    "revid": 740974,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      3.5,
+      3.5,
+      3.5
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "AGI": 0.5,
+      "STR": 0.2
+    },
+    "element": null,
+    "skillchain": [
+      "Fusion"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Critical Hit Rate' page text, 1000/2000/3000 TP: +%? / +%? / +%?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Blast Arrow",
+    "weaponType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Blast_Arrow",
+    "revid": 741152,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "AGI": 0.5,
+      "STR": 0.2
+    },
+    "element": null,
+    "skillchain": [
+      "Induration",
+      "Transfixion"
+    ],
+    "effects": [
+      {
+        "type": "accuracy",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Ranged Accuracy' page text, 1000/2000/3000 TP: ? / ? / ?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Dulling Arrow",
+    "weaponType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Dulling_Arrow",
+    "revid": 741150,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "AGI": 0.5,
+      "STR": 0.2
+    },
+    "element": null,
+    "skillchain": [
+      "Liquefaction",
+      "Transfixion"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Critical Hit Rate' page text, 1000/2000/3000 TP: %? / %? / %?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Empyreal Arrow",
+    "weaponType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Empyreal_Arrow",
+    "revid": 741153,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      1.5,
+      2.5,
+      5.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "AGI": 0.5,
+      "STR": 0.2
+    },
+    "element": null,
+    "skillchain": [
+      "Fusion",
+      "Transfixion"
+    ],
+    "effects": [
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          2.0,
+          2.0,
+          2.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Kaja Bow, Ullr: \"Empyreal Arrow\" damage +50%."
+  },
+  {
+    "name": "Flaming Arrow",
+    "weaponType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Flaming_Arrow",
+    "revid": 741148,
+    "kind": "hybrid",
+    "ranged": true,
+    "ftp": [
+      0.5,
+      1.55,
+      2.1
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "AGI": 0.5,
+      "STR": 0.2
+    },
+    "element": "Fire",
+    "skillchain": [
+      "Liquefaction",
+      "Transfixion"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": null,
+      "baseFromWeaponLevel": null,
+      "notes": "The page gives no dSTAT. The page does not state the base damage. The page does not state what the magical part is built on. General page https://www.bg-wiki.com/ffxi/Weapon_Skill_Damage (revid 766072) says hybrid WSs are physical WSs with a duplicated first hit that is magical."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Template fTP field also reads '1.0'."
+  },
+  {
+    "name": "Jishnu's Radiance",
+    "weaponType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Jishnu's_Radiance",
+    "revid": 741156,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      1.75,
+      1.75,
+      1.75
+    ],
+    "ftpReplicates": true,
+    "hits": 3,
+    "wsc": {
+      "DEX": 0.8
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Fusion"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Critical Hit Rate' page text, 1000/2000/3000 TP: +%? / +%? / +%?. Equipment: Gandiva: Empyrean Aftermath. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Namas Arrow",
+    "weaponType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Namas_Arrow",
+    "revid": 741726,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      2.75,
+      2.75,
+      2.75
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.4,
+      "AGI": 0.4
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Distortion"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          20.0,
+          40.0,
+          60.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Aftermath (+30 Ranged Accuracy)' (effect type other), 1000/2000/3000 TP: 20 seconds / 40 seconds / 60 seconds. Equipment: Futatokoroto: In Dynamis: Weapon skill access, Relic Aftermath; Murti Bow: Weapon skill access after performing 13 other weapon skills; Yoichinoyumi: Weapon skill access, Relic Aftermath."
+  },
+  {
+    "name": "Piercing Arrow",
+    "weaponType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Piercing_Arrow",
+    "revid": 741149,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "AGI": 0.5,
+      "STR": 0.2
+    },
+    "element": null,
+    "skillchain": [
+      "Reverberation",
+      "Transfixion"
+    ],
+    "effects": [
+      {
+        "type": "defenseIgnored",
+        "byTp": [
+          0.0,
+          0.35,
+          0.5
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": ""
+  },
+  {
+    "name": "Refulgent Arrow",
+    "weaponType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Refulgent_Arrow",
+    "revid": 741154,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      3.0,
+      4.25,
+      7.0
+    ],
+    "ftpReplicates": false,
+    "hits": 2,
+    "wsc": {
+      "STR": 0.6
+    },
+    "element": null,
+    "skillchain": [
+      "Reverberation",
+      "Transfixion"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [],
+    "notes": "Conflict: description says twofold (hits recorded as 2) but the page notes say it seems to be only a one-hit attack and that it is unclear what the twofold refers to."
+  },
+  {
+    "name": "Sarv",
+    "weaponType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Sarv",
+    "revid": 693533,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      2.75,
+      5.5,
+      8.25
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "STR": 0.65,
+      "AGI": 0.65
+    },
+    "element": null,
+    "skillchain": [
+      "Transfixion",
+      "Scission",
+      "Gravitation"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Pinaka (Level 119): In Sortie: Weapon skill access, Prime Aftermath; Pinaka (Level 119 II), Pinaka (Level 119 III): Weapon skill access, Prime Aftermath."
+  },
+  {
+    "name": "Sidewinder",
+    "weaponType": "Archery",
+    "url": "https://www.bg-wiki.com/ffxi/Sidewinder",
+    "revid": 741151,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      5.0,
+      5.0,
+      5.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "AGI": 0.5,
+      "STR": 0.2
+    },
+    "element": null,
+    "skillchain": [
+      "Reverberation",
+      "Transfixion",
+      "Detonation"
+    ],
+    "effects": [
+      {
+        "type": "accuracy",
+        "byTp": [
+          -50.0,
+          0.0,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Ranged Accuracy' page text, 1000/2000/3000 TP: -50 / ±0 / ?. Page has no value (question mark / Information Needed / blank) for: effect[2]."
+  },
+  {
+    "name": "Blast Shot",
+    "weaponType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Blast_Shot",
+    "revid": 741161,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "AGI": 0.7
+    },
+    "element": null,
+    "skillchain": [
+      "Induration",
+      "Transfixion"
+    ],
+    "effects": [
+      {
+        "type": "accuracy",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Ranged Accuracy' page text, 1000/2000/3000 TP: +? / +? / +?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Coronach",
+    "weaponType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Coronach",
+    "revid": 628637,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "DEX": 0.4,
+      "AGI": 0.4
+    },
+    "element": null,
+    "skillchain": [
+      "Darkness",
+      "Fragmentation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          20.0,
+          40.0,
+          60.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Aftermath (-20 Enmity)' (effect type other), 1000/2000/3000 TP: 20 seconds / 40 seconds / 60 seconds. Equipment: Ferdinand: In Dynamis: Weapon skill access, Relic Aftermath; Exequy Gun: Weapon skill access after performing 13 other weapon skills; Annihilator: Weapon skill access, Relic Aftermath; Annihilator (Level 90), Annihilator (Level 95): Coronach damage +25%; Annihilator (Level 99), Annihilator (Level 99 II), Annihilator (Level 119 III): Coronach damage +40%."
+  },
+  {
+    "name": "Detonator",
+    "weaponType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Detonator",
+    "revid": 742172,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      1.5,
+      2.5,
+      5.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "AGI": 0.7
+    },
+    "element": null,
+    "skillchain": [
+      "Fusion",
+      "Transfixion"
+    ],
+    "effects": [
+      {
+        "type": "attackMultiplier",
+        "byTp": [
+          2.0,
+          2.0,
+          2.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": ""
+  },
+  {
+    "name": "Heavy Shot",
+    "weaponType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Heavy_Shot",
+    "revid": 740975,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      3.5,
+      3.5,
+      3.5
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "AGI": 0.7
+    },
+    "element": null,
+    "skillchain": [
+      "Fusion"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Critical Hit Rate' page text, 1000/2000/3000 TP: +%? / +%? / +%?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Hot Shot",
+    "weaponType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Hot_Shot",
+    "revid": 741157,
+    "kind": "hybrid",
+    "ranged": true,
+    "ftp": [
+      0.5,
+      1.55,
+      2.1
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "AGI": 0.7
+    },
+    "element": "Fire",
+    "skillchain": [
+      "Liquefaction",
+      "Transfixion"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": null,
+      "baseFromWeaponLevel": null,
+      "notes": "The page gives no dSTAT. The page does not state the base damage. The page does not state what the magical part is built on. General page https://www.bg-wiki.com/ffxi/Weapon_Skill_Damage (revid 766072) says hybrid WSs are physical WSs with a duplicated first hit that is magical."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": ""
+  },
+  {
+    "name": "Last Stand",
+    "weaponType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Last_Stand",
+    "revid": 741164,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      2.0,
+      3.0,
+      4.0
+    ],
+    "ftpReplicates": true,
+    "hits": 2,
+    "wsc": {
+      "AGI": 0.85
+    },
+    "element": null,
+    "skillchain": [
+      "Light",
+      "Fusion",
+      "Reverberation"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [
+      "wscMaxMerit"
+    ],
+    "notes": "WSC recorded at 5/5 merits. Page: 73% AGI mod on 1st merit, +3% for 2nd-5th merits. 85% AGI mod at 5/5. Page: one skillchain property is only available under Aeonic Aftermath."
+  },
+  {
+    "name": "Leaden Salute",
+    "weaponType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Leaden_Salute",
+    "revid": 741167,
+    "kind": "magical",
+    "ranged": true,
+    "ftp": [
+      4.0,
+      6.7,
+      10.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "AGI": 1.0
+    },
+    "element": "Dark",
+    "skillchain": [
+      "Gravitation",
+      "Transfixion"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "AGI",
+        "monsterAttribute": "INT",
+        "coefficient": 2.0,
+        "offset": 0,
+        "cap": null,
+        "text": "(pAGI-mINT)×2"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "dSTAT cap shown as ? on the page. The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "Mythic WS (Death Penalty). Death Penalty Lv90/95 damage +15%; Lv99/99 II damage +30%; Mythic Aftermath."
+  },
+  {
+    "name": "Numbing Shot",
+    "weaponType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Numbing_Shot",
+    "revid": 741163,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "AGI": 0.8
+    },
+    "element": null,
+    "skillchain": [
+      "Induration",
+      "Detonation",
+      "Impaction"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          60.0,
+          120.0,
+          180.0
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Effect Duration' (effect type other), 1000/2000/3000 TP: 60 seconds / 120 seconds / 180 seconds."
+  },
+  {
+    "name": "Slug Shot",
+    "weaponType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Slug_Shot",
+    "revid": 741160,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      5.0,
+      5.0,
+      5.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "AGI": 0.7
+    },
+    "element": null,
+    "skillchain": [
+      "Reverberation",
+      "Transfixion",
+      "Detonation"
+    ],
+    "effects": [
+      {
+        "type": "accuracy",
+        "byTp": [
+          -50.0,
+          0.0,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Ranged Accuracy' page text, 1000/2000/3000 TP: -50 / ±0 / ?. Page has no value (question mark / Information Needed / blank) for: effect[2]."
+  },
+  {
+    "name": "Sniper Shot",
+    "weaponType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Sniper_Shot",
+    "revid": 741159,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "AGI": 0.7
+    },
+    "element": null,
+    "skillchain": [
+      "Liquefaction",
+      "Transfixion"
+    ],
+    "effects": [
+      {
+        "type": "critRate",
+        "byTp": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "TP-scaled 'Critical Hit Rate' page text, 1000/2000/3000 TP: +%? / +%? / +%?. Page has no value (question mark / Information Needed / blank) for: effect[0], effect[1], effect[2]."
+  },
+  {
+    "name": "Split Shot",
+    "weaponType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Split_Shot",
+    "revid": 741158,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "AGI": 0.7
+    },
+    "element": null,
+    "skillchain": [
+      "Reverberation",
+      "Transfixion"
+    ],
+    "effects": [
+      {
+        "type": "defenseIgnored",
+        "byTp": [
+          0.0,
+          0.35,
+          0.5
+        ]
+      }
+    ],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": ""
+  },
+  {
+    "name": "Terminus",
+    "weaponType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Terminus",
+    "revid": 688487,
+    "kind": "physical",
+    "ranged": true,
+    "ftp": [
+      2.5,
+      5.0,
+      7.5
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "DEX": 0.7,
+      "AGI": 0.7
+    },
+    "element": null,
+    "skillchain": [
+      "Induration",
+      "Reverberation",
+      "Fusion"
+    ],
+    "effects": [],
+    "magical": null,
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "Equipment: Earp (Level 119): In Sortie: Weapon skill access, Prime Aftermath; Earp (Level 119 II), Earp (Level 119 III): Weapon skill access, Prime Aftermath."
+  },
+  {
+    "name": "Trueflight",
+    "weaponType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Trueflight",
+    "revid": 741166,
+    "kind": "magical",
+    "ranged": true,
+    "ftp": [
+      3.890625,
+      6.4921875,
+      9.671875
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "AGI": 1.0
+    },
+    "element": "Light",
+    "skillchain": [
+      "Fragmentation",
+      "Scission"
+    ],
+    "effects": [],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "AGI",
+        "monsterAttribute": "INT",
+        "coefficient": 2.0,
+        "offset": 0,
+        "cap": null,
+        "text": "(pAGI-mINT)×2"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "dSTAT cap shown as ? on the page. The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred",
+      "pageIncomplete"
+    ],
+    "notes": "Equipment: Gastraphetes: Mythic Aftermath; Gastraphetes (Level 90), Gastraphetes (Level 95): Trueflight damage +15%; Gastraphetes (Level 99), Gastraphetes (Level 99 II): Trueflight damage +30%. Page has no value (question mark / Information Needed / blank) for: magical.cap."
+  },
+  {
+    "name": "Wildfire",
+    "weaponType": "Marksmanship",
+    "url": "https://www.bg-wiki.com/ffxi/Wildfire",
+    "revid": 741165,
+    "kind": "magical",
+    "ranged": true,
+    "ftp": [
+      5.5,
+      5.5,
+      5.5
+    ],
+    "ftpReplicates": false,
+    "hits": 1,
+    "wsc": {
+      "AGI": 0.6
+    },
+    "element": "Fire",
+    "skillchain": [
+      "Darkness",
+      "Gravitation"
+    ],
+    "effects": [
+      {
+        "type": "other",
+        "byTp": [
+          -10.0,
+          -40.0,
+          -75.0
+        ]
+      }
+    ],
+    "magical": {
+      "dstat": {
+        "playerAttribute": "AGI",
+        "monsterAttribute": "INT",
+        "coefficient": 2.0,
+        "offset": 0,
+        "cap": 1276,
+        "text": "(pAGI-mINT)×2"
+      },
+      "baseFromWeaponLevel": null,
+      "notes": "The page does not state the base damage."
+    },
+    "flags": [
+      "hitsInferred"
+    ],
+    "notes": "TP-scaled 'Enmity' (effect type other), 1000/2000/3000 TP: -10% / -40% / -75%. Equipment: Armageddon: Empyrean Aftermath."
+  }
+]

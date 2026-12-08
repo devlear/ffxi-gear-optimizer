@@ -1,0 +1,75 @@
+@using FFXIGearOptimizer.Core.PlayerConfig
+@using FFXIGearOptimizer.Core.Combat.Models
+@inject OptimizerState OptimizerState
+
+<div class="buff-card">
+    <div class="card-header-mini d-flex align-items-center justify-content-between">
+        <span>GEOMANCY</span>
+        <button type="button" class="support-close-btn" @onclick="() => onClose()">✕</button>
+    </div>
+    <div class="card-body-mini">
+        <MudNumericField Value="@Member.GetValue("GeoPlus", 10)" ValueChanged="@((int v) => SetValue("GeoPlus", v))" Label="Geo Plus" Variant="Variant.Text" Margin="Margin.Dense" Min="0" Max="10" />
+        <MudSelect T="string" Label="Indi-Spell" Value="@Member.GetValue("Indi", "None")" ValueChanged="@((string v) => SetValue("Indi", v))" Dense="true" Margin="Margin.Dense">
+            <MudSelectItem Value='"None"'>None</MudSelectItem>
+            <MudSelectItem Value='"Fury"'>Fury</MudSelectItem>
+            <MudSelectItem Value='"Frailty"'>Frailty</MudSelectItem>
+            <MudSelectItem Value='"Precision"'>Precision</MudSelectItem>
+            <MudSelectItem Value='"Haste"'>Haste</MudSelectItem>
+            <MudSelectItem Value='"Torpor"'>Torpor</MudSelectItem>
+        </MudSelect>
+        <MudSelect T="string" Label="Geo-Spell" Value="@Member.GetValue("Geo", "None")" ValueChanged="@((string v) => SetValue("Geo", v))" Dense="true" Margin="Margin.Dense">
+            <MudSelectItem Value='"None"'>None</MudSelectItem>
+            <MudSelectItem Value='"Fury"'>Fury</MudSelectItem>
+            <MudSelectItem Value='"Frailty"'>Frailty</MudSelectItem>
+            <MudSelectItem Value='"Precision"'>Precision</MudSelectItem>
+            <MudSelectItem Value='"Haste"'>Haste</MudSelectItem>
+            <MudSelectItem Value='"Torpor"'>Torpor</MudSelectItem>
+        </MudSelect>
+        <MudSelect T="string" Label="Entrust" Value="@Member.GetValue("Entrust", "None")" ValueChanged="@((string v) => SetValue("Entrust", v))" Dense="true" Margin="Margin.Dense">
+            <MudSelectItem Value='"None"'>None</MudSelectItem>
+            <MudSelectItem Value='"Fury"'>Fury</MudSelectItem>
+            <MudSelectItem Value='"Frailty"'>Frailty</MudSelectItem>
+            <MudSelectItem Value='"Precision"'>Precision</MudSelectItem>
+            <MudSelectItem Value='"Haste"'>Haste</MudSelectItem>
+            <MudSelectItem Value='"Torpor"'>Torpor</MudSelectItem>
+        </MudSelect>
+        <div class="d-flex gap-1 mt-1">
+            <button type="button" class="buff-toggle-btn @(Member.GetValue("Bolster", false) ? "active" : "")" @onclick="ToggleBolster">Bolster</button>
+            <button type="button" class="buff-toggle-btn @(Member.GetValue("BlazeOfGlory", false) ? "active" : "")" @onclick="ToggleBoG">Blaze of Glory</button>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public Action onClose { get; set; }
+    [Parameter] public PartyMemberState Member { get; set; }
+
+    private void SetValue(string key, object value)
+    {
+        Member.SetValue(key, value);
+        OptimizerState.UpdateConsolidatedBuffs();
+        OptimizerState.NotifyChanged();
+    }
+
+    private void ToggleBolster()
+    {
+        bool was = Member.GetValue("Bolster", false);
+        bool newVal = !was;
+        Member.SetValue("Bolster", newVal);
+        if (newVal) Member.SetValue("BlazeOfGlory", false);
+        
+        OptimizerState.UpdateConsolidatedBuffs();
+        OptimizerState.NotifyChanged();
+    }
+
+    private void ToggleBoG()
+    {
+        bool was = Member.GetValue("BlazeOfGlory", false);
+        bool newVal = !was;
+        Member.SetValue("BlazeOfGlory", newVal);
+        if (newVal) Member.SetValue("Bolster", false);
+        
+        OptimizerState.UpdateConsolidatedBuffs();
+        OptimizerState.NotifyChanged();
+    }
+}

@@ -1,0 +1,5 @@
+[
+  { "Name": "Ebers Cap", "Stats": { "Resist Silence": 5 } },
+  { "Name": "Kaykaus Cap +1 (Path D)", "BaseItem": "Kaykaus Cap +1",
+    "Stats": { "Cure Potency": 11, "Fast Cast": 3 } }
+]

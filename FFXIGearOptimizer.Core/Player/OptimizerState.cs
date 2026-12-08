@@ -1,0 +1,197 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using FFXIGearOptimizer.Core.Combat.Models;
+using FFXIGearOptimizer.Core.Enemies.Models;
+using FFXIGearOptimizer.Core.Mechanics.Services;
+
+namespace FFXIGearOptimizer.Core.PlayerConfig;
+
+public class OptimizerState
+{
+    private static readonly HashSet<string> _registryPropertyNames =
+        new(BuffRegistry.AllPropertyNames, StringComparer.OrdinalIgnoreCase);
+
+    private static readonly PropertyInfo[] _boolBuffProps = typeof(BuffState).GetProperties()
+        .Where(p => p.PropertyType == typeof(bool) && p.CanWrite && _registryPropertyNames.Contains(p.Name))
+        .ToArray();
+
+    private static readonly PropertyInfo[] _intBuffProps = typeof(BuffState).GetProperties()
+        .Where(p => p.PropertyType == typeof(int) && p.CanWrite && _registryPropertyNames.Contains(p.Name))
+        .ToArray();
+
+    private static readonly HashSet<string> _buffPropertyNames = new(
+        typeof(BuffState).GetProperties().Where(p => p.CanWrite).Select(p => p.Name),
+        StringComparer.OrdinalIgnoreCase
+    );
+
+    private string? _selectedEnemyId;
+    private EnemyDto? _selectedEnemy;
+    private string? _selectedWeaponSkill;
+    private int _selectedTpLevel = 1000;
+
+    public BuffState Buffs { get; } = new();
+    public DebuffState Debuffs { get; } = new();
+
+    public string? SelectedEnemyId 
+    { 
+        get => _selectedEnemyId; 
+        set { if (_selectedEnemyId != value) { _selectedEnemyId = value; NotifyChanged(); } }
+    }
+
+    public EnemyDto? SelectedEnemy
+    {
+        get => _selectedEnemy;
+        set { if (_selectedEnemy != value) { _selectedEnemy = value; NotifyChanged(); } }
+    }
+
+    public string? SelectedWeaponSkill 
+    { 
+        get => _selectedWeaponSkill; 
+        set { if (_selectedWeaponSkill != value) { _selectedWeaponSkill = value; NotifyChanged(); } }
+    }
+
+    private string? _selectedSpell;
+    private bool _magicBurst;
+
+    /// <summary>The spell the hill climb's "Spell Damage" goal casts (a spells.json name), or null.</summary>
+    public string? SelectedSpell
+    {
+        get => _selectedSpell;
+        set { if (_selectedSpell != value) { _selectedSpell = value; NotifyChanged(); } }
+    }
+
+    /// <summary>Whether the hill climb's spell is cast as a magic burst (off by default).</summary>
+    public bool MagicBurst
+    {
+        get => _magicBurst;
+        set { if (_magicBurst != value) { _magicBurst = value; NotifyChanged(); } }
+    }
+
+    public int SelectedTpLevel
+    {
+        get => _selectedTpLevel; 
+        set { if (_selectedTpLevel != value) { _selectedTpLevel = value; NotifyChanged(); } }
+    }
+
+    public HashSet<string> EnabledOptimizationStats { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public List<PartyMemberState> ActivePartyMembers { get; private set; } = new();
+
+    public bool UseCharacterGearFilter { get; set; } = false;
+
+    public HashSet<GearOwnershipStatus> GearFilterStatuses { get; set; } =
+        new() { GearOwnershipStatus.Owned, GearOwnershipStatus.WorkingOn };
+
+    public void AddPartyMember(string job)
+    {
+        ActivePartyMembers.Add(new PartyMemberState { MainJob = job });
+        UpdateConsolidatedBuffs();
+        NotifyChanged();
+    }
+
+    public void RemovePartyMember(Guid id)
+    {
+        ActivePartyMembers.RemoveAll(m => m.Id == id);
+        UpdateConsolidatedBuffs();
+        NotifyChanged();
+    }
+
+    public void UpdatePartyMemberSubJob(Guid id, string subJob)
+    {
+        var member = ActivePartyMembers.FirstOrDefault(m => m.Id == id);
+        if (member != null)
+        {
+            member.SubJob = subJob;
+            UpdateConsolidatedBuffs();
+            NotifyChanged();
+        }
+    }
+
+    public void SetPartyMemberSelection(Guid id, string key, object value)
+    {
+        if (!_buffPropertyNames.Contains(key))
+        {
+            return;
+        }
+
+        var member = ActivePartyMembers.FirstOrDefault(m => m.Id == id);
+        if (member != null)
+        {
+            member.SetValue(key, value);
+            UpdateConsolidatedBuffs();
+            NotifyChanged();
+        }
+    }
+
+    public void UpdateConsolidatedBuffs()
+    {
+        foreach (var prop in _boolBuffProps)
+        {
+            bool isEnabled = ActivePartyMembers.Any(m => m.GetValue<bool>(prop.Name, false));
+            prop.SetValue(Buffs, isEnabled);
+        }
+
+        foreach (var prop in _intBuffProps)
+        {
+            int maxVal = ActivePartyMembers
+                .Select(m => m.GetValue<int>(prop.Name, 0))
+                .DefaultIfEmpty(0)
+                .Max();
+            prop.SetValue(Buffs, maxVal);
+        }
+
+        // Consolidated Songs
+        var allSongs = ActivePartyMembers
+            .SelectMany(m => new[] { 
+                m.GetValue<string>("Song1", "None"), 
+                m.GetValue<string>("Song2", "None"), 
+                m.GetValue<string>("Song3", "None"), 
+                m.GetValue<string>("Song4", "None"), 
+                m.GetValue<string>("Song5", "None") 
+            })
+            .Where(s => s != "None")
+            .Distinct()
+            .Take(5)
+            .ToList();
+
+        Buffs.Song1 = allSongs.Count > 0 ? allSongs[0] : "None";
+        Buffs.Song2 = allSongs.Count > 1 ? allSongs[1] : "None";
+        Buffs.Song3 = allSongs.Count > 2 ? allSongs[2] : "None";
+        Buffs.Song4 = allSongs.Count > 3 ? allSongs[3] : "None";
+        Buffs.Song5 = allSongs.Count > 4 ? allSongs[4] : "None";
+
+        // Consolidated Rolls
+        var allRolls = ActivePartyMembers
+            .Select(m => new { Name1 = m.GetValue<string>("Roll1", "None"), Val1 = m.GetValue<int>("Roll1Value", 11), Name2 = m.GetValue<string>("Roll2", "None"), Val2 = m.GetValue<int>("Roll2Value", 11) })
+            .SelectMany(r => new[] { new { r.Name1, Val = r.Val1 }, new { Name1 = r.Name2, Val = r.Val2 } })
+            .Where(r => r.Name1 != "None")
+            .GroupBy(r => r.Name1)
+            .Select(g => g.OrderByDescending(x => x.Val).First())
+            .Take(2)
+            .ToList();
+
+        Buffs.Roll1 = allRolls.Count > 0 ? allRolls[0].Name1 : "None";
+        Buffs.Roll1Value = allRolls.Count > 0 ? allRolls[0].Val : 11;
+        Buffs.Roll2 = allRolls.Count > 1 ? allRolls[1].Name1 : "None";
+        Buffs.Roll2Value = allRolls.Count > 1 ? allRolls[1].Val : 11;
+
+        // Consolidated Geomancy (Taking first non-None for each slot)
+        Buffs.Indi = ActivePartyMembers.Select(m => m.GetValue<string>("Indi", "None")).FirstOrDefault(s => s != "None") ?? "None";
+        Buffs.Geo = ActivePartyMembers.Select(m => m.GetValue<string>("Geo", "None")).FirstOrDefault(s => s != "None") ?? "None";
+        Buffs.Entrust = ActivePartyMembers.Select(m => m.GetValue<string>("Entrust", "None")).FirstOrDefault(s => s != "None") ?? "None";
+    }
+
+    public void ToggleOptimizationStat(string stat, bool enabled)
+    {
+        bool changed = false;
+        if (enabled) changed = EnabledOptimizationStats.Add(stat);
+        else changed = EnabledOptimizationStats.Remove(stat);
+        
+        if (changed) NotifyChanged();
+    }
+
+    public event Action? StateChanged;
+    public void NotifyChanged() => StateChanged?.Invoke();
+}

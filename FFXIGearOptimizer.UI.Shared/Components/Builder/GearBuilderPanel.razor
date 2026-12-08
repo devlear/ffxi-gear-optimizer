@@ -1,0 +1,523 @@
+@implements IDisposable
+@using FFXIGearOptimizer.Core.Builder
+@using FFXIGearOptimizer.Core.Models
+@using FFXIGearOptimizer.Core.Data
+@using FFXIGearOptimizer.Core.GearSets
+@using FFXIGearOptimizer.Core.PlayerConfig
+@inject IGearBuilderService Builder
+@inject PlayerState PlayerState
+@inject OptimizerState OptimizerState
+@inject CharacterState CharacterState
+@inject GearSetDefinitionRepository GearSetRepo
+
+<div class="builder-panel p-3 border-top">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3">
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+            <h6 class="mb-0 fw-bold">Presets:</h6>
+            @foreach (var name in BuilderPresets.All.Keys)
+            {
+                var presetName = name;
+                <MudButton Variant="Variant.Outlined" Size="Size.Small" OnClick="() => ApplyPreset(presetName)">@presetName</MudButton>
+            }
+            <MudButton Variant="Variant.Outlined" Size="Size.Small" Color="Color.Error" OnClick="ClearAll">Clear</MudButton>
+        </div>
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+            <MudSwitch T="bool" @bind-Value="_showActiveOnly" Label="Show active only" Color="Color.Primary" />
+            <MudSwitch T="bool" @bind-Value="_ignoreWeaponSlots" Label="Ignore Main/Sub" Color="Color.Primary" />
+            <MudSwitch T="bool" @bind-Value="_ignoreRangedSlots" Label="Ignore Ranged" Color="Color.Primary" />
+            @* cc-run-pin: on a phone the Calculator pins this button to the bottom of the screen. *@
+            <div class="cc-run-pin">
+                <MudButton Variant="Variant.Filled" Color="@(_isRunning ? Color.Error : Color.Primary)" OnClick="OnBuildOrStop" Disabled="@(_stopping || _stats.Count == 0)">
+                    @if (_isRunning) { <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="me-2" /> }
+                    @(_stopping ? "Stopping…" : _isRunning ? "Stop" : "Build")
+                </MudButton>
+            </div>
+        </div>
+    </div>
+
+    @if (_isRunning)
+    {
+        <BuilderProgressLine @ref="_progressLine" />
+    }
+
+    @if (_result != null)
+    {
+        var r = _result;
+        var changes = BuilderResultSummary.ChangedSlots(_equippedBefore, r, _keptSlots);
+        <section class="cc-bres mb-3" aria-label="Build result">
+            <div class="cc-bres-head">
+                <h3 class="cc-bres-title">Result</h3>
+                <span class="cc-bres-chip @(r.ProvenOptimal ? "ok" : "warn")">@BuilderResultSummary.Outcome(r, _stoppedByUser)</span>
+                <span class="cc-bres-chip @(r.RequirementsMet ? "ok" : "bad")">@(r.RequirementsMet ? "Requirements met" : "Requirements not met")</span>
+                <span class="cc-bres-meta">@BuilderResultSummary.Elapsed(r.Stats.ElapsedMs) · @r.Stats.NodesVisited.ToString("N0") sets checked</span>
+            </div>
+
+            <div class="cc-bres-goals">
+                @foreach (var g in BuilderResultSummary.Goals(r))
+                {
+                    <div class="cc-bres-goal @StateClass(g.State)">
+                        <span class="cc-bres-name">@g.Name</span>
+                        <span class="cc-bres-value">@g.Value</span>
+                        <span class="cc-bres-target">goal @g.Target</span>
+                        <span class="cc-bres-status">@g.Status</span>
+                    </div>
+                }
+            </div>
+
+            <div class="cc-bres-sub">
+                @(changes.Count == 0 ? "No slots changed" : $"Changed slots ({changes.Count})")
+                @if (!_resultApplied && changes.Count > 0) { <span class="cc-bres-hint"> · not applied yet</span> }
+            </div>
+            @if (changes.Count > 0)
+            {
+                <ul class="cc-bres-changes">
+                    @foreach (var c in changes)
+                    {
+                        <li>
+                            <span class="cc-bres-slot">@SlotLabel(c.Slot)</span>
+                            <span class="cc-bres-old">@(c.Before ?? "empty")</span>
+                            <span aria-hidden="true">→</span><span class="visually-hidden">changed to</span>
+                            <span class="cc-bres-new">@(c.After ?? "empty")</span>
+                            @if (RewardLabel(r, c.Slot) is { } changedLabel)
+                            {
+                                <span class="cc-bres-reward">@changedLabel</span>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+
+            @if (!_resultApplied)
+            {
+                <MudAlert Severity="Severity.Info" Dense="true">
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <span>
+                            @(r.ProvenOptimal
+                                ? "This set was not applied: it leaves every open slot empty."
+                                : "This set was not applied: the search stopped before proving it optimal.")
+                        </span>
+                        <MudButton Variant="Variant.Outlined" Size="Size.Small" Color="Color.Primary" OnClick="ApplyResult">Apply to equipment</MudButton>
+                    </div>
+                </MudAlert>
+            }
+
+            @foreach (var w in r.Warnings)
+            {
+                <MudAlert Severity="Severity.Warning" Dense="true">@w</MudAlert>
+            }
+
+            <details class="cc-bres-more">
+                <summary>All chosen items and search details</summary>
+                <div class="d-flex flex-wrap gap-2 my-2">
+                    @foreach (var slot in SlotOrder)
+                    {
+                        if (!r.BestSet.TryGetValue(slot, out var item) || item == null) continue;
+                        <div class="border rounded px-2 py-1">
+                            <span class="text-muted small">@SlotLabel(slot):</span> @item.Name
+                            @if (BuilderResultSummary.SuggestedRewardLabel(item, _resultAvailability) is { } itemLabel)
+                            {
+                                <span class="cc-bres-reward ms-1">@itemLabel</span>
+                            }
+                            @if (HasUnknownValue(item))
+                            {
+                                <MudChip T="string" Size="Size.Small" Color="Color.Warning" Class="ms-1">unknown value</MudChip>
+                            }
+                        </div>
+                    }
+                </div>
+                @if (r.EquivalentOptions.Count > 0)
+                {
+                    <div class="small fw-bold">Equivalent options</div>
+                    @foreach (var kvp in r.EquivalentOptions)
+                    {
+                        <div class="small"><b>@SlotLabel(kvp.Key):</b> @string.Join(", ", kvp.Value)</div>
+                    }
+                }
+                <div class="small text-muted mt-2">
+                    @r.Stats.NodesVisited.ToString("N0") nodes visited, @r.Stats.BranchesCut.ToString("N0") branches cut,
+                    @r.Stats.ElapsedMs ms.
+                    Pools (before / after pruning):
+                    @string.Join(", ", r.Stats.PoolSizeBefore.Select(p => $"{p.Key} {p.Value}/{r.Stats.PoolSizeAfter.GetValueOrDefault(p.Key)}"))
+                </div>
+            </details>
+        </section>
+    }
+
+    <div class="d-flex align-items-center gap-3 flex-wrap mb-3">
+        <MudTooltip Text="@(CharacterState.ActiveCharacter == null ? "Choose a character in the Command Center's Character dropdown" : "")">
+            <MudSwitch T="bool" @bind-Value="OptimizerState.UseCharacterGearFilter"
+                       Label="Limit gear to character's inventory" Color="Color.Primary"
+                       Disabled="@(CharacterState.ActiveCharacter == null)" />
+        </MudTooltip>
+        @if (OptimizerState.UseCharacterGearFilter && CharacterState.ActiveCharacter != null)
+        {
+            <MudCheckBox T="bool" Value="@OptimizerState.GearFilterStatuses.Contains(GearOwnershipStatus.Owned)"
+                         ValueChanged="@(v => ToggleFilterStatus(GearOwnershipStatus.Owned, v))" Label="Owned" Dense="true" />
+            <MudCheckBox T="bool" Value="@OptimizerState.GearFilterStatuses.Contains(GearOwnershipStatus.WorkingOn)"
+                         ValueChanged="@(v => ToggleFilterStatus(GearOwnershipStatus.WorkingOn, v))" Label="Working On" Dense="true" />
+            <MudCheckBox T="bool" Value="@OptimizerState.GearFilterStatuses.Contains(GearOwnershipStatus.Wanted)"
+                         ValueChanged="@(v => ToggleFilterStatus(GearOwnershipStatus.Wanted, v))" Label="Wanted" Dense="true" />
+        }
+    </div>
+
+    @if (_error != null)
+    {
+        <MudAlert Severity="Severity.Error" Class="mb-3" ShowCloseIcon="true" CloseIconClicked="() => _error = null">@_error</MudAlert>
+    }
+
+    <MudSimpleTable Dense="true" Hover="true" Class="mb-4">
+        <thead>
+            <tr>
+                <th>Stat</th><th>Goal</th><th>Value</th><th>Priority</th><th>Cap</th><th>No cap</th><th>Base adj.</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var group in _rows.GroupBy(r => r.Def.Category))
+            {
+                var visible = group.Where(r => !_showActiveOnly || r.Kind.HasValue).ToList();
+                if (visible.Count == 0) continue;
+                <tr><td colspan="7" class="fw-bold text-uppercase">@group.Key</td></tr>
+                @foreach (var row in visible)
+                {
+                    <tr @key="row.Def.Id" style="@(row.Kind.HasValue ? "" : "opacity:0.5")">
+                        <td>@row.Def.DisplayName@(UnitSuffix(row.Def))</td>
+                        <td style="min-width:130px">
+                            <MudSelect T="StatGoalKind?" @bind-Value="row.Kind" Dense="true" Margin="Margin.Dense" Variant="Variant.Text">
+                                <MudSelectItem T="StatGoalKind?" Value="@null">Off</MudSelectItem>
+                                <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.Maximize">Maximize</MudSelectItem>
+                                <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.Minimize">Minimize</MudSelectItem>
+                                <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.AtLeast">At least</MudSelectItem>
+                                <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.AtMost">At most</MudSelectItem>
+                            </MudSelect>
+                        </td>
+                        <td style="width:100px">
+                            <MudNumericField T="double?" @bind-Value="row.Value" Disabled="@(!row.NeedsValue)" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
+                        </td>
+                        <td style="width:80px">
+                            <MudNumericField T="int" @bind-Value="row.Priority" Disabled="@(!row.Kind.HasValue)" Min="1" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
+                        </td>
+                        <td style="width:100px">
+                            <MudNumericField T="double?" @bind-Value="row.Cap" Disabled="@(!row.Kind.HasValue || row.NoCap)"
+                                             Placeholder="@(row.Def.DefaultCap?.ToString("0.##") ?? "none")" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
+                        </td>
+                        <td>
+                            <MudCheckBox T="bool" @bind-Value="row.NoCap" Disabled="@(!row.Kind.HasValue)" Dense="true" />
+                        </td>
+                        <td style="width:100px">
+                            <MudNumericField T="double" @bind-Value="row.BaseAdjustment" Disabled="@(!row.Kind.HasValue)" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </MudSimpleTable>
+</div>
+
+<style>
+    /* The build result, in the Command Center's panel style (see Calculator.razor's cc-panel). */
+    .cc-bres {
+        background: #fff; border: 1px solid #d9dee8; border-radius: 10px; padding: 14px 16px;
+        display: flex; flex-direction: column; gap: 10px; min-width: 0; color: #1b2230;
+    }
+    .cc-bres-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .cc-bres-title { margin: 0 4px 0 0; font-size: 15px; font-weight: 600; color: #1b2230; }
+    .cc-bres-chip { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid; }
+    .cc-bres-chip.ok { color: #1d6b39; background: #e8f6ed; border-color: #a9d9b9; }
+    .cc-bres-chip.warn { color: #8a5a00; background: #fff5e0; border-color: #f0d08f; }
+    .cc-bres-chip.bad { color: #a12a2a; background: #fdecec; border-color: #f0b4b4; }
+    .cc-bres-meta { font-size: 12px; color: #5a6576; margin-left: auto; }
+    .cc-bres-goals { display: flex; flex-direction: column; border: 1px solid #e3e7ee; border-radius: 8px; overflow: hidden; }
+    .cc-bres-goal {
+        display: grid; align-items: baseline; gap: 4px 12px; padding: 6px 12px; border-left: 3px solid transparent;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+    }
+    .cc-bres-goal + .cc-bres-goal { border-top: 1px solid #eef1f6; }
+    .cc-bres-name { font-weight: 600; font-size: 13px; overflow-wrap: anywhere; }
+    .cc-bres-value { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .cc-bres-target { font-size: 12px; color: #5a6576; }
+    .cc-bres-status { font-size: 12px; font-weight: 600; }
+    .cc-bres-goal.met { border-left-color: #2e9e57; } .cc-bres-goal.met .cc-bres-status { color: #1d6b39; }
+    .cc-bres-goal.notmet { border-left-color: #c43c3c; background: #fdf3f3; } .cc-bres-goal.notmet .cc-bres-status { color: #a12a2a; }
+    .cc-bres-goal.atcap { border-left-color: #2e9e57; } .cc-bres-goal.atcap .cc-bres-status { color: #1d6b39; }
+    .cc-bres-goal.belowcap { border-left-color: #d69a1c; } .cc-bres-goal.belowcap .cc-bres-status { color: #8a5a00; }
+    .cc-bres-goal.objective { border-left-color: #1d5fd1; } .cc-bres-goal.objective .cc-bres-status { color: #143f8c; }
+    .cc-bres-sub { font-size: 13px; font-weight: 600; }
+    .cc-bres-hint { font-weight: 400; color: #5a6576; }
+    .cc-bres-changes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .cc-bres-changes li {
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-size: 13px; min-width: 0;
+        padding: 4px 10px; border: 1px solid #c9d0dc; border-radius: 6px; background: #f7f9fc;
+    }
+    .cc-bres-slot { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #5a6576; }
+    .cc-bres-old { color: #5a6576; text-decoration: line-through; overflow-wrap: anywhere; }
+    .cc-bres-new { color: #143f8c; font-weight: 600; overflow-wrap: anywhere; }
+    .cc-bres-reward { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; color: #5b3a8c; background: #f2ecfb; border: 1px solid #d4c4ee; white-space: nowrap; }
+    .cc-bres-more summary { cursor: pointer; font-size: 13px; color: #143f8c; }
+    @@media (max-width: 700px) {
+        .cc-bres { padding: 12px; }
+        .cc-bres-meta { margin-left: 0; width: 100%; }
+        /* Two lines per goal: name and status, then value and goal. */
+        .cc-bres-goal { grid-template-columns: minmax(0, 1fr) auto; }
+        .cc-bres-name { grid-column: 1; grid-row: 1; }
+        .cc-bres-status { grid-column: 2; grid-row: 1; text-align: right; }
+        .cc-bres-value { grid-column: 1; grid-row: 2; }
+        .cc-bres-target { grid-column: 2; grid-row: 2; text-align: right; }
+        .cc-bres-changes li { width: 100%; }
+    }
+</style>
+
+@code {
+    private static readonly IReadOnlyList<string> SlotOrder = BuilderResultSummary.SlotOrder;
+
+    private static readonly Dictionary<string, string> SlotLabels = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["main"] = "Main", ["sub"] = "Sub", ["ranged"] = "Ranged", ["ammo"] = "Ammo", ["head"] = "Head", ["neck"] = "Neck",
+        ["ear1"] = "Ear 1", ["ear2"] = "Ear 2", ["body"] = "Body", ["hands"] = "Hands", ["ring1"] = "Ring 1", ["ring2"] = "Ring 2",
+        ["back"] = "Back", ["waist"] = "Waist", ["legs"] = "Legs", ["feet"] = "Feet",
+    };
+
+    private static string SlotLabel(string slot) => SlotLabels.GetValueOrDefault(slot, slot);
+
+    private static string StateClass(GoalLineState s) => s.ToString().ToLowerInvariant();
+
+    /// <summary>Longer than one display frame (16.7 ms at 60 Hz), so the browser paints the running state before the build starts.</summary>
+    private static readonly TimeSpan RenderFrameDelay = TimeSpan.FromMilliseconds(20);
+
+    // The equipment when the build started and the slots it kept (locked or ignored): the result panel lists the others that changed.
+    private IReadOnlyDictionary<string, FFXIGearOptimizer.Core.Models.GearItem?> _equippedBefore =
+        new Dictionary<string, FFXIGearOptimizer.Core.Models.GearItem?>();
+    private IReadOnlyCollection<string> _keptSlots = [];
+
+    private sealed class GoalRow
+    {
+        public GoalRow(BuilderStatDefinition def) { Def = def; Reset(); }
+        public BuilderStatDefinition Def { get; }
+        public StatGoalKind? Kind { get; set; }
+        public double? Value { get; set; }
+        public int Priority { get; set; } = 1;
+        public double? Cap { get; set; }
+        public bool NoCap { get; set; }
+        public double BaseAdjustment { get; set; }
+        public bool NeedsValue => Kind is StatGoalKind.AtLeast or StatGoalKind.AtMost;
+
+        public void Reset()
+        {
+            Kind = null; Value = null; Priority = 1; Cap = null; NoCap = false;
+            BaseAdjustment = Def.Id == "SIRD" ? BuilderPresets.SirdMeritsBase : 0;
+        }
+    }
+
+    private List<BuilderStatDefinition> _stats = new();
+    private List<GoalRow> _rows = new();
+    private BuilderResult? _result;
+    // The availability the shown result was built with (its "Suggested reward" labels follow it, not the current mode).
+    private FFXIGearOptimizer.Core.Missions.GearAvailability? _resultAvailability;
+    private bool _resultApplied;
+    private bool _isRunning;
+    private bool _stopping;
+    private bool _stoppedByUser;
+    private int _runId;
+    private long _runStartedTick;
+    private CancellationTokenSource? _cts;
+    private BuilderProgress? _progress;
+    private BuilderProgressLine? _progressLine;
+    private bool _showActiveOnly;
+    private bool _ignoreWeaponSlots = true;
+    private bool _ignoreRangedSlots = true;
+    private string? _error;
+
+    protected override void OnInitialized()
+    {
+        // Core is referenced by this project and the catalogue is static (the API's builder stats endpoint
+        // serves the same BuilderStatCatalog.All), so render the rows immediately instead of waiting for
+        // the API, which took ~20 s to fail when it was unreachable.
+        _stats = BuilderStatCatalog.All.ToList();
+        _rows = _stats.Select(s => new GoalRow(s)).ToList();
+    }
+
+    private string? RewardLabel(BuilderResult r, string slot) =>
+        BuilderResultSummary.SuggestedRewardLabel(r.BestSet.GetValueOrDefault(slot), _resultAvailability);
+
+    private string DisplayName(string id) => _stats.FirstOrDefault(s => s.Id == id)?.DisplayName ?? id;
+
+    private static string UnitSuffix(BuilderStatDefinition d) => d.Denominator.HasValue ? $" (/{d.Denominator})" : "";
+
+    private void ClearAll()
+    {
+        foreach (var r in _rows) r.Reset();
+    }
+
+    private void ApplyPreset(string name)
+    {
+        ClearAll();
+        if (!BuilderPresets.All.TryGetValue(name, out var goals)) return;
+        foreach (var g in goals)
+        {
+            var row = _rows.FirstOrDefault(r => r.Def.Id == g.StatId);
+            if (row == null) continue;
+            row.Kind = g.Kind;
+            row.Value = g.Value;
+            row.Priority = g.Priority;
+            row.NoCap = g.Cap.HasValue && double.IsPositiveInfinity(g.Cap.Value);
+            row.Cap = row.NoCap ? null : g.Cap;
+            row.BaseAdjustment = g.BaseAdjustment;
+        }
+    }
+
+    private void ToggleFilterStatus(GearOwnershipStatus status, bool include)
+    {
+        if (include) OptimizerState.GearFilterStatuses.Add(status);
+        else OptimizerState.GearFilterStatuses.Remove(status);
+    }
+
+    private bool HasUnknownValue(FFXIGearOptimizer.Core.Models.GearItem item)
+    {
+        if (_result == null) return false;
+        foreach (var t in _result.Totals)
+        {
+            var def = _stats.FirstOrDefault(s => s.Id == t.StatId);
+            if (def != null && GearStatReader.HasUnquantified(item, def)) return true;
+        }
+        return false;
+    }
+
+    private async Task<List<string>?> BuildExcludedItemNames()
+    {
+        if (!OptimizerState.UseCharacterGearFilter || CharacterState.ActiveCharacter == null) return null;
+        var setDefs = await GearSetRepo.GetAllAsync();
+        var allTrackedVariants = setDefs
+            .SelectMany(s => s.Pieces)
+            .SelectMany(p => p.Variants)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        var ownedNames = CharacterState.ActiveCharacter.GearOwnership
+            .Where(o => OptimizerState.GearFilterStatuses.Contains(o.Status))
+            .Select(o => o.ItemName)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        return allTrackedVariants.Except(ownedNames, StringComparer.OrdinalIgnoreCase).ToList();
+    }
+
+    private async Task RunBuilder()
+    {
+        if (_isRunning) return;
+        _isRunning = true;
+        _stopping = false;
+        _error = null;
+        _progress = null;
+        _runStartedTick = Environment.TickCount64;
+        var runId = ++_runId;
+        var cts = new CancellationTokenSource();
+        _cts = cts;
+        try
+        {
+            var goals = _rows.Where(r => r.Kind.HasValue).Select(r => new StatGoal(
+                r.Def.Id, r.Kind!.Value, r.NeedsValue ? r.Value : null, r.Priority,
+                r.NoCap ? double.PositiveInfinity : r.Cap, r.BaseAdjustment)).ToList();
+
+            if (goals.Count == 0)
+            {
+                _error = "Turn on at least one stat goal (or apply a preset) before building.";
+                return;
+            }
+            if (goals.Any(g => g.Kind is StatGoalKind.AtLeast or StatGoalKind.AtMost && g.Value == null))
+            {
+                _error = "Every 'At least' / 'At most' goal needs a value.";
+                return;
+            }
+
+            // Validation passed and a run is starting: drop the previous result so its chips and Apply button can't
+            // be used mid-run, and show the running state (spinner, Stop) before any work: render now, then give the
+            // browser a frame to paint it. In the browser everything below runs on the page's only thread.
+            _result = null;
+            _resultApplied = false;
+            _stoppedByUser = false;
+            StateHasChanged();
+            await Task.Delay(RenderFrameDelay);
+
+            var lockedSlots = PlayerState.Equipment.Where(kvp => kvp.Value.IsLocked).Select(kvp => kvp.Key).ToList();
+            if (_ignoreWeaponSlots) { lockedSlots.Add("main"); lockedSlots.Add("sub"); }
+            if (_ignoreRangedSlots) { lockedSlots.Add("ranged"); lockedSlots.Add("ammo"); }
+            var locked = new Dictionary<string, FFXIGearOptimizer.Core.Models.GearItem?>(StringComparer.OrdinalIgnoreCase);
+            foreach (var slot in lockedSlots.Distinct(StringComparer.OrdinalIgnoreCase))
+                locked[slot] = PlayerState.Equipment.TryGetValue(slot, out var s) ? s.EquippedItem : null;
+
+            var request = new BuilderRequest(
+                PlayerState.MainJob, PlayerState.SubJob, PlayerState.MainJobLevel, PlayerState.MasterLevel,
+                goals, locked, await BuildExcludedItemNames(), TimeBudgetMs: null,
+                StormElement: FFXIGearOptimizer.Core.Gear.GearWeather.ActiveElement(OptimizerState.Buffs),
+                Availability: _resultAvailability = CharacterState.CurrentAvailability);
+
+            var progress = new Progress<BuilderProgress>(p =>
+            {
+                // Progress<T> posts asynchronously, so a report can land after the run ended.
+                if (runId != _runId || !_isRunning) return;
+                _progress = p;
+                // Only the progress line re-renders: re-rendering this panel's goal table four times a second
+                // cost about as much as the search itself in the browser.
+                _progressLine?.Show(ProgressText());
+            });
+
+            _equippedBefore = PlayerState.Equipment.ToDictionary(kvp => kvp.Key, kvp => kvp.Value.EquippedItem, StringComparer.OrdinalIgnoreCase);
+            _keptSlots = locked.Keys.ToList();
+
+            var result = await Builder.BuildAsync(request, progress, cts.Token);
+
+            _result = result;
+            _resultApplied = false;
+            _stoppedByUser = cts.IsCancellationRequested && !result.ProvenOptimal;
+            // Never silently replace the user's gear with a stopped search or an all-empty set.
+            if (BuilderResultApply.ShouldAutoApply(result, locked)) ApplyResult();
+        }
+        catch (ArgumentException ex)
+        {
+            _error = ex.Message;
+        }
+        catch (Exception ex)
+        {
+            _error = $"Build failed: {ex.Message}";
+        }
+        finally
+        {
+            _isRunning = false;
+            _stopping = false;
+            _progress = null;
+            _cts = null;
+            cts.Dispose();
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private Task OnBuildOrStop()
+    {
+        if (!_isRunning) return RunBuilder();
+        // A double-click's second event arrives before the button has re-rendered as "Stop";
+        // don't let it cancel the run that the first click just started.
+        if (Environment.TickCount64 - _runStartedTick < 500) return Task.CompletedTask;
+        _stopping = true;
+        try { _cts?.Cancel(); } catch (ObjectDisposedException) { }
+        return Task.CompletedTask;
+    }
+
+    private string ProgressText()
+    {
+        var p = _progress;
+        if (p == null) return "Starting…";
+        return BuilderProgressText.Format(p, DisplayName);
+    }
+
+    private void ApplyResult()
+    {
+        if (_result == null) return;
+        foreach (var kvp in _result.BestSet)
+        {
+            if (PlayerState.Equipment.TryGetValue(kvp.Key, out var slot) && !slot.IsLocked) slot.EquippedItem = kvp.Value;
+        }
+        _resultApplied = true;
+    }
+
+    public void Dispose()
+    {
+        try { _cts?.Cancel(); } catch (ObjectDisposedException) { }
+    }
+}

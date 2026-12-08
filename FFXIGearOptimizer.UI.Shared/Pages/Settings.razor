@@ -1,0 +1,38 @@
+@page "/settings"
+
+<h3>Settings</h3>
+
+<div class="settings">
+    <nav class="settings-nav">
+        <button class='tab @(ActiveTab == "gear" ? "active" : "")' @onclick='() => ActiveTab = "gear"'>Gear</button>
+        <button class='tab @(ActiveTab == "profiles" ? "active" : "")' @onclick='() => ActiveTab = "profiles"'>Profiles</button>
+        <button class='tab @(ActiveTab == "other" ? "active" : "")' @onclick='() => ActiveTab = "other"'>Other</button>
+    </nav>
+
+    <div class="settings-body">
+        @if (ActiveTab == "gear")
+        {
+            @* The gear data file editor (GearFiles) wrote the app's shipped data, which no host can change. *@
+            <div>Editing gear data files isn't available yet.</div>
+        }
+        else if (ActiveTab == "profiles")
+        {
+            <div>Profile controls coming soon.</div>
+        }
+        else
+        {
+            <div>Other settings coming soon.</div>
+        }
+    </div>
+</div>
+
+@code {
+    private string ActiveTab { get; set; } = "gear";
+}
+
+<style>
+.settings { display:flex; gap:1rem; flex-direction:column; }
+.settings-nav { display:flex; gap:0.5rem; }
+.tab { padding:0.4rem 0.6rem; border:1px solid #ccc; background:#f8f9fa; border-radius:4px; }
+.tab.active { background:#0d6efd; color:white; }
+</style>

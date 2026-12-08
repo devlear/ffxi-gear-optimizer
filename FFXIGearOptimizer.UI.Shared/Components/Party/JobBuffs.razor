@@ -1,0 +1,138 @@
+@using FFXIGearOptimizer.Core.PlayerConfig
+@using FFXIGearOptimizer.Core.Combat.Models
+@using FFXIGearOptimizer.Core.Mechanics.Services
+@using MudBlazor
+@inject OptimizerState OptimizerState
+@inject PlayerState PlayerState
+
+<div class="buff-card">
+    <div class="card-header-mini d-flex align-items-center justify-content-between">
+        <span>YOU &middot; @PlayerState.MainJob.ToUpper()@(_subJobLabel)</span>
+        @if (_activeAbilities.Any())
+        {
+            <button type="button" class="support-close-btn" title="Clear all" @onclick="ClearJobBuffs">&#x21BA;</button>
+        }
+    </div>
+    <div class="card-body-mini">
+        @if (!_availableBuffs.Any())
+        {
+            <span class="support-buff-label text-muted fst-italic">No abilities</span>
+        }
+        else
+        {
+            @foreach (var buff in _availableBuffs)
+            {
+                bool active = GetBuffValue(buff.Property);
+                <div class="job-buff-row @(active ? "active" : "")" @onclick="() => ToggleBuff(buff.Property)">
+                    <div class="job-buff-dot"></div>
+                    <span class="support-buff-label">@buff.Label</span>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+
+@code {
+    private struct BuffInfo
+    {
+        public string Label { get; set; }
+        public string Property { get; set; }
+        public string SourceJob { get; set; }
+    }
+
+    private List<BuffInfo> _availableBuffs = new();
+    private List<string> _activeAbilities = new();
+    private string _subJobLabel = "";
+
+    protected override void OnInitialized()
+    {
+        PlayerState.PropertyChanged += (s, e) => {
+            if (e.PropertyName == nameof(PlayerState.MainJob) || e.PropertyName == nameof(PlayerState.SubJob))
+            {
+                UpdateAvailableBuffs();
+                StateHasChanged();
+            }
+        };
+        UpdateAvailableBuffs();
+    }
+
+    private void UpdateAvailableBuffs()
+    {
+        _availableBuffs.Clear();
+        var sub = PlayerState.SubJob?.ToLower() ?? "none";
+        _subJobLabel = (sub != "none" && sub != "") ? $"/{PlayerState.SubJob?.ToUpper()}" : "";
+
+        var mainJob = PlayerState.MainJob.ToLower();
+        var mainBuffs = BuffRegistry.GetAvailableBuffs(mainJob, true, PlayerState.MainJobLevel);
+        foreach (var b in mainBuffs)
+        {
+            _availableBuffs.Add(new() { Label = b.Name, Property = b.PropertyName, SourceJob = mainJob });
+        }
+
+        if (sub != "none" && sub != "")
+        {
+            var subBuffs = BuffRegistry.GetAvailableBuffs(sub, false, PlayerState.SubJobLevel);
+            foreach (var b in subBuffs)
+            {
+                if (!_availableBuffs.Any(lb => lb.Property == b.PropertyName))
+                {
+                    _availableBuffs.Add(new() { Label = b.Name, Property = b.PropertyName, SourceJob = sub });
+                }
+            }
+        }
+
+        UpdateActiveList();
+    }
+
+    private bool GetBuffValue(string property)
+    {
+        var prop = typeof(BuffState).GetProperty(property);
+        return (bool)(prop?.GetValue(OptimizerState.Buffs) ?? false);
+    }
+
+    private void ToggleBuff(string property)
+    {
+        var prop = typeof(BuffState).GetProperty(property);
+        if (prop != null)
+        {
+            bool current = (bool)prop.GetValue(OptimizerState.Buffs)!;
+            bool newVal = !current;
+            prop.SetValue(OptimizerState.Buffs, newVal);
+
+            if (newVal)
+            {
+                if (property == nameof(OptimizerState.Buffs.Hasso)) OptimizerState.Buffs.Seigan = false;
+                if (property == nameof(OptimizerState.Buffs.Seigan)) OptimizerState.Buffs.Hasso = false;
+                if (property == nameof(OptimizerState.Buffs.Innin)) OptimizerState.Buffs.Yonin = false;
+                if (property == nameof(OptimizerState.Buffs.Yonin)) OptimizerState.Buffs.Innin = false;
+                if (property == nameof(OptimizerState.Buffs.Berserk)) OptimizerState.Buffs.Defender = false;
+                if (property == nameof(OptimizerState.Buffs.Defender)) OptimizerState.Buffs.Berserk = false;
+                if (property == nameof(OptimizerState.Buffs.SaberDance)) OptimizerState.Buffs.FanDance = false;
+                if (property == nameof(OptimizerState.Buffs.FanDance)) OptimizerState.Buffs.SaberDance = false;
+            }
+
+            UpdateActiveList();
+            OptimizerState.NotifyChanged();
+        }
+    }
+
+    private void UpdateActiveList()
+    {
+        _activeAbilities = _availableBuffs
+            .Where(b => GetBuffValue(b.Property))
+            .Select(b => b.Label)
+            .ToList();
+    }
+
+    private void ClearJobBuffs()
+    {
+        foreach (var buff in _availableBuffs)
+        {
+            var prop = typeof(BuffState).GetProperty(buff.Property);
+            prop?.SetValue(OptimizerState.Buffs, false);
+        }
+        UpdateActiveList();
+        OptimizerState.NotifyChanged();
+    }
+}

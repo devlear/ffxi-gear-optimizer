@@ -1,0 +1,16 @@
+@* The builder's live progress line. It renders on its own (Show), so a progress sample, four a second, does not
+   re-render the whole builder panel and its goal table, which on the browser's one thread took about as long as
+   the search between two samples. *@
+<MudText Typo="Typo.body2" Class="mb-3 text-muted" role="status">@_text</MudText>
+
+@code {
+    private string _text = "Starting…";
+
+    /// <summary>Shows <paramref name="text"/>; safe to call from any progress callback.</summary>
+    public void Show(string text)
+    {
+        if (text == _text) return;
+        _text = text;
+        _ = InvokeAsync(StateHasChanged);
+    }
+}

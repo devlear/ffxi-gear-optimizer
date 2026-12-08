@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The damage engine, written from BG Wiki in a clean room (docs/engine-specs, tools/CleanRoom).
+       It references no other project in the solution. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="FFXIGearOptimizer.Engine.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,113 @@
+@using FFXIGearOptimizer.Core.Missions
+@using FFXIGearOptimizer.Core.PlayerConfig
+@inject CharacterState CharacterState
+@inject IDialogService DialogService
+
+@* The Missions tab: each storyline's progress and its exclusive reward pickers, then the quest rewards. *@
+<div class="cc-char-tab">
+    <section class="cc-char-section" aria-labelledby="cc-char-missions-title">
+        <div class="cc-char-head">
+            <div>
+                <h2 id="cc-char-missions-title" class="cc-char-title">Missions</h2>
+                <span class="cc-char-hint">Pick the reward you took from each "one of the following" choice. The optimizers only use picked rewards.</span>
+            </div>
+        </div>
+
+        @foreach (var storyline in MissionCatalog.Storylines)
+        {
+            var progress = CharacterProgressView.ProgressValue(Character, storyline.Id);
+            var progressText = ProgressText(storyline, progress);
+            <div class="cc-char-story" @key="storyline.Id">
+                <h3 class="cc-char-story-name">@storyline.Name</h3>
+                <div class="cc-char-story-fields">
+                    <div class="cc-char-field" title="@progressText" @key="@($"{storyline.Id}#{Revision(storyline.Id)}")">
+                        <MudSelect T="string" Label="Progress" Dense="true" Margin="Margin.Dense" Variant="Variant.Outlined"
+                                   Value="@progress" ToStringFunc="@(v => ProgressText(storyline, v))"
+                                   ValueChanged="@(v => OnProgressChanged(storyline, v))">
+                            <MudSelectItem T="string" Value="@CharacterProgressView.None">@CharacterProgressView.NotStartedLabel</MudSelectItem>
+                            @foreach (var mission in storyline.Missions)
+                            {
+                                <MudSelectItem T="string" Value="@mission.Id">
+                                    <span class="cc-char-option">@CharacterProgressView.MissionLabel(mission)</span>
+                                </MudSelectItem>
+                            }
+                        </MudSelect>
+                    </div>
+                    @foreach (var group in CharacterProgressView.GroupsFor(storyline.Id))
+                    {
+                        <RewardPicker Group="group" Value="@CharacterProgressView.PickValue(Character, group.Id)"
+                                      ValueChanged="@(v => OnPickChanged(group, v))" @key="@($"{storyline.Id}/{group.Id}")" />
+                    }
+                </div>
+            </div>
+        }
+
+        @if (CharacterProgressView.QuestGroups is { Count: > 0 } quests)
+        {
+            <div class="cc-char-story">
+                <h3 class="cc-char-story-name">Quests</h3>
+                <div class="cc-char-story-fields">
+                    @foreach (var group in quests)
+                    {
+                        <RewardPicker Group="group" Value="@CharacterProgressView.PickValue(Character, group.Id)"
+                                      ValueChanged="@(v => OnPickChanged(group, v))" @key="group.Id" />
+                    }
+                </div>
+            </div>
+        }
+    </section>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Character Character { get; set; } = default!;
+
+    // Bumped to rebuild a progress select whose change was cancelled, so it shows the kept value again.
+    private readonly Dictionary<string, int> _revisions = new();
+
+    private Guid _reviewedId;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_reviewedId == Character.Id) return;
+        _reviewedId = Character.Id;
+        if (Character.MissionsReviewed) return;
+        Character.MissionsReviewed = true;
+        await CharacterState.SaveAsync();
+    }
+
+    private int Revision(string storylineId) => _revisions.GetValueOrDefault(storylineId);
+
+    private static string ProgressText(Storyline storyline, string? missionId)
+    {
+        if (string.IsNullOrEmpty(missionId)) return CharacterProgressView.NotStartedLabel;
+        var mission = storyline.Missions.FirstOrDefault(m => m.Id == missionId);
+        return mission == null ? missionId : CharacterProgressView.MissionLabel(mission);
+    }
+
+    private async Task OnProgressChanged(Storyline storyline, string? missionId)
+    {
+        missionId ??= CharacterProgressView.None;
+        var cleared = CharacterProgressView.PicksClearedBy(Character, storyline.Id, missionId);
+        if (cleared.Count > 0)
+        {
+            var confirmed = await DialogService.ShowMessageBoxAsync(
+                "Lower progress",
+                $"Clear {CharacterProgressView.GroupLabels(cleared)}?",
+                yesText: "Clear", cancelText: "Cancel");
+            if (confirmed != true)
+            {
+                _revisions[storyline.Id] = Revision(storyline.Id) + 1;
+                StateHasChanged();
+                return;
+            }
+        }
+        CharacterProgressView.SetProgress(Character, storyline.Id, missionId);
+        await CharacterState.SaveAsync();
+    }
+
+    private Task OnPickChanged(RewardGroup group, string? itemName)
+    {
+        CharacterProgressView.SetPick(Character, group.Id, itemName ?? CharacterProgressView.None);
+        return CharacterState.SaveAsync();
+    }
+}

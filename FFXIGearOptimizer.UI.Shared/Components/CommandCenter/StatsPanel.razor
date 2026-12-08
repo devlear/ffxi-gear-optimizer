@@ -1,0 +1,180 @@
+@using System.ComponentModel
+@using System.Globalization
+@using FFXIGearOptimizer.Core.PlayerConfig
+@using FFXIGearOptimizer.UI.Shared.Components.Identity
+@using FFXIGearOptimizer.UI.Shared.Services
+@using FFXIGearOptimizer.Core.Repositories
+@using FFXIGearOptimizer.Core.Spells
+@using FFXIGearOptimizer.Core.Spells.Models
+@implements IDisposable
+@inject PlayerState State
+@inject OptimizerState OptimizerState
+@inject IDialogService DialogService
+@inject IRepository<Spell> SpellRepository
+
+@* Live attributes: attribute tiles, the key combat and defence lines, and status chips. *@
+<section class="cc-panel cc-stats" aria-labelledby="cc-stats-title">
+    <div class="cc-panel-head">
+        <h2 id="cc-stats-title" class="cc-panel-title">Stats</h2>
+        <button type="button" class="cc-link" @onclick="OpenFullInfo">Full stat view</button>
+    </div>
+
+    @{
+        var s = State.FinalStats;
+        var dr = DamageReduction.From(s.PDT, s.MDT, s.DT);
+        var gear = State.Equipment.Select(p => new KeyValuePair<string, FFXIGearOptimizer.Core.Models.GearItem?>(p.Key, p.Value.EquippedItem)).ToList();
+    }
+
+    <div class="cc-attrs">
+        @foreach (var (label, value) in new (string, int)[] { ("STR", s.STR), ("DEX", s.DEX), ("VIT", s.VIT), ("AGI", s.AGI), ("INT", s.INT), ("MND", s.MND), ("HP", s.MaxHP), ("MP", s.MaxMP) })
+        {
+            <div class="cc-attr">
+                <div class="cc-attr-k">@label</div>
+                <div class="cc-attr-v">@value</div>
+            </div>
+        }
+    </div>
+
+    <div class="cc-lines">
+        @Line("Accuracy", s.Accuracy.ToString())
+        @Line("Attack", s.Attack.ToString())
+        @Line("Defense", s.Defense.ToString())
+        @Line("Evasion", s.Evasion.ToString())
+        @Line("Magic Evasion", s.MagicEvasion.ToString())
+        @Line("Haste", $"{s.Haste}%")
+        @Line("Store TP", s.StoreTP.ToString())
+        @Line("DA / TA / QA", $"{s.DoubleAttack} / {s.TripleAttack} / {s.QuadrupleAttack}")
+        @Line("Crit rate", $"{s.CriticalHitRate}%")
+        @Line("Phys. reduction", $"{dr.Physical}%", "PDT + DT")
+        @Line("Magic reduction", $"{dr.Magic}%", "MDT + DT")
+        @Line("Refresh (gear)", Num(CommandCenterSummary.GearSum(gear, "Refresh")))
+        @Line("Resist Silence (gear)", Num(CommandCenterSummary.GearSum(gear, "Resist Silence")))
+        @Line("Resist All Status (gear)", Num(CommandCenterSummary.GearSum(gear, "Resist All Status")))
+        @foreach (var key in OtherResists)
+        {
+            var value = CommandCenterSummary.GearSum(gear, key);
+            if (value != 0)
+            {
+                @Line($"{key} (gear)", Num(value))
+            }
+        }
+        @foreach (var statName in OptimizerState.EnabledOptimizationStats)
+        {
+            if (!IsShownStat(statName))
+            {
+                @Line(statName, GetStatValue(statName))
+            }
+        }
+    </div>
+
+    <div class="cc-chips">
+        <span class="cc-chip @(dr.PhysicalCapped ? "ok" : "")">@(dr.PhysicalCapped ? "Physical DT capped 50%" : $"Physical DT {dr.Physical}% of 50%")</span>
+        <span class="cc-chip @(dr.MagicCapped ? "ok" : "")">@(dr.MagicCapped ? "Magic DT capped 50%" : $"Magic DT {dr.Magic}% of 50%")</span>
+    </div>
+
+    @* What the engine could not take as picked (unknown gear, buffs it does not compute, build inputs): the stats above leave it out. *@
+    <EngineWarningList Warnings="State.EngineWarnings" Title="The stats leave out:" Class="mt-2" />
+</section>
+
+<style>
+    .cc-stats { container-type: inline-size; }
+    .cc-attrs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .cc-attr { background: #f3f5f9; border-radius: 6px; padding: 8px 4px; text-align: center; min-width: 0; }
+    .cc-attr-k { font-size: 10px; letter-spacing: .06em; color: #5a6576; }
+    .cc-attr-v { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .cc-lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; font-size: 13px; }
+    .cc-line { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid #eef1f5; padding: 4px 0; min-width: 0; }
+    .cc-line-k { color: #5a6576; min-width: 0; }
+    .cc-line-v { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .cc-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cc-chip { font-size: 12px; padding: 4px 8px; border-radius: 999px; background: #fdf0dc; color: #8a5300; }
+    .cc-chip.ok { background: #e3f3e8; color: #1f6b3a; }
+    .cc-link { border: 0; background: none; padding: 0; color: #1d5fd1; text-decoration: underline; font: inherit; font-size: 14px; cursor: pointer; }
+    .cc-link:hover { color: #143f8c; }
+    /* A narrow panel (the two-column layout) lists one stat per row; after the rule above so it wins. */
+    @@container (max-width: 330px) { .cc-lines { grid-template-columns: minmax(0, 1fr); } }
+    @@media (max-width: 700px) {
+        .cc-attrs { gap: 6px; }
+        .cc-attr { padding: 6px 4px; }
+        .cc-attr-v { font-size: 15px; }
+        .cc-lines { grid-template-columns: minmax(0, 1fr); }
+        .cc-line { padding: 5px 0; }
+        .cc-link { min-height: 44px; }
+    }
+</style>
+
+@code {
+    private static readonly string[] OtherResists =
+    [
+        "Resist Sleep", "Resist Stun", "Resist Paralyze", "Resist Petrify", "Resist Bind", "Resist Gravity",
+        "Resist Slow", "Resist Charm", "Resist Poison", "Resist Amnesia",
+    ];
+
+    protected override void OnInitialized()
+    {
+        State.PropertyChanged += HandlePropertyChanged;
+        OptimizerState.StateChanged += HandleOptimizerStateChanged;
+    }
+
+    private void HandlePropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(PlayerState.FinalStats)) InvokeAsync(StateHasChanged);
+    }
+
+    private void HandleOptimizerStateChanged() => InvokeAsync(StateHasChanged);
+
+    private static RenderFragment Line(string label, string value, string? title = null) => __builder =>
+    {
+        <div class="cc-line" title="@title"><span class="cc-line-k">@label</span><span class="cc-line-v">@value</span></div>
+    };
+
+    private static string Num(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);
+
+    private Task OpenFullInfo()
+    {
+        var options = new DialogOptions { CloseOnEscapeKey = true, MaxWidth = MaxWidth.Medium, FullWidth = true };
+        return DialogService.ShowAsync<FullJobInfoDialog>("Character: Full Info", options);
+    }
+
+    // Stats this panel already shows; any other enabled optimization stat gets its own line (as before).
+    private static bool IsShownStat(string name) => name.ToUpperInvariant() switch
+    {
+        "STR" or "DEX" or "VIT" or "AGI" or "INT" or "MND" or "CHR" => true,
+        "HP" or "MP" or "CRIT" or "ATTACK" or "ACCURACY" or "DEFENSE" or "EVASION" => true,
+        "HASTE" or "STORE TP" or "STP" or "PDT" or "MDT" or "DT" => true,
+        _ => false
+    };
+
+    private string GetStatValue(string name) => name.ToUpperInvariant() switch
+    {
+        "SIRD" => State.FinalStats.SIRD.ToString(),
+        "ENHANCING DURATION" => State.FinalStats.EnhancingMagicDuration.ToString(),
+        "PDL" => State.FinalStats.PDL.ToString(),
+        "WSD" or "WEAPON SKILL DAMAGE" => State.FinalStats.WeaponSkillDamage.ToString(),
+        // The selected spell's seconds with the current gear and buffs (SpellTiming), as the hill climb scores them.
+        "CAST TIME" => SelectedSpell is { } castSpell
+            ? $"{SpellTiming.CastTime(State.TimingStats, castSpell, OptimizerState.Buffs):0.##} s ({SpellTiming.CastTimeReduction(State.TimingStats, castSpell, OptimizerState.Buffs):0.#}% of 80%)"
+            : "no spell",
+        "RECAST" => SelectedSpell is { } recastSpell
+            ? $"{SpellTiming.Recast(State.TimingStats, recastSpell):0.##} s ({SpellTiming.RecastReduction(State.TimingStats, recastSpell):0.#}% of 80%)"
+            : "no spell",
+        // Any other goal name through the engine's stat names; "n/a" when the engine has no such stat.
+        _ => State.StatValue(name) is { } value ? Num(value) : "n/a"
+    };
+
+    private List<Spell> _spells = [];
+
+    private Spell? SelectedSpell => _spells.FirstOrDefault(sp => sp.Name == OptimizerState.SelectedSpell);
+
+    protected override async Task OnInitializedAsync()
+    {
+        try { _spells = (await SpellRepository.GetAllAsync()).ToList(); }
+        catch { _spells = []; } // the panel still renders without spells; the cast lines then read "no spell"
+    }
+
+    public void Dispose()
+    {
+        State.PropertyChanged -= HandlePropertyChanged;
+        OptimizerState.StateChanged -= HandleOptimizerStateChanged;
+    }
+}

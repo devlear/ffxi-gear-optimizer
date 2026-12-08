@@ -1,0 +1,266 @@
+@using FFXIGearOptimizer.Core.Models
+@using FFXIGearOptimizer.Core.PlayerConfig
+@using FFXIGearOptimizer.Core.Gear.Services
+@using MudBlazor
+@using FFXIGearOptimizer.UI.Shared.Components.CommandCenter
+@implements IDisposable
+@inject IGearService GearService
+@inject PlayerState PlayerState
+
+<div class="ffxi-browser-host">
+<MudPaper Class="pa-0 ffxi-browser-container" Elevation="1">
+    <div class="ffxi-browser-header pa-4 d-flex align-center">
+        <MudText Typo="Typo.h6">@(SlotName == "BROWSE_ALL" ? "All Equipment" : $"Gear Browser: {SlotName.ToUpper()}")</MudText>
+        <MudSpacer />
+        @if (SlotName != "BROWSE_ALL" && PlayerState.Equipment.TryGetValue(SlotName, out var slot) && slot.EquippedItem != null)
+        {
+            <MudButton StartIcon="@Icons.Material.Filled.Delete" Color="Color.Error" 
+                       Variant="Variant.Text" OnClick="EmptySlot" Class="me-4">Empty Slot</MudButton>
+        }
+        <MudIconButton Icon="@Icons.Material.Filled.Close" OnClick="Close" Class="close-btn" />
+    </div>
+
+    <div class="ffxi-browser-content">
+        <!-- Left Side: Search and List -->
+        <div class="ffxi-list-pane">
+            <div class="search-container pa-4 pb-2">
+                <MudTextField @bind-Value="_searchString" Placeholder="Search items..." Adornment="Adornment.Start" 
+                              AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0 search-field" 
+                              Immediate="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            </div>
+
+            <div class="ffxi-item-list px-4 pb-4">
+                <Virtualize Items="GetFilteredItems().ToList()" Context="item">
+                    <div @key="item" class="ffxi-list-item @(item == _selectedItem ? "selected" : "")" @onclick="() => SelectItem(item)">
+                        <img src="_content/FFXIGearOptimizer.UI.Shared/icon/@(item.IconId).png"
+                             onerror="this.src='_content/FFXIGearOptimizer.UI.Shared/favicon.png'"
+                             alt="" class="item-icon-small me-2" />
+                        <span class="ffxi-browser-item-name">@item.Name</span>
+                    </div>
+                </Virtualize>
+            </div>
+        </div>
+
+        <!-- Right Side: Details Card -->
+        <div class="ffxi-details-pane pa-4">
+            @if (_selectedItem != null)
+            {
+                var disabledInfo = GetDisabledInfo(_selectedItem);
+                @* The same item card as the Calculator's, so item stats look the same everywhere. *@
+                <ItemCard Item="_selectedItem"
+                          SlotLabel="@(SlotName == "BROWSE_ALL" ? null : EquipmentSlots.CardLabel(SlotName))"
+                          ShowEquipButton="@(SlotName != "BROWSE_ALL")"
+                          IsEquipDisabled="@disabledInfo.Disabled"
+                          DisabledReason="@disabledInfo.Reason"
+                          OnEquip="() => EquipItem(_selectedItem)" />
+            }
+            else
+            {
+                <div class="no-selection-msg d-flex align-center justify-center">
+                    <MudText Typo="Typo.body1" Class="italicized">Select an item to view details</MudText>
+                </div>
+            }
+        </div>
+    </div>
+</MudPaper>
+</div>
+
+<style>
+    .ffxi-browser-container {
+        display: flex;
+        flex-direction: column;
+        height: 600px;
+        background-color: #1a1a2e;
+        color: #e0e0e0;
+        border: 1px solid #3a3a5e;
+    }
+    .ffxi-browser-header {
+        background-color: #0c0c1e;
+        border-bottom: 2px solid #3a3a5e;
+    }
+    .ffxi-browser-content {
+        display: flex;
+        flex-grow: 1;
+        overflow: hidden;
+    }
+    .ffxi-list-pane {
+        width: 260px;
+        display: flex;
+        flex-direction: column;
+        border-right: 1px solid #3a3a5e;
+        background-color: #16162a;
+    }
+    .search-container {
+        flex-shrink: 0;
+    }
+    .ffxi-details-pane {
+        flex-grow: 1;
+        background-color: #0f0f1f;
+        overflow-y: auto;
+        min-width: 0; /* Allow shrinking */
+    }
+    .ffxi-item-list {
+        flex-grow: 1;
+        overflow-y: auto;
+        border: 1px solid #2a2a4a;
+        background-color: #0c0c1e;
+        border-radius: 4px;
+    }
+    .ffxi-list-item {
+        padding: 6px 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid #2a2a4a;
+        transition: background-color 0.2s;
+    }
+    .ffxi-list-item:hover {
+        background-color: #2a2a4a;
+    }
+    .ffxi-list-item.selected {
+        background-color: #3a3a5e;
+        border-left: 4px solid #f1c40f;
+    }
+    .item-icon-small {
+        width: 32px;
+        height: 32px;
+        image-rendering: pixelated;
+    }
+    .ffxi-browser-item-name {
+        font-weight: 500;
+        font-size: 0.9rem;
+    }
+    .no-selection-msg {
+        height: 100%;
+        color: #95a5a6;
+    }
+    .italicized {
+        font-style: italic;
+    }
+    .search-field {
+        background-color: #0c0c1e;
+    }
+    .search-field :deep(.mud-input-outlined-border) {
+        border-color: #3a3a5e !important;
+    }
+    .search-field :deep(.mud-input-adornment-start) {
+        color: #f1c40f !important;
+    }
+    .close-btn {
+        color: #f1c40f !important;
+    }
+    .close-btn:hover {
+        background-color: rgba(241, 196, 15, 0.1) !important;
+    }
+    .ffxi-browser-host { container-type: inline-size; min-width: 0; }
+    .ffxi-browser-header { gap: 8px; flex-wrap: wrap; }
+    /* Narrow (a phone, or the two-column Calculator): the list sits above the item card. */
+    @@container (max-width: 599px) {
+        .ffxi-browser-container { height: auto; }
+        .ffxi-browser-content { flex-direction: column; overflow: visible; }
+        .ffxi-list-pane { width: 100%; border-right: 0; border-bottom: 1px solid #3a3a5e; }
+        .ffxi-item-list { max-height: 260px; }
+        .ffxi-list-item { min-height: 44px; }
+        .ffxi-details-pane { overflow: visible; }
+    }
+</style>
+
+@code {
+    [Parameter] public string SlotName { get; set; } = "";
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    private IEnumerable<FFXIGearOptimizer.Core.Models.GearItem> _items = new List<FFXIGearOptimizer.Core.Models.GearItem>();
+    private FFXIGearOptimizer.Core.Models.GearItem? _selectedItem;
+    private string _searchString = "";
+    private CancellationTokenSource? _cts;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _cts?.Cancel();
+        _cts = new CancellationTokenSource();
+        var token = _cts.Token;
+
+        if (!string.IsNullOrEmpty(SlotName))
+        {
+            try 
+            {
+                var jobAbbr = PlayerState.MainJobAbbreviation ?? "All";
+                var allItems = await GearService.GetEquipmentBySlot(SlotName == "BROWSE_ALL" ? "All" : SlotName, jobAbbr, PlayerState);
+                
+                if (token.IsCancellationRequested) return;
+
+                _items = allItems.ToList();
+                StateHasChanged();
+            }
+            catch (OperationCanceledException) { }
+        }
+    }
+
+    private IEnumerable<FFXIGearOptimizer.Core.Models.GearItem> GetFilteredItems()
+    {
+        if (string.IsNullOrWhiteSpace(_searchString))
+            return _items;
+            
+        return _items.Where(i => i.Name.Contains(_searchString, StringComparison.OrdinalIgnoreCase));
+    }
+
+    private void SelectItem(FFXIGearOptimizer.Core.Models.GearItem item)
+    {
+        _selectedItem = item;
+    }
+
+    private void EquipItem(FFXIGearOptimizer.Core.Models.GearItem item)
+    {
+        if (PlayerState.Equipment.TryGetValue(SlotName, out var slotState))
+        {
+            slotState.EquippedItem = item;
+            Close();
+        }
+    }
+
+    private void EmptySlot()
+    {
+        if (PlayerState.Equipment.TryGetValue(SlotName, out var slotState))
+        {
+            slotState.EquippedItem = null;
+            Close();
+        }
+    }
+
+    private void Close()
+    {
+        OnClose.InvokeAsync();
+    }
+
+    private (bool Disabled, string Reason) GetDisabledInfo(FFXIGearOptimizer.Core.Models.GearItem item)
+    {
+        if (SlotName == "BROWSE_ALL") return (false, "");
+
+        // Check if item is already equipped in another slot and is Rare
+        foreach (var kvp in PlayerState.Equipment)
+        {
+            if (kvp.Key == SlotName) continue; // Ignore current slot
+            
+            var equipped = kvp.Value.EquippedItem;
+            if (equipped != null && equipped.Name == item.Name && IsRare(item))
+            {
+                return (true, "ALREADY EQUIPPED");
+            }
+        }
+
+        return (false, "");
+    }
+
+    private bool IsRare(FFXIGearOptimizer.Core.Models.GearItem item)
+    {
+        if (item.Rare) return true;
+        string type = item.Type.ToLowerInvariant();
+        return type == "ring" || type == "ear" || type == "earring";
+    }
+
+    public void Dispose()
+    {
+        _cts?.Cancel();
+        _cts?.Dispose();
+    }
+}

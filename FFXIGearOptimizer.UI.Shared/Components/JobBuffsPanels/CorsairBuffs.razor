@@ -1,0 +1,52 @@
+@using FFXIGearOptimizer.Core.PlayerConfig
+@using FFXIGearOptimizer.Core.Combat.Models
+@inject OptimizerState OptimizerState
+
+<div class="buff-card">
+    <div class="card-header-mini d-flex align-items-center justify-content-between">
+        <span>CORSAIR ROLLS</span>
+        <button type="button" class="support-close-btn" @onclick="() => onClose()">✕</button>
+    </div>
+    <div class="card-body-mini">
+        <MudNumericField Value="@Member.GetValue("RollPlus", 8)" ValueChanged="@((int v) => SetValue("RollPlus", v))" Label="Rolls Plus" Variant="Variant.Text" Margin="Margin.Dense" Min="0" Max="10" />
+        <div class="d-flex flex-column gap-2">
+            <div class="d-flex align-center gap-2">
+                <MudSelect T="string" Label="Roll 1" Value="@Member.GetValue("Roll1", "None")" ValueChanged="@((string v) => SetValue("Roll1", v))" Dense="true" Margin="Margin.Dense" Style="flex: 2;">
+                    <MudSelectItem Value='"None"'>None</MudSelectItem>
+                    <MudSelectItem Value='"Chaos Roll"'>Chaos Roll</MudSelectItem>
+                    <MudSelectItem Value='"Samurai Roll"'>Samurai Roll</MudSelectItem>
+                    <MudSelectItem Value='"Hunter Roll"'>Hunter's Roll</MudSelectItem>
+                    <MudSelectItem Value='"Fighter Roll"'>Fighter's Roll</MudSelectItem>
+                    <MudSelectItem Value='"Rogue Roll"'>Rogue's Roll</MudSelectItem>
+                    <MudSelectItem Value='"Courageous Roll"'>Courageous Roll</MudSelectItem>
+                </MudSelect>
+                <MudNumericField Value="@Member.GetValue("Roll1Value", 11)" ValueChanged="@((int v) => SetValue("Roll1Value", v))" Label="#" Variant="Variant.Text" Margin="Margin.Dense" Min="1" Max="11" Style="flex: 1;" />
+            </div>
+            <MudCheckBox Value="@Member.GetValue("CrookedCards", false)" ValueChanged="@((bool v) => SetValue("CrookedCards", v))" Label="↑ Crooked" Color="Color.Primary" Dense="true" T="bool" />
+            <div class="d-flex align-center gap-2">
+                <MudSelect T="string" Label="Roll 2" Value="@Member.GetValue("Roll2", "None")" ValueChanged="@((string v) => SetValue("Roll2", v))" Dense="true" Margin="Margin.Dense" Style="flex: 2;">
+                    <MudSelectItem Value='"None"'>None</MudSelectItem>
+                    <MudSelectItem Value='"Chaos Roll"'>Chaos Roll</MudSelectItem>
+                    <MudSelectItem Value='"Samurai Roll"'>Samurai Roll</MudSelectItem>
+                    <MudSelectItem Value='"Hunter Roll"'>Hunter's Roll</MudSelectItem>
+                    <MudSelectItem Value='"Fighter Roll"'>Fighter's Roll</MudSelectItem>
+                    <MudSelectItem Value='"Rogue Roll"'>Rogue's Roll</MudSelectItem>
+                    <MudSelectItem Value='"Courageous Roll"'>Courageous Roll</MudSelectItem>
+                </MudSelect>
+                <MudNumericField Value="@Member.GetValue("Roll2Value", 11)" ValueChanged="@((int v) => SetValue("Roll2Value", v))" Label="#" Variant="Variant.Text" Margin="Margin.Dense" Min="1" Max="11" Style="flex: 1;" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public Action onClose { get; set; }
+    [Parameter] public PartyMemberState Member { get; set; }
+
+    private void SetValue(string key, object value)
+    {
+        Member.SetValue(key, value);
+        OptimizerState.UpdateConsolidatedBuffs();
+        OptimizerState.NotifyChanged();
+    }
+}

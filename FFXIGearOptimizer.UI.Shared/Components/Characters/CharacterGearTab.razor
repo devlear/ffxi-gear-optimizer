@@ -1,0 +1,314 @@
+@using FFXIGearOptimizer.Core.PlayerConfig
+@using FFXIGearOptimizer.Core.GearSets
+@using FFXIGearOptimizer.Core.Data
+@using FFXIGearOptimizer.Core.GearSwap.Models
+@using FFXIGearOptimizer.Core.Gear.Services
+@using FFXIGearOptimizer.Core.Models
+@using FFXIGearOptimizer.UI.Shared.Services.GearSwap
+@using FFXIGearOptimizer.UI.Shared.Components.GearSwap
+@inject CharacterState CharacterState
+@inject GearSetDefinitionRepository GearSetRepo
+@inject IGearService GearService
+@inject IGearSwapSource GearSwapSource
+@inject IDialogService DialogService
+
+<div class="pa-2">
+    <div class="d-flex align-items-center justify-content-between mb-2">
+        <MudText Typo="Typo.subtitle2">Gear Ownership</MudText>
+        <div class="d-flex gap-2 align-items-center">
+            <MudButton Variant="Variant.Outlined" Size="Size.Small"
+                       StartIcon="@Icons.Material.Filled.FormatListBulleted"
+                       OnClick="OpenWantedList">Show Wanted List</MudButton>
+            <MudTooltip Text="@(PickedFilesMode || !string.IsNullOrEmpty(Character.GearSwapFolder) ? "Scan GearSwap files to auto-detect owned items" : "Link a GearSwap folder in Settings (⋮ menu) first")">
+                <MudButton Variant="Variant.Outlined" Size="Size.Small"
+                           StartIcon="@Icons.Material.Filled.Search"
+                           Disabled="@((!PickedFilesMode && string.IsNullOrEmpty(Character.GearSwapFolder)) || _scanning)"
+                           OnClick="ScanGearSwap">
+                    @if (_scanning) { <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="me-1" /> }
+                    Scan from GearSwap
+                </MudButton>
+            </MudTooltip>
+        </div>
+    </div>
+
+    @if (_showPicker)
+    {
+        <div class="mb-3">
+            <MudText Typo="Typo.body2" Class="mb-2">Choose your GearSwap files to scan for owned items.</MudText>
+            <GearSwapFilePicker OnPicked="OnFilesPickedAsync" />
+        </div>
+    }
+
+    @if (_scanMessage != null)
+    {
+        <MudAlert Severity="Severity.Success" Class="mb-2" ShowCloseIcon="true" CloseIconClicked="() => _scanMessage = null">
+            @_scanMessage
+        </MudAlert>
+    }
+    @if (_scanWarning != null)
+    {
+        <MudAlert Severity="Severity.Warning" Class="mb-2" ShowCloseIcon="true" CloseIconClicked="() => _scanWarning = null">
+            @_scanWarning
+        </MudAlert>
+    }
+    @if (_scanError != null)
+    {
+        <MudAlert Severity="Severity.Error" Class="mb-2" ShowCloseIcon="true" CloseIconClicked="() => _scanError = null">
+            @_scanError
+        </MudAlert>
+    }
+
+    @* Status legend *@
+    <div class="d-flex gap-1 align-items-center mb-3 flex-wrap">
+        <MudText Typo="Typo.caption" Class="mud-text-secondary me-1">Click item to cycle:</MudText>
+        <MudChip T="string" Color="Color.Default" Size="Size.Small">Untracked</MudChip>
+        <MudIcon Icon="@Icons.Material.Filled.ChevronRight" Size="Size.Small" Class="mud-text-secondary" />
+        <MudChip T="string" Color="Color.Warning" Size="Size.Small">Wanted</MudChip>
+        <MudIcon Icon="@Icons.Material.Filled.ChevronRight" Size="Size.Small" Class="mud-text-secondary" />
+        <MudChip T="string" Color="Color.Info" Size="Size.Small">Working On</MudChip>
+        <MudIcon Icon="@Icons.Material.Filled.ChevronRight" Size="Size.Small" Class="mud-text-secondary" />
+        <MudChip T="string" Color="Color.Success" Size="Size.Small">Owned</MudChip>
+    </div>
+
+    <MudExpansionPanels>
+        @foreach (var setDef in _setDefs.OrderBy(s => s.SetName))
+        {
+            <MudExpansionPanel Text="@setDef.SetName">
+                <MudTable Items="@setDef.Pieces" Dense="true" Hover="false" Elevation="0">
+                    <HeaderContent>
+                        <MudTh>Slot</MudTh>
+                        <MudTh>Variants</MudTh>
+                    </HeaderContent>
+                    <RowTemplate>
+                        <MudTd DataLabel="Slot">
+                            <div class="d-flex align-items-center gap-1">
+                                <MudIcon Icon="@GetSlotIcon(context.Slot)" Size="Size.Small" Class="mud-text-secondary" />
+                                <span>@context.Slot</span>
+                            </div>
+                        </MudTd>
+                        <MudTd DataLabel="Variants">
+                            @foreach (var variant in context.Variants)
+                            {
+                                var status = GetStatus(variant);
+                                var label = GetChipLabel(variant);
+                                var iconId = GetIconId(variant);
+                                <MudTooltip Text="@($"{variant}  |  {StatusLabel(status)} — click to cycle")">
+                                    <MudChip T="string" Color="@GetChipColor(status)" Size="Size.Small" Class="ma-1"
+                                             OnClick="@(() => CycleOwnership(variant))">
+                                        <div class="d-flex align-items-center gap-1">
+                                            @if (iconId > 0)
+                                            {
+                                                <img src="_content/FFXIGearOptimizer.UI.Shared/icon/@(iconId).png"
+                                                     onerror="this.src='_content/FFXIGearOptimizer.UI.Shared/favicon.png'"
+                                                     alt="" style="width:20px;height:20px;image-rendering:pixelated;flex-shrink:0;" />
+                                            }
+                                            <span>@label</span>
+                                        </div>
+                                    </MudChip>
+                                </MudTooltip>
+                            }
+                        </MudTd>
+                    </RowTemplate>
+                </MudTable>
+            </MudExpansionPanel>
+        }
+    </MudExpansionPanels>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Character Character { get; set; } = default!;
+
+    private List<GearSetDefinition> _setDefs = new();
+    private Dictionary<string, int> _iconLookup = new(StringComparer.OrdinalIgnoreCase);
+    private bool _scanning;
+    private bool _showPicker;
+    private string? _scanMessage;   // success only
+    private string? _scanWarning;
+    private string? _scanError;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var gearTask = GearService.GetAllEquipment();
+        _setDefs = await GearSetRepo.GetAllAsync();
+
+        try
+        {
+            foreach (var item in await gearTask)
+            {
+                if (item.IconId <= 0) continue;
+                _iconLookup.TryAdd(item.Name, item.IconId);
+                foreach (var alias in item.Aliases ?? [])
+                    _iconLookup.TryAdd(alias, item.IconId);
+            }
+        }
+        catch { /* icons are decorative; non-fatal */ }
+    }
+
+    private int GetIconId(string itemName) =>
+        _iconLookup.TryGetValue(itemName, out var id) ? id : 0;
+
+    private Task OpenWantedList() =>
+        DialogService.ShowAsync<WantedListDialog>(
+            "Wanted List",
+            new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true });
+
+    private GearOwnershipStatus? GetStatus(string itemName)
+    {
+        var entry = Character.GearOwnership.FirstOrDefault(
+            o => string.Equals(o.ItemName, itemName, StringComparison.OrdinalIgnoreCase));
+        return entry?.Status;
+    }
+
+    private static Color GetChipColor(GearOwnershipStatus? status) => status switch
+    {
+        GearOwnershipStatus.Wanted    => Color.Warning,
+        GearOwnershipStatus.WorkingOn => Color.Info,
+        GearOwnershipStatus.Owned     => Color.Success,
+        _                             => Color.Default
+    };
+
+    private static string StatusLabel(GearOwnershipStatus? status) => status switch
+    {
+        GearOwnershipStatus.Wanted    => "Wanted",
+        GearOwnershipStatus.WorkingOn => "Working On",
+        GearOwnershipStatus.Owned     => "Owned",
+        _                             => "Untracked"
+    };
+
+    private string GetChipLabel(string itemName)
+    {
+        var plusIdx = itemName.LastIndexOf('+');
+        if (plusIdx >= 0) return itemName[plusIdx..].Trim();
+        var parts = itemName.Split(' ');
+        return parts.Length > 1 ? parts[^1] : itemName;
+    }
+
+    private static string GetSlotIcon(string slot)
+    {
+        var s = slot.ToLower();
+        if (s.Contains("head"))  return Icons.Material.Filled.Face;
+        if (s.Contains("body"))  return Icons.Material.Filled.Checkroom;
+        if (s.Contains("hand"))  return Icons.Material.Filled.PanTool;
+        if (s.Contains("leg"))   return Icons.Material.Filled.AccessibilityNew;
+        if (s.Contains("feet") || s.Contains("foot")) return Icons.Material.Filled.DirectionsRun;
+        if (s.Contains("neck"))  return Icons.Material.Filled.Adjust;
+        if (s.Contains("ear"))   return Icons.Material.Filled.Hearing;
+        if (s.Contains("ring"))  return Icons.Material.Filled.Circle;
+        if (s.Contains("back"))  return Icons.Material.Filled.AirplanemodeActive;
+        if (s.Contains("waist")) return Icons.Material.Filled.LinearScale;
+        if (s.Contains("ammo"))  return Icons.Material.Filled.FiberSmartRecord;
+        if (s.Contains("main"))  return Icons.Material.Filled.SportsMartialArts;
+        if (s.Contains("sub"))   return Icons.Material.Filled.Shield;
+        if (s.Contains("rang"))  return Icons.Material.Filled.GpsFixed;
+        return Icons.Material.Filled.Inventory2;
+    }
+
+    private async Task CycleOwnership(string itemName)
+    {
+        var existing = Character.GearOwnership.FirstOrDefault(
+            o => string.Equals(o.ItemName, itemName, StringComparison.OrdinalIgnoreCase));
+
+        if (existing == null)
+        {
+            Character.GearOwnership.Add(new GearPieceOwnership { ItemName = itemName, Status = GearOwnershipStatus.Wanted });
+        }
+        else if (existing.Status == GearOwnershipStatus.Wanted)
+        {
+            existing.Status = GearOwnershipStatus.WorkingOn;
+        }
+        else if (existing.Status == GearOwnershipStatus.WorkingOn)
+        {
+            existing.Status = GearOwnershipStatus.Owned;
+        }
+        else
+        {
+            Character.GearOwnership.Remove(existing);
+        }
+
+        await CharacterState.SaveAsync();
+    }
+
+    private bool PickedFilesMode => GearSwapSource.Mode == GearSwapSourceMode.PickedFiles;
+
+    private async Task OnFilesPickedAsync(GearSwapPickResult result)
+    {
+        if (result.Loaded == 0)
+        {
+            ClearScanMessages();
+            _scanWarning = result.SkippedMessage ?? "No .lua files were picked.";
+            return;
+        }
+
+        _showPicker = false;
+        await ScanGearSwap();
+        if (result.SkippedMessage != null)
+            _scanWarning = _scanWarning == null ? result.SkippedMessage : $"{_scanWarning} {result.SkippedMessage}";
+    }
+
+    private void ClearScanMessages()
+    {
+        _scanMessage = null;
+        _scanWarning = null;
+        _scanError = null;
+    }
+
+    private async Task ScanGearSwap()
+    {
+        // Folder mode reads the character's linked folder; picked-files mode reads the files picked this session.
+        string? folder = null;
+        if (PickedFilesMode)
+        {
+            if (GearSwapSource is PickedFilesGearSwapSource { Count: 0 })
+            {
+                _showPicker = true;
+                ClearScanMessages();
+                return;
+            }
+        }
+        else
+        {
+            if (string.IsNullOrEmpty(Character.GearSwapFolder)) return;
+            folder = Character.GearSwapFolder;
+        }
+
+        _scanning = true;
+        ClearScanMessages();
+        StateHasChanged();
+
+        try
+        {
+            var files = await GearSwapSource.ListFilesAsync(folder);
+            var matching = GearSwapFiles.FilesForCharacter(files, Character.Name).ToList();
+
+            var foundNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var unreadable = new List<string>();
+            foreach (var fileName in matching)
+            {
+                // One unreadable file must not abort the scan of the others.
+                GearSwapFile? gearSwapFile;
+                try { gearSwapFile = await GearSwapSource.ReadFileAsync(fileName, folder); }
+                catch (Exception) { unreadable.Add(fileName); continue; }
+                if (gearSwapFile == null) continue;
+                foreach (var set in gearSwapFile.Sets)
+                    foreach (var slot in set.Slots.Values)
+                        if (slot?.ItemName is { Length: > 0 })
+                            foundNames.Add(slot.ItemName);
+            }
+
+            var added = CharacterState.ApplyScanResults(Character, foundNames, _setDefs);
+            await CharacterState.SaveAsync();
+            _scanMessage = $"Scan complete — {added} item{(added == 1 ? "" : "s")} marked Owned.";
+            if (unreadable.Count > 0)
+                _scanWarning = $"Could not read: {string.Join(", ", unreadable)}";
+        }
+        catch (Exception ex)
+        {
+            _scanError = $"Scan failed: {ex.Message}";
+        }
+        finally
+        {
+            _scanning = false;
+            StateHasChanged();
+        }
+    }
+}

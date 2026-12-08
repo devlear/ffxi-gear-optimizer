@@ -1,0 +1,48 @@
+@using FFXIGearOptimizer.Core.PlayerConfig
+@using FFXIGearOptimizer.UI.Shared.Services.GearSwap
+@inject CharacterState CharacterState
+@inject IGearSwapSource GearSwapSource
+
+<div class="pa-2">
+    <MudText Typo="Typo.subtitle2" Class="mb-3">Character Settings</MudText>
+
+    <MudTextField @bind-Value="Character.Name" Label="Character Name" Variant="Variant.Outlined"
+                  Class="mb-4" @bind-Value:after="SaveAsync" />
+
+    @if (GearSwapSource.Mode == GearSwapSourceMode.Folder)
+    {
+        <MudTextField @bind-Value="Character.GearSwapFolder" Label="GearSwap Folder Path"
+                      Variant="Variant.Outlined" Class="mb-2"
+                      HelperText="Path to your GearSwap data folder, e.g. C:\FFXI\Windower\addons\GearSwap\data"
+                      @bind-Value:after="SaveAsync" />
+        <MudButton Variant="Variant.Outlined" Size="Size.Small" StartIcon="@Icons.Material.Filled.FolderOpen"
+                   OnClick="UseGlobalFolder">Use Global GearSwap Folder</MudButton>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Character Character { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (GearSwapSource.Mode == GearSwapSourceMode.Folder && string.IsNullOrEmpty(Character.GearSwapFolder))
+            await UseGlobalFolder();
+    }
+
+    private async Task SaveAsync() => await CharacterState.SaveAsync();
+
+    private async Task UseGlobalFolder()
+    {
+        try
+        {
+            var folder = await GearSwapSource.GetDefaultFolderAsync();
+            if (!string.IsNullOrEmpty(folder))
+            {
+                Character.GearSwapFolder = folder;
+                await CharacterState.SaveAsync();
+                StateHasChanged();
+            }
+        }
+        catch { /* settings unreadable; leave folder as-is */ }
+    }
+}

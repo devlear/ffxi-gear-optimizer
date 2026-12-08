@@ -1,0 +1,60 @@
+@using FFXIGearOptimizer.Core.PlayerConfig
+@inject CharacterState CharacterState
+
+@* The Odyssey tab: the rank caps for Odyssey gear and, separately, the Nyame set. *@
+<div class="cc-char-tab">
+    <section class="cc-char-section" aria-labelledby="cc-char-odyssey-title">
+        <div class="cc-char-head">
+            <div>
+                <h2 id="cc-char-odyssey-title" class="cc-char-title">Odyssey</h2>
+                <span class="cc-char-hint">The optimizers use Odyssey gear up to these ranks. None leaves it all out.</span>
+            </div>
+        </div>
+        <div class="cc-char-story-fields">
+            <div class="cc-char-field">
+                <MudSelect T="int" Label="Odyssey rank" Dense="true" Margin="Margin.Dense" Variant="Variant.Outlined"
+                           Value="@ToValue(Character.OdysseyRank)" ToStringFunc="Label"
+                           ValueChanged="@(v => SetOdyssey(v))">
+                    @foreach (var (rank, label) in CharacterProgressView.RankOptions)
+                    {
+                        <MudSelectItem T="int" Value="@ToValue(rank)">@label</MudSelectItem>
+                    }
+                </MudSelect>
+            </div>
+            <div class="cc-char-field">
+                <MudSelect T="int" Label="Nyame rank" Dense="true" Margin="Margin.Dense" Variant="Variant.Outlined"
+                           Value="@ToValue(Character.NyameRank)" ToStringFunc="Label"
+                           ValueChanged="@(v => SetNyame(v))">
+                    @foreach (var (rank, label) in CharacterProgressView.RankOptions)
+                    {
+                        <MudSelectItem T="int" Value="@ToValue(rank)">@label</MudSelectItem>
+                    }
+                </MudSelect>
+            </div>
+        </div>
+    </section>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Character Character { get; set; } = default!;
+
+    // MudSelect works on a non-null value: 0 stands for None.
+    private static int ToValue(int? rank) => rank ?? 0;
+
+    private static int? FromValue(int value) => value == 0 ? null : value;
+
+    private static string Label(int value) =>
+        CharacterProgressView.RankOptions.FirstOrDefault(o => ToValue(o.Rank) == value).Label ?? $"R{value}";
+
+    private Task SetOdyssey(int value)
+    {
+        Character.OdysseyRank = FromValue(value);
+        return CharacterState.SaveAsync();
+    }
+
+    private Task SetNyame(int value)
+    {
+        Character.NyameRank = FromValue(value);
+        return CharacterState.SaveAsync();
+    }
+}

@@ -1,0 +1,3548 @@
+﻿[
+  {
+    "Name": "Antitail +1",
+    "Name2": "Antitail +1 R15",
+    "Skill Type": "Throwing",
+    "DMG": 71,
+    "Delay": 252,
+    "Ranged Attack": 21,
+    "Throwing Skill": 242,
+    "Ranged Accuracy": 21,
+    "DA": 6,
+    "Magic Evasion": 15,
+    "Type": "Equipment",
+    "Jobs": [
+      "war",
+      "thf",
+      "rng"
+    ],
+    "IconId": 22267,
+    "Light Resist": 16,
+    "Dark Resist": 16,
+    "HP": 40,
+    "MP": 40
+  },
+  {
+    "Name": "Date Shuriken",
+    "Skill Type": "Throwing",
+    "Type": "Shuriken",
+    "DMG": 125,
+    "Delay": 192,
+    "Evasion": 5,
+    "Accuracy": 5,
+    "Ranged Accuracy": 5,
+    "Throwing Skill": 242,
+    "DEX": 5,
+    "AGI": 5,
+    "Jobs": [
+      "nin"
+    ],
+    "Name2": "Date Shuriken",
+    "IconId": 22292
+  },
+  {
+    "Name": "Happo Shuriken",
+    "Skill Type": "Throwing",
+    "Type": "Shuriken",
+    "DMG": 99,
+    "Delay": 188,
+    "Accuracy": 6,
+    "Attack": 6,
+    "Ranged Accuracy": 11,
+    "Throwing Skill": 228,
+    "Crit Rate": 2,
+    "Jobs": [
+      "nin"
+    ],
+    "Name2": "Happo Shuriken",
+    "IconId": 21353
+  },
+  {
+    "Name": "Seki Shuriken",
+    "Skill Type": "Throwing",
+    "Type": "Shuriken",
+    "DMG": 101,
+    "Delay": 192,
+    "Attack": 13,
+    "Store TP": 2,
+    "Throwing Skill": 242,
+    "Jobs": [
+      "nin"
+    ],
+    "Name2": "Seki Shuriken",
+    "IconId": 21391
+  },
+  {
+    "Name": "Donar Gun",
+    "Type": "Gun",
+    "DMG": 103,
+    "Delay": 548,
+    "Skill Type": "Marksmanship",
+    "Marksmanship Skill": 228,
+    "DEX": 5,
+    "AGI": 5,
+    "Thunder Elemental Bonus": 15,
+    "Jobs": [
+      "thf",
+      "rng",
+      "nin",
+      "cor"
+    ],
+    "Name2": "Donar Gun",
+    "IconId": 21274,
+    "Enmity": -3
+  },
+  {
+    "Name": "Ullr",
+    "Type": "Bow",
+    "Skill Type": "Archery",
+    "Archery Skill": 250,
+    "Magic Accuracy Skill": 250,
+    "DMG": 178,
+    "Delay": 360,
+    "STR": 15,
+    "DEX": 15,
+    "AGI": 15,
+    "Ranged Accuracy": 40,
+    "Ranged Attack": 30,
+    "Magic Accuracy": 40,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "rng",
+      "sam",
+      "nin"
+    ],
+    "Name2": "Ullr",
+    "IconId": 22107
+  },
+  {
+    "Name": "Yoichinoyumi",
+    "Name2": "Yoichinoyumi R15",
+    "DMG": 310,
+    "Delay": 524,
+    "Ranged Accuracy": 60,
+    "Ranged Attack": 45,
+    "Archery Skill": 269,
+    "Type": "Bow",
+    "Skill Type": "Archery",
+    "Crit Rate": 5,
+    "Jobs": [
+      "rng",
+      "sam"
+    ],
+    "IconId": 22129
+  },
+  {
+    "Name": "Yoichinoyumi",
+    "Name2": "Yoichinoyumi",
+    "DMG": 303,
+    "Delay": 524,
+    "Ranged Accuracy": 60,
+    "Ranged Attack": 45,
+    "Archery Skill": 269,
+    "Type": "Bow",
+    "Skill Type": "Archery",
+    "Crit Rate": 5,
+    "Jobs": [
+      "rng",
+      "sam"
+    ],
+    "IconId": 22129
+  },
+  {
+    "Name": "Armageddon",
+    "Name2": "Armageddon R15",
+    "STR": 20,
+    "AGI": 20,
+    "DMG": 151,
+    "Delay": 582,
+    "Magic Damage": 217,
+    "Marksmanship Skill": 269,
+    "Type": "Gun",
+    "Skill Type": "Marksmanship",
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "IconId": 22142
+  },
+  {
+    "Name": "Armageddon",
+    "Name2": "Armageddon",
+    "AGI": 50,
+    "DMG": 143,
+    "Delay": 582,
+    "Magic Damage": 217,
+    "Marksmanship Skill": 269,
+    "Type": "Gun",
+    "Skill Type": "Marksmanship",
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "IconId": 22142
+  },
+  {
+    "Name": "Fomalhaut",
+    "Name2": "Fomalhaut R15",
+    "DMG": 176,
+    "Delay": 600,
+    "Ranged Accuracy": 30,
+    "Magic Accuracy": 70,
+    "Magic Damage": 155,
+    "Marksmanship Skill": 269,
+    "Store TP": 10,
+    "TP Bonus": 500,
+    "Type": "Gun",
+    "Skill Type": "Marksmanship",
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "IconId": 22143
+  },
+  {
+    "Name": "Fomalhaut",
+    "Name2": "Fomalhaut",
+    "DMG": 167,
+    "Delay": 600,
+    "Magic Accuracy": 40,
+    "Magic Damage": 155,
+    "Marksmanship Skill": 269,
+    "Store TP": 10,
+    "TP Bonus": 500,
+    "Type": "Gun",
+    "Skill Type": "Marksmanship",
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "IconId": 22143
+  },
+  {
+    "Name": "Death Penalty",
+    "Name2": "Death Penalty R15",
+    "Ranged Accuracy": 30,
+    "Magic Accuracy": 30,
+    "DMG": 107,
+    "Delay": 480,
+    "Magic Damage": 217,
+    "Marksmanship Skill": 269,
+    "Quick Draw Damage%": 60,
+    "Quick Draw Magic Accuracy": 60,
+    "Type": "Gun",
+    "Skill Type": "Marksmanship",
+    "Jobs": [
+      "cor"
+    ],
+    "IconId": 22141
+  },
+  {
+    "Name": "Death Penalty",
+    "Name2": "Death Penalty",
+    "DMG": 101,
+    "Delay": 480,
+    "Magic Damage": 217,
+    "Marksmanship Skill": 269,
+    "Quick Draw Damage%": 60,
+    "Quick Draw Magic Accuracy": 60,
+    "Type": "Gun",
+    "Skill Type": "Marksmanship",
+    "Jobs": [
+      "cor"
+    ],
+    "IconId": 22141
+  },
+  {
+    "Name": "Ataktos",
+    "DMG": 53,
+    "Delay": 600,
+    "Type": "Gun",
+    "Skill Type": "Marksmanship",
+    "TP Bonus": 1000,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Ataktos",
+    "IconId": 19947
+  },
+  {
+    "Name": "Molybdosis",
+    "AGI": 25,
+    "DMG": 103,
+    "Delay": 480,
+    "Ranged Attack": 45,
+    "Magic Attack": 30,
+    "Type": "Gun",
+    "Skill Type": "Marksmanship",
+    "Marksmanship Skill": 242,
+    "Crit Damage": 10,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Molybdosis",
+    "IconId": 19209
+  },
+  {
+    "Name": "Gandiva",
+    "Name2": "Gandiva R15",
+    "Type": "Bow",
+    "Skill Type": "Archery",
+    "STR": 20,
+    "DEX": 70,
+    "DMG": 293,
+    "Delay": 490,
+    "Archery Skill": 269,
+    "Jobs": [
+      "rng"
+    ],
+    "IconId": 22130
+  },
+  {
+    "Name": "Gandiva",
+    "Name2": "Gandiva",
+    "Type": "Bow",
+    "Skill Type": "Archery",
+    "DEX": 50,
+    "DMG": 286,
+    "Delay": 490,
+    "Archery Skill": 269,
+    "Jobs": [
+      "rng"
+    ],
+    "IconId": 22130
+  },
+  {
+    "Name": "Fail-not",
+    "Name2": "Fail-not R15",
+    "Type": "Bow",
+    "Skill Type": "Archery",
+    "DMG": 337,
+    "Delay": 600,
+    "Magic Accuracy": 70,
+    "Magic Damage": 155,
+    "Archery Skill": 269,
+    "Store TP": 10,
+    "TP Bonus": 500,
+    "Ranged Accuracy": 30,
+    "Jobs": [
+      "rng"
+    ],
+    "IconId": 22131
+  },
+  {
+    "Name": "Fail-not",
+    "Name2": "Fail-not",
+    "Type": "Bow",
+    "Skill Type": "Archery",
+    "DMG": 330,
+    "Delay": 600,
+    "Magic Accuracy": 40,
+    "Magic Damage": 155,
+    "Archery Skill": 269,
+    "Store TP": 10,
+    "TP Bonus": 500,
+    "Jobs": [
+      "rng"
+    ],
+    "IconId": 22131
+  },
+  {
+    "Name": "Accipiter",
+    "Skill Type": "Archery",
+    "Type": "Bow",
+    "DMG": 94,
+    "Delay": 524,
+    "TP Bonus": 1000,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Accipiter",
+    "IconId": 19943
+  },
+  {
+    "Name": "Annihilator",
+    "Name2": "Annihilator R15",
+    "Type": "Gun",
+    "Skill Type": "Marksmanship",
+    "DMG": 155,
+    "Delay": 582,
+    "Ranged Accuracy": 60,
+    "Ranged Attack": 45,
+    "Magic Damage": 155,
+    "Marksmanship Skill": 269,
+    "Store TP": 5,
+    "Jobs": [
+      "rng"
+    ],
+    "IconId": 22140
+  },
+  {
+    "Name": "Annihilator",
+    "Name2": "Annihilator",
+    "Type": "Gun",
+    "Skill Type": "Marksmanship",
+    "DMG": 143,
+    "Delay": 582,
+    "Ranged Accuracy": 60,
+    "Ranged Attack": 45,
+    "Magic Damage": 155,
+    "Marksmanship Skill": 269,
+    "Jobs": [
+      "rng"
+    ],
+    "IconId": 22140
+  },
+  {
+    "Name": "Gastraphetes",
+    "Name2": "Gastraphetes R15",
+    "Type": "Crossbow",
+    "Skill Type": "Marksmanship",
+    "DMG": 181,
+    "Delay": 432,
+    "Ranged Accuracy": 50,
+    "Magic Damage": 217,
+    "Marksmanship Skill": 269,
+    "Magic Accuracy": 30,
+    "Barrage Ranged Accuracy": 70,
+    "Jobs": [
+      "rng"
+    ],
+    "IconId": 22139
+  },
+  {
+    "Name": "Gastraphetes",
+    "Name2": "Gastraphetes",
+    "Type": "Crossbow",
+    "Skill Type": "Marksmanship",
+    "DMG": 176,
+    "Delay": 432,
+    "Ranged Accuracy": 20,
+    "Magic Damage": 217,
+    "Marksmanship Skill": 269,
+    "Barrage Ranged Accuracy": 70,
+    "Jobs": [
+      "rng"
+    ],
+    "IconId": 22139
+  },
+  {
+    "Name": "Exalted Crossbow +1",
+    "Type": "Crossbow",
+    "Skill Type": "Marksmanship",
+    "DMG": 111,
+    "Delay": 227,
+    "AGI": 15,
+    "Ranged Accuracy": 37,
+    "Marksmanship Skill": 242,
+    "Jobs": [
+      "war",
+      "thf",
+      "drk",
+      "rng"
+    ],
+    "Name2": "Exalted Crossbow +1",
+    "Aliases": [
+      "Exalted C.bow +1"
+    ],
+    "IconId": 22138
+  },
+  {
+    "Name": "Mpaca's Bow",
+    "Name2": "Mpaca's Bow R0",
+    "Rank": 0,
+    "Type": "Bow",
+    "Skill Type": "Archery",
+    "STR": 15,
+    "AGI": 15,
+    "DMG": 271,
+    "Delay": 540,
+    "Ranged Accuracy": 40,
+    "Ranged Attack": 30,
+    "Archery Skill": 255,
+    "True Shot": 5,
+    "Store TP": 5,
+    "Magic Accuracy": 0,
+    "Jobs": [
+      "rng"
+    ],
+    "IconId": 22151
+  },
+  {
+    "Name": "Mpaca's Bow",
+    "Name2": "Mpaca's Bow R15",
+    "Rank": 15,
+    "Type": "Bow",
+    "Skill Type": "Archery",
+    "STR": 15,
+    "AGI": 15,
+    "DMG": 286,
+    "Delay": 540,
+    "Ranged Accuracy": 40,
+    "Ranged Attack": 60,
+    "Archery Skill": 255,
+    "True Shot": 5,
+    "Store TP": 5,
+    "Magic Accuracy": 0,
+    "Jobs": [
+      "rng"
+    ],
+    "IconId": 22151
+  },
+  {
+    "Name": "Mpaca's Bow",
+    "Name2": "Mpaca's Bow R20",
+    "Rank": 20,
+    "Type": "Bow",
+    "Skill Type": "Archery",
+    "STR": 15,
+    "AGI": 15,
+    "DMG": 288,
+    "Delay": 540,
+    "Ranged Accuracy": 45,
+    "Ranged Attack": 65,
+    "Archery Skill": 255,
+    "True Shot": 5,
+    "Store TP": 5,
+    "Magic Accuracy": 5,
+    "Jobs": [
+      "rng"
+    ],
+    "IconId": 22151
+  },
+  {
+    "Name": "Mpaca's Bow",
+    "Name2": "Mpaca's Bow R25",
+    "Rank": 25,
+    "Type": "Bow",
+    "Skill Type": "Archery",
+    "STR": 15,
+    "AGI": 15,
+    "DMG": 290,
+    "Delay": 540,
+    "Ranged Accuracy": 50,
+    "Ranged Attack": 70,
+    "Archery Skill": 255,
+    "True Shot": 5,
+    "Store TP": 5,
+    "Magic Accuracy": 10,
+    "Jobs": [
+      "rng"
+    ],
+    "IconId": 22151,
+    "Recycle": 3
+  },
+  {
+    "Name": "Mpaca's Bow",
+    "Name2": "Mpaca's Bow R30",
+    "Rank": 30,
+    "Type": "Bow",
+    "Skill Type": "Archery",
+    "STR": 15,
+    "AGI": 15,
+    "DMG": 292,
+    "Delay": 540,
+    "Ranged Accuracy": 55,
+    "Ranged Attack": 75,
+    "Archery Skill": 255,
+    "True Shot": 5,
+    "Store TP": 5,
+    "Magic Accuracy": 15,
+    "Jobs": [
+      "rng"
+    ],
+    "IconId": 22151,
+    "Recycle": 5
+  },
+  {
+    "Name": "Gleti's Crossbow",
+    "Name2": "Gleti's Crossbow R0",
+    "Rank": 0,
+    "Type": "Crossbow",
+    "Skill Type": "Marksmanship",
+    "AGI": 15,
+    "MND": 15,
+    "DMG": 115,
+    "Delay": 432,
+    "Ranged Accuracy": 40,
+    "Ranged Attack": 30,
+    "Marksmanship Skill": 255,
+    "Store TP": 5,
+    "Crit Rate": 5,
+    "Weapon Skill Damage": 10,
+    "Magic Accuracy": 0,
+    "Jobs": [
+      "rng"
+    ],
+    "IconId": 22150
+  },
+  {
+    "Name": "Gleti's Crossbow",
+    "Name2": "Gleti's Crossbow R15",
+    "Rank": 15,
+    "Type": "Crossbow",
+    "Skill Type": "Marksmanship",
+    "AGI": 15,
+    "MND": 15,
+    "DMG": 120,
+    "Delay": 432,
+    "Ranged Accuracy": 40,
+    "Ranged Attack": 60,
+    "Marksmanship Skill": 255,
+    "Store TP": 5,
+    "Crit Rate": 5,
+    "Weapon Skill Damage": 10,
+    "Magic Accuracy": 0,
+    "Jobs": [
+      "rng"
+    ],
+    "IconId": 22150
+  },
+  {
+    "Name": "Gleti's Crossbow",
+    "Name2": "Gleti's Crossbow R20",
+    "Rank": 20,
+    "Type": "Crossbow",
+    "Skill Type": "Marksmanship",
+    "AGI": 15,
+    "MND": 15,
+    "DMG": 121,
+    "Delay": 432,
+    "Ranged Accuracy": 45,
+    "Ranged Attack": 65,
+    "Marksmanship Skill": 255,
+    "Store TP": 5,
+    "Crit Rate": 5,
+    "Weapon Skill Damage": 10,
+    "Magic Accuracy": 5,
+    "Jobs": [
+      "rng"
+    ],
+    "IconId": 22150
+  },
+  {
+    "Name": "Gleti's Crossbow",
+    "Name2": "Gleti's Crossbow R25",
+    "Rank": 25,
+    "Type": "Crossbow",
+    "Skill Type": "Marksmanship",
+    "AGI": 15,
+    "MND": 15,
+    "DMG": 123,
+    "Delay": 432,
+    "Ranged Accuracy": 50,
+    "Ranged Attack": 70,
+    "Marksmanship Skill": 255,
+    "Store TP": 5,
+    "Crit Rate": 5,
+    "Weapon Skill Damage": 10,
+    "Magic Accuracy": 10,
+    "Jobs": [
+      "rng"
+    ],
+    "IconId": 22150,
+    "Snapshot": 5
+  },
+  {
+    "Name": "Gleti's Crossbow",
+    "Name2": "Gleti's Crossbow R30",
+    "Rank": 30,
+    "Type": "Crossbow",
+    "Skill Type": "Marksmanship",
+    "AGI": 15,
+    "MND": 15,
+    "DMG": 124,
+    "Delay": 432,
+    "Ranged Accuracy": 55,
+    "Ranged Attack": 75,
+    "Marksmanship Skill": 255,
+    "Store TP": 5,
+    "Crit Rate": 5,
+    "Weapon Skill Damage": 10,
+    "Magic Accuracy": 15,
+    "Jobs": [
+      "rng"
+    ],
+    "IconId": 22150,
+    "Snapshot": 10
+  },
+  {
+    "Name": "Earp",
+    "Name2": "Earp V",
+    "Type": "Gun",
+    "Skill Type": "Marksmanship",
+    "Marksmanship Skill": 277,
+    "DMG": 162,
+    "Delay": 582,
+    "DEX": 35,
+    "AGI": 35,
+    "Magic Accuracy Skill": 277,
+    "Crit Rate": 15,
+    "Magic Accuracy": 35,
+    "Ranged Accuracy": 35,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "IconId": 22164
+  },
+  {
+    "Name": "Earp",
+    "Name2": "Earp IV",
+    "Type": "Gun",
+    "Skill Type": "Marksmanship",
+    "Marksmanship Skill": 269,
+    "DMG": 151,
+    "Delay": 582,
+    "DEX": 30,
+    "AGI": 30,
+    "Magic Accuracy Skill": 269,
+    "Crit Rate": 12,
+    "Magic Accuracy": 30,
+    "Ranged Accuracy": 30,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "IconId": 22164
+  },
+  {
+    "Name": "Pinaka",
+    "Name2": "Pinaka V",
+    "Type": "Bow",
+    "Skill Type": "Archery",
+    "Archery Skill": 277,
+    "DMG": 324,
+    "Delay": 524,
+    "STR": 35,
+    "AGI": 35,
+    "Store TP": 10,
+    "Magic Accuracy Skill": 277,
+    "Magic Accuracy": 35,
+    "Ranged Accuracy": 35,
+    "Jobs": [
+      "rng"
+    ],
+    "IconId": 22163
+  },
+  {
+    "Name": "Pinaka",
+    "Name2": "Pinaka IV",
+    "Type": "Bow",
+    "Skill Type": "Archery",
+    "Archery Skill": 269,
+    "DMG": 309,
+    "Delay": 524,
+    "STR": 30,
+    "AGI": 30,
+    "Store TP": 7,
+    "Magic Accuracy Skill": 269,
+    "Magic Accuracy": 30,
+    "Ranged Accuracy": 30,
+    "Jobs": [
+      "rng"
+    ],
+    "IconId": 22163
+  },
+  {
+    "Name": "Nobility",
+    "DMG": 274,
+    "Delay": 600,
+    "AGI": 19,
+    "Subtle Blow": 12,
+    "STR": 19,
+    "Ranged Accuracy": 25,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Nobility",
+    "Aliases": [],
+    "IconId": 21214
+  },
+  {
+    "Name": "Vijaya Bow",
+    "DMG": 258,
+    "Delay": 540,
+    "Ranged Accuracy": 20,
+    "Store TP": 7,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Vijaya Bow",
+    "Aliases": [],
+    "IconId": 21215
+  },
+  {
+    "Name": "Nibiru Bow",
+    "DMG": 274,
+    "Delay": 600,
+    "AGI": 7,
+    "STR": 7,
+    "Ranged Accuracy": 10,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Nibiru Bow",
+    "Aliases": [],
+    "IconId": 21216,
+    "Enmity": -7
+  },
+  {
+    "Name": "Blurred Bow",
+    "DMG": 265,
+    "Delay": 540,
+    "Ranged Accuracy": 20,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Blurred Bow",
+    "Aliases": [],
+    "IconId": 21217
+  },
+  {
+    "Name": "Blurred Bow +1",
+    "DMG": 266,
+    "Delay": 524,
+    "Ranged Accuracy": 25,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Blurred Bow +1",
+    "Aliases": [],
+    "IconId": 21218
+  },
+  {
+    "Name": "Paloma Bow",
+    "DMG": 219,
+    "Delay": 490,
+    "AGI": 14,
+    "Ranged Attack": 30,
+    "STR": 14,
+    "Ranged Accuracy": 20,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Paloma Bow",
+    "Aliases": [],
+    "IconId": 21219
+  },
+  {
+    "Name": "Paloma Bow +1",
+    "DMG": 220,
+    "Delay": 480,
+    "AGI": 15,
+    "Ranged Attack": 31,
+    "STR": 15,
+    "Ranged Accuracy": 20,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Paloma Bow +1",
+    "Aliases": [],
+    "IconId": 21220
+  },
+  {
+    "Name": "Brahmastra",
+    "DMG": 261,
+    "Delay": 600,
+    "STR": 10,
+    "Subtle Blow": 5,
+    "Ranged Accuracy": 20,
+    "AGI": 10,
+    "HP": 30,
+    "Accuracy": 20,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Brahmastra",
+    "Aliases": [],
+    "IconId": 21221
+  },
+  {
+    "Name": "Mengado",
+    "DMG": 147,
+    "Delay": 300,
+    "STR": 5,
+    "Ranged Accuracy": 47,
+    "HP": 30,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "rng",
+      "sam",
+      "nin"
+    ],
+    "Name2": "Mengado",
+    "Aliases": [],
+    "IconId": 21222
+  },
+  {
+    "Name": "Mengado +1",
+    "DMG": 148,
+    "Delay": 291,
+    "STR": 6,
+    "Ranged Accuracy": 47,
+    "HP": 35,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "rng",
+      "sam",
+      "nin"
+    ],
+    "Name2": "Mengado +1",
+    "Aliases": [],
+    "IconId": 21223
+  },
+  {
+    "Name": "Phaosphaelia",
+    "DMG": 279,
+    "Delay": 735,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Phaosphaelia",
+    "Aliases": [],
+    "IconId": 21224
+  },
+  {
+    "Name": "Homestead Bow",
+    "DMG": 238,
+    "Delay": 540,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Homestead Bow",
+    "Aliases": [],
+    "IconId": 21226
+  },
+  {
+    "Name": "Hangaku-No-Yumi",
+    "DMG": 251,
+    "Delay": 600,
+    "Ranged Accuracy": 15,
+    "Ranged Attack": 25,
+    "Jobs": [
+      "rng",
+      "sam"
+    ],
+    "Name2": "Hangaku-No-Yumi",
+    "Aliases": [],
+    "IconId": 21227
+  },
+  {
+    "Name": "Falubeza",
+    "DMG": 243,
+    "Delay": 540,
+    "Ranged Accuracy": 30,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Falubeza",
+    "Aliases": [],
+    "IconId": 21228
+  },
+  {
+    "Name": "Cibitshavore",
+    "DMG": 261,
+    "Delay": 600,
+    "AGI": 3,
+    "Ranged Accuracy": 6,
+    "Jobs": [
+      "rng",
+      "sam"
+    ],
+    "Name2": "Cibitshavore",
+    "Aliases": [],
+    "IconId": 21229
+  },
+  {
+    "Name": "Bocluamni +2",
+    "DMG": 216,
+    "Delay": 540,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Bocluamni +2",
+    "Aliases": [],
+    "IconId": 21230
+  },
+  {
+    "Name": "Homestead Bowgun",
+    "DMG": 135,
+    "Delay": 432,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Homestead Bowgun",
+    "Aliases": [
+      "Home. Bowgun"
+    ],
+    "IconId": 21248
+  },
+  {
+    "Name": "Illapa",
+    "DMG": 135,
+    "Delay": 432,
+    "Ranged Attack": 5,
+    "Subtle Blow": 10,
+    "Ranged Accuracy": 15,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Illapa",
+    "Aliases": [],
+    "IconId": 21256,
+    "Enmity": -5
+  },
+  {
+    "Name": "Nibiru Gun",
+    "DMG": 119,
+    "Delay": 600,
+    "Ranged Attack": 10,
+    "AGI": 7,
+    "DEX": 7,
+    "Accuracy": 20,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Nibiru Gun",
+    "Aliases": [],
+    "IconId": 21273
+  },
+  {
+    "Name": "Homestead Gun",
+    "DMG": 130,
+    "Delay": 600,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Homestead Gun",
+    "Aliases": [],
+    "IconId": 21275
+  },
+  {
+    "Name": "Pulfanxa",
+    "DMG": 108,
+    "Delay": 600,
+    "STR": 3,
+    "Ranged Attack": 5,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Pulfanxa",
+    "Aliases": [],
+    "IconId": 21276
+  },
+  {
+    "Name": "Lionsquall",
+    "DMG": 116,
+    "Delay": 600,
+    "Ranged Attack": 20,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Lionsquall",
+    "Aliases": [],
+    "IconId": 21277,
+    "Enmity": -10
+  },
+  {
+    "Name": "Deathlocke",
+    "DMG": 82,
+    "Delay": 480,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Deathlocke",
+    "Aliases": [],
+    "IconId": 21278,
+    "Enmity": -10,
+    "Magic Damage": 60
+  },
+  {
+    "Name": "Hgafircian +2",
+    "DMG": 113,
+    "Delay": 660,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Hgafircian +2",
+    "Aliases": [],
+    "IconId": 21279
+  },
+  {
+    "Name": "Vanir Gun",
+    "DMG": 113,
+    "Delay": 600,
+    "Ranged Attack": 20,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Vanir Gun",
+    "Aliases": [],
+    "IconId": 21284,
+    "Magic Attack": 10
+  },
+  {
+    "Name": "Wingcutter",
+    "DMG": 64,
+    "Delay": 294,
+    "DEX": 5,
+    "AGI": 5,
+    "Jobs": [
+      "thf",
+      "nin"
+    ],
+    "Name2": "Wingcutter",
+    "Aliases": [],
+    "IconId": 21349,
+    "Wind Resist": 15
+  },
+  {
+    "Name": "Wingcutter +1",
+    "DMG": 65,
+    "Delay": 286,
+    "DEX": 5,
+    "AGI": 6,
+    "Jobs": [
+      "thf",
+      "nin"
+    ],
+    "Name2": "Wingcutter +1",
+    "Aliases": [],
+    "IconId": 21350,
+    "Wind Resist": 20
+  },
+  {
+    "Name": "Bestas Bane",
+    "DMG": 65,
+    "Delay": 286,
+    "Jobs": [
+      "thf",
+      "nin",
+      "blu",
+      "dnc"
+    ],
+    "Name2": "Bestas Bane",
+    "Aliases": [],
+    "IconId": 21368,
+    "Fire Resist": 12
+  },
+  {
+    "Name": "Albin Bane",
+    "DMG": 66,
+    "Delay": 240,
+    "MP": 15,
+    "Ranged Attack": 20,
+    "Magic Accuracy": 5,
+    "Ranged Accuracy": 20,
+    "HP": 15,
+    "Jobs": [
+      "thf",
+      "nin",
+      "blu",
+      "dnc"
+    ],
+    "Name2": "Albin Bane",
+    "Aliases": [],
+    "IconId": 21390
+  },
+  {
+    "Name": "Animator Z",
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Animator Z",
+    "Aliases": [],
+    "IconId": 21392
+  },
+  {
+    "Name": "Neo Animator",
+    "DMG": 0,
+    "Delay": 999,
+    "Accuracy": 10,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Neo Animator",
+    "Aliases": [],
+    "IconId": 21433
+  },
+  {
+    "Name": "Divinator",
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Divinator",
+    "Aliases": [],
+    "IconId": 21452
+  },
+  {
+    "Name": "Animator P",
+    "DMG": 0,
+    "Delay": 999,
+    "STR": 15,
+    "VIT": 15,
+    "MND": 15,
+    "CHR": 15,
+    "AGI": 15,
+    "DEX": 15,
+    "INT": 15,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Animator P",
+    "Aliases": [],
+    "IconId": 21456
+  },
+  {
+    "Name": "Animator P +1",
+    "DMG": 0,
+    "Delay": 999,
+    "STR": 20,
+    "VIT": 20,
+    "MND": 20,
+    "CHR": 20,
+    "AGI": 20,
+    "DEX": 20,
+    "INT": 20,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Animator P +1",
+    "Aliases": [],
+    "IconId": 21457
+  },
+  {
+    "Name": "Animator P II",
+    "DMG": 0,
+    "Delay": 999,
+    "STR": 15,
+    "VIT": 15,
+    "MND": 15,
+    "CHR": 15,
+    "AGI": 15,
+    "DEX": 15,
+    "INT": 15,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Animator P II",
+    "Aliases": [],
+    "IconId": 21458
+  },
+  {
+    "Name": "Animator P II +1",
+    "DMG": 0,
+    "Delay": 999,
+    "STR": 20,
+    "VIT": 20,
+    "MND": 20,
+    "CHR": 20,
+    "AGI": 20,
+    "DEX": 20,
+    "INT": 20,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Animator P II +1",
+    "Aliases": [],
+    "IconId": 21459
+  },
+  {
+    "Name": "Doomsday",
+    "DMG": 120,
+    "Delay": 680,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Doomsday",
+    "Aliases": [],
+    "IconId": 21476
+  },
+  {
+    "Name": "Atalanta",
+    "DMG": 69,
+    "Delay": 130,
+    "Ranged Accuracy": 32,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Atalanta",
+    "Aliases": [],
+    "IconId": 21477
+  },
+  {
+    "Name": "Tsoabichi Crossbow",
+    "DMG": 104,
+    "Delay": 288,
+    "Ranged Accuracy": 5,
+    "Ranged Attack": 15,
+    "Jobs": [
+      "war",
+      "thf",
+      "drk",
+      "rng"
+    ],
+    "Name2": "Tsoabichi Crossbow",
+    "Aliases": [
+      "Tsoa. Crossbow"
+    ],
+    "IconId": 21479
+  },
+  {
+    "Name": "Blurred Crossbow",
+    "DMG": 120,
+    "Delay": 288,
+    "Ranged Accuracy": 20,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Blurred Crossbow",
+    "Aliases": [],
+    "IconId": 21480
+  },
+  {
+    "Name": "Blurred Crossbow +1",
+    "DMG": 121,
+    "Delay": 280,
+    "Ranged Accuracy": 25,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Blurred Crossbow +1",
+    "Aliases": [
+      "Blurred Cross. +1"
+    ],
+    "IconId": 21481
+  },
+  {
+    "Name": "Compensator",
+    "DMG": 89,
+    "Delay": 480,
+    "Ranged Accuracy": 10,
+    "Ranged Attack": 10,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Compensator",
+    "Aliases": [],
+    "IconId": 21482
+  },
+  {
+    "Name": "Malison",
+    "DMG": 92,
+    "Delay": 480,
+    "Ranged Attack": 25,
+    "AGI": 15,
+    "Ranged Accuracy": 19,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Malison",
+    "Aliases": [],
+    "IconId": 21483,
+    "MDT": -3
+  },
+  {
+    "Name": "Malison +1",
+    "DMG": 93,
+    "Delay": 466,
+    "Ranged Attack": 25,
+    "AGI": 16,
+    "Ranged Accuracy": 20,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Malison +1",
+    "Aliases": [],
+    "IconId": 21484,
+    "MDT": -4
+  },
+  {
+    "Name": "Tokko Bow",
+    "DMG": 136,
+    "Delay": 360,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "rng",
+      "sam",
+      "nin"
+    ],
+    "Name2": "Tokko Bow",
+    "Aliases": [],
+    "IconId": 22108
+  },
+  {
+    "Name": "Ajja Bow",
+    "DMG": 147,
+    "Delay": 360,
+    "Ranged Accuracy": 20,
+    "Magic Accuracy": 20,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "rng",
+      "sam",
+      "nin"
+    ],
+    "Name2": "Ajja Bow",
+    "Aliases": [],
+    "IconId": 22109
+  },
+  {
+    "Name": "Eletta Bow",
+    "DMG": 157,
+    "Delay": 360,
+    "Ranged Attack": 20,
+    "Magic Accuracy": 30,
+    "Ranged Accuracy": 30,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "rng",
+      "sam",
+      "nin"
+    ],
+    "Name2": "Eletta Bow",
+    "Aliases": [],
+    "IconId": 22110
+  },
+  {
+    "Name": "Kaja Bow",
+    "DMG": 164,
+    "Delay": 360,
+    "STR": 10,
+    "Ranged Attack": 25,
+    "Ranged Accuracy": 35,
+    "AGI": 10,
+    "DEX": 10,
+    "Magic Accuracy": 35,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "rng",
+      "sam",
+      "nin"
+    ],
+    "Name2": "Kaja Bow",
+    "Aliases": [],
+    "IconId": 22111
+  },
+  {
+    "Name": "Teller",
+    "DMG": 270,
+    "Delay": 600,
+    "AGI": 15,
+    "Ranged Accuracy": 15,
+    "DEX": 15,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Teller",
+    "Aliases": [],
+    "IconId": 22113,
+    "Enmity": -5
+  },
+  {
+    "Name": "Steinthor",
+    "DMG": 290,
+    "Delay": 600,
+    "AGI": 23,
+    "Ranged Accuracy": 40,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Steinthor",
+    "Aliases": [],
+    "IconId": 22114
+  },
+  {
+    "Name": "Venery Bow",
+    "DMG": 243,
+    "Delay": 600,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Venery Bow",
+    "Aliases": [],
+    "IconId": 22118
+  },
+  {
+    "Name": "Wochowsen",
+    "DMG": 135,
+    "Delay": 288,
+    "Ranged Accuracy": 40,
+    "Ranged Attack": 30,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Wochowsen",
+    "Aliases": [],
+    "IconId": 22119,
+    "Magic Damage": 70
+  },
+  {
+    "Name": "Imati",
+    "DMG": 145,
+    "Delay": 432,
+    "AGI": 15,
+    "Ranged Attack": 30,
+    "STR": 15,
+    "Ranged Accuracy": 15,
+    "DEX": 15,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Imati",
+    "Aliases": [],
+    "IconId": 22120,
+    "Enmity": -5
+  },
+  {
+    "Name": "Imati +1",
+    "DMG": 146,
+    "Delay": 424,
+    "AGI": 16,
+    "Ranged Attack": 30,
+    "STR": 16,
+    "Ranged Accuracy": 16,
+    "DEX": 16,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Imati +1",
+    "Aliases": [],
+    "IconId": 22121,
+    "Enmity": -6
+  },
+  {
+    "Name": "Arasy Bow",
+    "DMG": 226,
+    "Delay": 540,
+    "STR": 12,
+    "Ranged Accuracy": 15,
+    "DEX": 12,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Arasy Bow",
+    "Aliases": [],
+    "IconId": 22122
+  },
+  {
+    "Name": "Arasy Bow +1",
+    "DMG": 227,
+    "Delay": 524,
+    "STR": 17,
+    "Ranged Accuracy": 20,
+    "DEX": 17,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Arasy Bow +1",
+    "Aliases": [],
+    "IconId": 22123
+  },
+  {
+    "Name": "Exalted Bow",
+    "DMG": 205,
+    "Delay": 360,
+    "AGI": 7,
+    "STR": 7,
+    "Ranged Accuracy": 52,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "rng",
+      "sam",
+      "nin"
+    ],
+    "Name2": "Exalted Bow",
+    "Aliases": [],
+    "IconId": 22125
+  },
+  {
+    "Name": "Exalted Bow +1",
+    "DMG": 206,
+    "Delay": 351,
+    "AGI": 12,
+    "STR": 12,
+    "Ranged Accuracy": 57,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "rng",
+      "sam",
+      "nin"
+    ],
+    "Name2": "Exalted Bow +1",
+    "Aliases": [],
+    "IconId": 22126
+  },
+  {
+    "Name": "Raetic Bow",
+    "DMG": 210,
+    "Delay": 360,
+    "MP": 25,
+    "Ranged Accuracy": 57,
+    "HP": 35,
+    "Jobs": [
+      "war",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "smn",
+      "blu",
+      "sch"
+    ],
+    "Name2": "Raetic Bow",
+    "Aliases": [],
+    "IconId": 22127,
+    "DT": -2
+  },
+  {
+    "Name": "Raetic Bow +1",
+    "DMG": 211,
+    "Delay": 351,
+    "MP": 30,
+    "Store TP": 1,
+    "Ranged Accuracy": 62,
+    "HP": 40,
+    "Jobs": [
+      "war",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "smn",
+      "blu",
+      "sch"
+    ],
+    "Name2": "Raetic Bow +1",
+    "Aliases": [],
+    "IconId": 22128,
+    "DT": -3
+  },
+  {
+    "Name": "Voluspa Bow",
+    "DMG": 204,
+    "Delay": 540,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Voluspa Bow",
+    "Aliases": [],
+    "IconId": 22133
+  },
+  {
+    "Name": "Holliday",
+    "DMG": 107,
+    "Delay": 600,
+    "AGI": 15,
+    "Ranged Attack": 15,
+    "STR": 15,
+    "Store TP": 5,
+    "Ranged Accuracy": 10,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Holliday",
+    "Aliases": [],
+    "IconId": 22134
+  },
+  {
+    "Name": "Arasy Gun",
+    "DMG": 107,
+    "Delay": 600,
+    "AGI": 12,
+    "Ranged Attack": 15,
+    "STR": 12,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Arasy Gun",
+    "Aliases": [],
+    "IconId": 22135
+  },
+  {
+    "Name": "Arasy Gun +1",
+    "DMG": 108,
+    "Delay": 582,
+    "AGI": 17,
+    "Ranged Attack": 20,
+    "STR": 17,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Arasy Gun +1",
+    "Aliases": [],
+    "IconId": 22136
+  },
+  {
+    "Name": "Exalted Crossbow",
+    "DMG": 110,
+    "Delay": 232,
+    "AGI": 10,
+    "Ranged Accuracy": 32,
+    "Jobs": [
+      "war",
+      "thf",
+      "drk",
+      "rng"
+    ],
+    "Name2": "Exalted Crossbow",
+    "Aliases": [
+      "Exalted C.bow"
+    ],
+    "IconId": 22137
+  },
+  {
+    "Name": "Voluspa Gun",
+    "DMG": 113,
+    "Delay": 600,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Voluspa Gun",
+    "Aliases": [],
+    "IconId": 22144
+  },
+  {
+    "Name": "Artemis's Bow +2",
+    "DMG": 276,
+    "Delay": 540,
+    "Ranged Attack": 40,
+    "AGI": 30,
+    "Ranged Accuracy": 40,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Artemis's Bow +2",
+    "Aliases": [],
+    "IconId": 22169
+  },
+  {
+    "Name": "Scout's Crossbow",
+    "DMG": 126,
+    "Delay": 288,
+    "Magic Accuracy": 30,
+    "Ranged Accuracy": 30,
+    "HP": 130,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Scout's Crossbow",
+    "Aliases": [],
+    "IconId": 22147,
+    "Magic Damage": 186
+  },
+  {
+    "Name": "Arke Crossbow",
+    "DMG": 127,
+    "Delay": 280,
+    "Magic Accuracy": 40,
+    "Ranged Accuracy": 40,
+    "HP": 140,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Arke Crossbow",
+    "Aliases": [],
+    "IconId": 22148,
+    "Magic Damage": 201
+  },
+  {
+    "Name": "Sharanga",
+    "DMG": 128,
+    "Delay": 280,
+    "Magic Accuracy": 50,
+    "Ranged Accuracy": 50,
+    "HP": 150,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Sharanga",
+    "Aliases": [],
+    "IconId": 22149,
+    "Magic Damage": 217
+  },
+  {
+    "Name": "Exeter",
+    "DMG": 150,
+    "Delay": 600,
+    "AGI": 30,
+    "Magic Accuracy": 40,
+    "Store TP": 10,
+    "Ranged Accuracy": 40,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Exeter",
+    "Aliases": [],
+    "IconId": 22170
+  },
+  {
+    "Name": "Prime Bow",
+    "DMG": 277,
+    "Delay": 524,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Prime Bow",
+    "Aliases": [],
+    "IconId": 22155
+  },
+  {
+    "Name": "Prime Gun",
+    "DMG": 128,
+    "Delay": 582,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Prime Gun",
+    "Aliases": [],
+    "IconId": 22159
+  },
+  {
+    "Name": "Dathaba Bow",
+    "DMG": 210,
+    "Delay": 360,
+    "Ranged Accuracy": 27,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "rng",
+      "sam",
+      "nin"
+    ],
+    "Name2": "Dathaba Bow",
+    "Aliases": [],
+    "IconId": 22166
+  },
+  {
+    "Name": "Dathaba Crossbow",
+    "DMG": 128,
+    "Delay": 288,
+    "Jobs": [
+      "war",
+      "thf",
+      "drk",
+      "rng"
+    ],
+    "Name2": "Dathaba Crossbow",
+    "Aliases": [],
+    "IconId": 22167
+  },
+  {
+    "Name": "Divinator II",
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Divinator II",
+    "Aliases": [],
+    "IconId": 22261
+  },
+  {
+    "Name": "Antitail",
+    "DMG": 70,
+    "Delay": 265,
+    "MP": 35,
+    "Ranged Attack": 20,
+    "Ranged Accuracy": 20,
+    "HP": 35,
+    "Jobs": [
+      "war",
+      "thf",
+      "rng"
+    ],
+    "Name2": "Antitail",
+    "Aliases": [],
+    "IconId": 22266,
+    "Light Resist": 15,
+    "Dark Resist": 15,
+    "DA": 3
+  },
+  {
+    "Name": "Telopanos Bow",
+    "DMG": 316,
+    "Delay": 582,
+    "Ranged Accuracy": 32,
+    "Magic Accuracy": 32,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Telopanos Bow",
+    "Aliases": null,
+    "IconId": 22176,
+    "DT": -5
+  },
+  {
+    "Name": "Mass Chalemie",
+    "IconId": 17363,
+    "DMG": 0,
+    "Delay": 240,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Mass Chalemie",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Daurdabla",
+    "IconId": 18571,
+    "DMG": 0,
+    "Delay": 240,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Daurdabla",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Gjallarhorn",
+    "IconId": 18572,
+    "DMG": 0,
+    "Delay": 240,
+    "CHR": 10,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Gjallarhorn",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Stoertebeker",
+    "IconId": 19740,
+    "Skill Type": "Marksmanship",
+    "DMG": 55,
+    "Delay": 480,
+    "Ranged Accuracy": 7,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Stoertebeker",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Circinae",
+    "IconId": 19940,
+    "Skill Type": "Archery",
+    "DMG": 116,
+    "Delay": 524,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Circinae",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Gymnogyps",
+    "IconId": 19941,
+    "Skill Type": "Archery",
+    "DMG": 44,
+    "Delay": 540,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Gymnogyps",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Terathopus",
+    "IconId": 19942,
+    "Skill Type": "Archery",
+    "DMG": 111,
+    "Delay": 524,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Terathopus",
+    "Aliases": []
+  },
+  {
+    "Name": "Mollfrith",
+    "IconId": 19944,
+    "Skill Type": "Marksmanship",
+    "DMG": 63,
+    "Delay": 600,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Mollfrith",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Aithon",
+    "IconId": 19945,
+    "Skill Type": "Marksmanship",
+    "DMG": 21,
+    "Delay": 660,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Aithon",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Erra",
+    "IconId": 19946,
+    "Skill Type": "Marksmanship",
+    "DMG": 57,
+    "Delay": 582,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Erra",
+    "Aliases": []
+  },
+  {
+    "Name": "Eminent Bow",
+    "IconId": 21231,
+    "Skill Type": "Archery",
+    "DMG": 263,
+    "Delay": 720,
+    "Ranged Accuracy": 15,
+    "Ranged Attack": 10,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Eminent Bow",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Phulax Bow",
+    "IconId": 21232,
+    "Skill Type": "Archery",
+    "DMG": 126,
+    "Delay": 360,
+    "VIT": 6,
+    "Ranged Accuracy": 12,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "rng",
+      "sam",
+      "nin"
+    ],
+    "Name2": "Phulax Bow",
+    "Aliases": [],
+    "Rare": true,
+    "PDT": -1
+  },
+  {
+    "Name": "Ajjub Bow",
+    "IconId": 21233,
+    "Skill Type": "Archery",
+    "DMG": 214,
+    "Delay": 540,
+    "STR": 12,
+    "AGI": 12,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Ajjub Bow",
+    "Aliases": [],
+    "Rare": true,
+    "Ice Resist": 20
+  },
+  {
+    "Name": "Circinae -1",
+    "IconId": 21234,
+    "Skill Type": "Archery",
+    "DMG": 110,
+    "Delay": 524,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Circinae -1",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Camaraderie Bow",
+    "IconId": 21235,
+    "Skill Type": "Archery",
+    "DMG": 159,
+    "Delay": 540,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Camaraderie Bow",
+    "Aliases": [
+      "Cama. Bow"
+    ],
+    "Rare": true
+  },
+  {
+    "Name": "Bocluamni +1",
+    "IconId": 21236,
+    "Skill Type": "Archery",
+    "DMG": 181,
+    "Delay": 540,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Bocluamni +1",
+    "Aliases": []
+  },
+  {
+    "Name": "Forefront Bow",
+    "IconId": 21237,
+    "Skill Type": "Archery",
+    "DMG": 126,
+    "Delay": 540,
+    "Ranged Accuracy": 15,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Forefront Bow",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Speleogen Bow",
+    "IconId": 21238,
+    "Skill Type": "Archery",
+    "DMG": 221,
+    "Delay": 600,
+    "Ranged Accuracy": 8,
+    "Ranged Attack": 5,
+    "Jobs": [
+      "rng",
+      "sam"
+    ],
+    "Name2": "Speleogen Bow",
+    "Aliases": []
+  },
+  {
+    "Name": "Echidna's Bow",
+    "IconId": 21239,
+    "Skill Type": "Archery",
+    "DMG": 248,
+    "Delay": 600,
+    "Store TP": 4,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Echidna's Bow",
+    "Aliases": []
+  },
+  {
+    "Name": "Echidna's Bow +1",
+    "IconId": 21240,
+    "Skill Type": "Archery",
+    "DMG": 249,
+    "Delay": 582,
+    "Store TP": 5,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Echidna's Bow +1",
+    "Aliases": []
+  },
+  {
+    "Name": "Coalition Bow",
+    "IconId": 21241,
+    "Skill Type": "Archery",
+    "DMG": 102,
+    "Delay": 540,
+    "Ranged Accuracy": 10,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Coalition Bow",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Bocluamni",
+    "IconId": 21242,
+    "Skill Type": "Archery",
+    "DMG": 121,
+    "Delay": 540,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Bocluamni",
+    "Aliases": []
+  },
+  {
+    "Name": "Ahkormaar Bow",
+    "IconId": 21243,
+    "Skill Type": "Archery",
+    "DMG": 103,
+    "Delay": 540,
+    "HP": 60,
+    "AGI": 5,
+    "Ranged Accuracy": 10,
+    "Ranged Attack": 10,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Ahkormaar Bow",
+    "Aliases": []
+  },
+  {
+    "Name": "Ahkormaar Bow +1",
+    "IconId": 21244,
+    "Skill Type": "Archery",
+    "DMG": 104,
+    "Delay": 524,
+    "HP": 65,
+    "AGI": 6,
+    "Ranged Accuracy": 11,
+    "Ranged Attack": 11,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Ahkormaar Bow +1",
+    "Aliases": []
+  },
+  {
+    "Name": "Guglielmo's Bow",
+    "IconId": 21245,
+    "Skill Type": "Marksmanship",
+    "DMG": 30,
+    "Delay": 216,
+    "AGI": 5,
+    "MND": 5,
+    "Magic Accuracy": 7,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Guglielmo's Bow",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Iqonde Crossbow",
+    "IconId": 21249,
+    "Skill Type": "Marksmanship",
+    "DMG": 98,
+    "Delay": 288,
+    "Ranged Accuracy": 12,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Iqonde Crossbow",
+    "Aliases": []
+  },
+  {
+    "Name": "Iqonde Crossbow +1",
+    "IconId": 21250,
+    "Skill Type": "Marksmanship",
+    "DMG": 99,
+    "Delay": 280,
+    "Ranged Accuracy": 13,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Iqonde Crossbow +1",
+    "Aliases": [
+      "Iqonde Cross. +1"
+    ]
+  },
+  {
+    "Name": "Eminent Crossbow",
+    "IconId": 21251,
+    "Skill Type": "Marksmanship",
+    "DMG": 88,
+    "Delay": 288,
+    "Ranged Accuracy": 15,
+    "Ranged Attack": 10,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Eminent Crossbow",
+    "Aliases": [
+      "Em. Crossbow"
+    ],
+    "Rare": true
+  },
+  {
+    "Name": "One-Eyed",
+    "IconId": 21252,
+    "Skill Type": "Marksmanship",
+    "DMG": 60,
+    "Delay": 216,
+    "Ranged Accuracy": 12,
+    "Jobs": [
+      "thf",
+      "rng"
+    ],
+    "Name2": "One-Eyed",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Atetepeyorg",
+    "IconId": 21253,
+    "Skill Type": "Marksmanship",
+    "DMG": 121,
+    "Delay": 432,
+    "STR": 12,
+    "AGI": 12,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Atetepeyorg",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": -8,
+    "Water Resist": 20
+  },
+  {
+    "Name": "Camaraderie Bowgun",
+    "IconId": 21254,
+    "Skill Type": "Marksmanship",
+    "DMG": 90,
+    "Delay": 432,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Camaraderie Bowgun",
+    "Aliases": [
+      "Cama. Bowgun"
+    ],
+    "Rare": true
+  },
+  {
+    "Name": "Forefront Bowgun",
+    "IconId": 21255,
+    "Skill Type": "Marksmanship",
+    "DMG": 72,
+    "Delay": 432,
+    "Ranged Accuracy": 15,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Forefront Bowgun",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Zoquittihuitz",
+    "IconId": 21257,
+    "Skill Type": "Marksmanship",
+    "DMG": 90,
+    "Delay": 432,
+    "AGI": 8,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Zoquittihuitz",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": -8,
+    "Water Resist": 20
+  },
+  {
+    "Name": "Malayo Crossbow",
+    "IconId": 21258,
+    "Skill Type": "Marksmanship",
+    "DMG": 45,
+    "Delay": 288,
+    "AGI": 6,
+    "Ranged Accuracy": 5,
+    "Ranged Attack": 10,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Malayo Crossbow",
+    "Aliases": [],
+    "Enmity": -5
+  },
+  {
+    "Name": "Malayo Crossbow +1",
+    "IconId": 21259,
+    "Skill Type": "Marksmanship",
+    "DMG": 46,
+    "Delay": 280,
+    "AGI": 7,
+    "Ranged Accuracy": 6,
+    "Ranged Attack": 11,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Malayo Crossbow +1",
+    "Aliases": [],
+    "Enmity": -6
+  },
+  {
+    "Name": "Eminent Gun",
+    "IconId": 21281,
+    "Skill Type": "Marksmanship",
+    "DMG": 97,
+    "Delay": 600,
+    "Ranged Accuracy": 15,
+    "Ranged Attack": 10,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Eminent Gun",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Qasama Hexagun",
+    "IconId": 21282,
+    "Skill Type": "Marksmanship",
+    "DMG": 50,
+    "Delay": 480,
+    "Magic Accuracy": -20,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Qasama Hexagun",
+    "Aliases": [],
+    "Rare": true,
+    "Magic Attack": 15
+  },
+  {
+    "Name": "Mollfrith -1",
+    "IconId": 21283,
+    "Skill Type": "Marksmanship",
+    "DMG": 59,
+    "Delay": 600,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Mollfrith -1",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Camaraderie Gun",
+    "IconId": 21285,
+    "Skill Type": "Marksmanship",
+    "DMG": 75,
+    "Delay": 600,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Camaraderie Gun",
+    "Aliases": [
+      "Cama. Gun"
+    ],
+    "Rare": true
+  },
+  {
+    "Name": "Hgafircian +1",
+    "IconId": 21286,
+    "Skill Type": "Marksmanship",
+    "DMG": 95,
+    "Delay": 660,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Hgafircian +1",
+    "Aliases": []
+  },
+  {
+    "Name": "Forefront Gun",
+    "IconId": 21287,
+    "Skill Type": "Marksmanship",
+    "DMG": 60,
+    "Delay": 600,
+    "Ranged Accuracy": 15,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Forefront Gun",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Surefire Arquebus",
+    "IconId": 21288,
+    "Skill Type": "Marksmanship",
+    "DMG": 96,
+    "Delay": 600,
+    "Ranged Accuracy": 8,
+    "Ranged Attack": 5,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Surefire Arquebus",
+    "Aliases": [],
+    "Enmity": -4
+  },
+  {
+    "Name": "Donderbuss",
+    "IconId": 21289,
+    "Skill Type": "Marksmanship",
+    "DMG": 107,
+    "Delay": 600,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Donderbuss",
+    "Aliases": []
+  },
+  {
+    "Name": "Donderbuss +1",
+    "IconId": 21290,
+    "Skill Type": "Marksmanship",
+    "DMG": 108,
+    "Delay": 582,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Donderbuss +1",
+    "Aliases": []
+  },
+  {
+    "Name": "Shadeshot Gun",
+    "IconId": 21291,
+    "Skill Type": "Marksmanship",
+    "DMG": 63,
+    "Delay": 600,
+    "Ranged Accuracy": 10,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Shadeshot Gun",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Bandeiras Gun",
+    "IconId": 21292,
+    "Skill Type": "Marksmanship",
+    "DMG": 64,
+    "Delay": 600,
+    "AGI": 11,
+    "Ranged Attack": 10,
+    "Store TP": 5,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Bandeiras Gun",
+    "Aliases": []
+  },
+  {
+    "Name": "Bandeiras Gun +1",
+    "IconId": 21293,
+    "Skill Type": "Marksmanship",
+    "DMG": 65,
+    "Delay": 582,
+    "AGI": 12,
+    "Ranged Attack": 11,
+    "Store TP": 6,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Bandeiras Gun +1",
+    "Aliases": []
+  },
+  {
+    "Name": "Hgafircian",
+    "IconId": 21294,
+    "Skill Type": "Marksmanship",
+    "DMG": 70,
+    "Delay": 660,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Hgafircian",
+    "Aliases": []
+  },
+  {
+    "Name": "Halakaala",
+    "IconId": 21340,
+    "Skill Type": "Throwing",
+    "DMG": 30,
+    "Delay": 286,
+    "Ranged Accuracy": 5,
+    "Accuracy": 5,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Halakaala",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Narmar Boomerang",
+    "IconId": 21348,
+    "Skill Type": "Throwing",
+    "DMG": 45,
+    "Delay": 286,
+    "Ranged Attack": 10,
+    "Attack": 10,
+    "Jobs": [
+      "war",
+      "thf",
+      "rng"
+    ],
+    "Name2": "Narmar Boomerang",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Dunna",
+    "IconId": 21372,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "geo"
+    ],
+    "Name2": "Dunna",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Magneto",
+    "IconId": 21375,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Magneto",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Marsyas",
+    "IconId": 21398,
+    "DMG": 3,
+    "Delay": 240,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Marsyas",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Nibiru Harp",
+    "IconId": 21399,
+    "DMG": 0,
+    "Delay": 240,
+    "CHR": 7,
+    "Magic Accuracy": 10,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Nibiru Harp",
+    "Aliases": []
+  },
+  {
+    "Name": "Blurred Harp",
+    "IconId": 21400,
+    "DMG": 0,
+    "Delay": 240,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Blurred Harp",
+    "Aliases": []
+  },
+  {
+    "Name": "Blurred Harp +1",
+    "IconId": 21401,
+    "DMG": 0,
+    "Delay": 240,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Blurred Harp +1",
+    "Aliases": []
+  },
+  {
+    "Name": "Damani Horn",
+    "IconId": 21402,
+    "DMG": 0,
+    "Delay": 240,
+    "MP": 20,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Damani Horn",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Damani Horn +1",
+    "IconId": 21403,
+    "DMG": 0,
+    "Delay": 240,
+    "MP": 25,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Damani Horn +1",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Eminent Flute",
+    "IconId": 21405,
+    "DMG": 3,
+    "Delay": 240,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Eminent Flute",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Homestead Flute",
+    "IconId": 21406,
+    "DMG": 3,
+    "Delay": 240,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Homestead Flute",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Terpander",
+    "IconId": 21407,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Terpander",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Camaraderie Harp",
+    "IconId": 21408,
+    "DMG": 0,
+    "Delay": 240,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Camaraderie Harp",
+    "Aliases": [
+      "Cama. Harp"
+    ],
+    "Rare": true
+  },
+  {
+    "Name": "Forefront Flute",
+    "IconId": 21409,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Forefront Flute",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Eminent Animator",
+    "IconId": 21453,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Eminent Animator",
+    "Aliases": [
+      "Em. Animator"
+    ],
+    "Rare": true
+  },
+  {
+    "Name": "Forefront Animator",
+    "IconId": 21454,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Forefront Animator",
+    "Aliases": [
+      "F. Animator"
+    ],
+    "Rare": true
+  },
+  {
+    "Name": "Alternator",
+    "IconId": 21455,
+    "DMG": 0,
+    "Delay": 240,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Alternator",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Filiae Bell",
+    "IconId": 21461,
+    "DMG": 0,
+    "Delay": 999,
+    "MP": 30,
+    "Jobs": [
+      "geo"
+    ],
+    "Name2": "Filiae Bell",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Eminent Bell",
+    "IconId": 21462,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "geo"
+    ],
+    "Name2": "Eminent Bell",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Nepote Bell",
+    "IconId": 21463,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "geo"
+    ],
+    "Name2": "Nepote Bell",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Moros Crossbow +1",
+    "IconId": 21478,
+    "Skill Type": "Marksmanship",
+    "DMG": 131,
+    "Delay": 432,
+    "Ranged Attack": 18,
+    "Store TP": 6,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Moros Crossbow +1",
+    "Aliases": [
+      "Moros Cross. +1"
+    ],
+    "Rare": true
+  },
+  {
+    "Name": "Miracle Cheer",
+    "IconId": 22249,
+    "DMG": 0,
+    "Delay": 240,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Miracle Cheer",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Eminent Animator II",
+    "IconId": 22260,
+    "DMG": 0,
+    "Delay": 240,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Eminent Animator II",
+    "Aliases": [
+      "E. Animator II"
+    ],
+    "Rare": true
+  },
+  {
+    "Name": "Prime Horn",
+    "IconId": 22303,
+    "DMG": 0,
+    "Delay": 240,
+    "CHR": 3,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Prime Horn",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Loughnashade",
+    "IconId": 22304,
+    "DMG": 0,
+    "Delay": 240,
+    "CHR": 3,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Loughnashade",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Sharanga R25A",
+    "DMG": 134,
+    "Delay": 280,
+    "Magic Accuracy": 50,
+    "Ranged Accuracy": 50,
+    "HP": 150,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Sharanga R25A",
+    "Aliases": [],
+    "IconId": 22149,
+    "Magic Damage": 217,
+    "Double Damage%": 50,
+    "Store TP": 25
+  },
+  {
+    "Name": "Sharanga R25B",
+    "DMG": 134,
+    "Delay": 280,
+    "Magic Accuracy": 50,
+    "Ranged Accuracy": 50,
+    "HP": 150,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Sharanga R25B",
+    "Aliases": [],
+    "IconId": 22149,
+    "Magic Damage": 217,
+    "FUA": 50,
+    "Subtle Blow II": 25
+  },
+  {
+    "Name": "Sharanga R25C",
+    "DMG": 134,
+    "Delay": 280,
+    "Magic Accuracy": 50,
+    "Ranged Accuracy": 50,
+    "HP": 150,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Sharanga R25C",
+    "Aliases": [],
+    "IconId": 22149,
+    "Magic Damage": 217,
+    "Additional Ammo Damage%": 250,
+    "Additional Ammo Accuracy": 150
+  },
+  {
+    "Name": "Terpander R15",
+    "IconId": 21407,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Terpander R15",
+    "Aliases": [],
+    "Rare": true,
+    "HP": 30,
+    "Magic Accuracy": 10,
+    "DT": -3
+  },
+  {
+    "Name": "Lionsquall R15",
+    "DMG": 116,
+    "Delay": 600,
+    "Ranged Attack": 20,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Lionsquall R15",
+    "Aliases": [],
+    "IconId": 21277,
+    "Enmity": -10,
+    "Ranged Accuracy": 50,
+    "Store TP": 8,
+    "Snapshot": 5
+  },
+  {
+    "Name": "Deathlocke R15",
+    "DMG": 82,
+    "Delay": 480,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Deathlocke R15",
+    "Aliases": [],
+    "IconId": 21278,
+    "Enmity": -10,
+    "Magic Damage": 90,
+    "AGI": 10,
+    "Magic Attack": 10
+  },
+  {
+    "Name": "Dunna R15",
+    "IconId": 21372,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "geo"
+    ],
+    "Name2": "Dunna R15",
+    "Aliases": [],
+    "Rare": true,
+    "MP": 20,
+    "Magic Accuracy": 10,
+    "Fast Cast": 3
+  },
+  {
+    "Name": "Telopanos Bow (Augmented)",
+    "DMG": 351,
+    "Delay": 582,
+    "Ranged Accuracy": 32,
+    "Magic Accuracy": 32,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Telopanos Bow (Augmented)",
+    "Aliases": [],
+    "IconId": 22176,
+    "DT": -5,
+    "Ranged Attack": 100,
+    "HP": 300
+  },
+  {
+    "Name": "Imati +1 (Augmented)",
+    "DMG": 163,
+    "Delay": 424,
+    "AGI": 16,
+    "Ranged Attack": 30,
+    "STR": 16,
+    "Ranged Accuracy": 56,
+    "DEX": 16,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Imati +1 (Augmented)",
+    "Aliases": [],
+    "IconId": 22121,
+    "Enmity": -6,
+    "Snapshot": 10
+  },
+  {
+    "Name": "Malison +1 (Augmented)",
+    "DMG": 98,
+    "Delay": 466,
+    "Ranged Attack": 70,
+    "AGI": 16,
+    "Ranged Accuracy": 60,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Malison +1 (Augmented)",
+    "Aliases": [],
+    "IconId": 21484,
+    "MDT": -4,
+    "Magic Accuracy": 40
+  },
+  {
+    "Name": "Mengado +1 (Augmented)",
+    "DMG": 158,
+    "Delay": 291,
+    "STR": 6,
+    "Ranged Accuracy": 67,
+    "HP": 35,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "rng",
+      "sam",
+      "nin"
+    ],
+    "Name2": "Mengado +1 (Augmented)",
+    "Aliases": [],
+    "IconId": 21223,
+    "Snapshot": 15
+  },
+  {
+    "Name": "Wingcutter +1 (Augmented)",
+    "DMG": 65,
+    "Delay": 286,
+    "DEX": 5,
+    "AGI": 6,
+    "Jobs": [
+      "thf",
+      "nin"
+    ],
+    "Name2": "Wingcutter +1 (Augmented)",
+    "Aliases": [],
+    "IconId": 21350,
+    "Wind Resist": 20,
+    "Accuracy": 10,
+    "Evasion": 10
+  },
+  {
+    "Name": "Antitail +1",
+    "Name2": "Antitail +1",
+    "Skill Type": "Throwing",
+    "DMG": 71,
+    "Delay": 252,
+    "Ranged Attack": 21,
+    "Throwing Skill": 242,
+    "Ranged Accuracy": 21,
+    "DA": 3,
+    "Type": "Equipment",
+    "Jobs": [
+      "war",
+      "thf",
+      "rng"
+    ],
+    "IconId": 22267,
+    "Light Resist": 16,
+    "Dark Resist": 16,
+    "HP": 40,
+    "MP": 40,
+    "Aliases": []
+  },
+  {
+    "Name": "Nibiru Bow (Path A)",
+    "DMG": 274,
+    "Delay": 600,
+    "AGI": 17,
+    "STR": 7,
+    "Ranged Accuracy": 35,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Nibiru Bow (Path A)",
+    "Aliases": [],
+    "IconId": 21216,
+    "Enmity": -13
+  },
+  {
+    "Name": "Nibiru Bow (Path B)",
+    "DMG": 274,
+    "Delay": 600,
+    "AGI": 7,
+    "STR": 7,
+    "Ranged Accuracy": 10,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Nibiru Bow (Path B)",
+    "Aliases": [],
+    "IconId": 21216,
+    "Enmity": -7,
+    "HP": 50,
+    "Ranged Attack": 25,
+    "Rapid Shot": 10
+  },
+  {
+    "Name": "Nibiru Bow (Path C)",
+    "DMG": 274,
+    "Delay": 600,
+    "AGI": 17,
+    "STR": 7,
+    "Ranged Accuracy": 25,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Nibiru Bow (Path C)",
+    "Aliases": [],
+    "IconId": 21216,
+    "Enmity": -7,
+    "Ranged Attack": 15
+  },
+  {
+    "Name": "Nibiru Bow (Path D)",
+    "DMG": 274,
+    "Delay": 600,
+    "AGI": 7,
+    "STR": 7,
+    "Ranged Accuracy": 10,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Nibiru Bow (Path D)",
+    "Aliases": [],
+    "IconId": 21216,
+    "Enmity": -7,
+    "Ranged Attack": 20,
+    "Recycle": 15,
+    "Store TP": 5
+  },
+  {
+    "Name": "Nibiru Gun (Path A)",
+    "DMG": 119,
+    "Delay": 600,
+    "Ranged Attack": 10,
+    "AGI": 7,
+    "DEX": 7,
+    "Accuracy": 20,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Nibiru Gun (Path A)",
+    "Aliases": [],
+    "IconId": 21273,
+    "STR": 10,
+    "Ranged Accuracy": 15,
+    "Store TP": 3
+  },
+  {
+    "Name": "Nibiru Gun (Path B)",
+    "DMG": 119,
+    "Delay": 600,
+    "Ranged Attack": 10,
+    "AGI": 17,
+    "DEX": 7,
+    "Accuracy": 20,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Nibiru Gun (Path B)",
+    "Aliases": [],
+    "IconId": 21273,
+    "HP": 50,
+    "Ranged Accuracy": 20
+  },
+  {
+    "Name": "Nibiru Gun (Path C)",
+    "DMG": 119,
+    "Delay": 600,
+    "Ranged Attack": 25,
+    "AGI": 7,
+    "DEX": 7,
+    "Accuracy": 20,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Nibiru Gun (Path C)",
+    "Aliases": [],
+    "IconId": 21273,
+    "STR": 10,
+    "Ranged Accuracy": 15
+  },
+  {
+    "Name": "Nibiru Gun (Path D)",
+    "DMG": 119,
+    "Delay": 600,
+    "Ranged Attack": 10,
+    "AGI": 14,
+    "DEX": 7,
+    "Accuracy": 20,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Nibiru Gun (Path D)",
+    "Aliases": [],
+    "IconId": 21273,
+    "STR": 15,
+    "Store TP": 5
+  },
+  {
+    "Name": "Nibiru Harp (Path A)",
+    "IconId": 21399,
+    "DMG": 0,
+    "Delay": 240,
+    "CHR": 7,
+    "Magic Accuracy": 20,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Nibiru Harp (Path A)",
+    "Aliases": [],
+    "MP": 50,
+    "All Songs": 2
+  },
+  {
+    "Name": "Nibiru Harp (Path B)",
+    "IconId": 21399,
+    "DMG": 0,
+    "Delay": 240,
+    "CHR": 17,
+    "Magic Accuracy": 10,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Nibiru Harp (Path B)",
+    "Aliases": [],
+    "HP": 50,
+    "All Songs": 2
+  },
+  {
+    "Name": "Nibiru Harp (Path C)",
+    "IconId": 21399,
+    "DMG": 0,
+    "Delay": 240,
+    "CHR": 7,
+    "Magic Accuracy": 10,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Nibiru Harp (Path C)",
+    "Aliases": [],
+    "MP": 50,
+    "Cure Potency": 5,
+    "All Songs": 2
+  },
+  {
+    "Name": "Nibiru Harp (Path D)",
+    "IconId": 21399,
+    "DMG": 0,
+    "Delay": 240,
+    "CHR": 7,
+    "Magic Accuracy": 10,
+    "Jobs": [
+      "brd"
+    ],
+    "Name2": "Nibiru Harp (Path D)",
+    "Aliases": [],
+    "Magic Evasion": 20,
+    "PDT": -3,
+    "MDT": -3
+  },
+  {
+    "Name": "Compensator (Path A)",
+    "DMG": 104,
+    "Delay": 480,
+    "Ranged Accuracy": 10,
+    "Ranged Attack": 25,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Compensator (Path A)",
+    "Aliases": [],
+    "IconId": 21482,
+    "AGI": 15
+  },
+  {
+    "Name": "Compensator (Path B)",
+    "DMG": 104,
+    "Delay": 480,
+    "Ranged Accuracy": 25,
+    "Ranged Attack": 10,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Compensator (Path B)",
+    "Aliases": [],
+    "IconId": 21482,
+    "AGI": 15
+  },
+  {
+    "Name": "Compensator (Path C)",
+    "DMG": 104,
+    "Delay": 480,
+    "Ranged Accuracy": 25,
+    "Ranged Attack": 25,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Compensator (Path C)",
+    "Aliases": [],
+    "IconId": 21482
+  },
+  {
+    "Name": "Compensator (Path D)",
+    "DMG": 104,
+    "Delay": 480,
+    "Ranged Accuracy": 10,
+    "Ranged Attack": 25,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Compensator (Path D)",
+    "Aliases": [],
+    "IconId": 21482,
+    "Magic Attack": 15
+  },
+  {
+    "Name": "Vijaya Bow (Path A)",
+    "DMG": 273,
+    "Delay": 540,
+    "Ranged Accuracy": 20,
+    "Store TP": 7,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Vijaya Bow (Path A)",
+    "Aliases": [],
+    "IconId": 21215,
+    "AGI": 15,
+    "Ranged Attack": 15
+  },
+  {
+    "Name": "Vijaya Bow (Path B)",
+    "DMG": 273,
+    "Delay": 540,
+    "Ranged Accuracy": 35,
+    "Store TP": 7,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Vijaya Bow (Path B)",
+    "Aliases": [],
+    "IconId": 21215,
+    "AGI": 15
+  },
+  {
+    "Name": "Vijaya Bow (Path C)",
+    "DMG": 273,
+    "Delay": 540,
+    "Ranged Accuracy": 35,
+    "Store TP": 7,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Vijaya Bow (Path C)",
+    "Aliases": [],
+    "IconId": 21215,
+    "Ranged Attack": 15
+  },
+  {
+    "Name": "Vijaya Bow (Path D)",
+    "DMG": 273,
+    "Delay": 540,
+    "Ranged Accuracy": 20,
+    "Store TP": 7,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Vijaya Bow (Path D)",
+    "Aliases": [],
+    "IconId": 21215,
+    "Ranged Attack": 15,
+    "Crit Rate": 3
+  },
+  {
+    "Name": "Nobility (Best Roll)",
+    "DMG": 289,
+    "Delay": 600,
+    "AGI": 29,
+    "Subtle Blow": 12,
+    "STR": 19,
+    "Ranged Accuracy": 25,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Nobility (Best Roll)",
+    "Aliases": [],
+    "IconId": 21214,
+    "Store TP": 8,
+    "Crit Rate": 4
+  }
+]

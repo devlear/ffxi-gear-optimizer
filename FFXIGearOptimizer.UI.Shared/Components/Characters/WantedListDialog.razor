@@ -1,0 +1,141 @@
+@using FFXIGearOptimizer.Core.PlayerConfig
+@inject CharacterState CharacterState
+
+<MudDialog>
+    <TitleContent>
+        <div class="d-flex align-items-center gap-2">
+            <MudIcon Icon="@Icons.Material.Filled.FormatListBulleted" />
+            <MudText Typo="Typo.h6">Wanted List</MudText>
+        </div>
+    </TitleContent>
+    <DialogContent>
+        <div class="d-flex gap-4 mb-3 align-items-center">
+            <MudCheckBox T="bool" @bind-Value="_showWanted" Color="Color.Warning" Dense="true">
+                <MudChip T="string" Color="Color.Warning" Size="Size.Small">Wanted</MudChip>
+            </MudCheckBox>
+            <MudCheckBox T="bool" @bind-Value="_showWorkingOn" Color="Color.Info" Dense="true">
+                <MudChip T="string" Color="Color.Info" Size="Size.Small">Working On</MudChip>
+            </MudCheckBox>
+        </div>
+
+        @{
+            var groups = GetWantedGroups().ToList();
+        }
+
+        @if (!groups.Any())
+        {
+            <MudAlert Severity="Severity.Info">
+                No items match the current filter. Mark items in the Gear tab as
+                <strong>Wanted</strong> or <strong>Working On</strong> by clicking them.
+            </MudAlert>
+        }
+        else
+        {
+            @foreach (var group in groups)
+            {
+                var entries = group.ToList();
+                <MudPaper Class="pa-2 mb-2" Outlined="true" Elevation="0">
+                    <div class="d-flex align-items-center justify-content-between mb-1">
+                        <MudText Typo="Typo.subtitle2">@group.Key</MudText>
+                        @if (entries.Count > 1)
+                        {
+                            <MudButton Size="Size.Small" Color="Color.Success" Variant="Variant.Text"
+                                       StartIcon="@Icons.Material.Filled.DoneAll"
+                                       OnClick="@(() => MarkAllOwned(group.Key, entries))">
+                                Mark All Owned
+                            </MudButton>
+                        }
+                    </div>
+                    @foreach (var entry in entries)
+                    {
+                        <div class="d-flex align-items-center justify-content-between ms-2 py-1">
+                            <div class="d-flex align-items-center gap-2">
+                                <MudChip T="string" Color="@GetChipColor(entry.Status)" Size="Size.Small">
+                                    @StatusLabel(entry.Status)
+                                </MudChip>
+                                <MudText Typo="Typo.body2">@entry.CharacterName</MudText>
+                            </div>
+                            <MudButton Size="Size.Small" Color="Color.Success" Variant="Variant.Filled"
+                                       StartIcon="@Icons.Material.Filled.Check"
+                                       OnClick="@(() => MarkOwned(entry))">Got It</MudButton>
+                        </div>
+                    }
+                </MudPaper>
+            }
+        }
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Close">Close</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] IMudDialogInstance MudDialog { get; set; } = default!;
+
+    private bool _showWanted = true;
+    private bool _showWorkingOn = true;
+
+    private record WantedEntry(string ItemName, string CharacterName, Guid CharacterId, GearOwnershipStatus Status);
+
+    private IEnumerable<IGrouping<string, WantedEntry>> GetWantedGroups()
+    {
+        var statuses = new HashSet<GearOwnershipStatus>();
+        if (_showWanted) statuses.Add(GearOwnershipStatus.Wanted);
+        if (_showWorkingOn) statuses.Add(GearOwnershipStatus.WorkingOn);
+
+        return CharacterState.Characters
+            .SelectMany(c => c.GearOwnership
+                .Where(o => statuses.Contains(o.Status))
+                .Select(o => new WantedEntry(o.ItemName, c.Name, c.Id, o.Status)))
+            .OrderBy(e => e.ItemName)
+            .ThenBy(e => e.CharacterName)
+            .GroupBy(e => e.ItemName)
+            .OrderBy(g => g.Key);
+    }
+
+    private static Color GetChipColor(GearOwnershipStatus status) => status switch
+    {
+        GearOwnershipStatus.Wanted    => Color.Warning,
+        GearOwnershipStatus.WorkingOn => Color.Info,
+        _                             => Color.Default
+    };
+
+    private static string StatusLabel(GearOwnershipStatus status) => status switch
+    {
+        GearOwnershipStatus.Wanted    => "Wanted",
+        GearOwnershipStatus.WorkingOn => "Working On",
+        GearOwnershipStatus.Owned     => "Owned",
+        _                             => "Untracked"
+    };
+
+    private async Task MarkOwned(WantedEntry entry)
+    {
+        var character = CharacterState.Characters.FirstOrDefault(c => c.Id == entry.CharacterId);
+        if (character == null) return;
+        var ownership = character.GearOwnership.FirstOrDefault(
+            o => string.Equals(o.ItemName, entry.ItemName, StringComparison.OrdinalIgnoreCase));
+        if (ownership != null)
+        {
+            ownership.Status = GearOwnershipStatus.Owned;
+            await CharacterState.SaveAsync();
+            StateHasChanged();
+        }
+    }
+
+    private async Task MarkAllOwned(string itemName, List<WantedEntry> entries)
+    {
+        foreach (var entry in entries)
+        {
+            var character = CharacterState.Characters.FirstOrDefault(c => c.Id == entry.CharacterId);
+            if (character == null) continue;
+            var ownership = character.GearOwnership.FirstOrDefault(
+                o => string.Equals(o.ItemName, itemName, StringComparison.OrdinalIgnoreCase));
+            if (ownership != null)
+                ownership.Status = GearOwnershipStatus.Owned;
+        }
+        await CharacterState.SaveAsync();
+        StateHasChanged();
+    }
+
+    private void Close() => MudDialog.Close();
+}

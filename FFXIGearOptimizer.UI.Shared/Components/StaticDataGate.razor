@@ -1,0 +1,52 @@
+@using FFXIGearOptimizer.Core.Data.StaticData
+@using Microsoft.Extensions.DependencyInjection
+@inject StaticDataStore Store
+@inject IServiceProvider Services
+
+@* Renders ChildContent only once the static data store is loaded. Hosts that load before Run (API, Web)
+   render the children straight away; the desktop app loads here, asynchronously, from its packaged assets. *@
+@if (Store.IsLoaded)
+{
+    @ChildContent
+}
+else if (_error is not null)
+{
+    <div class="static-data-error" role="alert">
+        <h3>Could not load game data</h3>
+        <p>@_error</p>
+        <button type="button" class="btn btn-primary" @onclick="LoadAsync" disabled="@_loading">Retry</button>
+    </div>
+}
+else
+{
+    <BootShell />
+}
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private string? _error;
+    private bool _loading;
+
+    protected override Task OnInitializedAsync() => Store.IsLoaded ? Task.CompletedTask : LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _error = null;
+        _loading = true;
+        try
+        {
+            // Resolved only when needed: hosts that load before Run need not register a source.
+            var source = Services.GetRequiredService<IStaticDataSource>();
+            await Store.EnsureLoadedAsync(source);
+        }
+        catch (Exception ex)
+        {
+            _error = ex.Message;
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+}

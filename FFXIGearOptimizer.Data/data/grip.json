@@ -1,0 +1,109 @@
+﻿[
+  {
+    "Name": "Alber Strap",
+    "Skill Type": "None",
+    "Type": "Grip",
+    "Magic Attack": 7,
+    "DA": 2,
+    "Jobs": [
+      "All"
+    ],
+    "Name2": "Alber Strap",
+    "Enmity": 5,
+    "PDT": -2
+  },
+  {
+    "Name": "Rigorous Grip +1",
+    "Name2": "Rigorous Grip +1 R15",
+    "Skill Type": "None",
+    "Type": "Grip",
+    "STR": 19,
+    "Attack": 45,
+    "Accuracy": 3,
+    "Jobs": [
+      "All"
+    ]
+  },
+  {
+    "Name": "Utu Grip",
+    "Skill Type": "None",
+    "Type": "Grip",
+    "Accuracy": 30,
+    "Attack": 30,
+    "WSC": [
+      "DEX",
+      10
+    ],
+    "Jobs": [
+      "drk",
+      "sam",
+      "war",
+      "drg",
+      "run"
+    ],
+    "Name2": "Utu Grip"
+  },
+  {
+    "Name": "Niobid Strap",
+    "Skill Type": "None",
+    "Type": "Grip",
+    "Accuracy": 5,
+    "Magic Accuracy": 5,
+    "Magic Attack": 5,
+    "Jobs": [
+      "All"
+    ],
+    "Name2": "Niobid Strap"
+  },
+  {
+    "Name": "Enki Strap",
+    "INT": 10,
+    "MND": 10,
+    "Magic Accuracy": 10,
+    "Skill Type": "None",
+    "Type": "Grip",
+    "Jobs": [
+      "blm",
+      "rdm",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Enki Strap",
+    "Magic Evasion": 10
+  },
+  {
+    "Name": "Khonsu",
+    "Accuracy": 30,
+    "Magic Accuracy": 30,
+    "Gear Haste": 4,
+    "DT": -6,
+    "Skill Type": "None",
+    "Type": "Grip",
+    "Jobs": [
+      "war",
+      "blm",
+      "drk",
+      "sam",
+      "drg",
+      "smn",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Khonsu",
+    "Enmity": -5
+  },
+  {
+    "Name": "Refined Grip +1",
+    "Name2": "Refined Grip +1 R15",
+    "Type": "Grip",
+    "Skill Type": "None",
+    "DT": -3,
+    "Jobs": [
+      "run"
+    ],
+    "HP": 35,
+    "Defense": 20,
+    "Parrying Skill": 10
+  }
+]

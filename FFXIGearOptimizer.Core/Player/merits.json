@@ -1,0 +1,1455 @@
+{
+ "general": [
+  {
+   "category": "HP/MP",
+   "merits": [
+    {
+     "key": "HP",
+     "name": "HP",
+     "maxLevel": 15
+    },
+    {
+     "key": "MP",
+     "name": "MP",
+     "maxLevel": 15
+    },
+    {
+     "key": "Max Merit Points",
+     "name": "Maximum Merit Points",
+     "maxLevel": 15
+    }
+   ]
+  },
+  {
+   "category": "Attributes",
+   "merits": [
+    {
+     "key": "STR",
+     "name": "STR",
+     "maxLevel": 15
+    },
+    {
+     "key": "DEX",
+     "name": "DEX",
+     "maxLevel": 15
+    },
+    {
+     "key": "VIT",
+     "name": "VIT",
+     "maxLevel": 15
+    },
+    {
+     "key": "AGI",
+     "name": "AGI",
+     "maxLevel": 15
+    },
+    {
+     "key": "INT",
+     "name": "INT",
+     "maxLevel": 15
+    },
+    {
+     "key": "MND",
+     "name": "MND",
+     "maxLevel": 15
+    },
+    {
+     "key": "CHR",
+     "name": "CHR",
+     "maxLevel": 15
+    }
+   ]
+  },
+  {
+   "category": "Combat Skills",
+   "merits": [
+    {
+     "key": "skill-hand-to-hand",
+     "name": "Hand-to-Hand",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-dagger",
+     "name": "Dagger",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-sword",
+     "name": "Sword",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-great-sword",
+     "name": "Great Sword",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-axe",
+     "name": "Axe",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-great-axe",
+     "name": "Great Axe",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-scythe",
+     "name": "Scythe",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-polearm",
+     "name": "Polearm",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-katana",
+     "name": "Katana",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-great-katana",
+     "name": "Great Katana",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-club",
+     "name": "Club",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-staff",
+     "name": "Staff",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-archery",
+     "name": "Archery",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-marksmanship",
+     "name": "Marksmanship",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-throwing",
+     "name": "Throwing",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-guard",
+     "name": "Guard",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-evasion",
+     "name": "Evasion",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-shield",
+     "name": "Shield",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-parrying",
+     "name": "Parrying",
+     "maxLevel": 8
+    }
+   ]
+  },
+  {
+   "category": "Magic Skills",
+   "merits": [
+    {
+     "key": "skill-divine-magic",
+     "name": "Divine Magic",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-healing-magic",
+     "name": "Healing Magic",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-enhancing-magic",
+     "name": "Enhancing Magic",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-enfeebling-magic",
+     "name": "Enfeebling Magic",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-elemental-magic",
+     "name": "Elemental Magic",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-dark-magic",
+     "name": "Dark Magic",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-summoning-magic",
+     "name": "Summoning Magic",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-ninjutsu",
+     "name": "Ninjutsu",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-singing",
+     "name": "Singing",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-string-instrument",
+     "name": "String Instrument",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-wind-instrument",
+     "name": "Wind Instrument",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-blue-magic",
+     "name": "Blue Magic",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-geomancy",
+     "name": "Geomancy",
+     "maxLevel": 8
+    },
+    {
+     "key": "skill-handbell",
+     "name": "Handbell",
+     "maxLevel": 8
+    }
+   ]
+  },
+  {
+   "category": "Other",
+   "merits": [
+    {
+     "key": "Enmity Increase",
+     "name": "Enmity Increase",
+     "maxLevel": 5
+    },
+    {
+     "key": "Enmity Decrease",
+     "name": "Enmity Decrease",
+     "maxLevel": 5
+    },
+    {
+     "key": "Crit Rate",
+     "name": "Critical Hit Rate",
+     "maxLevel": 5
+    },
+    {
+     "key": "Enemy Crit Rate",
+     "name": "Enemy Critical Hit Rate",
+     "maxLevel": 5
+    },
+    {
+     "key": "Spell Interruption Rate",
+     "name": "Spell Interruption Rate",
+     "maxLevel": 5
+    }
+   ]
+  },
+  {
+   "category": "Weapon Skills",
+   "merits": [
+    {
+     "key": "ws-shijin-spiral",
+     "name": "Shijin Spiral",
+     "maxLevel": 15
+    },
+    {
+     "key": "ws-exenterator",
+     "name": "Exenterator",
+     "maxLevel": 15
+    },
+    {
+     "key": "ws-requiescat",
+     "name": "Requiescat",
+     "maxLevel": 15
+    },
+    {
+     "key": "ws-resolution",
+     "name": "Resolution",
+     "maxLevel": 15
+    },
+    {
+     "key": "ws-ruinator",
+     "name": "Ruinator",
+     "maxLevel": 15
+    },
+    {
+     "key": "ws-upheaval",
+     "name": "Upheaval",
+     "maxLevel": 15
+    },
+    {
+     "key": "ws-entropy",
+     "name": "Entropy",
+     "maxLevel": 15
+    },
+    {
+     "key": "ws-stardiver",
+     "name": "Stardiver",
+     "maxLevel": 15
+    },
+    {
+     "key": "ws-blade-shun",
+     "name": "Blade: Shun",
+     "maxLevel": 15
+    },
+    {
+     "key": "ws-tachi-shoha",
+     "name": "Tachi: Shoha",
+     "maxLevel": 15
+    },
+    {
+     "key": "ws-realmrazer",
+     "name": "Realmrazer",
+     "maxLevel": 15
+    },
+    {
+     "key": "ws-shattersoul",
+     "name": "Shattersoul",
+     "maxLevel": 15
+    },
+    {
+     "key": "ws-apex-arrow",
+     "name": "Apex Arrow",
+     "maxLevel": 15
+    },
+    {
+     "key": "ws-last-stand",
+     "name": "Last Stand",
+     "maxLevel": 15
+    }
+   ]
+  }
+ ],
+ "jobs": {
+  "WAR": [
+   {
+    "key": "g1-berserk-recast",
+    "name": "Berserk Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-defender-recast",
+    "name": "Defender Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-warcry-recast",
+    "name": "Warcry Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-aggressor-recast",
+    "name": "Aggressor Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-double-attack-rate",
+    "name": "Double Attack Rate",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-warrior-s-charge",
+    "name": "Warrior's Charge",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-tomahawk",
+    "name": "Tomahawk",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-savagery",
+    "name": "Savagery",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-aggressive-aim",
+    "name": "Aggressive Aim",
+    "maxLevel": 5
+   }
+  ],
+  "MNK": [
+   {
+    "key": "g1-focus-recast",
+    "name": "Focus Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-dodge-recast",
+    "name": "Dodge Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-chakra-recast",
+    "name": "Chakra Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-counter-rate",
+    "name": "Counter Rate",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-kick-attacks-rate",
+    "name": "Kick Attacks Rate",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-mantra",
+    "name": "Mantra",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-formless-strikes",
+    "name": "Formless Strikes",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-invigorate",
+    "name": "Invigorate",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-penance",
+    "name": "Penance",
+    "maxLevel": 5
+   }
+  ],
+  "WHM": [
+   {
+    "key": "g1-divine-seal-recast",
+    "name": "Divine Seal Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-cure-cast-time",
+    "name": "Cure Cast Time",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-barspell-effect",
+    "name": "Barspell Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-banish-effect",
+    "name": "Banish Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-regen-effect",
+    "name": "Regen Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-martyr",
+    "name": "Martyr",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-devotion",
+    "name": "Devotion",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-animus-solace",
+    "name": "Animus Solace",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-animus-misery",
+    "name": "Animus Misery",
+    "maxLevel": 5
+   }
+  ],
+  "BLM": [
+   {
+    "key": "g1-elemental-seal-recast",
+    "name": "Elemental Seal Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-fire-magic-potency",
+    "name": "Fire Magic Potency",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-ice-magic-potency",
+    "name": "Ice Magic Potency",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-wind-magic-potency",
+    "name": "Wind Magic Potency",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-earth-magic-potency",
+    "name": "Earth Magic Potency",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-lightning-magic-potency",
+    "name": "Lightning Magic Potency",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-water-magic-potency",
+    "name": "Water Magic Potency",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-ancient-magic-mab",
+    "name": "Ancient Magic MAB",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-ancient-magic-magic-burst-damage",
+    "name": "Ancient Magic Magic Burst Damage",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-elemental-magic-magic-accuracy",
+    "name": "Elemental Magic Magic Accuracy",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-elemental-magic-debuff-duration",
+    "name": "Elemental Magic Debuff Duration",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-elemental-magic-debuff-effect",
+    "name": "Elemental Magic Debuff Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-aspir-absorption-amount",
+    "name": "Aspir Absorption Amount",
+    "maxLevel": 5
+   }
+  ],
+  "RDM": [
+   {
+    "key": "g1-convert-recast",
+    "name": "Convert Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-fire-magic-accuracy",
+    "name": "Fire Magic Accuracy",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-ice-magic-accuracy",
+    "name": "Ice Magic Accuracy",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-wind-magic-accuracy",
+    "name": "Wind Magic Accuracy",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-earth-magic-accuracy",
+    "name": "Earth Magic Accuracy",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-lightning-magic-accuracy",
+    "name": "Lightning Magic Accuracy",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-water-magic-accuracy",
+    "name": "Water Magic Accuracy",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-enfeebling-magic-duration",
+    "name": "Enfeebling Magic Duration",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-magic-accuracy",
+    "name": "Magic Accuracy",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-enhancing-magic-duration",
+    "name": "Enhancing Magic Duration",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-immunobreak-chance",
+    "name": "Immunobreak Chance",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-en-spell-damage",
+    "name": "En-spell Damage",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-accuracy",
+    "name": "Accuracy",
+    "maxLevel": 5
+   }
+  ],
+  "THF": [
+   {
+    "key": "g1-flee-recast",
+    "name": "Flee Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-hide-recast",
+    "name": "Hide Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-sneak-attack-recast",
+    "name": "Sneak Attack Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-trick-attack-recast",
+    "name": "Trick Attack Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-triple-attack-rate",
+    "name": "Triple Attack Rate",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-assassin-s-charge",
+    "name": "Assassin's Charge",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-feint",
+    "name": "Feint",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-aura-steal",
+    "name": "Aura Steal",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-ambush",
+    "name": "Ambush",
+    "maxLevel": 5
+   }
+  ],
+  "PLD": [
+   {
+    "key": "g1-shield-bash-recast",
+    "name": "Shield Bash Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-holy-circle-recast",
+    "name": "Holy Circle Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-sentinel-recast",
+    "name": "Sentinel Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-cover-effect-length",
+    "name": "Cover Effect Length",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-rampart-recast",
+    "name": "Rampart Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-fealty",
+    "name": "Fealty",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-chivalry",
+    "name": "Chivalry",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-iron-will",
+    "name": "Iron Will",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-guardian",
+    "name": "Guardian",
+    "maxLevel": 5
+   }
+  ],
+  "DRK": [
+   {
+    "key": "g1-souleater-recast",
+    "name": "Souleater Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-arcane-circle-recast",
+    "name": "Arcane Circle Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-last-resort-recast",
+    "name": "Last Resort Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-last-resort-effect",
+    "name": "Last Resort Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-weapon-bash-recast",
+    "name": "Weapon Bash Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-dark-seal",
+    "name": "Dark Seal",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-diabolic-eye",
+    "name": "Diabolic Eye",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-muted-soul",
+    "name": "Muted Soul",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-desperate-blows-effect",
+    "name": "Desperate Blows Effect",
+    "maxLevel": 5
+   }
+  ],
+  "BST": [
+   {
+    "key": "g1-killer-effects",
+    "name": "Killer Effects",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-reward-recast",
+    "name": "Reward Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-call-beast-recast",
+    "name": "Call Beast Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-sic-ready-recast",
+    "name": "Sic/Ready Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-tame-recast",
+    "name": "Tame Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-feral-howl",
+    "name": "Feral Howl",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-killer-instinct",
+    "name": "Killer Instinct",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-beast-affinity",
+    "name": "Beast Affinity",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-beast-healer",
+    "name": "Beast Healer",
+    "maxLevel": 5
+   }
+  ],
+  "BRD": [
+   {
+    "key": "g1-lullaby-recast",
+    "name": "Lullaby Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-finale-recast",
+    "name": "Finale Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-minne-effect",
+    "name": "Minne Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-minuet-effect",
+    "name": "Minuet Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-madrigal-effect",
+    "name": "Madrigal Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-nightingale",
+    "name": "Nightingale",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-troubadour",
+    "name": "Troubadour",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-con-anima",
+    "name": "Con Anima",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-con-brio",
+    "name": "Con Brio",
+    "maxLevel": 5
+   }
+  ],
+  "RNG": [
+   {
+    "key": "g1-scavenge-effect",
+    "name": "Scavenge Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-camouflage-recast",
+    "name": "Camouflage Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-sharpshot-recast",
+    "name": "Sharpshot Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-unlimited-shot-recast",
+    "name": "Unlimited Shot Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-rapid-shot-rate",
+    "name": "Rapid Shot Rate",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-stealth-shot",
+    "name": "Stealth Shot",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-flashy-shot",
+    "name": "Flashy Shot",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-snapshot",
+    "name": "Snapshot",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-recycle-rate",
+    "name": "Recycle Rate",
+    "maxLevel": 5
+   }
+  ],
+  "SAM": [
+   {
+    "key": "g1-third-eye-recast",
+    "name": "Third Eye Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-warding-circle-recast",
+    "name": "Warding Circle Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-store-tp-effect",
+    "name": "Store TP Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-meditate-recast",
+    "name": "Meditate Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-zanshin-attack-rate",
+    "name": "Zanshin Attack Rate",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-shikikoyo",
+    "name": "Shikikoyo",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-blade-bash",
+    "name": "Blade Bash",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-ikishoten",
+    "name": "Ikishoten",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-overwhelm",
+    "name": "Overwhelm",
+    "maxLevel": 5
+   }
+  ],
+  "NIN": [
+   {
+    "key": "g1-subtle-blow-effect",
+    "name": "Subtle Blow Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-katon-effect",
+    "name": "Katon Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-hyoton-effect",
+    "name": "Hyoton Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-huton-effect",
+    "name": "Huton Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-doton-effect",
+    "name": "Doton Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-raiton-effect",
+    "name": "Raiton Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-suiton-effect",
+    "name": "Suiton Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-sange",
+    "name": "Sange",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-ninja-tool-expertise",
+    "name": "Ninja Tool Expertise",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-yonin-effect",
+    "name": "Yonin Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-innin-effect",
+    "name": "Innin Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-ninjutsu-magic-accuracy",
+    "name": "Ninjutsu Magic Accuracy",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-ninjutsu-magic-attack-bonus",
+    "name": "Ninjutsu Magic Attack Bonus",
+    "maxLevel": 5
+   }
+  ],
+  "DRG": [
+   {
+    "key": "g1-ancient-circle-recast",
+    "name": "Ancient Circle Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-jump-recast",
+    "name": "Jump Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-high-jump-recast",
+    "name": "High Jump Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-super-jump-recast",
+    "name": "Super Jump Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-spirit-link-recast",
+    "name": "Spirit Link Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-deep-breathing",
+    "name": "Deep Breathing",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-angon",
+    "name": "Angon",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-empathy",
+    "name": "Empathy",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-strafe",
+    "name": "Strafe",
+    "maxLevel": 5
+   }
+  ],
+  "SMN": [
+   {
+    "key": "g1-avatar-physical-accuracy",
+    "name": "Avatar Physical Accuracy",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-avatar-physical-attack",
+    "name": "Avatar Physical Attack",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-avatar-magical-accuracy",
+    "name": "Avatar Magical Accuracy",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-avatar-magical-attack",
+    "name": "Avatar Magical Attack",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-summoning-magic-cast-time",
+    "name": "Summoning Magic Cast Time",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-meteor-strike",
+    "name": "Meteor Strike",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-heavenly-strike",
+    "name": "Heavenly Strike",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-wind-blade",
+    "name": "Wind Blade",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-geocrush",
+    "name": "Geocrush",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-thunderstorm",
+    "name": "Thunderstorm",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-grand-fall",
+    "name": "Grand Fall",
+    "maxLevel": 5
+   }
+  ],
+  "BLU": [
+   {
+    "key": "g1-chain-affinity-recast",
+    "name": "Chain Affinity Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-burst-affinity-recast",
+    "name": "Burst Affinity Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-monster-correlation",
+    "name": "Monster Correlation",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-physical-potency",
+    "name": "Physical Potency",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-magical-accuracy",
+    "name": "Magical Accuracy",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-convergence",
+    "name": "Convergence",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-diffusion",
+    "name": "Diffusion",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-enchainment",
+    "name": "Enchainment",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-assimilation",
+    "name": "Assimilation",
+    "maxLevel": 5
+   }
+  ],
+  "COR": [
+   {
+    "key": "g1-phantom-roll-recast",
+    "name": "Phantom Roll Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-quick-draw-recast",
+    "name": "Quick Draw Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-quick-draw-accuracy",
+    "name": "Quick Draw Accuracy",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-random-deal-recast",
+    "name": "Random Deal Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-bust-duration",
+    "name": "Bust Duration",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-snake-eye",
+    "name": "Snake Eye",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-fold",
+    "name": "Fold",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-winning-streak",
+    "name": "Winning Streak",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-loaded-deck",
+    "name": "Loaded Deck",
+    "maxLevel": 5
+   }
+  ],
+  "PUP": [
+   {
+    "key": "g1-automaton-skills",
+    "name": "Automaton Skills",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-maintenance-recast",
+    "name": "Maintenance Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-repair-effect",
+    "name": "Repair Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-activate-recast",
+    "name": "Activate Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-repair-recast",
+    "name": "Repair Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-role-reversal",
+    "name": "Role Reversal",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-ventriloquy",
+    "name": "Ventriloquy",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-fine-tuning",
+    "name": "Fine-Tuning",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-optimization",
+    "name": "Optimization",
+    "maxLevel": 5
+   }
+  ],
+  "DNC": [
+   {
+    "key": "g1-step-accuracy",
+    "name": "Step Accuracy",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-haste-samba-effect",
+    "name": "Haste Samba Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-reverse-flourish-effect",
+    "name": "Reverse Flourish Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-building-flourish-effect",
+    "name": "Building Flourish Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-saber-dance",
+    "name": "Saber Dance",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-fan-dance",
+    "name": "Fan Dance",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-no-foot-rise",
+    "name": "No Foot Rise",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-closed-position",
+    "name": "Closed Position",
+    "maxLevel": 5
+   }
+  ],
+  "SCH": [
+   {
+    "key": "g1-grimoire-recast",
+    "name": "Grimoire Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-modus-veritas-duration",
+    "name": "Modus Veritas Duration",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-helix-magic-accuracy",
+    "name": "Helix Magic Accuracy",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-helix-magic-attack",
+    "name": "Helix Magic Attack",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-max-sublimation",
+    "name": "Max Sublimation",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-altruism",
+    "name": "Altruism",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-focalization",
+    "name": "Focalization",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-tranquility",
+    "name": "Tranquility",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-equanimity",
+    "name": "Equanimity",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-enlightenment",
+    "name": "Enlightenment",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-stormsurge",
+    "name": "Stormsurge",
+    "maxLevel": 5
+   }
+  ],
+  "GEO": [
+   {
+    "key": "g1-full-circle-effect",
+    "name": "Full Circle Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-ecliptic-attrition-recast",
+    "name": "Ecliptic Attrition Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-life-cycle-recast",
+    "name": "Life Cycle Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-blaze-of-glory-recast",
+    "name": "Blaze of Glory Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-dematerialize-recast",
+    "name": "Dematerialize Recast",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-cure-recantation",
+    "name": "Cure Recantation",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-primeval-zeal",
+    "name": "Primeval Zeal",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-mending-halation",
+    "name": "Mending Halation",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-radial-arcana",
+    "name": "Radial Arcana",
+    "maxLevel": 5
+   }
+  ],
+  "RUN": [
+   {
+    "key": "g1-rune-enhancement-effect",
+    "name": "Rune Enhancement Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-vallation-effect",
+    "name": "Vallation Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-lunge-effect",
+    "name": "Lunge Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-pflug-effect",
+    "name": "Pflug Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g1-gambit-effect",
+    "name": "Gambit Effect",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-battuta",
+    "name": "Battuta",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-rayke",
+    "name": "Rayke",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-inspiration",
+    "name": "Inspiration",
+    "maxLevel": 5
+   },
+   {
+    "key": "g2-sleight-of-sword",
+    "name": "Sleight of Sword",
+    "maxLevel": 5
+   }
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.8" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.8" />
+  </ItemGroup>
+
+  <!-- GameData layout shipped to every dependent output (see StaticDataManifest). Nothing reads
+       data\ or StaticData\ beside the binaries any more; all static data comes from GameData. -->
+  <ItemGroup>
+    <None Include="data\*.json" Link="GameData\data\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The engine's rebuilt data (FFXIGearOptimizer.Engine, GameData.Load's "rebuilt" set). It lives beside its specs for now;
+         the final folder is still to be decided. -->
+    <None Include="..\docs\engine-specs\data\*.json" Link="GameData\engine\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="StaticData\gear-sets.json" Link="GameData\static\gear-sets.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

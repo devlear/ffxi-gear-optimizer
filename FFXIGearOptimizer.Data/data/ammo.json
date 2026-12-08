@@ -1,0 +1,3483 @@
+﻿[
+  {
+    "Name": "Aurgelmir Orb +1",
+    "Type": "Ammo",
+    "STR": 7,
+    "DEX": 7,
+    "VIT": 7,
+    "Attack": 10,
+    "Store TP": 5,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Aurgelmir Orb +1",
+    "IconId": 22298
+  },
+  {
+    "Name": "Cath Palug Stone",
+    "Type": "Ammo",
+    "DEX": 10,
+    "AGI": 10,
+    "Accuracy": 15,
+    "Jobs": [
+      "thf",
+      "nin",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Cath Palug Stone"
+  },
+  {
+    "Name": "Coiste Bodhar",
+    "Name2": "Coiste Bodhar R0",
+    "Type": "Ammo",
+    "Rank": 0,
+    "Attack": 0,
+    "STR": 0,
+    "DEX": 0,
+    "DA": 3,
+    "Store TP": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "IconId": 21431
+  },
+  {
+    "Name": "Coiste Bodhar",
+    "Name2": "Coiste Bodhar R15",
+    "Type": "Ammo",
+    "Rank": 15,
+    "Attack": 15,
+    "STR": 0,
+    "DEX": 0,
+    "DA": 3,
+    "Store TP": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "IconId": 21431
+  },
+  {
+    "Name": "Coiste Bodhar",
+    "Name2": "Coiste Bodhar R20",
+    "Type": "Ammo",
+    "Rank": 20,
+    "Attack": 15,
+    "STR": 5,
+    "DEX": 0,
+    "DA": 3,
+    "Store TP": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "IconId": 21431
+  },
+  {
+    "Name": "Coiste Bodhar",
+    "Name2": "Coiste Bodhar R25",
+    "Type": "Ammo",
+    "Rank": 25,
+    "Attack": 15,
+    "STR": 8,
+    "DEX": 5,
+    "DA": 3,
+    "Store TP": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "IconId": 21431
+  },
+  {
+    "Name": "Coiste Bodhar",
+    "Name2": "Coiste Bodhar R30",
+    "Type": "Ammo",
+    "Rank": 30,
+    "Attack": 15,
+    "STR": 10,
+    "DEX": 5,
+    "DA": 3,
+    "Store TP": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "IconId": 21431
+  },
+  {
+    "Name": "Crepuscular Pebble",
+    "Name2": "Crepuscular Pebble",
+    "Type": "Ammo",
+    "STR": 3,
+    "VIT": 3,
+    "PDL": 3,
+    "DT": -3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "IconId": 22300
+  },
+  {
+    "Name": "Ghastly Tathlum +1",
+    "Name2": "Ghastly Tathlum +1 R15",
+    "Type": "Ammo",
+    "Magic Damage": 21,
+    "INT": 11,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "IconId": 21344,
+    "MP": 35
+  },
+  {
+    "Name": "Knobkierrie",
+    "Type": "Ammo",
+    "Attack": 23,
+    "Weapon Skill Damage": 6,
+    "Jobs": [
+      "war",
+      "mnk",
+      "drk",
+      "sam",
+      "drg",
+      "run"
+    ],
+    "Name2": "Knobkierrie",
+    "IconId": 22281
+  },
+  {
+    "Name": "Oshasha's Treatise",
+    "Type": "Ammo",
+    "Accuracy": 5,
+    "Attack": 5,
+    "Weapon Skill Damage": 3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Oshasha's Treatise",
+    "IconId": 22302
+  },
+  {
+    "Name": "Pemphredo Tathlum",
+    "Type": "Ammo",
+    "INT": 4,
+    "Magic Accuracy": 8,
+    "Magic Attack": 4,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Pemphredo Tathlum",
+    "IconId": 22271,
+    "Conserve MP": 4
+  },
+  {
+    "Name": "Seething Bomblet +1",
+    "Name2": "Seeth. Bomblet +1 R15",
+    "Type": "Ammo",
+    "Accuracy": 13,
+    "Attack": 13,
+    "Magic Attack": 7,
+    "STR": 15,
+    "Gear Haste": 5,
+    "Jobs": [
+      "war",
+      "thf",
+      "drk",
+      "nin",
+      "run"
+    ]
+  },
+  {
+    "Name": "Yetshila +1",
+    "Type": "Ammo",
+    "Crit Rate": 2,
+    "Crit Damage": 6,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "drk",
+      "nin",
+      "cor",
+      "run"
+    ],
+    "Name2": "Yetshila +1",
+    "IconId": 21379
+  },
+  {
+    "Name": "Voluspa Tathlum",
+    "Type": "Ammo",
+    "STR": 5,
+    "DEX": 5,
+    "CHR": 5,
+    "Accuracy": 10,
+    "Attack": 10,
+    "Jobs": [
+      "mnk",
+      "rdm",
+      "thf",
+      "bst",
+      "rng",
+      "nin",
+      "drg",
+      "cor",
+      "pup",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Voluspa Tathlum",
+    "IconId": 22296
+  },
+  {
+    "Name": "Amar Cluster",
+    "Type": "Ammo",
+    "STR": 2,
+    "Accuracy": 10,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Amar Cluster",
+    "IconId": 22262,
+    "Evasion": 10
+  },
+  {
+    "Name": "Floestone",
+    "Type": "Ammo",
+    "STR": 3,
+    "INT": 5,
+    "Attack": 10,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Floestone",
+    "IconId": 21366
+  },
+  {
+    "Name": "Hasty Pinion +1",
+    "Type": "Ammo",
+    "Attack": 10,
+    "Accuracy": 10,
+    "Gear Haste": 2,
+    "Store TP": -3,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Hasty Pinion +1",
+    "IconId": 21363
+  },
+  {
+    "Name": "Sroda Tathlum",
+    "Type": "Ammo",
+    "Magic Accuracy": -10,
+    "Magic Crit Rate II": 10,
+    "Jobs": [
+      "blm",
+      "rdm",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Sroda Tathlum",
+    "IconId": 22301,
+    "Magic Evasion": -10
+  },
+  {
+    "Name": "Neo Animator",
+    "Type": "Ammo",
+    "Weapon Skill Damage": 5,
+    "Accuracy": 10,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Neo Animator",
+    "IconId": 21433
+  },
+  {
+    "Name": "Charis Feather",
+    "DEX": 5,
+    "Crit Damage": 5,
+    "Type": "Ammo",
+    "Jobs": [
+      "dnc"
+    ],
+    "Name2": "Charis Feather",
+    "IconId": 19256
+  },
+  {
+    "Name": "Seraphic Ampulla",
+    "INT": 3,
+    "MND": 3,
+    "Occult Acumen": 7,
+    "Type": "Ammo",
+    "Jobs": [
+      "whm",
+      "blm",
+      "smn",
+      "pup",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Seraphic Ampulla",
+    "IconId": 22250
+  },
+  {
+    "Name": "White Tathlum",
+    "Store TP": 2,
+    "Type": "Ammo",
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "White Tathlum",
+    "IconId": 19213,
+    "Enmity": -2
+  },
+  {
+    "Name": "Ginsen",
+    "Accuracy": 5,
+    "Attack": 10,
+    "Store TP": 3,
+    "Type": "Ammo",
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Ginsen",
+    "IconId": 21371
+  },
+  {
+    "Name": "Vanir Battery",
+    "Magic Defense": 4,
+    "DA": 1,
+    "Type": "Ammo",
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Vanir Battery",
+    "IconId": 21380
+  },
+  {
+    "Name": "Hoxne Ampulla",
+    "Type": "Ammo",
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Hoxne Ampulla",
+    "IconId": 22310
+  },
+  {
+    "Name": "Living Bullet",
+    "Type": "Bullet",
+    "DMG": 245,
+    "Delay": 240,
+    "Magic Accuracy": 25,
+    "Magic Attack": 35,
+    "Jobs": [
+      "cor"
+    ],
+    "Name2": "Living Bullet",
+    "IconId": 21326
+  },
+  {
+    "Name": "Beryllium Arrow",
+    "Type": "Arrow",
+    "DMG": 77,
+    "Delay": 90,
+    "Ranged Accuracy": 12,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "rng",
+      "sam",
+      "nin"
+    ],
+    "Name2": "Beryllium Arrow",
+    "IconId": 21295
+  },
+  {
+    "Name": "Beryllium Bolt",
+    "Type": "Bolt",
+    "DMG": 108,
+    "Delay": 192,
+    "Ranged Attack": 12,
+    "Jobs": [
+      "war",
+      "thf",
+      "drk",
+      "rng"
+    ],
+    "Name2": "Beryllium Bolt",
+    "IconId": 22285
+  },
+  {
+    "Name": "Raetic Arrow",
+    "Type": "Arrow",
+    "DMG": 80,
+    "Delay": 90,
+    "Ranged Accuracy": 10,
+    "Jobs": [
+      "war",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "smn",
+      "blu",
+      "sch"
+    ],
+    "Name2": "Raetic Arrow",
+    "IconId": 21310
+  },
+  {
+    "Name": "Yoichi's Arrow",
+    "DMG": 89,
+    "Delay": 90,
+    "Ranged Accuracy": 35,
+    "Ranged Attack": 25,
+    "Type": "Arrow",
+    "Jobs": [
+      "rng",
+      "sam"
+    ],
+    "Name2": "Yoichi's Arrow",
+    "IconId": 21299
+  },
+  {
+    "Name": "Devastating Bullet",
+    "DMG": 277,
+    "Delay": 240,
+    "Ranged Accuracy": 35,
+    "Magic Accuracy": 35,
+    "Type": "Bullet",
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Devastating Bullet",
+    "IconId": 21325
+  },
+  {
+    "Name": "Chrono Bullet",
+    "DMG": 300,
+    "Delay": 240,
+    "Ranged Accuracy": 20,
+    "Ranged Attack": 20,
+    "Type": "Bullet",
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Chrono Bullet",
+    "IconId": 21296
+  },
+  {
+    "Name": "Hauksbok Bullet",
+    "DMG": 300,
+    "Delay": 240,
+    "AGI": 10,
+    "Magic Attack": 40,
+    "Type": "Bullet",
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Hauksbok Bullet",
+    "IconId": 22295
+  },
+  {
+    "Name": "Hauksbok Arrow",
+    "DMG": 110,
+    "Delay": 90,
+    "STR": 10,
+    "Weapon Skill Damage": 20,
+    "Ranged Accuracy": 20,
+    "Type": "Arrow",
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Hauksbok Arrow",
+    "IconId": 22293
+  },
+  {
+    "Name": "Chrono Arrow",
+    "Type": "Arrow",
+    "DMG": 110,
+    "Delay": 90,
+    "Ranged Accuracy": 20,
+    "Ranged Attack": 20,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Chrono Arrow",
+    "IconId": 21297
+  },
+  {
+    "Name": "Artemis's Arrow",
+    "Type": "Arrow",
+    "DMG": 101,
+    "Delay": 90,
+    "Ranged Accuracy": 25,
+    "Ranged Attack": 35,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Artemis's Arrow",
+    "IconId": 21298
+  },
+  {
+    "Name": "Eradicating Bullet",
+    "Type": "Bullet",
+    "DMG": 289,
+    "Delay": 240,
+    "Ranged Accuracy": 30,
+    "Ranged Attack": 30,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Eradicating Bullet",
+    "IconId": 21327
+  },
+  {
+    "Name": "Decimating Bullet",
+    "Type": "Bullet",
+    "DMG": 220,
+    "Delay": 240,
+    "Ranged Accuracy": 10,
+    "Ranged Attack": 5,
+    "Jobs": [
+      "thf",
+      "rng",
+      "nin",
+      "cor"
+    ],
+    "Name2": "Decimating Bullet",
+    "IconId": 21330
+  },
+  {
+    "Name": "Quelling Bolt",
+    "Type": "Bolt",
+    "DMG": 145,
+    "Delay": 192,
+    "Ranged Accuracy": 30,
+    "Ranged Attack": 30,
+    "Magic Accuracy": 30,
+    "Magic Attack": 30,
+    "Barrage": 1,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Quelling Bolt",
+    "IconId": 21311
+  },
+  {
+    "Name": "Bayeux Arrow",
+    "Type": "Arrow",
+    "DMG": 116,
+    "Delay": 90,
+    "Ranged Accuracy": 30,
+    "STR": 20,
+    "AGI": 20,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Bayeux Arrow",
+    "IconId": 22309,
+    "Enmity": -50
+  },
+  {
+    "Name": "Bayeux Bullet",
+    "Type": "Bullet",
+    "DMG": 315,
+    "Delay": 240,
+    "Ranged Accuracy": 30,
+    "DEX": 20,
+    "AGI": 20,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Bayeux Bullet",
+    "IconId": 22308,
+    "Enmity": -50
+  },
+  {
+    "Name": "Linos",
+    "Name2": "Linos STP QA",
+    "Type": "Instrument",
+    "Skill Type": "Instrument",
+    "Accuracy": 15,
+    "Attack": 15,
+    "Store TP": 4,
+    "QA": 3,
+    "Jobs": [
+      "brd"
+    ],
+    "IconId": 21404
+  },
+  {
+    "Name": "Linos",
+    "Name2": "Linos DA QA",
+    "Type": "Instrument",
+    "Skill Type": "Instrument",
+    "Accuracy": 15,
+    "Attack": 15,
+    "DA": 3,
+    "QA": 3,
+    "Jobs": [
+      "brd"
+    ],
+    "IconId": 21404
+  },
+  {
+    "Name": "Divine Arrow",
+    "DMG": 85,
+    "Delay": 90,
+    "Ranged Accuracy": 15,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Divine Arrow",
+    "Aliases": [],
+    "IconId": 21300
+  },
+  {
+    "Name": "Achiyalabopa Arrow",
+    "DMG": 87,
+    "Delay": 90,
+    "Ranged Accuracy": 20,
+    "Ranged Attack": 20,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Achiyalabopa Arrow",
+    "Aliases": [
+      "Achiyal. Arrow"
+    ],
+    "IconId": 21307
+  },
+  {
+    "Name": "Divine Bolt",
+    "DMG": 120,
+    "Delay": 192,
+    "Ranged Accuracy": 15,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Divine Bolt",
+    "Aliases": [],
+    "IconId": 21312
+  },
+  {
+    "Name": "Achiyalabopa Bolt",
+    "DMG": 124,
+    "Delay": 192,
+    "Ranged Accuracy": 20,
+    "Ranged Attack": 20,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Achiyalabopa Bolt",
+    "Aliases": [
+      "Achiyal. Bolt"
+    ],
+    "IconId": 21321
+  },
+  {
+    "Name": "Divine Bullet",
+    "DMG": 250,
+    "Delay": 240,
+    "Ranged Accuracy": 15,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Divine Bullet",
+    "Aliases": [],
+    "IconId": 21328
+  },
+  {
+    "Name": "Stinger Bullet",
+    "DMG": 254,
+    "Delay": 249,
+    "Ranged Accuracy": -20,
+    "Ranged Attack": 30,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Stinger Bullet",
+    "Aliases": [],
+    "IconId": 21329
+  },
+  {
+    "Name": "Achiyalabopa Bullet",
+    "DMG": 253,
+    "Delay": 240,
+    "Ranged Accuracy": 20,
+    "Ranged Attack": 20,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Achiyalabopa Bullet",
+    "Aliases": [
+      "Achiyal. Bullet"
+    ],
+    "IconId": 21337
+  },
+  {
+    "Name": "Togakushi Shuriken",
+    "DMG": 104,
+    "Delay": 192,
+    "Attack": 5,
+    "VIT": 3,
+    "AGI": 3,
+    "Ranged Accuracy": 10,
+    "Accuracy": 5,
+    "Jobs": [
+      "nin"
+    ],
+    "Name2": "Togakushi Shuriken",
+    "Aliases": [],
+    "IconId": 21357
+  },
+  {
+    "Name": "Seraphicaller",
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Seraphicaller",
+    "Aliases": [],
+    "IconId": 21381
+  },
+  {
+    "Name": "Seki Shuriken",
+    "DMG": 101,
+    "Delay": 192,
+    "Attack": 13,
+    "Store TP": 2,
+    "HP": 25,
+    "Jobs": [
+      "nin"
+    ],
+    "Name2": "Seki Shuriken",
+    "Aliases": [],
+    "IconId": 21391
+  },
+  {
+    "Name": "Arasy Sachet",
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Arasy Sachet",
+    "Aliases": [],
+    "IconId": 21393
+  },
+  {
+    "Name": "Sancus Sachet",
+    "DMG": 0,
+    "Delay": 999,
+    "Accuracy": 15,
+    "Magic Accuracy": 15,
+    "Ranged Accuracy": 15,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Sancus Sachet",
+    "Aliases": [],
+    "IconId": 21394
+  },
+  {
+    "Name": "Sancus Sachet +1",
+    "DMG": 0,
+    "Delay": 999,
+    "Accuracy": 20,
+    "Magic Accuracy": 20,
+    "Ranged Accuracy": 20,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Sancus Sachet +1",
+    "Aliases": [],
+    "IconId": 21395
+  },
+  {
+    "Name": "Epitaph",
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Epitaph",
+    "Aliases": [],
+    "IconId": 21432
+  },
+  {
+    "Name": "Jokushunoibuki",
+    "DMG": 300,
+    "Delay": 276,
+    "Ranged Accuracy": 100,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Jokushunoibuki",
+    "Aliases": [],
+    "IconId": 22256
+  },
+  {
+    "Name": "Genmeinoibuki",
+    "DMG": 300,
+    "Delay": 276,
+    "Ranged Accuracy": 100,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Genmeinoibuki",
+    "Aliases": [],
+    "IconId": 22257
+  },
+  {
+    "Name": "Shukuyunoibuki",
+    "DMG": 300,
+    "Delay": 276,
+    "Ranged Accuracy": 100,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Shukuyunoibuki",
+    "Aliases": [],
+    "IconId": 22258
+  },
+  {
+    "Name": "Kobonoibuki",
+    "DMG": 300,
+    "Delay": 276,
+    "Ranged Accuracy": 100,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "Name2": "Kobonoibuki",
+    "Aliases": [],
+    "IconId": 22259
+  },
+  {
+    "Name": "Sasuke Shuriken",
+    "DMG": 99,
+    "Delay": 192,
+    "AGI": 3,
+    "Jobs": [
+      "nin"
+    ],
+    "Name2": "Sasuke Shuriken",
+    "Aliases": [],
+    "IconId": 22276
+  },
+  {
+    "Name": "Sasuke Shuriken +1",
+    "DMG": 100,
+    "Delay": 188,
+    "AGI": 5,
+    "Jobs": [
+      "nin"
+    ],
+    "Name2": "Sasuke Shuriken +1",
+    "Aliases": [],
+    "IconId": 22277
+  },
+  {
+    "Name": "Scout's Bolt",
+    "DMG": 156,
+    "Delay": 192,
+    "Ranged Accuracy": 25,
+    "Magic Accuracy": 25,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Scout's Bolt",
+    "Aliases": [],
+    "IconId": 22287
+  },
+  {
+    "Name": "Voluspa Arrow",
+    "DMG": 105,
+    "Delay": 90,
+    "Ranged Accuracy": 20,
+    "Ranged Attack": 20,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Voluspa Arrow",
+    "Aliases": [],
+    "IconId": 22289
+  },
+  {
+    "Name": "Voluspa Bolt",
+    "DMG": 132,
+    "Delay": 192,
+    "Ranged Accuracy": 20,
+    "Ranged Attack": 20,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Voluspa Bolt",
+    "Aliases": [],
+    "IconId": 22290
+  },
+  {
+    "Name": "Voluspa Bullet",
+    "DMG": 270,
+    "Delay": 240,
+    "Ranged Accuracy": 20,
+    "Ranged Attack": 20,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Voluspa Bullet",
+    "Aliases": [],
+    "IconId": 22291
+  },
+  {
+    "Name": "Date Shuriken",
+    "DMG": 125,
+    "Delay": 192,
+    "Accuracy": 5,
+    "AGI": 5,
+    "Ranged Accuracy": 5,
+    "Evasion": 5,
+    "DEX": 5,
+    "Jobs": [
+      "nin"
+    ],
+    "Name2": "Date Shuriken",
+    "Aliases": [],
+    "IconId": 22292,
+    "Enmity": 3
+  },
+  {
+    "Name": "Hauksbok Bolt",
+    "DMG": 156,
+    "Delay": 192,
+    "AGI": 10,
+    "Magic Accuracy": 30,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Hauksbok Bolt",
+    "Aliases": [],
+    "IconId": 22294,
+    "Magic Attack": 30
+  },
+  {
+    "Name": "Jug Of Swirling Broth",
+    "IconId": 17907,
+    "DMG": 304,
+    "Delay": 2247,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Swirling Broth",
+    "Aliases": [
+      "Swirling Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Shimmering Broth",
+    "IconId": 17908,
+    "DMG": 2097,
+    "Delay": 2246,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Shimmering Broth",
+    "Aliases": [
+      "Shimmering Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Spicy Broth",
+    "IconId": 17909,
+    "DMG": 7474,
+    "Delay": 2245,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Spicy Broth",
+    "Aliases": [
+      "Spicy Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Translucent Broth",
+    "IconId": 17910,
+    "DMG": 2099,
+    "Delay": 2248,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Translucent Broth",
+    "Aliases": [
+      "Trans. Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Salubrious Broth",
+    "IconId": 17911,
+    "DMG": 7732,
+    "Delay": 2242,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Salubrious Broth",
+    "Aliases": [
+      "Salubrious Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Fizzy Broth",
+    "IconId": 17912,
+    "DMG": 7989,
+    "Delay": 2243,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Fizzy Broth",
+    "Aliases": [
+      "Fizzy Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Saline Broth",
+    "IconId": 17913,
+    "DMG": 4662,
+    "Delay": 2241,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Saline Broth",
+    "Aliases": [
+      "Saline Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Wispy Broth",
+    "IconId": 17914,
+    "DMG": 6967,
+    "Delay": 2244,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Wispy Broth",
+    "Aliases": [
+      "Wispy Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Viscous Broth",
+    "IconId": 17915,
+    "DMG": 312,
+    "Delay": 2240,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Viscous Broth",
+    "Aliases": [
+      "Vis. Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Fermented Broth",
+    "IconId": 17916,
+    "DMG": 2105,
+    "Delay": 2239,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Fermented Broth",
+    "Aliases": [
+      "Ferm. Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Bubbly Broth",
+    "IconId": 17917,
+    "DMG": 7482,
+    "Delay": 2238,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Bubbly Broth",
+    "Aliases": [
+      "Bubbly Broth"
+    ]
+  },
+  {
+    "Name": "Handful Of Windy Greens",
+    "IconId": 17918,
+    "DMG": 7739,
+    "Delay": 2236,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Handful Of Windy Greens",
+    "Aliases": [
+      "Windy Greens"
+    ]
+  },
+  {
+    "Name": "Jug Of Tantalizing Broth",
+    "IconId": 17919,
+    "DMG": 7996,
+    "Delay": 2237,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Tantalizing Broth",
+    "Aliases": [
+      "Tant. Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Meaty Broth",
+    "IconId": 17920,
+    "DMG": 1603,
+    "Delay": 2228,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Meaty Broth",
+    "Aliases": [
+      "Meaty Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Muddy Broth",
+    "IconId": 17921,
+    "DMG": 4420,
+    "Delay": 2229,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Muddy Broth",
+    "Aliases": [
+      "Muddy Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Blackwater Broth",
+    "IconId": 17922,
+    "DMG": 8517,
+    "Delay": 2227,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Blackwater Broth",
+    "Aliases": [
+      "Blackwater Broth"
+    ]
+  },
+  {
+    "Name": "Cheruski Needle",
+    "IconId": 18470,
+    "DMG": 0,
+    "Delay": 999,
+    "STR": 3,
+    "DEX": 2,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Cheruski Needle",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Brigantia Pebble",
+    "IconId": 18471,
+    "DMG": 0,
+    "Delay": 999,
+    "VIT": 5,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Brigantia Pebble",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Psilomene",
+    "IconId": 18472,
+    "DMG": 0,
+    "Delay": 999,
+    "HP": 15,
+    "MP": 45,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Psilomene",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": -3
+  },
+  {
+    "Name": "Iron Gobbet",
+    "IconId": 19782,
+    "DMG": 0,
+    "Delay": 999,
+    "VIT": 5,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Iron Gobbet",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": 2
+  },
+  {
+    "Name": "Porxie Arrow",
+    "IconId": 21301,
+    "Skill Type": "Archery",
+    "DMG": 80,
+    "Delay": 90,
+    "Ranged Accuracy": 23,
+    "Ranged Attack": 5,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Porxie Arrow",
+    "Aliases": []
+  },
+  {
+    "Name": "Eminent Arrow",
+    "IconId": 21302,
+    "Skill Type": "Archery",
+    "DMG": 79,
+    "Delay": 90,
+    "Jobs": [
+      "rng",
+      "sam"
+    ],
+    "Name2": "Eminent Arrow",
+    "Aliases": []
+  },
+  {
+    "Name": "Ra'kaznar Arrow",
+    "IconId": 21303,
+    "Skill Type": "Archery",
+    "DMG": 78,
+    "Delay": 90,
+    "Ranged Accuracy": 5,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Ra'kaznar Arrow",
+    "Aliases": []
+  },
+  {
+    "Name": "Raaz Arrow",
+    "IconId": 21304,
+    "Skill Type": "Archery",
+    "DMG": 74,
+    "Delay": 90,
+    "Ranged Attack": 10,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Raaz Arrow",
+    "Aliases": []
+  },
+  {
+    "Name": "Tulfaire Arrow",
+    "IconId": 21305,
+    "Skill Type": "Archery",
+    "DMG": 65,
+    "Delay": 90,
+    "Ranged Accuracy": 10,
+    "Ranged Attack": 10,
+    "Jobs": [
+      "rng",
+      "sam"
+    ],
+    "Name2": "Tulfaire Arrow",
+    "Aliases": []
+  },
+  {
+    "Name": "Adlivun Arrow",
+    "IconId": 21306,
+    "Skill Type": "Archery",
+    "DMG": 74,
+    "Delay": 90,
+    "Ranged Accuracy": 15,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Adlivun Arrow",
+    "Aliases": []
+  },
+  {
+    "Name": "Mantid Arrow",
+    "IconId": 21308,
+    "Skill Type": "Archery",
+    "DMG": 63,
+    "Delay": 90,
+    "Ranged Accuracy": 5,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Mantid Arrow",
+    "Aliases": []
+  },
+  {
+    "Name": "Chapuli Arrow",
+    "IconId": 21309,
+    "Skill Type": "Archery",
+    "DMG": 48,
+    "Delay": 90,
+    "Ranged Accuracy": 5,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "rng",
+      "sam",
+      "nin"
+    ],
+    "Name2": "Chapuli Arrow",
+    "Aliases": []
+  },
+  {
+    "Name": "Gashing Bolt",
+    "IconId": 21313,
+    "Skill Type": "Marksmanship",
+    "DMG": 100,
+    "Delay": 192,
+    "Ranged Accuracy": 10,
+    "Jobs": [
+      "war",
+      "thf",
+      "drk",
+      "rng"
+    ],
+    "Name2": "Gashing Bolt",
+    "Aliases": []
+  },
+  {
+    "Name": "Abrasion Bolt",
+    "IconId": 21314,
+    "Skill Type": "Marksmanship",
+    "DMG": 110,
+    "Delay": 192,
+    "Ranged Accuracy": 15,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Abrasion Bolt",
+    "Aliases": []
+  },
+  {
+    "Name": "Righteous Bolt",
+    "IconId": 21315,
+    "Skill Type": "Marksmanship",
+    "DMG": 55,
+    "Delay": 192,
+    "Ranged Accuracy": 15,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Righteous Bolt",
+    "Aliases": []
+  },
+  {
+    "Name": "Eminent Bolt",
+    "IconId": 21316,
+    "Skill Type": "Marksmanship",
+    "DMG": 113,
+    "Delay": 192,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Eminent Bolt",
+    "Aliases": []
+  },
+  {
+    "Name": "Ra'kaznar Bolt",
+    "IconId": 21317,
+    "Skill Type": "Marksmanship",
+    "DMG": 112,
+    "Delay": 192,
+    "Ranged Accuracy": 5,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Ra'kaznar Bolt",
+    "Aliases": []
+  },
+  {
+    "Name": "Bismuth Bolt",
+    "IconId": 21318,
+    "Skill Type": "Marksmanship",
+    "DMG": 105,
+    "Delay": 192,
+    "Ranged Accuracy": 5,
+    "Ranged Attack": 5,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Bismuth Bolt",
+    "Aliases": []
+  },
+  {
+    "Name": "Titanium Bolt",
+    "IconId": 21319,
+    "Skill Type": "Marksmanship",
+    "DMG": 96,
+    "Delay": 192,
+    "Ranged Accuracy": 10,
+    "Ranged Attack": 10,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Titanium Bolt",
+    "Aliases": []
+  },
+  {
+    "Name": "Adlivun Bolt",
+    "IconId": 21320,
+    "Skill Type": "Marksmanship",
+    "DMG": 105,
+    "Delay": 192,
+    "Ranged Accuracy": 15,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Adlivun Bolt",
+    "Aliases": []
+  },
+  {
+    "Name": "Damascus Bolt",
+    "IconId": 21322,
+    "Skill Type": "Marksmanship",
+    "DMG": 94,
+    "Delay": 192,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Damascus Bolt",
+    "Aliases": []
+  },
+  {
+    "Name": "Oxidant Bolt",
+    "IconId": 21323,
+    "Skill Type": "Marksmanship",
+    "DMG": 45,
+    "Delay": 192,
+    "Ranged Accuracy": 3,
+    "Jobs": [
+      "war",
+      "thf",
+      "drk",
+      "rng"
+    ],
+    "Name2": "Oxidant Bolt",
+    "Aliases": []
+  },
+  {
+    "Name": "Midrium Bolt",
+    "IconId": 21324,
+    "Skill Type": "Marksmanship",
+    "DMG": 75,
+    "Delay": 192,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Midrium Bolt",
+    "Aliases": []
+  },
+  {
+    "Name": "Eminent Bullet",
+    "IconId": 21331,
+    "Skill Type": "Marksmanship",
+    "DMG": 238,
+    "Delay": 240,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Eminent Bullet",
+    "Aliases": []
+  },
+  {
+    "Name": "Ra'kaznar Bullet",
+    "IconId": 21332,
+    "Skill Type": "Marksmanship",
+    "DMG": 237,
+    "Delay": 240,
+    "Ranged Accuracy": 5,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Ra'kaznar Bullet",
+    "Aliases": []
+  },
+  {
+    "Name": "Bismuth Bullet",
+    "IconId": 21333,
+    "Skill Type": "Marksmanship",
+    "DMG": 214,
+    "Delay": 240,
+    "Ranged Accuracy": 5,
+    "Ranged Attack": 5,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Bismuth Bullet",
+    "Aliases": []
+  },
+  {
+    "Name": "Animikii Bullet",
+    "IconId": 21334,
+    "Skill Type": "Marksmanship",
+    "DMG": 240,
+    "Delay": 240,
+    "Magic Accuracy": 30,
+    "Ranged Accuracy": 40,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Animikii Bullet",
+    "Aliases": [],
+    "Rare": true,
+    "Magic Attack": 30
+  },
+  {
+    "Name": "Titanium Bullet",
+    "IconId": 21335,
+    "Skill Type": "Marksmanship",
+    "DMG": 175,
+    "Delay": 240,
+    "Ranged Accuracy": 10,
+    "Ranged Attack": 10,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Titanium Bullet",
+    "Aliases": []
+  },
+  {
+    "Name": "Adlivun Bullet",
+    "IconId": 21336,
+    "Skill Type": "Marksmanship",
+    "DMG": 214,
+    "Delay": 240,
+    "Ranged Accuracy": 15,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Adlivun Bullet",
+    "Aliases": []
+  },
+  {
+    "Name": "Damascus Bullet",
+    "IconId": 21338,
+    "Skill Type": "Marksmanship",
+    "DMG": 145,
+    "Delay": 240,
+    "Jobs": [
+      "rng"
+    ],
+    "Name2": "Damascus Bullet",
+    "Aliases": []
+  },
+  {
+    "Name": "Midrium Bullet",
+    "IconId": 21339,
+    "Skill Type": "Marksmanship",
+    "DMG": 115,
+    "Delay": 240,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Midrium Bullet",
+    "Aliases": []
+  },
+  {
+    "Name": "Oreiad's Tathlum",
+    "IconId": 21341,
+    "DMG": 0,
+    "Delay": 999,
+    "MND": 4,
+    "Magic Accuracy": 1,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Oreiad's Tathlum",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Erlene's Notebook",
+    "IconId": 21342,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Erlene's Notebook",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": -2,
+    "Magic Attack": 3
+  },
+  {
+    "Name": "Ghastly Tathlum",
+    "IconId": 21343,
+    "DMG": 0,
+    "Delay": 999,
+    "MP": 30,
+    "INT": 6,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Ghastly Tathlum",
+    "Aliases": [],
+    "Rare": true,
+    "Magic Damage": 10
+  },
+  {
+    "Name": "Focal Orb",
+    "IconId": 21345,
+    "DMG": 0,
+    "Delay": 999,
+    "Accuracy": -10,
+    "Attack": 10,
+    "DA": 2,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Focal Orb",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Roppo Shuriken",
+    "IconId": 21351,
+    "Skill Type": "Throwing",
+    "DMG": 71,
+    "Delay": 192,
+    "Ranged Accuracy": 3,
+    "Attack": 12,
+    "Jobs": [
+      "nin"
+    ],
+    "Name2": "Roppo Shuriken",
+    "Aliases": []
+  },
+  {
+    "Name": "Roppo Shuriken +1",
+    "IconId": 21352,
+    "Skill Type": "Throwing",
+    "DMG": 72,
+    "Delay": 188,
+    "Ranged Accuracy": 4,
+    "Attack": 13,
+    "Jobs": [
+      "nin"
+    ],
+    "Name2": "Roppo Shuriken +1",
+    "Aliases": []
+  },
+  {
+    "Name": "Happo Shuriken +1",
+    "IconId": 21354,
+    "Skill Type": "Throwing",
+    "DMG": 99,
+    "Delay": 188,
+    "Ranged Accuracy": 11,
+    "Accuracy": 6,
+    "Attack": 6,
+    "Jobs": [
+      "nin"
+    ],
+    "Name2": "Happo Shuriken +1",
+    "Aliases": []
+  },
+  {
+    "Name": "Hachiya Shuriken",
+    "IconId": 21355,
+    "Skill Type": "Throwing",
+    "DMG": 90,
+    "Delay": 192,
+    "Ranged Accuracy": 5,
+    "Jobs": [
+      "nin"
+    ],
+    "Name2": "Hachiya Shuriken",
+    "Aliases": []
+  },
+  {
+    "Name": "Suppa Shuriken",
+    "IconId": 21356,
+    "Skill Type": "Throwing",
+    "DMG": 92,
+    "Delay": 192,
+    "HP": 30,
+    "Jobs": [
+      "nin"
+    ],
+    "Name2": "Suppa Shuriken",
+    "Aliases": []
+  },
+  {
+    "Name": "Plumose Sachet",
+    "IconId": 21358,
+    "DMG": 0,
+    "Delay": 999,
+    "HP": 15,
+    "Magic Accuracy": 5,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Plumose Sachet",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": -2
+  },
+  {
+    "Name": "Quartz Tathlum +1",
+    "IconId": 21359,
+    "DMG": 0,
+    "Delay": 999,
+    "MP": 15,
+    "MND": 4,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Quartz Tathlum +1",
+    "Aliases": []
+  },
+  {
+    "Name": "Leisure Musk +1",
+    "IconId": 21360,
+    "DMG": 0,
+    "Delay": 999,
+    "Magic Accuracy": 3,
+    "Evasion": -10,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Leisure Musk +1",
+    "Aliases": [],
+    "Enmity": -4
+  },
+  {
+    "Name": "Esper Stone +1",
+    "IconId": 21361,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Esper Stone +1",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": -5
+  },
+  {
+    "Name": "Ombre Tathlum +1",
+    "IconId": 21362,
+    "DMG": 0,
+    "Delay": 999,
+    "MP": 30,
+    "INT": 6,
+    "Magic Accuracy": 3,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Ombre Tathlum +1",
+    "Aliases": [],
+    "Rare": true,
+    "Conserve MP": 4
+  },
+  {
+    "Name": "Tengu-No-Hane",
+    "IconId": 21367,
+    "DMG": 0,
+    "Delay": 999,
+    "AGI": 3,
+    "Subtle Blow": 3,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Tengu-No-Hane",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Sihirik",
+    "IconId": 21373,
+    "DMG": 0,
+    "Delay": 999,
+    "MP": 15,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "thf",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "nin",
+      "drg",
+      "smn"
+    ],
+    "Name2": "Sihirik",
+    "Aliases": [],
+    "Rare": true,
+    "MDT": -2
+  },
+  {
+    "Name": "Paeapua",
+    "IconId": 21374,
+    "DMG": 0,
+    "Delay": 999,
+    "TA": 1,
+    "Jobs": [
+      "war",
+      "rdm",
+      "pld",
+      "bst",
+      "sam"
+    ],
+    "Name2": "Paeapua",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": 2
+  },
+  {
+    "Name": "Inlamvuyeso",
+    "IconId": 21376,
+    "DMG": 0,
+    "Delay": 999,
+    "Accuracy": 10,
+    "Jobs": [
+      "mnk",
+      "thf",
+      "rng",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Inlamvuyeso",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Idaraaja",
+    "IconId": 21377,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Idaraaja",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Yetshila",
+    "IconId": 21378,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "drk",
+      "nin",
+      "cor",
+      "run"
+    ],
+    "Name2": "Yetshila",
+    "Aliases": []
+  },
+  {
+    "Name": "Dosis Tathlum",
+    "IconId": 21382,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Dosis Tathlum",
+    "Aliases": [],
+    "Rare": true,
+    "Magic Damage": 13
+  },
+  {
+    "Name": "Eminent Sachet",
+    "IconId": 21383,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Eminent Sachet",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Kalboron Stone",
+    "IconId": 21384,
+    "DMG": 0,
+    "Delay": 999,
+    "MP": 30,
+    "MND": 1,
+    "Magic Accuracy": 4,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Kalboron Stone",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Aqreqaq Bomblet",
+    "IconId": 21385,
+    "DMG": 0,
+    "Delay": 999,
+    "HP": 20,
+    "STR": 5,
+    "Jobs": [
+      "war",
+      "thf",
+      "drk",
+      "nin",
+      "run"
+    ],
+    "Name2": "Aqreqaq Bomblet",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": 2
+  },
+  {
+    "Name": "Jukukik Feather",
+    "IconId": 21386,
+    "DMG": 0,
+    "Delay": 999,
+    "DEX": 4,
+    "Accuracy": 4,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Jukukik Feather",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Convocaller",
+    "IconId": 21387,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Convocaller",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Dashavatara Sachet",
+    "IconId": 21388,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Dashavatara Sachet",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Honed Tathlum",
+    "IconId": 21389,
+    "DMG": 0,
+    "Delay": 999,
+    "Accuracy": 15,
+    "Jobs": [
+      "mnk",
+      "thf",
+      "rng",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Honed Tathlum",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Regal Gem",
+    "IconId": 21396,
+    "DMG": 0,
+    "Delay": 999,
+    "MND": 7,
+    "Magic Accuracy": 15,
+    "Jobs": [
+      "rdm"
+    ],
+    "Name2": "Regal Gem",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Hesperiidae",
+    "IconId": 21430,
+    "DMG": 0,
+    "Delay": 999,
+    "Accuracy": 10,
+    "Jobs": [
+      "bst",
+      "drg",
+      "smn",
+      "pup"
+    ],
+    "Name2": "Hesperiidae",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": -3,
+    "Pet Accuracy": 10,
+    "Pet Ranged Accuracy": 10,
+    "Pet Magic Accuracy": 10
+  },
+  {
+    "Name": "Jug Of Poisonous Broth",
+    "IconId": 21438,
+    "DMG": 8776,
+    "Delay": 2224,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Poisonous Broth",
+    "Aliases": [
+      "Poisonous Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Venomous Broth",
+    "IconId": 21439,
+    "DMG": 8777,
+    "Delay": 2223,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Venomous Broth",
+    "Aliases": [
+      "Venomous Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Sugary Broth",
+    "IconId": 21440,
+    "DMG": 9034,
+    "Delay": 2220,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Sugary Broth",
+    "Aliases": [
+      "Sugary Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Glazed Broth",
+    "IconId": 21441,
+    "DMG": 9035,
+    "Delay": 2219,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Glazed Broth",
+    "Aliases": [
+      "Glazed Broth"
+    ]
+  },
+  {
+    "Name": "Sticky Webbing",
+    "IconId": 21442,
+    "DMG": 9292,
+    "Delay": 2222,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Sticky Webbing",
+    "Aliases": []
+  },
+  {
+    "Name": "Slimy Webbing",
+    "IconId": 21443,
+    "DMG": 9293,
+    "Delay": 2221,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Slimy Webbing",
+    "Aliases": []
+  },
+  {
+    "Name": "Jug Of Livid Broth",
+    "IconId": 21444,
+    "DMG": 1085,
+    "Delay": 2230,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Livid Broth",
+    "Aliases": [
+      "Livid Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Lyrical Broth",
+    "IconId": 21445,
+    "DMG": 830,
+    "Delay": 2231,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Lyrical Broth",
+    "Aliases": [
+      "Lyrical Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Airy Broth",
+    "IconId": 21446,
+    "DMG": 7231,
+    "Delay": 2232,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Airy Broth",
+    "Aliases": [
+      "Airy Broth"
+    ]
+  },
+  {
+    "Name": "Handful Of Crumbly Soil",
+    "IconId": 21447,
+    "DMG": 2368,
+    "Delay": 2233,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Handful Of Crumbly Soil",
+    "Aliases": [
+      "Crumbly Soil"
+    ]
+  },
+  {
+    "Name": "Jug Of Pale Sap",
+    "IconId": 21448,
+    "DMG": 1857,
+    "Delay": 2234,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Pale Sap",
+    "Aliases": [
+      "Pale Sap"
+    ]
+  },
+  {
+    "Name": "Jug Of Dire Broth",
+    "IconId": 21449,
+    "DMG": 5698,
+    "Delay": 2235,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Dire Broth",
+    "Aliases": [
+      "Dire Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Electrified Broth",
+    "IconId": 21450,
+    "DMG": 8262,
+    "Delay": 2226,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Electrified Broth",
+    "Aliases": [
+      "Electrified Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Bug-Ridden Broth",
+    "IconId": 21451,
+    "DMG": 8263,
+    "Delay": 2225,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Bug-Ridden Broth",
+    "Aliases": [
+      "Bug-Ridden Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Rancid Broth",
+    "IconId": 21464,
+    "DMG": 10332,
+    "Delay": 2197,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Rancid Broth",
+    "Aliases": [
+      "Rancid Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Pungent Broth",
+    "IconId": 21465,
+    "DMG": 10333,
+    "Delay": 2198,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Pungent Broth",
+    "Aliases": [
+      "Pungent Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Frizzante Broth",
+    "IconId": 21466,
+    "DMG": 5470,
+    "Delay": 2199,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Frizzante Broth",
+    "Aliases": [
+      "Frizzante Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Spumante Broth",
+    "IconId": 21467,
+    "DMG": 5471,
+    "Delay": 2200,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Spumante Broth",
+    "Aliases": [
+      "Spumante Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Zestful Sap",
+    "IconId": 21468,
+    "DMG": 10592,
+    "Delay": 2201,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Zestful Sap",
+    "Aliases": [
+      "Zestful Sap"
+    ]
+  },
+  {
+    "Name": "Jug Of Gassy Sap",
+    "IconId": 21469,
+    "DMG": 10593,
+    "Delay": 2202,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Gassy Sap",
+    "Aliases": [
+      "Gassy Sap"
+    ]
+  },
+  {
+    "Name": "Jug Of Decaying Broth",
+    "IconId": 21470,
+    "DMG": 10850,
+    "Delay": 2203,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Decaying Broth",
+    "Aliases": [
+      "Decaying Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Putrescent Broth",
+    "IconId": 21471,
+    "DMG": 10851,
+    "Delay": 2204,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Putrescent Broth",
+    "Aliases": [
+      "Putrescent Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Turpid Broth",
+    "IconId": 21472,
+    "DMG": 6244,
+    "Delay": 2195,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Turpid Broth",
+    "Aliases": [
+      "Turpid Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Feculent Broth",
+    "IconId": 21473,
+    "DMG": 6245,
+    "Delay": 2196,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Feculent Broth",
+    "Aliases": [
+      "Feculent Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Pristine Sap",
+    "IconId": 21488,
+    "DMG": 10072,
+    "Delay": 2205,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Pristine Sap",
+    "Aliases": [
+      "Pristine Sap"
+    ]
+  },
+  {
+    "Name": "Jug Of Truly Pristine Sap",
+    "IconId": 21489,
+    "DMG": 10073,
+    "Delay": 2206,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Truly Pristine Sap",
+    "Aliases": [
+      "T. Pristine Sap"
+    ]
+  },
+  {
+    "Name": "Jug Of Aged Humus",
+    "IconId": 21490,
+    "DMG": 4698,
+    "Delay": 2207,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Aged Humus",
+    "Aliases": [
+      "Aged Humus"
+    ]
+  },
+  {
+    "Name": "Jug Of Insipid Broth",
+    "IconId": 21492,
+    "DMG": 6734,
+    "Delay": 2211,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Insipid Broth",
+    "Aliases": [
+      "Insipid Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Deepwater Broth",
+    "IconId": 21493,
+    "DMG": 6735,
+    "Delay": 2212,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Deepwater Broth",
+    "Aliases": [
+      "Deepwater Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Wetlands Broth",
+    "IconId": 21494,
+    "DMG": 9552,
+    "Delay": 2213,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Wetlands Broth",
+    "Aliases": [
+      "Wetlands Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Heavenly Broth",
+    "IconId": 21495,
+    "DMG": 9553,
+    "Delay": 2214,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Heavenly Broth",
+    "Aliases": [
+      "Heavenly Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Furious Broth",
+    "IconId": 21496,
+    "DMG": 3154,
+    "Delay": 2215,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Furious Broth",
+    "Aliases": [
+      "Furious Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Rapid Broth",
+    "IconId": 21497,
+    "DMG": 5203,
+    "Delay": 2216,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Rapid Broth",
+    "Aliases": [
+      "Rapid Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Crackling Broth",
+    "IconId": 21498,
+    "DMG": 3412,
+    "Delay": 2217,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Crackling Broth",
+    "Aliases": [
+      "Crackling Broth"
+    ]
+  },
+  {
+    "Name": "Jug Of Creepy Broth",
+    "IconId": 21499,
+    "DMG": 3669,
+    "Delay": 2218,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Creepy Broth",
+    "Aliases": [
+      "Creepy Broth"
+    ]
+  },
+  {
+    "Name": "Grenade Core",
+    "IconId": 22251,
+    "DMG": 0,
+    "Delay": 999,
+    "Attack": 13,
+    "Jobs": [
+      "war",
+      "thf",
+      "drk",
+      "nin",
+      "run"
+    ],
+    "Name2": "Grenade Core",
+    "Aliases": [],
+    "Rare": true,
+    "Magic Attack": 5
+  },
+  {
+    "Name": "Sapience Orb",
+    "IconId": 22252,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Sapience Orb",
+    "Aliases": [],
+    "Rare": true,
+    "Fast Cast": 2,
+    "Enmity": 2
+  },
+  {
+    "Name": "Falcon Eye",
+    "IconId": 22253,
+    "DMG": 0,
+    "Delay": 999,
+    "HP": 10,
+    "DEX": 3,
+    "Accuracy": 13,
+    "Jobs": [
+      "mnk",
+      "thf",
+      "rng",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Falcon Eye",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Seething Bomblet",
+    "IconId": 22254,
+    "DMG": 0,
+    "Delay": 999,
+    "STR": 5,
+    "Accuracy": 12,
+    "Attack": 12,
+    "Jobs": [
+      "war",
+      "thf",
+      "drk",
+      "nin",
+      "run"
+    ],
+    "Name2": "Seething Bomblet",
+    "Aliases": [],
+    "Rare": true,
+    "Magic Attack": 6
+  },
+  {
+    "Name": "Hydrocera",
+    "IconId": 22263,
+    "DMG": 0,
+    "Delay": 999,
+    "MP": 20,
+    "MND": 3,
+    "Magic Accuracy": 6,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Hydrocera",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Mantoptera Eye",
+    "IconId": 22264,
+    "DMG": 0,
+    "Delay": 999,
+    "STR": 3,
+    "Accuracy": 13,
+    "Jobs": [
+      "mnk",
+      "thf",
+      "rng",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Mantoptera Eye",
+    "Aliases": [],
+    "Rare": true,
+    "Resist Amnesia": 10
+  },
+  {
+    "Name": "Elis Tome",
+    "IconId": 22265,
+    "DMG": 0,
+    "Delay": 999,
+    "MP": 30,
+    "INT": 4,
+    "Magic Accuracy": 5,
+    "Jobs": [
+      "whm",
+      "blm",
+      "rdm",
+      "brd",
+      "smn",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Elis Tome",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": -1
+  },
+  {
+    "Name": "Homiliary",
+    "IconId": 22268,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "whm",
+      "rdm",
+      "pld",
+      "sch",
+      "run"
+    ],
+    "Name2": "Homiliary",
+    "Aliases": [],
+    "Rare": true,
+    "Refresh": 1
+  },
+  {
+    "Name": "Barathrum",
+    "IconId": 22269,
+    "DMG": 0,
+    "Delay": 999,
+    "AGI": 4,
+    "Evasion": 10,
+    "Jobs": [
+      "war",
+      "thf",
+      "drk",
+      "nin",
+      "run"
+    ],
+    "Name2": "Barathrum",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Expeditious Pinion",
+    "IconId": 22270,
+    "DMG": 0,
+    "Delay": 999,
+    "DEX": 4,
+    "AGI": 4,
+    "Subtle Blow": 7,
+    "Jobs": [
+      "mnk",
+      "thf",
+      "rng",
+      "nin",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Expeditious Pinion",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Staunch Tathlum",
+    "IconId": 22278,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Staunch Tathlum",
+    "Aliases": [],
+    "SIRD": 10,
+    "Resist All Status": 10,
+    "DT": -2
+  },
+  {
+    "Name": "Staunch Tathlum +1",
+    "IconId": 22279,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Staunch Tathlum +1",
+    "Aliases": [],
+    "SIRD": 11,
+    "Resist All Status": 11,
+    "DT": -3
+  },
+  {
+    "Name": "Yamarang",
+    "IconId": 22280,
+    "DMG": 0,
+    "Delay": 999,
+    "Magic Accuracy": 15,
+    "Magic Evasion": 15,
+    "Accuracy": 15,
+    "Evasion": 15,
+    "Store TP": 3,
+    "Jobs": [
+      "thf",
+      "nin",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Yamarang",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Abdhaljs Tome",
+    "IconId": 22284,
+    "DMG": 0,
+    "Delay": 240,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Abdhaljs Tome",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Aurgelmir Orb",
+    "IconId": 22297,
+    "DMG": 0,
+    "Delay": 999,
+    "STR": 5,
+    "DEX": 5,
+    "VIT": 5,
+    "Attack": 7,
+    "Store TP": 4,
+    "Jobs": [
+      "war",
+      "mnk",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "blu",
+      "cor",
+      "dnc",
+      "run"
+    ],
+    "Name2": "Aurgelmir Orb",
+    "Aliases": []
+  },
+  {
+    "Name": "Perfect Lucky Egg",
+    "IconId": 22299,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Perfect Lucky Egg",
+    "Aliases": [
+      "Per. Lucky Egg"
+    ],
+    "Rare": true
+  },
+  {
+    "Name": "Ghastly Tathlum +1",
+    "Name2": "Ghastly Tathlum +1",
+    "Type": "Ammo",
+    "Magic Damage": 11,
+    "INT": 6,
+    "Jobs": [
+      "war",
+      "mnk",
+      "whm",
+      "blm",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "brd",
+      "rng",
+      "sam",
+      "nin",
+      "drg",
+      "smn",
+      "blu",
+      "cor",
+      "pup",
+      "dnc",
+      "sch",
+      "geo",
+      "run"
+    ],
+    "IconId": 21344,
+    "MP": 35,
+    "Aliases": []
+  },
+  {
+    "Name": "Seething Bomblet +1",
+    "Name2": "Seething Bomblet +1",
+    "Type": "Ammo",
+    "Accuracy": 13,
+    "Attack": 13,
+    "Magic Attack": 7,
+    "STR": 5,
+    "Jobs": [
+      "war",
+      "thf",
+      "drk",
+      "nin",
+      "run"
+    ],
+    "Aliases": []
+  },
+  {
+    "Name": "Epitaph R15",
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Epitaph R15",
+    "Aliases": [],
+    "IconId": 21432,
+    "Pet Accuracy": 15,
+    "Pet Magic Accuracy": 15
+  },
+  {
+    "Name": "Epitaph R20",
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Epitaph R20",
+    "Aliases": [],
+    "IconId": 21432,
+    "Pet Accuracy": 20,
+    "Pet Magic Accuracy": 20,
+    "Pet STR": 5,
+    "Pet DEX": 5,
+    "Pet VIT": 5,
+    "Pet AGI": 5,
+    "Pet INT": 5,
+    "Pet MND": 5,
+    "Pet CHR": 5
+  },
+  {
+    "Name": "Epitaph R25",
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Epitaph R25",
+    "Aliases": [],
+    "IconId": 21432,
+    "Pet Accuracy": 25,
+    "Pet Magic Accuracy": 25,
+    "Pet STR": 10,
+    "Pet DEX": 10,
+    "Pet VIT": 10,
+    "Pet AGI": 10,
+    "Pet INT": 10,
+    "Pet MND": 10,
+    "Pet CHR": 10,
+    "Pet Enmity": 5
+  },
+  {
+    "Name": "Epitaph R30",
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "smn"
+    ],
+    "Name2": "Epitaph R30",
+    "Aliases": [],
+    "IconId": 21432,
+    "Pet Accuracy": 30,
+    "Pet Magic Accuracy": 30,
+    "Pet STR": 15,
+    "Pet DEX": 15,
+    "Pet VIT": 15,
+    "Pet AGI": 15,
+    "Pet INT": 15,
+    "Pet MND": 15,
+    "Pet CHR": 15,
+    "Pet Enmity": 10
+  },
+  {
+    "Name": "Hesperiidae R15",
+    "IconId": 21430,
+    "DMG": 0,
+    "Delay": 999,
+    "Accuracy": 10,
+    "Jobs": [
+      "bst",
+      "drg",
+      "smn",
+      "pup"
+    ],
+    "Name2": "Hesperiidae R15",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": -3,
+    "Pet Accuracy": 10,
+    "Pet Ranged Accuracy": 10,
+    "Pet Magic Accuracy": 10,
+    "Pet Attack": 15
+  },
+  {
+    "Name": "Hesperiidae R20",
+    "IconId": 21430,
+    "DMG": 0,
+    "Delay": 999,
+    "Accuracy": 10,
+    "Jobs": [
+      "bst",
+      "drg",
+      "smn",
+      "pup"
+    ],
+    "Name2": "Hesperiidae R20",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": -3,
+    "Pet Accuracy": 10,
+    "Pet Ranged Accuracy": 10,
+    "Pet Magic Accuracy": 10,
+    "Pet Attack": 15,
+    "Attack": 5
+  },
+  {
+    "Name": "Hesperiidae R25",
+    "IconId": 21430,
+    "DMG": 0,
+    "Delay": 999,
+    "Accuracy": 10,
+    "Jobs": [
+      "bst",
+      "drg",
+      "smn",
+      "pup"
+    ],
+    "Name2": "Hesperiidae R25",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": -3,
+    "Pet Accuracy": 10,
+    "Pet Ranged Accuracy": 10,
+    "Pet Magic Accuracy": 10,
+    "Pet Attack": 15,
+    "Attack": 10,
+    "Pet STR": 5,
+    "Pet DEX": 5,
+    "Pet VIT": 5,
+    "Pet AGI": 5,
+    "Pet INT": 5,
+    "Pet MND": 5,
+    "Pet CHR": 5
+  },
+  {
+    "Name": "Hesperiidae R30",
+    "IconId": 21430,
+    "DMG": 0,
+    "Delay": 999,
+    "Accuracy": 10,
+    "Jobs": [
+      "bst",
+      "drg",
+      "smn",
+      "pup"
+    ],
+    "Name2": "Hesperiidae R30",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": -3,
+    "Pet Accuracy": 10,
+    "Pet Ranged Accuracy": 10,
+    "Pet Magic Accuracy": 10,
+    "Pet Attack": 15,
+    "Attack": 15,
+    "Pet STR": 10,
+    "Pet DEX": 10,
+    "Pet VIT": 10,
+    "Pet AGI": 10,
+    "Pet INT": 10,
+    "Pet MND": 10,
+    "Pet CHR": 10
+  }
+]

@@ -1,0 +1,365 @@
+@using FFXIGearOptimizer.Core.PlayerConfig
+@implements IDisposable
+@inject PlayerState PlayerState
+
+<div class="stats-display">
+    <h3>Character Stats</h3>
+    
+    <div class="stats-grid">
+        <div class="stats-column">
+            <div class="stat-group">
+                <h5>Base Parameters</h5>
+                <div class="stat-item">
+                    <span class="stat-label">STR</span>
+                    <span class="stat-value">@PlayerState.FinalStats.STR</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">DEX</span>
+                    <span class="stat-value">@PlayerState.FinalStats.DEX</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">VIT</span>
+                    <span class="stat-value">@PlayerState.FinalStats.VIT</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">AGI</span>
+                    <span class="stat-value">@PlayerState.FinalStats.AGI</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">INT</span>
+                    <span class="stat-value">@PlayerState.FinalStats.INT</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">MND</span>
+                    <span class="stat-value">@PlayerState.FinalStats.MND</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">CHR</span>
+                    <span class="stat-value">@PlayerState.FinalStats.CHR</span>
+                </div>
+            </div>
+
+            <div class="stat-group">
+                <h5>Multi-Attack</h5>
+                <div class="stat-item">
+                    <span class="stat-label">Daken</span>
+                    <span class="stat-value">@PlayerState.FinalStats.Daken%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Zanshin</span>
+                    <span class="stat-value">@PlayerState.FinalStats.Zanshin%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Kick Attacks</span>
+                    <span class="stat-value">@PlayerState.FinalStats.KickAttacks%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">DA</span>
+                    <span class="stat-value">@PlayerState.FinalStats.DoubleAttack%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">TA</span>
+                    <span class="stat-value">@PlayerState.FinalStats.TripleAttack%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">QA</span>
+                    <span class="stat-value">@PlayerState.FinalStats.QuadrupleAttack%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Double Shot</span>
+                    <span class="stat-value">@PlayerState.FinalStats.DoubleShot%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Triple Shot</span>
+                    <span class="stat-value">@PlayerState.FinalStats.TripleShot%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Quad Shot</span>
+                    <span class="stat-value">@PlayerState.FinalStats.QuadShot%</span>
+                </div>
+            </div>
+
+            <div class="stat-group">
+                <h5>Defensive</h5>
+                <div class="stat-item">
+                    <span class="stat-label">PDT</span>
+                    <span class="stat-value">@PlayerState.FinalStats.PDT%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">MDT</span>
+                    <span class="stat-value">@PlayerState.FinalStats.MDT%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">DT</span>
+                    <span class="stat-value">@PlayerState.FinalStats.DT%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Evasion</span>
+                    <span class="stat-value">@PlayerState.FinalStats.Evasion</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Magic Evasion</span>
+                    <span class="stat-value">@PlayerState.FinalStats.MagicEvasion</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Magic Defense</span>
+                    <span class="stat-value">@PlayerState.FinalStats.MagicDefense</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Subtle Blow</span>
+                    <span class="stat-value">@PlayerState.FinalStats.SubtleBlow</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Subtle Blow II</span>
+                    <span class="stat-value">@PlayerState.FinalStats.SubtleBlow2</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-column">
+            <div class="stat-group">
+                <h5>Physical</h5>
+                <div class="stat-item">
+                    <span class="stat-label">Accuracy1</span>
+                    <span class="stat-value">@PlayerState.FinalStats.Accuracy</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Accuracy2</span>
+                    <span class="stat-value">@PlayerState.FinalStats.Accuracy</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Attack1</span>
+                    <span class="stat-value">@PlayerState.FinalStats.Attack</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Attack2</span>
+                    <span class="stat-value">@PlayerState.FinalStats.Attack</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Ranged Accuracy</span>
+                    <span class="stat-value">@PlayerState.FinalStats.RangedAccuracy</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Ranged Attack</span>
+                    <span class="stat-value">@PlayerState.FinalStats.RangedAttack</span>
+                </div>
+            </div>
+
+            <div class="stat-group">
+                <h5>Attack Speed</h5>
+                <div class="stat-item">
+                    <span class="stat-label">Dual Wield</span>
+                    <span class="stat-value">@PlayerState.FinalStats.DualWield</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Martial Arts</span>
+                    <span class="stat-value">@PlayerState.FinalStats.MartialArts</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Gear Haste</span>
+                    <span class="stat-value">@PlayerState.FinalStats.GearHaste%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">JA Haste</span>
+                    <span class="stat-value">@PlayerState.FinalStats.JaHaste.ToString("F1")%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Magic Haste</span>
+                    <span class="stat-value">@PlayerState.FinalStats.MagicHaste.ToString("F1")%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Delay Reduction</span>
+                    <span class="stat-value">@(PlayerState.FinalStats.DelayReduction * 100.0).ToString("F1")%</span>
+                </div>
+            </div>
+
+            <div class="stat-group">
+                <h5>Other Stats</h5>
+                <div class="stat-item">
+                    <span class="stat-label">Regain</span>
+                    <span class="stat-value">@PlayerState.FinalStats.Regain</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Store TP</span>
+                    <span class="stat-value">@PlayerState.FinalStats.StoreTP</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Crit Rate</span>
+                    <span class="stat-value">@PlayerState.FinalStats.CriticalHitRate%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Crit Damage</span>
+                    <span class="stat-value">@PlayerState.FinalStats.CriticalHitDamage%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Ranged Crit Damage</span>
+                    <span class="stat-value">0%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Weapon Skill Damage</span>
+                    <span class="stat-value">@PlayerState.FinalStats.WeaponSkillDamage%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Weapon Skill Damage Trait</span>
+                    <span class="stat-value">0%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Skillchain Bonus</span>
+                    <span class="stat-value">@PlayerState.FinalStats.SkillchainBonus%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">PDL</span>
+                    <span class="stat-value">@PlayerState.FinalStats.PDL%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">PDL Trait</span>
+                    <span class="stat-value">@PlayerState.FinalStats.PDLTrait%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">TP Bonus</span>
+                    <span class="stat-value">@PlayerState.FinalStats.TPBonus</span>
+                </div>
+            </div>
+
+            <div class="stat-group">
+                <h5>Magical</h5>
+                <div class="stat-item">
+                    <span class="stat-label">Magic Accuracy</span>
+                    <span class="stat-value">@PlayerState.FinalStats.MagicAccuracy</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Magic Attack</span>
+                    <span class="stat-value">@PlayerState.FinalStats.MagicAttack</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Magic Damage</span>
+                    <span class="stat-value">@PlayerState.FinalStats.MagicDamage</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Magic Burst Damage</span>
+                    <span class="stat-value">@PlayerState.FinalStats.MagicBurstDamage%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Magic Burst Damage II</span>
+                    <span class="stat-value">@PlayerState.FinalStats.MagicBurstDamage2%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Magic Burst Damage Trait</span>
+                    <span class="stat-value">@PlayerState.FinalStats.MagicBurstDamageTrait%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (string.IsNullOrEmpty(ErrorMessage) == false)
+    {
+        <div class="alert alert-danger" role="alert">
+            @ErrorMessage
+        </div>
+    }
+</div>
+
+@code {
+    private string? ErrorMessage { get; set; }
+
+    protected override void OnInitialized()
+    {
+        PlayerState.PropertyChanged += OnPlayerStateChanged;
+    }
+
+    private void OnPlayerStateChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(PlayerState.FinalStats))
+        {
+            InvokeAsync(StateHasChanged);
+        }
+    }
+
+    public void Dispose()
+    {
+        PlayerState.PropertyChanged -= OnPlayerStateChanged;
+    }
+}
+
+<style>
+    .stats-display {
+        padding: 1.2rem;
+        border: 1px solid #dee2e6;
+        border-radius: 0.375rem;
+        background-color: #f8f9fa;
+    }
+
+    .stats-display h3 {
+        margin-top: 0;
+        margin-bottom: 1.2rem;
+        color: #212529;
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.6rem;
+    }
+
+    .stats-column {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+    }
+
+    .stat-group {
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        border-radius: 0.375rem;
+        padding: 0.8rem;
+    }
+
+    .stat-group h5 {
+        margin-top: 0;
+        margin-bottom: 0.6rem;
+        color: #212529;
+        font-weight: 600;
+        font-size: 0.9rem;
+        border-bottom: 1px solid #e9ecef;
+        padding-bottom: 0.4rem;
+    }
+
+    .stat-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.4rem 0;
+        font-size: 0.8rem;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .stat-item:last-child {
+        border-bottom: none;
+    }
+
+    .stat-label {
+        font-weight: 500;
+        color: #495057;
+    }
+
+    .stat-value {
+        color: #0d6efd;
+        font-weight: 600;
+    }
+
+    .alert {
+        padding: 0.6rem 1rem;
+        margin-top: 1.2rem;
+        margin-bottom: 0;
+        border: 1px solid transparent;
+        border-radius: 0.375rem;
+        font-size: 0.68rem;
+    }
+
+    .alert-danger {
+        color: #842029;
+        background-color: #f8d7da;
+        border-color: #f5c2c7;
+    }
+</style>

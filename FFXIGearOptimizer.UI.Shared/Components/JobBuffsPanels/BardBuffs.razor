@@ -1,0 +1,65 @@
+@using FFXIGearOptimizer.Core.PlayerConfig
+@using FFXIGearOptimizer.Core.Combat.Models
+@inject OptimizerState OptimizerState
+
+<div class="buff-card">
+    <div class="card-header-mini d-flex align-items-center justify-content-between">
+        <span>BARD SONGS</span>
+        <button type="button" class="support-close-btn" @onclick="() => onClose()">✕</button>
+    </div>
+    <div class="card-body-mini">
+        <MudNumericField Value="@Member.GetValue("SongPlus", 9)" ValueChanged="@((int v) => SetValue("SongPlus", v))" Label="Songs Plus" Variant="Variant.Text" Margin="Margin.Dense" Min="0" Max="10" />
+        @foreach (var i in Enumerable.Range(1, 5))
+        {
+            var index = i;
+            <MudSelect T="string" Label="@($"Song {index}")" Value="@Member.GetValue($"Song{index}", "None")" ValueChanged="@((string v) => SetValue($"Song{index}", v))" Dense="true" Margin="Margin.Dense">
+                <MudSelectItem Value='"None"'>None</MudSelectItem>
+                <MudSelectItem Value='"Honor March"'>Honor March</MudSelectItem>
+                <MudSelectItem Value='"Victory March"'>Victory March</MudSelectItem>
+                <MudSelectItem Value='"Advancing March"'>Advancing March</MudSelectItem>
+                <MudSelectItem Value='"Minuet V"'>Minuet V</MudSelectItem>
+                <MudSelectItem Value='"Minuet IV"'>Minuet IV</MudSelectItem>
+                <MudSelectItem Value='"Madrigal"'>Madrigal</MudSelectItem>
+                <MudSelectItem Value='"Scherzo"'>Scherzo</MudSelectItem>
+            </MudSelect>
+        }
+        <div class="d-flex gap-1 mt-1">
+            <button type="button" class="buff-toggle-btn @(Member.GetValue("SoulVoice", false) ? "active" : "")" @onclick="ToggleSV">Soul Voice</button>
+            <button type="button" class="buff-toggle-btn @(Member.GetValue("Marcato", false) ? "active" : "")" @onclick="ToggleMarc">Marcato</button>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public Action onClose { get; set; }
+    [Parameter] public PartyMemberState Member { get; set; }
+
+    private void SetValue(string key, object value)
+    {
+        Member.SetValue(key, value);
+        OptimizerState.UpdateConsolidatedBuffs();
+        OptimizerState.NotifyChanged();
+    }
+    
+    private void ToggleSV()
+    {
+        bool was = Member.GetValue("SoulVoice", false);
+        bool newVal = !was;
+        Member.SetValue("SoulVoice", newVal);
+        if (newVal) Member.SetValue("Marcato", false);
+        
+        OptimizerState.UpdateConsolidatedBuffs();
+        OptimizerState.NotifyChanged();
+    }
+
+    private void ToggleMarc()
+    {
+        bool was = Member.GetValue("Marcato", false);
+        bool newVal = !was;
+        Member.SetValue("Marcato", newVal);
+        if (newVal) Member.SetValue("SoulVoice", false);
+        
+        OptimizerState.UpdateConsolidatedBuffs();
+        OptimizerState.NotifyChanged();
+    }
+}

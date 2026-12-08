@@ -1,0 +1,840 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<thing-list>
+  <thing type="Item">
+    <field name="id">18800</field>
+    <field name="flags">F840</field>
+    <field name="stack-size">1</field>
+    <field name="type">0004</field>
+    <field name="resource-id">12501</field>
+    <field name="valid-targets">0000</field>
+    <field name="name">Telopanos Grip</field>
+    <field name="description">Accuracy+31 Ranged Accuracy+31 Magic Accuracy+31 Haste+4%
+Physical damage limit +9%
+Damage taken -4%</field>
+    <field name="log-name-singular">telopanos grip</field>
+    <field name="log-name-plural">telopanos grips</field>
+    <field name="level">99</field>
+    <field name="iLevel">0</field>
+    <field name="slots">0002</field>
+    <field name="races">01FE</field>
+    <field name="jobs">007FFFFE</field>
+    <field name="superior-level">5</field>
+    <field name="damage">0</field>
+    <field name="delay">0</field>
+    <field name="dps">0</field>
+    <field name="skill">00</field>
+    <field name="jug-size">0</field>
+    <field name="max-charges">0</field>
+    <field name="casting-time">0</field>
+    <field name="use-delay">0</field>
+    <field name="reuse-delay">0</field>
+    <field name="icon">
+      <thing type="Graphic">
+        <field name="format">8-bit Bitmap</field>
+        <field name="flag">145</field>
+        <field name="category">weapon</field>
+        <field name="id">18800</field>
+        <field name="width">32</field>
+        <field name="height">32</field>
+        <field name="planes">1</field>
+        <field name="bits">8</field>
+        <field name="compression">0</field>
+        <field name="size">0</field>
+        <field name="horizontal-resolution">0</field>
+        <field name="vertical-resolution">0</field>
+        <field name="used-colors">0</field>
+        <field name="important-colors">32</field>
+        <field name="image" format="image/png" encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAARkSURBVFhHpVchdOM6EAwsDAw0FBQUXLhQUFBQ0NDQMDDQMLAwsLAw8MODhR8Glu29GUWOm+Yuuabvzavjl2hmR7ur1cqPr3YXZWsSk4mKRfEWxVlSb3kBfI4aTEQspGK+n76vcwOr6xfXxKpiRR3RR1+B5+XnK+TQESrBfB6/r3tLgPS7GQERq5J0jM4GvYHF+1nQFfB7CMFaXHPB8UcBmgqVjyl8WQhE4zn6FiEhHd8N0duYqltLUXimCAlc+74AFdvlwAjbYow2OpKp35i6ihjO8BtLoQrZlurctRv8rYjJ2YmbAmATkmkqOpMuAaKlgFtClg59FeAsBjdvxR8FlBhsP0TbJj8Tw/r2fE1O+Crgy9YsRDAXxJneEwB7ogQbsthUhCJmxAu4HTfIlihy+Q6eo+9Mgr8jAIiJVu0HtcMYbcqBaEJ2QK5o71o1gOgWQK4QgF5yNwnzYKvVaoVcgIiPw9aOU6EjEAIBS2eu82TO/jlvKjnWxNoPC8BfcGsr0dGJ/9/3djoeKAif6Q5EzVDmSgP2Xfzaus3LvN4/C5DgTDWw9Wb0gVQrBM4AKFeg9QF8B+UIYgmdeb8x59zPBXjXWU7RSlJC1Zsim/WC4DsCZAFZ7h3rXVVJHrz/uQAshg6Wk1rfZ5t2W/5PUUgm4gnP74lFjZaQaGg4ECFVxFMCoor1JZG4AYIUp6IqgWgbaRVS/4cQnhOAyNCamwPH9wOxHeACjl5vyBPYzHyRehwzeoh4VkC1ONCBcSh2eN3bbhyIKgDWV5GIOkX9AjgQwhM5gKiaAJCeTif7/DxRSMmI9CKgpGQlJ+YBPmNbIABB/FgAEg2RMfr9QPLP04ftJ5yacAfkqAx/JoUL0XKEiJoXTzuQUpwF4B0EHN+mWQBFiGe59iUTcAMC4AZK+ecCmAMXB9r7X8eD5bTIAVTEed8RPQAhT+cAqoBb0Kd5C/AeWwABaERNAK0/uwAHIAj582MHxNXOhmzfTz0B6z/+e2MOIDFjDCSGgJKr/XAB9leIKYZTX0vxYQEJtY1Bg9E5kqH2IQIu/Dq+W4ywveYB+gB7AY7ecyLCBfQAkGMtwST1iICEBuI2lrVOOVgUJYcGBGJEj5KsW4DsvyRjTolg9HLegm5DAb7DAeXvC+DlwmHIPI9ZqTYZHEbbPpMcIoY+V+KAw6hGDsJ6dqAnZJ6KoVtzZPsHAcofQQBcUNnQ/qEvc0vGEc1jmjeh2gdAPAw9QTEexC8kh/1VQLgvgLO7W8+DaK8YStY2Dt4Orzt2QWR7jDVi9AkkH8SRmNv2YlEqeYNHHjw6kuGLUD+VYG9DtDF3BMTweXAUBKIQVnQp6pqkcA13AIzoOdTBlNGjRT+ShA24YJboLfkNxy/MhZyCEkYujOqdDXFDzKN3m4I5oHambs0ExFrX638TcBP9RDdy9LSRN58UbFeEaFe1dnll5WDPkfWA6N1b8t8FLITglksbccdD6w0dwXF7HstcJcWN+A5xw284ILkSeNzCbAAAAABJRU5ErkJggg==</field>
+      </thing>
+    </field>
+    <field name="unknown-1">255</field>
+    <field name="unknown-2">0</field>
+    <field name="unknown-3">16777216</field>
+    <field name="unknown-4">0</field>
+    <field name="unknown-5">1</field>
+  </thing>
+  <thing type="Item">
+    <field name="id">21549</field>
+    <field name="flags">F840</field>
+    <field name="stack-size">1</field>
+    <field name="type">0004</field>
+    <field name="resource-id">10001</field>
+    <field name="valid-targets">0000</field>
+    <field name="name">Telopanos Knuckles</field>
+    <field name="description">DMG:173 Delay:91 Accuracy+32 Magic Accuracy+32
+Hand-to-Hand skill +255
+Guard skill +255
+Magic Accuracy skill +255 Haste+5%
+Physical damage limit +10%
+Damage taken -5%
+Automaton: Accuracy+32 Ranged Accuracy+32 Magic Accuracy+32 Lv.+2</field>
+    <field name="log-name-singular">telopanos knuckles</field>
+    <field name="log-name-plural">pairs of telopanos knuckles</field>
+    <field name="level">99</field>
+    <field name="iLevel">119</field>
+    <field name="slots">0001</field>
+    <field name="races">01FE</field>
+    <field name="jobs">00040004</field>
+    <field name="superior-level">5</field>
+    <field name="damage">176</field>
+    <field name="delay">331</field>
+    <field name="dps">3190</field>
+    <field name="skill">01</field>
+    <field name="jug-size">0</field>
+    <field name="max-charges">0</field>
+    <field name="casting-time">0</field>
+    <field name="use-delay">0</field>
+    <field name="reuse-delay">0</field>
+    <field name="icon">
+      <thing type="Graphic">
+        <field name="format">8-bit Bitmap</field>
+        <field name="flag">145</field>
+        <field name="category">weapon</field>
+        <field name="id">21549</field>
+        <field name="width">32</field>
+        <field name="height">32</field>
+        <field name="planes">1</field>
+        <field name="bits">8</field>
+        <field name="compression">0</field>
+        <field name="size">0</field>
+        <field name="horizontal-resolution">0</field>
+        <field name="vertical-resolution">0</field>
+        <field name="used-colors">0</field>
+        <field name="important-colors">32</field>
+        <field name="image" format="image/png" encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAASDSURBVFhHtZcrsKQ6EIZXrhyJRCKRyMjIyMjIyMjISCQSGYlEIpFIJHLkyJXr/lt/c5manXPmnOFu3a7q4hny0a90ftRpwF3jgEJZ5JRwqRq5/uP5/6A/nm+U2qELHil4FLX6e4iYP9570DuACp1oqSyib9HFAGcMKmXvz85q4xLKRqNU5sOzlwBVo+FUjzZ2yG1CUZZQxkO7eEo5pqxqrPOIKd9QlBUa7d4BUHAqw6osruhSxM+fP/HjpBSXAtu0YOhvaNOGLs6oK4vahu8ANFqzIepZrEBX9CmiKstTEFO3wqkEqyYEO8s5v0cXfwvAyWkB1QSJh+Qd+pQQvYNW6i2LtDFgHnqYphPt23083cKYOILzU4AhLkLeVEEggksCwY8SJHft/sHgURYFLpfLB6i6quW9KfdyvM4j1mnAMmZMuUNR1QLxKcAyTIhmg6pnNHUSPSD4FzEGmZxATFceh77DmHtcl1l0HrNA8j7Pk7Nog5d7Y9+hjVFS/lMABk9nrwKg9QSrF2iVoZsM76IM5l8xQKk8p/LDnGzse3EdrzkhXaFUg6Ks72nJglfZ+BmAugNotcK5DcH/hne3HaTJO0zl7mpqL6prh6bSqMtGlOeEoZWY0vQ/a4MEIQvcKxesw4acfsPqHaANv+4a3A3eXkUZJ0YNsGqAaeIfIFZ5WBXQty28tZJNZd1A+fb7LBjChnXe7gBLu2IMKzq3IvkZ0U3wZpR64fVeM3hktEfr0YYEb524J1iDYLTEAL99zPMlQOcWCSQCeLtPzozgXzKfg+6QzICxHTF3E67DJOcM0rquJSOoLOWH+b2zqNUbANoGGbyOV1i9wZsVnd1TkiZ9TLUj3fjHNDHT8fFZURRiBQYjs+YtC7COczArGQF2K2ziW/754wSH8O842fN9Vk+6gJkQvDsHMMQdwJlNAFiQaP7nSb4SQkneDxn23Rg4AHJc0cUdwOhtDzDTnwKgS2gBiQF7EoCyDBscza9pjRmmSaeswFhqQ5DitFtAnQNgHLAesCBxhaQS4s9pXgsBjhhguT4NEG0GYyHoHSDbK4Jm0UkfIv4zOSwg5XjMqN4pRI8AlC52WMYFya3ozVUgWHRYaB7feyX0PVdEpiK7olMWOCTHQdYHuoMQ7Bdymj4swc9S15XUAaYpAazWqP5tyyqX3gfQtcaSF+kTuEi15pdkRPJfZwWrIGOAASgl2Tlcqlq6bc2G16X3AChNpbDkWSpkp2mFGxgjz+89ijVaUjBaszczR38w9BIPdejfB6CUl1IsseQrkr7JyviVFeiiowPq2713IIhqGukF3nbBoxwQc/dblmRaITj/cgzNzi6KR/aTbMUq4+8bntMAFPmzA8LdJFWf36EwVXPbikYXpSH5ti1/3Fx8pWyvWsem84YYbrIcc4LHdy4FF6NRyjibFF4f87wEOKPctjE4uflYlyu6thXzHs/6dpRNCZsY3SRpYl7uC/6zhl4aTWOsQLDtOnp+7rC5NSNgiuu+434a//cA1DhITjPHufSy4z2ecVJW0s8mp/4Dm85tw4xHGe4AAAAASUVORK5CYII=</field>
+      </thing>
+    </field>
+    <field name="unknown-1">3</field>
+    <field name="unknown-2">0</field>
+    <field name="unknown-3">16777216</field>
+    <field name="unknown-4">0</field>
+    <field name="unknown-5">1</field>
+  </thing>
+    <thing type="Item">
+    <field name="id">21599</field>
+    <field name="flags">F840</field>
+    <field name="stack-size">1</field>
+    <field name="type">0004</field>
+    <field name="resource-id">10101</field>
+    <field name="valid-targets">0000</field>
+    <field name="name">Telopanos Knife</field>
+    <field name="description">DMG:128 Delay:189 Accuracy+32 Ranged Accuracy+32 Magic Accuracy+32
+Dagger skill +255 Parrying skill +255
+Magic Accuracy skill +255 Haste+5%
+Physical damage limit +10%
+Damage taken -5%</field>
+    <field name="log-name-singular">telopanos knife</field>
+    <field name="log-name-plural">telopanos knives</field>
+    <field name="level">99</field>
+    <field name="iLevel">119</field>
+    <field name="slots">0003</field>
+    <field name="races">01FE</field>
+    <field name="jobs">00080460</field>
+    <field name="superior-level">5</field>
+    <field name="damage">128</field>
+    <field name="delay">189</field>
+    <field name="dps">4063</field>
+    <field name="skill">02</field>
+    <field name="jug-size">0</field>
+    <field name="max-charges">0</field>
+    <field name="casting-time">0</field>
+    <field name="use-delay">0</field>
+    <field name="reuse-delay">0</field>
+    <field name="icon">
+      <thing type="Graphic">
+        <field name="format">8-bit Bitmap</field>
+        <field name="flag">145</field>
+        <field name="category">weapon</field>
+        <field name="id">21599</field>
+        <field name="width">32</field>
+        <field name="height">32</field>
+        <field name="planes">1</field>
+        <field name="bits">8</field>
+        <field name="compression">0</field>
+        <field name="size">0</field>
+        <field name="horizontal-resolution">0</field>
+        <field name="vertical-resolution">0</field>
+        <field name="used-colors">0</field>
+        <field name="important-colors">32</field>
+        <field name="image" format="image/png" encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANkSURBVFhHvZchlOMsFIVHVkZGRiKRSCQSiUQikUgkEhkZiYyMREZGVkZWVtbdPY/u7vTMzvw7/04695wn2kL4+rg8Xl6WktFzBR7KPeL3xsuYE8Z5QccEBmkwKAvuR/AwfQvQS8clzvOOul9R8wUlntEPDEwocG3BbYCwEcIlSJ8Pi98A9G8Z51jLBdtyw5gvyG7D5HdoqcEYx0BAXEAoC2XDl+JPgFgwaA/ORcvANt1Q0g3Jr7ByRLIV2W4IpoAzju7U4eUf9SEA7TVTBlJKLGnHHK6Y4g053mDFiKBmRF2R3IJkZvRd/08QHwPE0r5kyoIxhsm9QkzphlruYcWM7FcYpZ8DQCGUQd91Le0EEv0F0V4R4o65XCBFgbcVUih0p9P/AvkUgNTu90Mp3bS4dxcYe4U2O3y8QslLA7MmIsUAKcWnQP4KIGxoZnRqxBgvcO4M73ekdIUlCLXCmg3h52eCqcsV87QeA0BGnHJpD6xlxTJuCPmGON5g4g3GnGFkhZYrtNhg5ALO5KcWJ/0VoP0g7wY7nU7tVOQ0tr0nEBfOUHqDFCuU2GDljKEfjgWgQY+ThmGA4LxlJob9DiHXBuF0Rf9sgF/ijKFOG6xemzekqNBibVXy7diP9CUAklEKOWwtAzGe4fUMrzxou96OfU9fBqBz37KgKpTa4P2GpDMUUx/OedSXAUhKSpS8Q4mKnDYoXuHU/J9zfukQANIyrvcjaS/QaoPmS9uKt+Pe6jAAbx1KOrfKKMXSQrEMx6mKfuyHwwDortjKGdbsMLJAsNzuCMMzokgN5PQOyGEApL3WloVgAzSPEDzDuRVyyDAiIcgIOrqPcw4F8NaCvEANCp0EIyJEH5DzBi3vxlymAq1eS/WhACTqqLvu3iFZHqCGe9RlbZ4gACn48wAeRcXIMgKIEMPYvDGlhBxen/dUABJth+cjBBth9IzgLKJ36Lq7IZ8OQJJCYIwBZNJappaBKcbvAyBP0J1BJk3et/DWNAi6Oekdg9ZpnfgzAB7V913LQsmpQRBMNwzomUDyI3pp3gc4Kqi/pKamTmNbPFjTMuPt1GoIE+5PgKODWn1rNJaR+syA6CyUWWD8BVI9bMHTIhT0ysJohSllcOEhZIRWdFTTNwD8jMF4DIy3jjsY6ikDBq7wA7eaQtaiItx0AAAAAElFTkSuQmCC</field>
+      </thing>
+    </field>
+    <field name="unknown-1">0</field>
+    <field name="unknown-2">0</field>
+    <field name="unknown-3">16777216</field>
+    <field name="unknown-4">0</field>
+    <field name="unknown-5">1</field>
+  </thing>
+    <thing type="Item">
+    <field name="id">21738</field>
+    <field name="flags">F840</field>
+    <field name="stack-size">1</field>
+    <field name="type">0004</field>
+    <field name="resource-id">10401</field>
+    <field name="valid-targets">0000</field>
+    <field name="name">Telopanos Axe</field>
+    <field name="description">DMG:181 Delay:268 Accuracy+32 Magic Accuracy+32
+Axe skill +255 Parrying skill +255
+Magic Accuracy skill +255 Haste+5%
+Physical damage limit +10%
+Damage taken -5%
+Main hand:
+Pet: Accuracy+32 Ranged Accuracy+32 Magic Accuracy+32 Lv.+2</field>
+    <field name="log-name-singular">telopanos axe</field>
+    <field name="log-name-plural">telopanos axes</field>
+    <field name="level">99</field>
+    <field name="iLevel">119</field>
+    <field name="slots">0003</field>
+    <field name="races">01FE</field>
+    <field name="jobs">00000200</field>
+    <field name="superior-level">5</field>
+    <field name="damage">181</field>
+    <field name="delay">268</field>
+    <field name="dps">4052</field>
+    <field name="skill">05</field>
+    <field name="jug-size">0</field>
+    <field name="max-charges">0</field>
+    <field name="casting-time">0</field>
+    <field name="use-delay">0</field>
+    <field name="reuse-delay">0</field>
+    <field name="icon">
+      <thing type="Graphic">
+        <field name="format">8-bit Bitmap</field>
+        <field name="flag">145</field>
+        <field name="category">weapon</field>
+        <field name="id">21738</field>
+        <field name="width">32</field>
+        <field name="height">32</field>
+        <field name="planes">1</field>
+        <field name="bits">8</field>
+        <field name="compression">0</field>
+        <field name="size">0</field>
+        <field name="horizontal-resolution">0</field>
+        <field name="vertical-resolution">0</field>
+        <field name="used-colors">0</field>
+        <field name="important-colors">32</field>
+        <field name="image" format="image/png" encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAARzSURBVFhHvZcrdOs4EIYLCwMDDQ0FBQUFBQUNBQ0FBQ0FDQ0FDQ0DDQMNAw0Dw/49//hmN23c297dbeecaU/8kD7N2y8qFdRNgvcNaqVRuQAVC3j9J/SFfyrb4HpdsMwrtNaorP8xiL8BuPlluuFSbjDaoDIOOnQwbf4WfQfgcR6vsvmcb5jSCmucuMT4ANvEz9W3z9d29BkgDjjWCtMwyeY5XFDiii4saFzE4XDAyxfk9fX10+d2ARh00zhgHm8o6QpvZ1g9iaZ2hrMBHy3O60rVOJ9Pm/umFV1MSG3C8fgMvgtwqDXmccFYbvB+hVETtBqg6w6q7hHcjKqqnxbj5l1KuC6ruI/vn4bNjeu8SDC/f2cXoAxZ6Nt4gzULdL0BGJVQ11l+W71vBW4yDRfkcEXrt/88DK/vPb8LsCwnIW8bmv8Mq2c4M8GZQSzgTI9xKGi8e1q0rmtMwyxWsvqM1N4w9svTxnfZBaDvx/6K2F7R2EUgGAfOFugqIIaE81RQ+iz+vi92d8FpGmFUD61OaPwNOf0hAPO/9DexQGOWzQK2wNRJTD+VHqXv4K2FqjeAqqrQhoDlPGMcBlgdxVU8QPAz6krtQuwCXOabAIgFzAyjCrRKcnpGc8mM6vBmQaUUzqeTnD61rQAwa2i9xl+Q4iJ15PEdyi4ALUA3pHCFN9MW/VWArj1KznDGIDT+zWKsDQxeuqUNDXQdkPwigUilSxkLTfMWYhcg+CAvEIDkuuJpaFKPLrYC0MX4ZiGWap5+yJ0AsGAxa5KfUdIqOo/rU9DuArALMgv69irV724BLsrF6fecIrTa/MpF6Xsqr3trELwH4+K+UU49pnL6mgtYhnOckJpV/Gd1LwBOB1nYGiNWEF9bgz53cvLcMTZaOGvgncVhJ+/fyy6AanuwGorP3CJ573RGdWhA99DcjAFmAzemW/ibdUHiw3uBqB8s8JHsA7AbuoChW5DjitheEJpJctvpra4POWHss2zuncPQZ8QQNvM3XlzBmBjLgBRbNO45AygfAnD4kI7Yr8jx8gviJCnpbIcsDWbbnDXhfaNJMWIqg4AQklZ7vH+XjwGonv4MW22PF5SywjuW5q0sMzasmmDNc19o/JYxDFrGA93zeP8uvwXgRc15UG0Npm83COY3K6TXFwR7RW5PYCF6nBPof4kJaxBDg3HocTwenyA+BRD1QRanOxgXHUHiBkINdhtW2PXYjB43OB4OEhOnMqDvEvj78f6XAPjQ/QWauuRZon9Mi1iFExMhOLxo9dzz+c6WNYPEy+O9Pwag0LSNs9ugWtUIjhVvxdBe4d3bHvEonAnmsUi9uF/7VwDvhSeki1gj2tD+9lkWMcYDs4OVkjH2nwEe5SsDK613t8TxWMkE/r8BfFU4SxCCgcmUPdYadchSf34EgNI2W3pSOV/wm4MQuwDfoceqlmLVpQhrtFTYg7LPAN+l/NRjPLBYcVri2Mde808p/k6NRcxNK3g3S4nnRw8L3M8AUPm1/av1s9PKR8x8w19O/CI7heNOywAAAABJRU5ErkJggg==</field>
+      </thing>
+    </field>
+    <field name="unknown-1">1</field>
+    <field name="unknown-2">0</field>
+    <field name="unknown-3">16777216</field>
+    <field name="unknown-4">0</field>
+    <field name="unknown-5">1</field>
+  </thing>
+    <thing type="Item">
+    <field name="id">21795</field>
+    <field name="flags">F840</field>
+    <field name="stack-size">1</field>
+    <field name="type">0004</field>
+    <field name="resource-id">10501</field>
+    <field name="valid-targets">0000</field>
+    <field name="name">Telopanos Chopper</field>
+    <field name="description">DMG:330 Delay:489 Accuracy+32 Magic Accuracy+32
+Great Axe skill +255 Parrying skill +255
+Magic Accuracy skill +255 Haste+5%
+Physical damage limit +10%
+Damage taken -5%</field>
+    <field name="log-name-singular">telopanos chopper</field>
+    <field name="log-name-plural">telopanos choppers</field>
+    <field name="level">99</field>
+    <field name="iLevel">119</field>
+    <field name="slots">0001</field>
+    <field name="races">01FE</field>
+    <field name="jobs">00000002</field>
+    <field name="superior-level">5</field>
+    <field name="damage">330</field>
+    <field name="delay">489</field>
+    <field name="dps">4049</field>
+    <field name="skill">06</field>
+    <field name="jug-size">0</field>
+    <field name="max-charges">0</field>
+    <field name="casting-time">0</field>
+    <field name="use-delay">0</field>
+    <field name="reuse-delay">0</field>
+    <field name="icon">
+      <thing type="Graphic">
+        <field name="format">8-bit Bitmap</field>
+        <field name="flag">145</field>
+        <field name="category">weapon</field>
+        <field name="id">21795</field>
+        <field name="width">32</field>
+        <field name="height">32</field>
+        <field name="planes">1</field>
+        <field name="bits">8</field>
+        <field name="compression">0</field>
+        <field name="size">0</field>
+        <field name="horizontal-resolution">0</field>
+        <field name="vertical-resolution">0</field>
+        <field name="used-colors">0</field>
+        <field name="important-colors">32</field>
+        <field name="image" format="image/png" encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAPmSURBVFhHvZctc/M6EIUDCwMNBQ0FBQUFBQUFBQUFBQUNBQ0FDQ0NAwMLC++/OHeO0rzpzUfftnObndl6Gkf24909R85O5obrFDZiaRXHw4rjcsBWGsZRYhwVhNQYlIFwETLNN2u/m7vrD865lxrrvKKWI2p5RUsrpnhEDBUlrbAmYxglBuMh0+36r+YfAB2n/+RoPEqsqNM/PVN8Qwpvp2N6Q8qvSOWIkjbshYQO5eYan+VDAOPTKV3EIEaUOCO4DVY3eLMh2AOcbnBmgfMrfNw6xCj1Ze0neQPAfl8D7D7Efr/v5TeqQMsCNXrI0UPLBKMm+HiAzyv4vY/r7sVdAA4b+82Ss4zXAIxxHGF1gNUejt+TFlo6aJlhTUPmfIQFu93LzdqPcReAk76ta+83h0rbcHMRPp23FlNOGIY9xlH0/9VoehVS2JDjguzmm7Uf4z7AtmFtByz10Ps9DOLhRXjTHGM/b7SGtw5WZ1hdEf2CGreHaxl3AQ5t7QBTfkVNK5JfwJK/vNwvZ/QOQgwIzqGkhOjKaRZsQ/Lt4TrGXQAaDPVOeXHSg22933za88Jhv8cwDBBCIMeAZa6YUkIKAUZlaDnB2RkpJmilvgcgRoWWt65xyoyTzmFjv08QL/2i27r0XJfWz0XvIQYBLT2sntCmGcE7eHcBv477AFJ3d2MFqHHKjJPOYePTsuQ8clZqyZinCdboXhFeNNqM6FbksMAo9f0W0NdprXQ3GsxJ4xZKSrD0fKq1zag59b5zCAlyvqiWBjUfMef1ZzKkEdHXaa10t24wvaysjEerUy+5s5ScgrcG61yR00kNlCgVsVT6wOdxF4A7GvVPX6e1cqJpMNS4MwZTyv3IfrO89IASA7alYakTSj4Z14+dkH+4o9HP6eu0VrobQajxk8w46R7B8mh6a1idqSTUqfz1xud4CMDtlDtah8grcqIquAHV94oQZurDxn4bo+GcRYweOYQux+ub3YvHANyMQoFQBoMQ3ddprZG7nW1d45QZJ71NJ9dkO6gUyo5DmuLfIT4HeD/BvYAXp6/TWuluNBiqgUN4PemUI/2Cw0qFvOx2D0G+BHC9GxKGRsQnfaRxfk6JEoJueX3+HD8C+GoQgu5IZTxSxK8CMHhjtmqeSt/Qrs//OgDjXInD2m42pqcAMAhBaW7LDCkvlXgaAIPtYCXWVv8M5lMBGBcIVkJCSAX1/vr+FAAGfaKrY65dytz+CfE0AEaHCBeIYVSnX1SPAP7vVJYvOKLfnGbF9wm+5AjjbwF+K5XP/ZcWIVLgS4/DflQXgGckn5hG5WyA0RFWl+cCMAmxFyOyX+BNxb9zzjZifVV9AAAAAABJRU5ErkJggg==</field>
+      </thing>
+    </field>
+    <field name="unknown-1">5</field>
+    <field name="unknown-2">0</field>
+    <field name="unknown-3">16777216</field>
+    <field name="unknown-4">0</field>
+    <field name="unknown-5">1</field>
+  </thing>
+    <thing type="Item">
+    <field name="id">21848</field>
+    <field name="flags">F840</field>
+    <field name="stack-size">1</field>
+    <field name="type">0004</field>
+    <field name="resource-id">10601</field>
+    <field name="valid-targets">0000</field>
+    <field name="name">Telopanos Scythe</field>
+    <field name="description">DMG:345 Delay:513 Accuracy+32 Magic Accuracy+32
+Scythe skill +255 Parrying skill +255
+Magic Accuracy skill +255 Haste+5%
+Physical damage limit +10%
+Damage taken -5%</field>
+    <field name="log-name-singular">telopanos scythe</field>
+    <field name="log-name-plural">telopanos scythes</field>
+    <field name="level">99</field>
+    <field name="iLevel">119</field>
+    <field name="slots">0001</field>
+    <field name="races">01FE</field>
+    <field name="jobs">00000100</field>
+    <field name="superior-level">5</field>
+    <field name="damage">345</field>
+    <field name="delay">513</field>
+    <field name="dps">4035</field>
+    <field name="skill">07</field>
+    <field name="jug-size">0</field>
+    <field name="max-charges">0</field>
+    <field name="casting-time">0</field>
+    <field name="use-delay">0</field>
+    <field name="reuse-delay">0</field>
+    <field name="icon">
+      <thing type="Graphic">
+        <field name="format">8-bit Bitmap</field>
+        <field name="flag">145</field>
+        <field name="category">weapon</field>
+        <field name="id">21845</field>
+        <field name="width">32</field>
+        <field name="height">32</field>
+        <field name="planes">1</field>
+        <field name="bits">8</field>
+        <field name="compression">0</field>
+        <field name="size">0</field>
+        <field name="horizontal-resolution">0</field>
+        <field name="vertical-resolution">0</field>
+        <field name="used-colors">0</field>
+        <field name="important-colors">32</field>
+        <field name="image" format="image/png" encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJcSURBVFhHxZchk/MgEIYrIyORSCQyEhmJRCKRkUgkEhkZebL/cG9e2uT6UZImna/pO7MzObJ3+7DLbriLDD90xLRP5GOilBIJpZ/eH7VLubBmJkwU00jee+JckHMDSRef/I7aAqCGVDXjE12vV7LWkZSSWMuokx112j75HrFVgN76xbDjEAJJIemS1VDbtmSMIaXtP757bRcAQmHXXdcRZ5w459Q0t+Aw59wd6Jh2AWg70DRNOXDbshwchrQLLjKA1jpnoQzwSq8BXKBxnKhp2iUoAjnrKMZIQkhijBFj/K0sbAPcg2OH2L3WhoZhuNVbqRzMDz6XBRC96vPaEZBNgDROeddwjDFV/+g4jrdS3DOB4ChH6bemVQAdJsLu4IQ+L38RMtpQ3/c5OwiO84G2lLKr+te0ChBiorZp85DRpp5SAAIAJQHE3BWl35aqAMpPZK3NNTVuWNpwTTgPSD3K9V8AMNebS5NHK168AoDQEcgE2hIgGFRC3J5L30dVAbAbZEC5uBsAnYAOwQHEOcDB1L1+mJh1VQFwiHoXlhd7ACAEBQQ6AucBBxMwW1moAmhj8sNRAAiZiCHm4PgZX0kAlX6zqgCd9W8DQDiU86CaP1TIROkHVQHmh3cBHoVSICuYGeU76OMAs1AKzIxy/TQAfKzQluX6aQAQugEgj2unAtSycCoAdGvLP4jTAaCvA2BIIRN4/goAhOGUb1HfAsCExFzoevMdAAgZwMjmQmbbBPiESaWXf2ryl3MN4JOGe2S+deMS4wuAU8xPxPPNSSxlOBfgblwZYpyT0AP9AmmABg1iKPX9AAAAAElFTkSuQmCC</field>
+      </thing>
+    </field>
+    <field name="unknown-1">5</field>
+    <field name="unknown-2">0</field>
+    <field name="unknown-3">16777216</field>
+    <field name="unknown-4">0</field>
+    <field name="unknown-5">1</field>
+  </thing>
+    <thing type="Item">
+    <field name="id">21899</field>
+    <field name="flags">F840</field>
+    <field name="stack-size">1</field>
+    <field name="type">0004</field>
+    <field name="resource-id">10701</field>
+    <field name="valid-targets">0000</field>
+    <field name="name">Telopanos Halberd</field>
+    <field name="description">DMG:259 Delay:385 Accuracy+32 Magic Accuracy+32
+Polearm skill +255 Parrying skill +255
+Magic Accuracy skill +255 Haste+5%
+Physical damage limit +10%
+Damage taken -5%
+Wyvern: Accuracy+32 Ranged Accuracy+32 Magic Accuracy+32 Lv.+2</field>
+    <field name="log-name-singular">telopanos halberd</field>
+    <field name="log-name-plural">telopanos halberds</field>
+    <field name="level">99</field>
+    <field name="iLevel">119</field>
+    <field name="slots">0001</field>
+    <field name="races">01FE</field>
+    <field name="jobs">00004000</field>
+    <field name="superior-level">5</field>
+    <field name="damage">259</field>
+    <field name="delay">385</field>
+    <field name="dps">4036</field>
+    <field name="skill">08</field>
+    <field name="jug-size">0</field>
+    <field name="max-charges">0</field>
+    <field name="casting-time">0</field>
+    <field name="use-delay">0</field>
+    <field name="reuse-delay">0</field>
+    <field name="icon">
+      <thing type="Graphic">
+        <field name="format">8-bit Bitmap</field>
+        <field name="flag">145</field>
+        <field name="category">weapon</field>
+        <field name="id">21899</field>
+        <field name="width">32</field>
+        <field name="height">32</field>
+        <field name="planes">1</field>
+        <field name="bits">8</field>
+        <field name="compression">0</field>
+        <field name="size">0</field>
+        <field name="horizontal-resolution">0</field>
+        <field name="vertical-resolution">0</field>
+        <field name="used-colors">0</field>
+        <field name="important-colors">32</field>
+        <field name="image" format="image/png" encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAO7SURBVFhHvZcvtOsoEMYrKysjI5FIJBKJRCKRSCQSiYyMREZWRkZWVlZeuXLdt2emm957++e92932zTlz2pR0vh/DMCQbmRv+uMcBnVBwRmNzM/hOTw29jeh6gWkcUVL6BNCxvt17ZWC0xjQ2pBAQvbsFMD693l1ELySLL1NDjhG7rodS6j7A5sW23W4RvMe+jUjBQ0gJESqEz38GIHiHaRxQU0IvBKSLl7p4O4B3lsWHnNH3PYuTjkwjF+VbAZw1mNuImhNE30MZf9Eh8bcCUNqp4GqKEKLnmBT7AvDOJSDxw346V/t2e4n3dgCqdm8ti5cYb+I8DdB1Hbz5DkS/CSFugrO4s9hTh4sRdH19z9MAyQ8Y0+Ezhcoguj1aPoJA1t93ux0o7av417Gv9hQABS2ZWuaElk+oYUa1C6LZY0gzaJzuo+oeSsHSZpQUsdvdzny1pwCkFGjtAymcEO2CYGZEd+TvfXdegm63w1gyi1PB0fW16Fd7CkBJdQaIHwjmCC0bu7MzjLbou47393mrpUtGfmXPASiFGCuCywgkqgaIvvIplmO4iEfv0ff31/zangLgau8Fz0wKiZIKd7WxFhZfDxZK/SpAlU/t9pvqF3sK4NoIiHr6cd9wWmZMQ+X+vqa+23WofuFifbQc/wuArOaMaRhxnPfcYgliHfN64F1iVXn4//8MIHqJYBOcqewEQd2OMkA1QDPWMvJOeTkABfemwtIuEJVBqOqpDigD1HqjDzCqweoJyQ6vA6CicjrDy5HFtXRQUvI49YkVIscEoyY4AnAvAqCi47SqBiMqrA7fAlPLHUpiT74wALXpFfCe/QhAmfMsaSZeNW69OZRzZW83HJzGqRcYrXgblkjpX5D8gu3mfM89+y2AMB5CSO79zixIdkZyGbTFaH+TKPV+6vkkTlmi2VtNkAfkOD8UJ/slAIl7W/j0i/6EwX1wF6SZU+/3ZuRu2OqAVsq/TSjD6cYzJ/FHp+BqDwFEKNzf+dTzH+yUVpo1FeK+zfDpAGv2MLrB6MpATk0I9oAaj6Cj+lrw2u4DpBGd1Nxqx3TCGA+g5wB6kaB6oIePw/xxBggLjDm7V0ck8xeLR5cgpOYC/p3fAHTKoNWGqZwwlhHWOPTaQoeCXmnM03I5loM78cmY7AnZnfi5YEgDi6tQLsF/4heA4AOOxyND7KTh5TgvS+Us0BhlYJn+xlw+nXaGlIph6W13Dfisb0jA+4COAq0D9BZrPGqtCCFASs27gz7JCYzGGZae7+8E/qn/A6N1aC/NjRdNAAAAAElFTkSuQmCC</field>
+      </thing>
+    </field>
+    <field name="unknown-1">5</field>
+    <field name="unknown-2">0</field>
+    <field name="unknown-3">16777216</field>
+    <field name="unknown-4">0</field>
+    <field name="unknown-5">1</field>
+  </thing>
+    <thing type="Item">
+    <field name="id">21942</field>
+    <field name="flags">F840</field>
+    <field name="stack-size">1</field>
+    <field name="type">0004</field>
+    <field name="resource-id">10801</field>
+    <field name="valid-targets">0000</field>
+    <field name="name">Telopanos Shin.</field>
+    <field name="description">DMG:149 Delay:222 Accuracy+32 Ranged Accuracy+32 Magic Accuracy+32
+Katana skill +255 Parrying skill +255
+Magic Accuracy skill +255 Haste+5%
+Physical damage limit +10%
+Damage taken -5%</field>
+    <field name="log-name-singular">telopanos shinobi-gatana</field>
+    <field name="log-name-plural">telopanos shinobi-gatana</field>
+    <field name="level">99</field>
+    <field name="iLevel">119</field>
+    <field name="slots">0003</field>
+    <field name="races">01FE</field>
+    <field name="jobs">00002000</field>
+    <field name="superior-level">5</field>
+    <field name="damage">149</field>
+    <field name="delay">222</field>
+    <field name="dps">4027</field>
+    <field name="skill">09</field>
+    <field name="jug-size">0</field>
+    <field name="max-charges">0</field>
+    <field name="casting-time">0</field>
+    <field name="use-delay">0</field>
+    <field name="reuse-delay">0</field>
+    <field name="icon">
+      <thing type="Graphic">
+        <field name="format">8-bit Bitmap</field>
+        <field name="flag">145</field>
+        <field name="category">weapon</field>
+        <field name="id">21942</field>
+        <field name="width">32</field>
+        <field name="height">32</field>
+        <field name="planes">1</field>
+        <field name="bits">8</field>
+        <field name="compression">0</field>
+        <field name="size">0</field>
+        <field name="horizontal-resolution">0</field>
+        <field name="vertical-resolution">0</field>
+        <field name="used-colors">0</field>
+        <field name="important-colors">32</field>
+        <field name="image" format="image/png" encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKPSURBVFhHvZYhkOsgFEUrKyMjIyORkUgkEolEIpGRSCQSiYyMrIyMREZGroy7f2Cn3d1u+3/7t9k780zDvHPeK5n2QPqI3666Y5imCc55HK4f7l11xwv4bdnAOP8QoNrtXjWhGIYB27ZhiGuR+SbApNmlmrZDcAEpbfBxwTy+oWHytsBhhwxhwDRtMDYVOKUcRH+6A3sKRB+Q5g1Sz4huhc4b4bpwdxc4DSPWtEGbBC0TohvRdOxyKXcVyJOv8wbVLwU+xAl12xXOrgLH4xHeOazTht6u4DphGBc0bYtO2X0FMjx4X+C2X8FkQggLmroG5erC2UUgw521SKcN3r6B8xnOJtR1XXrm3rsKGG3KK5bhkiVY9QHP2U0gT66lwims6OUCTROsTKiq6kuvXQQKXClMYYERMzQ9IZrpGzzn5QLV8QhrDEafYOQMRUdY5ZGlrs/mvFQgQ4zSiHaCYCMkHWGEvTn5OS8TyHDJBbwZwIgH7wJ0ht+Z/JyXCGS4EhLBjKCtBycOWpi7a/+clwgIxhH6EYw48M5BMPkQPOdHAhnCKYVXEYxYMKIhqLh59l6eFvDWwtu+TNhrBS0FBLGgjQQl9Cl4ztMCGXgaIk4xwGoFoySUECAteXjtn/O0gBIcRooCn4ZYtkHa7r/gOU8LlJUzCslZgedtNE3zX/CcpwScMYjegXP2RSLXdeNH828BZVE3LazRUJyViycELyvntIOWvHx23fjR/FUg/1OpznDBy/RZ4rrJT3JfQPvL5GXVvSkS1w1+mtsC2qNqSHnF8tTn9ddNU+7Dq+ubQFW30CKA1O83Xgtevorzwb3qImBV/kWz6BqFrlWoCAUx7w9/ow6KDmBdgFURVdv9KjzXH7AYn4mnNyCyAAAAAElFTkSuQmCC</field>
+      </thing>
+    </field>
+    <field name="unknown-1">2</field>
+    <field name="unknown-2">0</field>
+    <field name="unknown-3">16777216</field>
+    <field name="unknown-4">0</field>
+    <field name="unknown-5">1</field>
+  </thing>
+    <thing type="Item">
+    <field name="id">21948</field>
+    <field name="flags">F840</field>
+    <field name="stack-size">1</field>
+    <field name="type">0004</field>
+    <field name="resource-id">10901</field>
+    <field name="valid-targets">0000</field>
+    <field name="name">Telopanos Katana</field>
+    <field name="description">DMG:294 Delay:435 Accuracy+32 Ranged Accuracy+32 Magic Accuracy+32
+Great Katana skill +255
+Parrying skill +255
+Magic Accuracy skill +255 Haste+5%
+Physical damage limit +10%
+Damage taken -5%</field>
+    <field name="log-name-singular">telopanos katana</field>
+    <field name="log-name-plural">telopanos katana</field>
+    <field name="level">99</field>
+    <field name="iLevel">119</field>
+    <field name="slots">0001</field>
+    <field name="races">01FE</field>
+    <field name="jobs">00001000</field>
+    <field name="superior-level">5</field>
+    <field name="damage">294</field>
+    <field name="delay">435</field>
+    <field name="dps">4055</field>
+    <field name="skill">0A</field>
+    <field name="jug-size">0</field>
+    <field name="max-charges">0</field>
+    <field name="casting-time">0</field>
+    <field name="use-delay">0</field>
+    <field name="reuse-delay">0</field>
+    <field name="icon">
+      <thing type="Graphic">
+        <field name="format">8-bit Bitmap</field>
+        <field name="flag">145</field>
+        <field name="category">weapon</field>
+        <field name="id">21948</field>
+        <field name="width">32</field>
+        <field name="height">32</field>
+        <field name="planes">1</field>
+        <field name="bits">8</field>
+        <field name="compression">0</field>
+        <field name="size">0</field>
+        <field name="horizontal-resolution">0</field>
+        <field name="vertical-resolution">0</field>
+        <field name="used-colors">0</field>
+        <field name="important-colors">32</field>
+        <field name="image" format="image/png" encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJPSURBVFhHvZctk+sgFIYrIyORSCTyyCORSCQSiUQiIyMjIyMrIysjV65cWXn/wbsD3fZ+tNv27m7yzpzpTAN9nhOgk+x0nrB5pQmCDJblDburixuU8h2IPMbx+FuAY79ZCakxjm9I+fVawPi0agnNiPEVqXuDs4fbAruVosmAOVa4MTNIh40FtEOKr/B+geEJraLtBITQSH5BykcwTWilho7DdgLRz+jyLxieIaSCCn3lbiIQ7Yw+HsF8gFIa2obLkVxdINoRQzrC8QImA8UOHLptBKIdMKQXeF5gOUAqDQpd5awuELhHHxYkfoFlj7ZtwS5cOKsKeO4wpAXJvMBxqPDyffnt1QWCSxjyAZEWOBMv8JLVBYId0acZkQ7wJv0FL1lVIJgRfbdHMgv8P52fs5pA6Tz5PTzNcNTfhJesIuC5r3BHMyw7NE3z6fwfFSggx10FO9rDkHk478cEyi0unVtdOt+DND2cU/IjAkqaCq9dqwFKqrvj/8y3BSxlWBrAsq8lhPh07K18WUC0Ap4jjD6BSeRPd/q9PCWgyKBPCcGddrSWDKMzSCaQjGAV0DS7/4aXPCVAxkErhf1Y/tU6kOrAMkBLC1L2S+BznhI4L0HwDvM0IYUMLQ2UeG6n38tDAfIZQsoKzjHCO4suZ1jz+Iw/k7sCyvoP+IicCtyhbZoqEbxfUaC8p/F53YcT3Nr64FgeIJTmWsbFujzfrSuBVjNSCJiGvn4yE4Smy8C16iJQjphRPcqmI9Knu/FxcYvaWZ3haER5cZAuXg1Yu94BxMspTduggHgAAAAASUVORK5CYII=</field>
+      </thing>
+    </field>
+    <field name="unknown-1">0</field>
+    <field name="unknown-2">0</field>
+    <field name="unknown-3">16777216</field>
+    <field name="unknown-4">0</field>
+    <field name="unknown-5">1</field>
+  </thing>
+    <thing type="Item">
+    <field name="id">22176</field>
+    <field name="flags">F840</field>
+    <field name="stack-size">1</field>
+    <field name="type">0004</field>
+    <field name="resource-id">11201</field>
+    <field name="valid-targets">0000</field>
+    <field name="name">Telopanos Bow</field>
+    <field name="description">DMG:316 Delay:582 Ranged Accuracy+32 Magic Accuracy+32
+Archery skill +255 Snapshot +5
+Physical damage limit +10%
+Damage taken -5%</field>
+    <field name="log-name-singular">telopanos bow</field>
+    <field name="log-name-plural">telopanos bows</field>
+    <field name="level">99</field>
+    <field name="iLevel">119</field>
+    <field name="slots">0004</field>
+    <field name="races">01FE</field>
+    <field name="jobs">00000800</field>
+    <field name="superior-level">5</field>
+    <field name="damage">316</field>
+    <field name="delay">582</field>
+    <field name="dps">3258</field>
+    <field name="skill">19</field>
+    <field name="jug-size">0</field>
+    <field name="max-charges">0</field>
+    <field name="casting-time">0</field>
+    <field name="use-delay">0</field>
+    <field name="reuse-delay">0</field>
+    <field name="icon">
+      <thing type="Graphic">
+        <field name="format">8-bit Bitmap</field>
+        <field name="flag">145</field>
+        <field name="category">weapon</field>
+        <field name="id">22176</field>
+        <field name="width">32</field>
+        <field name="height">32</field>
+        <field name="planes">1</field>
+        <field name="bits">8</field>
+        <field name="compression">0</field>
+        <field name="size">0</field>
+        <field name="horizontal-resolution">0</field>
+        <field name="vertical-resolution">0</field>
+        <field name="used-colors">0</field>
+        <field name="important-colors">32</field>
+        <field name="image" format="image/png" encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAOqSURBVFhHvVctk+s4EAw0NDQUFBQUFBQUFBQUFDQUFDQ0NDQ0DAxcGBgY+P5FX814vZtz7CSb23ddNZVKIk+3RpoPH1Qe8avWjpChQPgEYcOm1UKhLxlj3+Fw5+BNY1IX0WiL5Fr0acLUf2DqzziPf3A5XZBzxDQMmIYe1mgoKb8FmNS9ZdIGNMpASYdkJ0zliFM+I8fZSrki5gtS6GF1QPAOwVk4a1HadC/AhvZla6SC0wWDP2NKF5zSBdlfkNwZ0V8R4weENJAk0FhIbVlsVddoY4BSelvA4UUk+4E+XDDGC7K7ItgrvB3gzAQp7J0fEkBhz22CUAoylvcEiNrAyAyrWwTTw5sjojvB2x5axd3nlRRMboyGDJl5fyygyy3a2HHotWphFAkpbFu7XiDFTG6N4Xuz8P5YAF0gSp82DdAqQ8vEQh6Ri6aZd641pAvM85aAqqrgneULxCJiByX2Q05omprJ6ey19V883wLauXg8E0DqYwicw84YFjF03ebaBSSYyEk0fSff9wJ2IlDXNYQQoB1opTB0BTkleGtQVYeHxAQhGs5zo9XX2pcFkPIUPOYLF9gRGZ1/XVVPyem2D13mM7/9/SUBxkXUleRbTiIGPmvP5BSNW4dbIHI+Jmvu1r4kgKuWiNCSdlAQnMPYFS6ha4drPCInPBWgXIIzgWu6VukzxSKij9BUNh9gIac8X/+34KEAHQuE1CjxiOxPsLqb81x5eLuf4wQip7S0qzNfY19AO3KTGMqJyamZWE01vUDKx04XcmceryPsCqC67GxAFyYM8Q+CPX/WdY+q2r94C7lWEnX9PDu2BbQjDxJdO8xdzV/gzMi9+3DYd0rkx5HKseS0Xf+/hX0BxqOkwq3V2yOC7yDldwFZg4oLkb8S9ltsCqCe7G3AkaYYPwvQmkK/vSsipwJF5Htr9rApgMKffEaXzojhCmsK6rrZdLyUZG81qsPzcrzGpoBGOw5/V848Qkm5ncfUz6kc0+dPd75gW4AyPMHS8Ght5rlt/SCFPaeI4LbFvYptAVLz+EwRkMpyL7h9iCeZFBE/W+p/wY4AhY/jiL6cIKWF8d8Cbseof7t6DzsCNNoUuIHQCL0IoAmmTZEv3NrRu9gWoAxyor7vIZaxSSvEQJ+/R07YFCDoVSoGtGme1etG8BBC5NSc6KHftDsB9KJIuU07ruqGySnfSdiy+G/Yl4CZnO7APO1S+Bvjvhb8bTvQRaNw0zHQGysNostby/9h/wDDspTVAzHIEQAAAABJRU5ErkJggg==</field>
+      </thing>
+    </field>
+    <field name="unknown-1">0</field>
+    <field name="unknown-2">0</field>
+    <field name="unknown-3">16777216</field>
+    <field name="unknown-4">0</field>
+    <field name="unknown-5">1</field>
+  </thing>
+  
+  <thing type="Item">
+    <field name="id">22182</field>
+    <field name="flags">F840</field>
+    <field name="stack-size">1</field>
+    <field name="type">0004</field>
+    <field name="resource-id">10201</field>
+    <field name="valid-targets">0000</field>
+    <field name="name">Telopanos Sword</field>
+    <field name="description">DMG:173 Delay:258 Accuracy+32 Magic Accuracy+32
+Sword skill +255 Parrying skill +255
+Magic Accuracy skill +255 Haste+5%
+Physical damage limit +10%
+Damage taken -5%</field>
+    <field name="log-name-singular">telopanos sword</field>
+    <field name="log-name-plural">telopanos swords</field>
+    <field name="level">99</field>
+    <field name="iLevel">119</field>
+    <field name="slots">0003</field>
+    <field name="races">01FE</field>
+    <field name="jobs">00000182</field>
+    <field name="superior-level">5</field>
+    <field name="damage">173</field>
+    <field name="delay">258</field>
+    <field name="dps">4023</field>
+    <field name="skill">03</field>
+    <field name="jug-size">0</field>
+    <field name="max-charges">0</field>
+    <field name="casting-time">0</field>
+    <field name="use-delay">0</field>
+    <field name="reuse-delay">0</field>
+    <field name="icon">
+      <thing type="Graphic">
+        <field name="format">8-bit Bitmap</field>
+        <field name="flag">145</field>
+        <field name="category">weapon</field>
+        <field name="id">22188</field>
+        <field name="width">32</field>
+        <field name="height">32</field>
+        <field name="planes">1</field>
+        <field name="bits">8</field>
+        <field name="compression">0</field>
+        <field name="size">0</field>
+        <field name="horizontal-resolution">0</field>
+        <field name="vertical-resolution">0</field>
+        <field name="used-colors">0</field>
+        <field name="important-colors">32</field>
+        <field name="image" format="image/png" encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANCSURBVFhHvZctkOwqEIVHjhwZiYxEIpFIJBKJRCKRyEgkEhkZGRk5MnJk5Mjnzqtm3m7tu7N7795Ndk9V11TlB76cbnrgtF5npBTRSQMe64/HyXuH7XZFCP4BEZ4f+s44dUKBXFjKghgCmFCQfvj2eAVgymGqI271H0xpghQSvZBQxkPZcHg8AfQuwRiDa72jxDumYYZRGpfLBaeD9S4A5bwTGjlVTAO5sOKaV9RUGkxw8TCQ9wFiBTMByRUsZWsuFHfDlLbmyjpt6LruEIgPARqEUEguYyp3JHtHtBtKuDdHjkrHbwHoYsclUsgY0x1Rbw0ihw1a6Z8BaBCMI8fS0kAQwW1IYYOzw26ITwHQ8rucz/DGo7oVg3lA5HSDNWkXxOcAbGiTUN6DDZj9ikQQ9oYaV1idwDr+JZC/AiCdz2c4Y5HtiqhXOP34TWH+GQASQWipG4RTK7RcMZIrYQTde/vsn/QlgBcJLjDYBV6v0OKK6lcEO4D3/NMguwBIrGNIdoFTS4Pw5oYxrShxgpTyw/detBuARMUZzQyvFhh5hZJL65re/P490iEALyIIp2doPsPopbngTIEzFVOekeLzOIcCkIIhFxYINsHIGYpXOF5brVjlnsaRxkG4BOnS68ZnF0D2M6xeoPoCySpkX6HFiCim/43RM4a+79FzDsYFuLKgbQBB7AIgUU1YOcAImnyC6jO8rLDSt3EevURjGUdMtWCIAZxAhAL3eT8AiXOBYOb29YJlyD7BCAevIsqQMNcKbw2UFLBaIQXfdl3cD8cAkJLN8JocGJD80DY0OUVE76ClaGNyqcGkQa9tm3x3DTzrDCtD+zd1xsDKDCczTudTG/PwVfCrqB60ki3n3loMYcB1GiHEw4FvBRC8R/Ku5ZsAqEU7a1u+57G2XZXQ9vsAyjC0CqdCo1TQNZqUExhB1IKuY+A2oH9zCjsMYBlrq/Bfr5MYY0jBYcwDLpeuwTBlPwb42+BCtTVuFB1q1PN9qv7/IGhZaqXQmwA6FD0BfCW48fDOouvFo9W+8ww1Hpo8Bg9nDTrGWspeAfZGb2PrbDyUp3stQmm7bloRY8mtRwT/xoFD4g8na7JcSdm+nBoUufEvf4TlI2woi2kAAAAASUVORK5CYII=</field>
+      </thing>
+    </field>
+    <field name="unknown-1">0</field>
+    <field name="unknown-2">0</field>
+    <field name="unknown-3">16777216</field>
+    <field name="unknown-4">0</field>
+    <field name="unknown-5">1</field>
+  </thing>
+    <thing type="Item">
+    <field name="id">22188</field>
+    <field name="flags">F840</field>
+    <field name="stack-size">1</field>
+    <field name="type">0004</field>
+    <field name="resource-id">10201</field>
+    <field name="valid-targets">0000</field>
+    <field name="name">Telopanos Saber</field>
+    <field name="description">DMG:157 Delay:233 Accuracy+32 Magic Accuracy+32 Magic Attack Bonus +52
+Magic damage +250 Sword skill +255
+Parrying skill +255 Magic Accuracy skill +255
+Haste+5%
+Physical damage limit +5%
+Damage taken -5%</field>
+    <field name="log-name-singular">telopanos saber</field>
+    <field name="log-name-plural">telopanos sabers</field>
+    <field name="level">99</field>
+    <field name="iLevel">119</field>
+    <field name="slots">0003</field>
+    <field name="races">01FE</field>
+    <field name="jobs">00030020</field>
+    <field name="superior-level">5</field>
+    <field name="damage">157</field>
+    <field name="delay">233</field>
+    <field name="dps">4043</field>
+    <field name="skill">03</field>
+    <field name="jug-size">0</field>
+    <field name="max-charges">0</field>
+    <field name="casting-time">0</field>
+    <field name="use-delay">0</field>
+    <field name="reuse-delay">0</field>
+    <field name="icon">
+      <thing type="Graphic">
+        <field name="format">8-bit Bitmap</field>
+        <field name="flag">145</field>
+        <field name="category">weapon</field>
+        <field name="id">22182</field>
+        <field name="width">32</field>
+        <field name="height">32</field>
+        <field name="planes">1</field>
+        <field name="bits">8</field>
+        <field name="compression">0</field>
+        <field name="size">0</field>
+        <field name="horizontal-resolution">0</field>
+        <field name="vertical-resolution">0</field>
+        <field name="used-colors">0</field>
+        <field name="important-colors">32</field>
+        <field name="image" format="image/png" encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAMfSURBVFhHvZchcOwsEMcrT56MjEQikUgkEolciUQikUgkEhkZGRkZefLkycrn/m/g+nW+eW3fu6ZNd+YvkmHY3y67O/BUSsQgFLjL4KH+uJ5GLlBLwsA4GKU3C47W06gIOQdsy4RhZODGQ7p0uF4BuC84M4E5b13jOEIoA2X9IXoLECpGZVHjgkTPCK6AMYanA+xDAGYDrCZM4dohpjzhdDp9O8SHANxXjFxiSjMyPaP6G8jYHwRoWVAWgQLmeEEwzyj+gnEYvxXirwDt59BaMlZUf4eIPr0CBIpfhvknQGtBJTWWvKG4GwLdoITqjmvaYPTXjuWfAE1tME1pQnU3eP2rQwznATFesJT1S8X5EIBQtndEc5btFUZd4OwN3q4dos2JPzd+1B4CaIva4hwKqr+C1K1DWLXB0wYyYXcWPgXQrISCaFcYe4PVV1i9YS7PuwfVpwH6cEoTrNlAaoM1V4TwCznOu7LwaYBmngKyX0FihTMXaL2B6AJPGZzxT0HsAmhWYoUUM6Z4AZkNWq1QagHpBUYRAiVEKrDawigDrTTYO8W6G8BZB6NmJLtiihsizbBqgRIzrF5hdYE1M8guiG5BiTNqmt7ssxugWXT5xeHcI9digeQFomuC5BlGTXBuBRvfL1KpaT9AO+8cck81GeoTknTo2dBy7ccieYISGZLTu3swxiFs2AfwkZ1OZzidoMUMrWbw0UOyCK3eQqTgwZT5XoD/TEsLUjOkyOADQTSQweB8PoOxEXPJaACj1McANJPsHn07inEwUMwj+YJ1qvDOQisJpu1xAGIwECyAja5f7ZqWenfessCE3F+Ej9h45h2gaSq137TnWkCk+55fasNHrI3nHHOPvDl2ZFBzwlQyPJn7tf+lFQ8BaA+cBuCcgTWyO3dWw5HuQA1CCt4hDgFoFW+07hE7c097c9zuEM35Olck73Aeeb8IfwiwV9IQmFDdYS0ZjIteeFzq/i86e+8Isjhz+T7Ad6hNOyYNBMX/fes+E9qRtAyl6Puj+BXgUPmKQRoYyUFGITpCDr5D/AzAi9oTsKlFbk2riQm/AQHl+gkHS/nKAAAAAElFTkSuQmCC</field>
+      </thing>
+    </field>
+    <field name="unknown-1">0</field>
+    <field name="unknown-2">0</field>
+    <field name="unknown-3">16777216</field>
+    <field name="unknown-4">0</field>
+    <field name="unknown-5">1</field>
+  </thing>
+  
+  <thing type="Item">
+    <field name="id">22225</field>
+    <field name="flags">F840</field>
+    <field name="stack-size">1</field>
+    <field name="type">0004</field>
+    <field name="resource-id">11001</field>
+    <field name="valid-targets">0000</field>
+    <field name="name">Telopanos Maul</field>
+    <field name="description">DMG:223 Delay:334 Accuracy+32 Magic Accuracy+32 Magic Attack Bonus +52
+Magic damage +250 Club skill +255
+Parrying skill +255 Magic Accuracy skill +255
+Haste+5%
+Physical damage limit +5%
+Damage taken -5%</field>
+    <field name="log-name-singular">telopanos maul</field>
+    <field name="log-name-plural">telopanos mauls</field>
+    <field name="level">99</field>
+    <field name="iLevel">119</field>
+    <field name="slots">0003</field>
+    <field name="races">01FE</field>
+    <field name="jobs">00200008</field>
+    <field name="superior-level">5</field>
+    <field name="damage">223</field>
+    <field name="delay">334</field>
+    <field name="dps">4006</field>
+    <field name="skill">0B</field>
+    <field name="jug-size">0</field>
+    <field name="max-charges">0</field>
+    <field name="casting-time">0</field>
+    <field name="use-delay">0</field>
+    <field name="reuse-delay">0</field>
+    <field name="icon">
+      <thing type="Graphic">
+        <field name="format">8-bit Bitmap</field>
+        <field name="flag">145</field>
+        <field name="category">weapon</field>
+        <field name="id">22225</field>
+        <field name="width">32</field>
+        <field name="height">32</field>
+        <field name="planes">1</field>
+        <field name="bits">8</field>
+        <field name="compression">0</field>
+        <field name="size">0</field>
+        <field name="horizontal-resolution">0</field>
+        <field name="vertical-resolution">0</field>
+        <field name="used-colors">0</field>
+        <field name="important-colors">32</field>
+        <field name="image" format="image/png" encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAM6SURBVFhHvZchc+MwEIULCwMNBQUFBQUFBQUFBQUFDQUNDQ0NDQMDAwMD75+8m7dtcznXaZqZpm9mZzKOlf202l1tXkw/40urE0wZoWNFpzRSPGAY/2CZzzDGQfkEUzfWfdNe1g/+szpBhwJlLLSm8wTvThjyGX07CoR1Hjq3z2u/aRcAV4ZPpqyXXfelYBoaUihwZkQJZ9R8FAjC2dR/WnvPbgL4VOFiFsfTMCDFgJoTWl8RfYUzg0QhuEne4btc8127C6CNw263Q04JrVaUlBCjx9B6pJhhTYa3I5I74uVB3QVQLkio+1qwTCP284RWi+w+hYCcIoxO8GZADSfsOvUQxG2AOsk5dsailiwQ5+MRh/0in0eef4pQSsHoiJIWTOWIrut+AKDOksVMpuA9Sk6IIciumQMfEYjBvzl7fYFWGstwfsg5tQ1QRnTaIsWIoa/ijKGOMWDoe9ScJRcI4Kx92Om1NgHo3NmK4BZ4N8EZnndBSRHBOzF+PswTUgowWsNaI31h7eCeNgH6ckKJLKs9vJ3g7ABrCox+C7lURIwYW5WSZHL2JUtSrh3c0ybA0PbS2Up4AyGENw3WRDiTLxDMhfk9J3g8l5x4QJsAIRTM0x8kP0iGOzsiuB41HtHyQZxorWTXIXjpCfM4SH94fX19CGIToLMBjZVgDLRP0NbLD/v351zIcmMucNdM0o8K8c49BLEJwDJUPsPEApebtMv1QoqOaIRpJUtesGcQbP3uLW0DfHTC3OSLWwDXIgSPhJ2SEN8tz68Bri6j9cItSSRqwemwCATLc/3OWj8KQLE62LxO+0U6KFv1+p1r/TgAxUgQ4rhfpIN+1aCeAkBppTDUcoG4FYmnAVCKkRCIWbrk1k35VACKTtmyb0E8HYCyxmBqvZQo747rnPgVAMpaK4nJls3uSSg+/zUAyhgtwywnKnZNQmnrLg3v6QAUd36BkHlSy9hHiF8BoLTqJAKEoEXvBIKTGO+hpwNQRitp14wC7xBjDJQN8ndvE+CnTWmLHIPMEwTgdc4BOIb4GeBZ1hknJTm0dinR6Pp/AE+3OqOzb9MUj4JDcA1XOfB0I4CLcgwc/+h8pyz+AuEDp1niuyg9AAAAAElFTkSuQmCC</field>
+      </thing>
+    </field>
+    <field name="unknown-1">0</field>
+    <field name="unknown-2">0</field>
+    <field name="unknown-3">16777216</field>
+    <field name="unknown-4">0</field>
+    <field name="unknown-5">1</field>
+  </thing>
+    <thing type="Item">
+    <field name="id">22231</field>
+    <field name="flags">F840</field>
+    <field name="stack-size">1</field>
+    <field name="type">0004</field>
+    <field name="resource-id">11101</field>
+    <field name="valid-targets">0000</field>
+    <field name="name">Telopanos Staff</field>
+    <field name="description">DMG:240 Delay:356 Accuracy+32 Magic Accuracy+32 Magic Attack Bonus +72
+Magic damage +312 Staff skill +255
+Parrying skill +255 Magic Accuracy skill +255
+Haste+5%
+Physical damage limit +5%
+Damage taken -5%
+Avatar: Accuracy+32 Ranged Accuracy+32 Magic Accuracy+32 Lv.+2</field>
+    <field name="log-name-singular">telopanos staff</field>
+    <field name="log-name-plural">telopanos staves</field>
+    <field name="level">99</field>
+    <field name="iLevel">119</field>
+    <field name="slots">0001</field>
+    <field name="races">01FE</field>
+    <field name="jobs">00108010</field>
+    <field name="superior-level">5</field>
+    <field name="damage">240</field>
+    <field name="delay">356</field>
+    <field name="dps">4045</field>
+    <field name="skill">0C</field>
+    <field name="jug-size">0</field>
+    <field name="max-charges">0</field>
+    <field name="casting-time">0</field>
+    <field name="use-delay">0</field>
+    <field name="reuse-delay">0</field>
+    <field name="icon">
+      <thing type="Graphic">
+        <field name="format">8-bit Bitmap</field>
+        <field name="flag">145</field>
+        <field name="category">weapon</field>
+        <field name="id">22231</field>
+        <field name="width">32</field>
+        <field name="height">32</field>
+        <field name="planes">1</field>
+        <field name="bits">8</field>
+        <field name="compression">0</field>
+        <field name="size">0</field>
+        <field name="horizontal-resolution">0</field>
+        <field name="vertical-resolution">0</field>
+        <field name="used-colors">0</field>
+        <field name="important-colors">32</field>
+        <field name="image" format="image/png" encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAOMSURBVFhHvZcrdOM6EIYDAw0FBQUFBQUFBQUFBQUFBQ0FDQ0NAwMDDQ0DAwsLl/17ZvK4aZrt7W6T/OfMSRPLnk/zkrvSdcK1yVDQaYsQK9q4wPkMYRykT3xNl4/rf2qr6y/kqNQRm+0BbdxjmPboxwXjtKBvW/hYeI3Ow6cH/atdAOSV89p2UNpAKg2hDYQy0Npi2uyRcg+pDEzqYXP7Z/sAQOGl3S37X6jDDCEVjI+wIbMZF6CtRycEhukYEakUXCx/bZ8AVOrZwby8odYtatlhdaVuLWCUhxIGziYs+3euDYrE9brv6C4A5XReDrDWQ2oLZdzlweS4uAHVDch2RLYDjPbouo7rgwr0o4uvdRfA+YR5fueQmlOYaHF2Ddn0yF6jOoViFaqRCK7y9d38hpCOf39XdwFoJwRAhUaFRelwOl2cL4PDJhvMvUVzEtVaTsVqteb7bp18pbsA1iUOp9QEUKG0RTYNgy+YsmGnm6QwBotttqhaIPl2icJ6vf42xF0AYTxy3XDLUQqo/aKuaC5hPzhMwbCNwWBpDtVpZD/CmoDt9gBnzc8AqAVpyJBj5SODBFXRPEVBsdNdsfw5Uj0Yiah7jtoyH5BT/BkATTWlHT9QUSFqjxwa+rzjNGSn0ZzG6A0XoreBAff7d9SSUX4McBpENPvn5R3L4Recy5BCcahpt9laJAq9pe+VJ2JfC8ahRwr/te3/6Y8ADGEcUiqnSGh0neAHR1PgVUXSPbw8Xqfdb6cBOQXERwHQj9J6GBt4h+SIbhJC8Nkwz9Sue3a824xsJUesV6vHAZAZd8wptRe1Gc3+ZXlDjpEdBm9RUsDYevTlAZPwFuA8CUm3Pd6t15BCgKIyDQ01J2ilvj0L/hrgT5JSYjM2RO8wtMp1IKUAAd6uvdZDAGi39ZSKFAOmoee6WHYbeGe/jMZDAEhnJ7RjSof3DjkGLkyCotPy9h7SwwBuRUDGaJScjt2R4l2IpwGcRbVRyxGCuuYW4ukAJHJK7coQKXKKztdeAkDi4VXyJR3iFImXAZAoEjmd0nGKBA25lwGQqDjJ+bk7hJB85rwMgMQ1cYI4LDuk4NEpDXobp1P46QAkqgE6N0LYYRgWfovSWnNU7gI82vgfG61RyoRoR/R15vFN0/MTwFOMwk25NwHeFETbOB10ol4Anm55QKcM+lLYOdUEHWSvA6gTVGr8+s/5D55P098ZWQG5WNi6bQAAAABJRU5ErkJggg==</field>
+      </thing>
+    </field>
+    <field name="unknown-1">5</field>
+    <field name="unknown-2">0</field>
+    <field name="unknown-3">16777216</field>
+    <field name="unknown-4">0</field>
+    <field name="unknown-5">1</field>
+  </thing>
+  
+  <thing type="Item">
+    <field name="id">22237</field>
+    <field name="flags">F840</field>
+    <field name="stack-size">1</field>
+    <field name="type">0004</field>
+    <field name="resource-id">10301</field>
+    <field name="valid-targets">0000</field>
+    <field name="name">Telopanos Claymore</field>
+    <field name="description">DMG:314 Delay:466 Accuracy+32 Magic Accuracy+32
+Great Sword skill +255
+Parrying skill +255
+Magic Accuracy skill +255 Haste+5%
+Physical damage limit +10%
+Damage taken -5%</field>
+    <field name="log-name-singular">telopanos claymore</field>
+    <field name="log-name-plural">telopanos claymores</field>
+    <field name="level">99</field>
+    <field name="iLevel">119</field>
+    <field name="slots">0001</field>
+    <field name="races">01FE</field>
+    <field name="jobs">00400182</field>
+    <field name="superior-level">5</field>
+    <field name="damage">314</field>
+    <field name="delay">466</field>
+    <field name="dps">4043</field>
+    <field name="skill">04</field>
+    <field name="jug-size">0</field>
+    <field name="max-charges">0</field>
+    <field name="casting-time">0</field>
+    <field name="use-delay">0</field>
+    <field name="reuse-delay">0</field>
+    <field name="icon">
+      <thing type="Graphic">
+        <field name="format">8-bit Bitmap</field>
+        <field name="flag">145</field>
+        <field name="category">weapon</field>
+        <field name="id">22237</field>
+        <field name="width">32</field>
+        <field name="height">32</field>
+        <field name="planes">1</field>
+        <field name="bits">8</field>
+        <field name="compression">0</field>
+        <field name="size">0</field>
+        <field name="horizontal-resolution">0</field>
+        <field name="vertical-resolution">0</field>
+        <field name="used-colors">0</field>
+        <field name="important-colors">32</field>
+        <field name="image" format="image/png" encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANQSURBVFhHvVevkystEIw8GblyJRKJRCKRSCQSiUQikUgkcuXKyJUnT5785P0H/Wom96uSL/fuLsnrqqlU2ED3zjQD2ck8cNNIr3E6/un5pCyCW2BUw+7sB9cGC+jn468xuwRjDIzKUNJ9CNCx3iSUTxDKQBh39kzaACEkas7w1mJS5lyA8en34SKEVIjeQUkBqe37MxKllUKOgcn3QnK2/lfA7grs93vkcCT5PG6Nxjr6kXw+khPvzQUQjNYswiiJh4cHGK2YPDiPSchjOV557yKASJ21nG4qB5FHHzDN4sMP9xRAcKaj5oKlNaTgeU1a+58IiG5FD0+osWDUhpoK156NeC8BLSeUFFBiRvEd0Q443dFL47HkA4TU9xFANedUxwhnEoItMLLD6o4cB7w1UKJimmaokO8jIOeE4DKMKtBiQXHPiGZBcI3Xc6ZBy4r9PEMYf1sBtL2Cj9CywOkNyWzo8QX7/fS+Vg6UiQXJdyipuCVTy75agHcOIUQ4F6DFiuKf0dIjm/Dz75beEL1HcNQlJYTP12eA2u3SOpba2e05FAQXMe33Z2tQJyQPzFLzmXB1CchYo1W0XFFSQaD2S06fxcX52kXoUD5M+NOzgPr8w27HKSwpwdvMzYY+o11g1bg4l3B1I6Ie30pGSRnBFWhVUGJh8wWzItvt4lzCVQKorq0UjNbQcmbyYBZk35i82A1aHFvuJfxaAO1zawx6rSyAUm5Nh7MDNTYEFzB92nKX8GsB8zyDtlGKHc4tqLmzgGDbt4jf8GMBZDitFXpt8I76+wrvDiip8/cUDt8mJ/xIwDxNnHZ+W93gzEB2G5J/RMsNPWygXXFK8hW+J8BFEDmdYq2sR3JLb7wguQ0lbMix8E3nlOBv+JYAurWQsaKh7jZgdUXwK0o6cMpHfoZR+sfkhL8KmLVF8B6F6uw2jEo1X5DiAa0esPYnbjynC38XXwqQdDpJheIHqn9k8kjkvmNbNoy2/Jr4DV8KmKRGcR0jv2CNL1jawLps7IPThX6LiwIm7RB9wRr/Y/JDe+G3ziljFpJ3xq3iTMBsI0psbK6tPWE7HLjOk1B8bL5NuHV8CBCGzbWOwQak/2t8W3nzxp1jN+oBUhlM2r/fUv5l/AEyggKYp7UKJwAAAABJRU5ErkJggg==</field>
+      </thing>
+    </field>
+    <field name="unknown-1">4</field>
+    <field name="unknown-2">0</field>
+    <field name="unknown-3">16777216</field>
+    <field name="unknown-4">0</field>
+    <field name="unknown-5">1</field>
+  </thing>
+  
+</thing-list>

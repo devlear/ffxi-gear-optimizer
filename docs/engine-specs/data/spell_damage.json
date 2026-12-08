@@ -1,0 +1,3177 @@
+{
+ "source": "BG Wiki",
+ "retrieved": "2026-12-06",
+ "spells": [
+  {
+   "name": "Stone",
+   "url": "https://www.bg-wiki.com/ffxi/Stone",
+   "revid": 615623,
+   "element": "Earth",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 1,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 10,
+     "m": 2
+    },
+    {
+     "from": 50,
+     "v": 110,
+     "m": 1
+    },
+    {
+     "from": 100,
+     "v": 160,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Old single fields on page: base=10 multiplier=1.0 (not used)."
+  },
+  {
+   "name": "Stone II",
+   "url": "https://www.bg-wiki.com/ffxi/Stone_II",
+   "revid": 691574,
+   "element": "Earth",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 2,
+   "aoe": false,
+   "magicAccuracyBonus": 10,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 100,
+     "m": 3
+    },
+    {
+     "from": 50,
+     "v": 250,
+     "m": 2
+    },
+    {
+     "from": 100,
+     "v": 350,
+     "m": 1
+    },
+    {
+     "from": 200,
+     "v": 450,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"+10 [[Magic Accuracy]] bonus.\" -> magicAccuracyBonus 10. Old single fields on page: base=78 multiplier=1.0 (not used)."
+  },
+  {
+   "name": "Stone III",
+   "url": "https://www.bg-wiki.com/ffxi/Stone_III",
+   "revid": 691580,
+   "element": "Earth",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 3,
+   "aoe": false,
+   "magicAccuracyBonus": 20,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 200,
+     "m": 4
+    },
+    {
+     "from": 50,
+     "v": 400,
+     "m": 3
+    },
+    {
+     "from": 100,
+     "v": 550,
+     "m": 2
+    },
+    {
+     "from": 200,
+     "v": 750,
+     "m": 1
+    },
+    {
+     "from": 300,
+     "v": 850,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"+20 [[Magic Accuracy]] bonus.\" -> magicAccuracyBonus 20. Old single fields on page: base=210 multiplier=1.5 (not used)."
+  },
+  {
+   "name": "Stone IV",
+   "url": "https://www.bg-wiki.com/ffxi/Stone_IV",
+   "revid": 691262,
+   "element": "Earth",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 4,
+   "aoe": false,
+   "magicAccuracyBonus": 20,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 400,
+     "m": 5
+    },
+    {
+     "from": 50,
+     "v": 650,
+     "m": 4
+    },
+    {
+     "from": 100,
+     "v": 850,
+     "m": 3
+    },
+    {
+     "from": 200,
+     "v": 1150,
+     "m": 2
+    },
+    {
+     "from": 300,
+     "v": 1350,
+     "m": 1
+    },
+    {
+     "from": 400,
+     "v": 1450,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"*+20 [[Magic Accuracy]].\" -> magicAccuracyBonus 20. Old single fields on page: base=381 multiplier=2.0 (not used)."
+  },
+  {
+   "name": "Stone V",
+   "url": "https://www.bg-wiki.com/ffxi/Stone_V",
+   "revid": 691585,
+   "element": "Earth",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 5,
+   "aoe": false,
+   "magicAccuracyBonus": 25,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 650,
+     "m": 6
+    },
+    {
+     "from": 50,
+     "v": 950,
+     "m": 5
+    },
+    {
+     "from": 100,
+     "v": 1200,
+     "m": 4
+    },
+    {
+     "from": 200,
+     "v": 1600,
+     "m": 3
+    },
+    {
+     "from": 300,
+     "v": 1900,
+     "m": 2
+    },
+    {
+     "from": 400,
+     "v": 2100,
+     "m": 1
+    },
+    {
+     "from": 500,
+     "v": 2200,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"+25 [[Magic Accuracy]] bonus.\" -> magicAccuracyBonus 25. Old single fields on page: base=626 multiplier=2.3 (not used)."
+  },
+  {
+   "name": "Stone VI",
+   "url": "https://www.bg-wiki.com/ffxi/Stone_VI",
+   "revid": 472117,
+   "element": "Earth",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 6,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 950,
+     "m": 7
+    },
+    {
+     "from": 50,
+     "v": 1300,
+     "m": 6
+    },
+    {
+     "from": 100,
+     "v": 1600,
+     "m": 5
+    },
+    {
+     "from": 200,
+     "v": 2100,
+     "m": 4
+    },
+    {
+     "from": 300,
+     "v": 2500,
+     "m": 3
+    },
+    {
+     "from": 400,
+     "v": 2800,
+     "m": 2
+    },
+    {
+     "from": 500,
+     "v": 3000,
+     "m": 1
+    },
+    {
+     "from": 600,
+     "v": 3100,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Spell page has no banded fields (base0.. empty or absent); bands from Magic Damage only."
+  },
+  {
+   "name": "Water",
+   "url": "https://www.bg-wiki.com/ffxi/Water_(Spell)",
+   "revid": 615639,
+   "element": "Water",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 1,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 25,
+     "m": 1.8
+    },
+    {
+     "from": 50,
+     "v": 115,
+     "m": 1
+    },
+    {
+     "from": 100,
+     "v": 165,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "BG Wiki page is 'Water (Spell)' ('Water' is a disambiguation page); url and revid are for 'Water (Spell)'. Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Old single fields on page: base=16 multiplier=1.0 (not used)."
+  },
+  {
+   "name": "Water II",
+   "url": "https://www.bg-wiki.com/ffxi/Water_II",
+   "revid": 691576,
+   "element": "Water",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 2,
+   "aoe": false,
+   "magicAccuracyBonus": 10,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 120,
+     "m": 2.8
+    },
+    {
+     "from": 50,
+     "v": 260,
+     "m": 1.9
+    },
+    {
+     "from": 100,
+     "v": 355,
+     "m": 1
+    },
+    {
+     "from": 200,
+     "v": 455,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"+10 [[Magic Accuracy]] bonus.\" -> magicAccuracyBonus 10. Old single fields on page: base=95 multiplier=1.0 (not used)."
+  },
+  {
+   "name": "Water III",
+   "url": "https://www.bg-wiki.com/ffxi/Water_III",
+   "revid": 728479,
+   "element": "Water",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 3,
+   "aoe": false,
+   "magicAccuracyBonus": 20,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 230,
+     "m": 3.7
+    },
+    {
+     "from": 50,
+     "v": 415,
+     "m": 2.9
+    },
+    {
+     "from": 100,
+     "v": 560,
+     "m": 1.95
+    },
+    {
+     "from": 200,
+     "v": 755,
+     "m": 1
+    },
+    {
+     "from": 300,
+     "v": 855,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"+20 [[Magic Accuracy]] bonus.\" -> magicAccuracyBonus 20. Old single fields on page: base=236 multiplier=1.5 (not used)."
+  },
+  {
+   "name": "Water IV",
+   "url": "https://www.bg-wiki.com/ffxi/Water_IV",
+   "revid": 767865,
+   "element": "Water",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 4,
+   "aoe": false,
+   "magicAccuracyBonus": 20,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 440,
+     "m": 4.7
+    },
+    {
+     "from": 50,
+     "v": 675,
+     "m": 3.9
+    },
+    {
+     "from": 100,
+     "v": 870,
+     "m": 2.95
+    },
+    {
+     "from": 200,
+     "v": 1165,
+     "m": 1.99
+    },
+    {
+     "from": 300,
+     "v": 1364,
+     "m": 1
+    },
+    {
+     "from": 400,
+     "v": 1464,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"*+20 [[Magic Accuracy]].\" -> magicAccuracyBonus 20. Spell page differs from Magic Damage: multiplier049=4.6 vs Magic Damage 4.7 (Magic Damage used). Spell page differs from Magic Damage: base50=670 vs Magic Damage 675 (Magic Damage used). Spell page differs from Magic Damage: base100=865 vs Magic Damage 870 (Magic Damage used). Spell page differs from Magic Damage: base200=1160 vs Magic Damage 1165 (Magic Damage used). Old single fields on page: base=410 multiplier=2.0 (not used)."
+  },
+  {
+   "name": "Water V",
+   "url": "https://www.bg-wiki.com/ffxi/Water_V",
+   "revid": 691587,
+   "element": "Water",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 5,
+   "aoe": false,
+   "magicAccuracyBonus": 25,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 700,
+     "m": 5.6
+    },
+    {
+     "from": 50,
+     "v": 980,
+     "m": 4.74
+    },
+    {
+     "from": 100,
+     "v": 1217,
+     "m": 3.95
+    },
+    {
+     "from": 200,
+     "v": 1612,
+     "m": 2.99
+    },
+    {
+     "from": 300,
+     "v": 1911,
+     "m": 1.99
+    },
+    {
+     "from": 400,
+     "v": 2110,
+     "m": 1
+    },
+    {
+     "from": 500,
+     "v": 2210,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"+25 [[Magic Accuracy]] bonus.\" -> magicAccuracyBonus 25. Spell page differs from Magic Damage: multiplier049=5.5 vs Magic Damage 5.6 (Magic Damage used). Spell page differs from Magic Damage: base50=975 vs Magic Damage 980; multiplier5099=4.7 vs Magic Damage 4.74 (Magic Damage used). Spell page differs from Magic Damage: base100=1210 vs Magic Damage 1217 (Magic Damage used). Old single fields on page: base=680 multiplier=2.3 (not used)."
+  },
+  {
+   "name": "Water VI",
+   "url": "https://www.bg-wiki.com/ffxi/Water_VI",
+   "revid": 472118,
+   "element": "Water",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 6,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 1010,
+     "m": 6.5
+    },
+    {
+     "from": 50,
+     "v": 1335,
+     "m": 5.9
+    },
+    {
+     "from": 100,
+     "v": 1630,
+     "m": 4.9
+    },
+    {
+     "from": 200,
+     "v": 2120,
+     "m": 3.9
+    },
+    {
+     "from": 300,
+     "v": 2510,
+     "m": 2.95
+    },
+    {
+     "from": 400,
+     "v": 2805,
+     "m": 1.99
+    },
+    {
+     "from": 500,
+     "v": 3004,
+     "m": 1
+    },
+    {
+     "from": 600,
+     "v": 3104,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Spell page has no banded fields (base0.. empty or absent); bands from Magic Damage only."
+  },
+  {
+   "name": "Aero",
+   "url": "https://www.bg-wiki.com/ffxi/Aero",
+   "revid": 604628,
+   "element": "Wind",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 1,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 40,
+     "m": 1.6
+    },
+    {
+     "from": 50,
+     "v": 120,
+     "m": 1
+    },
+    {
+     "from": 100,
+     "v": 170,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Old single fields on page: base=25 multiplier=1.0 (not used)."
+  },
+  {
+   "name": "Aero II",
+   "url": "https://www.bg-wiki.com/ffxi/Aero_II",
+   "revid": 691572,
+   "element": "Wind",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 2,
+   "aoe": false,
+   "magicAccuracyBonus": 10,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 140,
+     "m": 2.6
+    },
+    {
+     "from": 50,
+     "v": 270,
+     "m": 1.8
+    },
+    {
+     "from": 100,
+     "v": 360,
+     "m": 1
+    },
+    {
+     "from": 200,
+     "v": 460,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"+10 [[Magic Accuracy]] bonus.\" -> magicAccuracyBonus 10. Old single fields on page: base=113 multiplier=1.0 (not used)."
+  },
+  {
+   "name": "Aero III",
+   "url": "https://www.bg-wiki.com/ffxi/Aero_III",
+   "revid": 691577,
+   "element": "Wind",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 3,
+   "aoe": false,
+   "magicAccuracyBonus": 20,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 260,
+     "m": 3.4
+    },
+    {
+     "from": 50,
+     "v": 430,
+     "m": 2.8
+    },
+    {
+     "from": 100,
+     "v": 570,
+     "m": 1.9
+    },
+    {
+     "from": 200,
+     "v": 760,
+     "m": 1
+    },
+    {
+     "from": 300,
+     "v": 860,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"+20 [[Magic Accuracy]] bonus.\" -> magicAccuracyBonus 20. Old single fields on page: base=265 multiplier=1.5 (not used)."
+  },
+  {
+   "name": "Aero IV",
+   "url": "https://www.bg-wiki.com/ffxi/Aero_IV",
+   "revid": 691264,
+   "element": "Wind",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 4,
+   "aoe": false,
+   "magicAccuracyBonus": 20,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 480,
+     "m": 4.4
+    },
+    {
+     "from": 50,
+     "v": 700,
+     "m": 3.8
+    },
+    {
+     "from": 100,
+     "v": 890,
+     "m": 2.9
+    },
+    {
+     "from": 200,
+     "v": 1180,
+     "m": 1.98
+    },
+    {
+     "from": 300,
+     "v": 1378,
+     "m": 1
+    },
+    {
+     "from": 400,
+     "v": 1478,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"*+20 [[Magic Accuracy]].\" -> magicAccuracyBonus 20. Spell page differs from Magic Damage: multiplier049=4.2 vs Magic Damage 4.4 (Magic Damage used). Spell page differs from Magic Damage: base50=690 vs Magic Damage 700 (Magic Damage used). Spell page differs from Magic Damage: base100=880 vs Magic Damage 890 (Magic Damage used). Spell page differs from Magic Damage: base200=1170 vs Magic Damage 1180 (Magic Damage used). Old single fields on page: base=440 multiplier=2 (not used)."
+  },
+  {
+   "name": "Aero V",
+   "url": "https://www.bg-wiki.com/ffxi/Aero_V",
+   "revid": 691583,
+   "element": "Wind",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 5,
+   "aoe": false,
+   "magicAccuracyBonus": 25,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 750,
+     "m": 5.2
+    },
+    {
+     "from": 50,
+     "v": 1010,
+     "m": 4.5
+    },
+    {
+     "from": 100,
+     "v": 1235,
+     "m": 3.9
+    },
+    {
+     "from": 200,
+     "v": 1625,
+     "m": 2.98
+    },
+    {
+     "from": 300,
+     "v": 1923,
+     "m": 1.98
+    },
+    {
+     "from": 400,
+     "v": 2121,
+     "m": 1
+    },
+    {
+     "from": 500,
+     "v": 2221,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"+25 [[Magic Accuracy]] bonus.\" -> magicAccuracyBonus 25. Spell page differs from Magic Damage: multiplier049=5 vs Magic Damage 5.2 (Magic Damage used). Spell page differs from Magic Damage: base50=1000 vs Magic Damage 1010; multiplier5099=4.4 vs Magic Damage 4.5 (Magic Damage used). Spell page differs from Magic Damage: base100=1220 vs Magic Damage 1235 (Magic Damage used). Old single fields on page: base=738 multiplier=2.335 (not used)."
+  },
+  {
+   "name": "Aero VI",
+   "url": "https://www.bg-wiki.com/ffxi/Aero_VI",
+   "revid": 472119,
+   "element": "Wind",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 6,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 1070,
+     "m": 6
+    },
+    {
+     "from": 50,
+     "v": 1370,
+     "m": 5.8
+    },
+    {
+     "from": 100,
+     "v": 1660,
+     "m": 4.8
+    },
+    {
+     "from": 200,
+     "v": 2140,
+     "m": 3.8
+    },
+    {
+     "from": 300,
+     "v": 2520,
+     "m": 2.9
+    },
+    {
+     "from": 400,
+     "v": 2810,
+     "m": 1.98
+    },
+    {
+     "from": 500,
+     "v": 3008,
+     "m": 1
+    },
+    {
+     "from": 600,
+     "v": 3108,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Spell page has no banded fields (base0.. empty or absent); bands from Magic Damage only."
+  },
+  {
+   "name": "Fire",
+   "url": "https://www.bg-wiki.com/ffxi/Fire_(Spell)",
+   "revid": 614564,
+   "element": "Fire",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 1,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 55,
+     "m": 1.4
+    },
+    {
+     "from": 50,
+     "v": 125,
+     "m": 1
+    },
+    {
+     "from": 100,
+     "v": 175,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "BG Wiki page is 'Fire (Spell)' ('Fire' is a disambiguation page); url and revid are for 'Fire (Spell)'. Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Old single fields on page: base=35 multiplier=1.0 (not used)."
+  },
+  {
+   "name": "Fire II",
+   "url": "https://www.bg-wiki.com/ffxi/Fire_II",
+   "revid": 691571,
+   "element": "Fire",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 2,
+   "aoe": false,
+   "magicAccuracyBonus": 10,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 160,
+     "m": 2.4
+    },
+    {
+     "from": 50,
+     "v": 280,
+     "m": 1.7
+    },
+    {
+     "from": 100,
+     "v": 365,
+     "m": 1
+    },
+    {
+     "from": 200,
+     "v": 465,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"+10 [[Magic Accuracy]] bonus.\" -> magicAccuracyBonus 10. Spell page has no banded fields (base0.. empty or absent); bands from Magic Damage only. Old single fields on page: base=133 multiplier=1.0 (not used)."
+  },
+  {
+   "name": "Fire III",
+   "url": "https://www.bg-wiki.com/ffxi/Fire_III",
+   "revid": 691579,
+   "element": "Fire",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 3,
+   "aoe": false,
+   "magicAccuracyBonus": 20,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 290,
+     "m": 3.1
+    },
+    {
+     "from": 50,
+     "v": 445,
+     "m": 2.7
+    },
+    {
+     "from": 100,
+     "v": 580,
+     "m": 1.85
+    },
+    {
+     "from": 200,
+     "v": 765,
+     "m": 1
+    },
+    {
+     "from": 300,
+     "v": 865,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"+20 [[Magic Accuracy]] bonus.\" -> magicAccuracyBonus 20. Old single fields on page: base=295 multiplier=1.5 (not used)."
+  },
+  {
+   "name": "Fire IV",
+   "url": "https://www.bg-wiki.com/ffxi/Fire_IV",
+   "revid": 691265,
+   "element": "Fire",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 4,
+   "aoe": false,
+   "magicAccuracyBonus": 20,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 520,
+     "m": 4.2
+    },
+    {
+     "from": 50,
+     "v": 730,
+     "m": 3.7
+    },
+    {
+     "from": 100,
+     "v": 915,
+     "m": 2.85
+    },
+    {
+     "from": 200,
+     "v": 1195,
+     "m": 1.97
+    },
+    {
+     "from": 300,
+     "v": 1397,
+     "m": 1
+    },
+    {
+     "from": 400,
+     "v": 1497,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"*+20 [[Magic Accuracy]].\" -> magicAccuracyBonus 20. Spell page differs from Magic Damage: multiplier049=3.8 vs Magic Damage 4.2 (Magic Damage used). Spell page differs from Magic Damage: base50=710 vs Magic Damage 730 (Magic Damage used). Spell page differs from Magic Damage: base100=895 vs Magic Damage 915 (Magic Damage used). Spell page differs from Magic Damage: base200=1180 vs Magic Damage 1195 (Magic Damage used). Old single fields on page: base=472 multiplier=2.0 (not used)."
+  },
+  {
+   "name": "Fire V",
+   "url": "https://www.bg-wiki.com/ffxi/Fire_V",
+   "revid": 691588,
+   "element": "Fire",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 5,
+   "aoe": false,
+   "magicAccuracyBonus": 25,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 800,
+     "m": 4.8
+    },
+    {
+     "from": 50,
+     "v": 1040,
+     "m": 4.24
+    },
+    {
+     "from": 100,
+     "v": 1252,
+     "m": 3.85
+    },
+    {
+     "from": 200,
+     "v": 1637,
+     "m": 2.97
+    },
+    {
+     "from": 300,
+     "v": 1934,
+     "m": 1.97
+    },
+    {
+     "from": 400,
+     "v": 2131,
+     "m": 1
+    },
+    {
+     "from": 500,
+     "v": 2231,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"+25 [[Magic Accuracy]] bonus.\" -> magicAccuracyBonus 25. Spell page differs from Magic Damage: multiplier049=4.5 vs Magic Damage 4.8 (Magic Damage used). Spell page differs from Magic Damage: base50=1025 vs Magic Damage 1040; multiplier5099=4.1 vs Magic Damage 4.24 (Magic Damage used). Spell page differs from Magic Damage: base100=1230 vs Magic Damage 1252 (Magic Damage used). Old single fields on page: base=785 multiplier=2.3 (not used)."
+  },
+  {
+   "name": "Fire VI",
+   "url": "https://www.bg-wiki.com/ffxi/Fire_VI",
+   "revid": 472120,
+   "element": "Fire",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 6,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 1130,
+     "m": 5.5
+    },
+    {
+     "from": 50,
+     "v": 1405,
+     "m": 5.7
+    },
+    {
+     "from": 100,
+     "v": 1690,
+     "m": 4.7
+    },
+    {
+     "from": 200,
+     "v": 2160,
+     "m": 3.7
+    },
+    {
+     "from": 300,
+     "v": 2530,
+     "m": 2.85
+    },
+    {
+     "from": 400,
+     "v": 2815,
+     "m": 1.97
+    },
+    {
+     "from": 500,
+     "v": 3012,
+     "m": 1
+    },
+    {
+     "from": 600,
+     "v": 3112,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Spell page has no banded fields (base0.. empty or absent); bands from Magic Damage only."
+  },
+  {
+   "name": "Blizzard",
+   "url": "https://www.bg-wiki.com/ffxi/Blizzard",
+   "revid": 604775,
+   "element": "Ice",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 1,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 70,
+     "m": 1.2
+    },
+    {
+     "from": 50,
+     "v": 130,
+     "m": 1
+    },
+    {
+     "from": 100,
+     "v": 180,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Old single fields on page: base=46 multiplier=1 (not used)."
+  },
+  {
+   "name": "Blizzard II",
+   "url": "https://www.bg-wiki.com/ffxi/Blizzard_II",
+   "revid": 691573,
+   "element": "Ice",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 2,
+   "aoe": false,
+   "magicAccuracyBonus": 10,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 180,
+     "m": 2.2
+    },
+    {
+     "from": 50,
+     "v": 290,
+     "m": 1.6
+    },
+    {
+     "from": 100,
+     "v": 370,
+     "m": 1
+    },
+    {
+     "from": 200,
+     "v": 470,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"+10 [[Magic Accuracy]] bonus.\" -> magicAccuracyBonus 10. Old single fields on page: base=155 multiplier=1 (not used)."
+  },
+  {
+   "name": "Blizzard III",
+   "url": "https://www.bg-wiki.com/ffxi/Blizzard_III",
+   "revid": 691578,
+   "element": "Ice",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 3,
+   "aoe": false,
+   "magicAccuracyBonus": 20,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 320,
+     "m": 2.8
+    },
+    {
+     "from": 50,
+     "v": 460,
+     "m": 2.6
+    },
+    {
+     "from": 100,
+     "v": 590,
+     "m": 1.8
+    },
+    {
+     "from": 200,
+     "v": 770,
+     "m": 1
+    },
+    {
+     "from": 300,
+     "v": 870,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"+20 [[Magic Accuracy]] bonus.\" -> magicAccuracyBonus 20. Old single fields on page: base=320 multiplier=1.5 (not used)."
+  },
+  {
+   "name": "Blizzard IV",
+   "url": "https://www.bg-wiki.com/ffxi/Blizzard_IV",
+   "revid": 691266,
+   "element": "Ice",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 4,
+   "aoe": false,
+   "magicAccuracyBonus": 20,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 560,
+     "m": 3.9
+    },
+    {
+     "from": 50,
+     "v": 755,
+     "m": 3.6
+    },
+    {
+     "from": 100,
+     "v": 935,
+     "m": 2.8
+    },
+    {
+     "from": 200,
+     "v": 1210,
+     "m": 1.96
+    },
+    {
+     "from": 300,
+     "v": 1411,
+     "m": 1
+    },
+    {
+     "from": 400,
+     "v": 1511,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"*+20 [[Magic Accuracy]].\" -> magicAccuracyBonus 20. Spell page differs from Magic Damage: multiplier049=3.4 vs Magic Damage 3.9 (Magic Damage used). Spell page differs from Magic Damage: base50=730 vs Magic Damage 755 (Magic Damage used). Spell page differs from Magic Damage: base100=910 vs Magic Damage 935 (Magic Damage used). Spell page differs from Magic Damage: base200=1190 vs Magic Damage 1210 (Magic Damage used). Old single fields on page: base=506 multiplier=2 (not used)."
+  },
+  {
+   "name": "Blizzard V",
+   "url": "https://www.bg-wiki.com/ffxi/Blizzard_V",
+   "revid": 691584,
+   "element": "Ice",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 5,
+   "aoe": false,
+   "magicAccuracyBonus": 25,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 850,
+     "m": 4.4
+    },
+    {
+     "from": 50,
+     "v": 1070,
+     "m": 4
+    },
+    {
+     "from": 100,
+     "v": 1270,
+     "m": 3.8
+    },
+    {
+     "from": 200,
+     "v": 1650,
+     "m": 2.96
+    },
+    {
+     "from": 300,
+     "v": 1946,
+     "m": 1.96
+    },
+    {
+     "from": 400,
+     "v": 2142,
+     "m": 1
+    },
+    {
+     "from": 500,
+     "v": 2242,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"+25 [[Magic Accuracy]] bonus.\" -> magicAccuracyBonus 25. Spell page differs from Magic Damage: multiplier049=4 vs Magic Damage 4.4 (Magic Damage used). Spell page differs from Magic Damage: base50=1050 vs Magic Damage 1070; multiplier5099=3.8 vs Magic Damage 4 (Magic Damage used). Spell page differs from Magic Damage: base100=1240 vs Magic Damage 1270 (Magic Damage used). Old single fields on page: base=829 multiplier=2.299 (not used)."
+  },
+  {
+   "name": "Blizzard VI",
+   "url": "https://www.bg-wiki.com/ffxi/Blizzard_VI",
+   "revid": 472121,
+   "element": "Ice",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 6,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 1190,
+     "m": 5
+    },
+    {
+     "from": 50,
+     "v": 1440,
+     "m": 5.6
+    },
+    {
+     "from": 100,
+     "v": 1720,
+     "m": 4.6
+    },
+    {
+     "from": 200,
+     "v": 2180,
+     "m": 3.6
+    },
+    {
+     "from": 300,
+     "v": 2540,
+     "m": 2.8
+    },
+    {
+     "from": 400,
+     "v": 2820,
+     "m": 1.96
+    },
+    {
+     "from": 500,
+     "v": 3016,
+     "m": 1
+    },
+    {
+     "from": 600,
+     "v": 3116,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Spell page has no banded fields (base0.. empty or absent); bands from Magic Damage only."
+  },
+  {
+   "name": "Thunder",
+   "url": "https://www.bg-wiki.com/ffxi/Thunder",
+   "revid": 615631,
+   "element": "Thunder",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 1,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 85,
+     "m": 1
+    },
+    {
+     "from": 50,
+     "v": 135,
+     "m": 1
+    },
+    {
+     "from": 100,
+     "v": 185,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Old single fields on page: base=60 multiplier=1.0 (not used)."
+  },
+  {
+   "name": "Thunder II",
+   "url": "https://www.bg-wiki.com/ffxi/Thunder_II",
+   "revid": 691575,
+   "element": "Thunder",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 2,
+   "aoe": false,
+   "magicAccuracyBonus": 10,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 200,
+     "m": 2
+    },
+    {
+     "from": 50,
+     "v": 300,
+     "m": 1.5
+    },
+    {
+     "from": 100,
+     "v": 375,
+     "m": 1
+    },
+    {
+     "from": 200,
+     "v": 475,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"+10 [[Magic Accuracy]] bonus.\" -> magicAccuracyBonus 10. Old single fields on page: base=178 multiplier=1.0 (not used)."
+  },
+  {
+   "name": "Thunder III",
+   "url": "https://www.bg-wiki.com/ffxi/Thunder_III",
+   "revid": 728492,
+   "element": "Thunder",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 3,
+   "aoe": false,
+   "magicAccuracyBonus": 20,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 350,
+     "m": 2.5
+    },
+    {
+     "from": 50,
+     "v": 475,
+     "m": 2.5
+    },
+    {
+     "from": 100,
+     "v": 600,
+     "m": 1.75
+    },
+    {
+     "from": 200,
+     "v": 775,
+     "m": 1
+    },
+    {
+     "from": 300,
+     "v": 875,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"+20 [[Magic Accuracy]] bonus.\" -> magicAccuracyBonus 20. Old single fields on page: base=345 multiplier=1.5 (not used)."
+  },
+  {
+   "name": "Thunder IV",
+   "url": "https://www.bg-wiki.com/ffxi/Thunder_IV",
+   "revid": 728494,
+   "element": "Thunder",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 4,
+   "aoe": false,
+   "magicAccuracyBonus": 20,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 600,
+     "m": 3.6
+    },
+    {
+     "from": 50,
+     "v": 780,
+     "m": 3.5
+    },
+    {
+     "from": 100,
+     "v": 955,
+     "m": 2.75
+    },
+    {
+     "from": 200,
+     "v": 1225,
+     "m": 1.95
+    },
+    {
+     "from": 300,
+     "v": 1425,
+     "m": 1
+    },
+    {
+     "from": 400,
+     "v": 1525,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"*+20 [[Magic Accuracy]].\" -> magicAccuracyBonus 20. Spell page differs from Magic Damage: multiplier049=3 vs Magic Damage 3.6 (Magic Damage used). Spell page differs from Magic Damage: base50=750 vs Magic Damage 780 (Magic Damage used). Spell page differs from Magic Damage: base100=925 vs Magic Damage 955 (Magic Damage used). Spell page differs from Magic Damage: base200=1200 vs Magic Damage 1225 (Magic Damage used). Old single fields on page: base=541 multiplier=2.0 (not used)."
+  },
+  {
+   "name": "Thunder V",
+   "url": "https://www.bg-wiki.com/ffxi/Thunder_V",
+   "revid": 704985,
+   "element": "Thunder",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 5,
+   "aoe": false,
+   "magicAccuracyBonus": 25,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 900,
+     "m": 4
+    },
+    {
+     "from": 50,
+     "v": 1100,
+     "m": 3.74
+    },
+    {
+     "from": 100,
+     "v": 1287,
+     "m": 3.75
+    },
+    {
+     "from": 200,
+     "v": 1662,
+     "m": 2.95
+    },
+    {
+     "from": 300,
+     "v": 1957,
+     "m": 1.95
+    },
+    {
+     "from": 400,
+     "v": 2152,
+     "m": 1
+    },
+    {
+     "from": 500,
+     "v": 2252,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes: \"+25 [[Magic Accuracy]] bonus.\" -> magicAccuracyBonus 25. Spell page differs from Magic Damage: multiplier049=3.5 vs Magic Damage 4 (Magic Damage used). Spell page differs from Magic Damage: base50=1075 vs Magic Damage 1100; multiplier5099=3.5 vs Magic Damage 3.74 (Magic Damage used). Spell page differs from Magic Damage: base100=1250 vs Magic Damage 1287 (Magic Damage used). Old single fields on page: base=874 multiplier=2.3 (not used)."
+  },
+  {
+   "name": "Thunder VI",
+   "url": "https://www.bg-wiki.com/ffxi/Thunder_VI",
+   "revid": 472122,
+   "element": "Thunder",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "nuke",
+   "tier": 6,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 1250,
+     "m": 4.5
+    },
+    {
+     "from": 50,
+     "v": 1475,
+     "m": 5.5
+    },
+    {
+     "from": 100,
+     "v": 1750,
+     "m": 4.5
+    },
+    {
+     "from": 200,
+     "v": 2200,
+     "m": 3.5
+    },
+    {
+     "from": 300,
+     "v": 2550,
+     "m": 2.75
+    },
+    {
+     "from": 400,
+     "v": 2825,
+     "m": 1.95
+    },
+    {
+     "from": 500,
+     "v": 3020,
+     "m": 1
+    },
+    {
+     "from": 600,
+     "v": 3120,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Spell page has no banded fields (base0.. empty or absent); bands from Magic Damage only."
+  },
+  {
+   "name": "Stoneja",
+   "url": "https://www.bg-wiki.com/ffxi/Stoneja",
+   "revid": 649796,
+   "element": "Earth",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "ja",
+   "tier": 0,
+   "aoe": true,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 750,
+     "m": 6
+    },
+    {
+     "from": 50,
+     "v": 1050,
+     "m": 5
+    },
+    {
+     "from": 100,
+     "v": 1300,
+     "m": 4
+    },
+    {
+     "from": 200,
+     "v": 1700,
+     "m": 3
+    },
+    {
+     "from": 300,
+     "v": 2000,
+     "m": 2
+    },
+    {
+     "from": 400,
+     "v": 2200,
+     "m": 1
+    },
+    {
+     "from": 500,
+     "v": 2300,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Old single fields on page: base=719 multiplier=2.3 (not used)."
+  },
+  {
+   "name": "Waterja",
+   "url": "https://www.bg-wiki.com/ffxi/Waterja",
+   "revid": 649822,
+   "element": "Water",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "ja",
+   "tier": 0,
+   "aoe": true,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 800,
+     "m": 5.6
+    },
+    {
+     "from": 50,
+     "v": 1080,
+     "m": 4.75
+    },
+    {
+     "from": 100,
+     "v": 1317,
+     "m": 3.95
+    },
+    {
+     "from": 200,
+     "v": 1712,
+     "m": 2.98
+    },
+    {
+     "from": 300,
+     "v": 2010,
+     "m": 2
+    },
+    {
+     "from": 400,
+     "v": 2210,
+     "m": 1
+    },
+    {
+     "from": 500,
+     "v": 2310,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Old single fields on page: base=782 multiplier=2.3 (not used)."
+  },
+  {
+   "name": "Aeroja",
+   "url": "https://www.bg-wiki.com/ffxi/Aeroja",
+   "revid": 604639,
+   "element": "Wind",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "ja",
+   "tier": 0,
+   "aoe": true,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 850,
+     "m": 5.2
+    },
+    {
+     "from": 50,
+     "v": 1110,
+     "m": 4.5
+    },
+    {
+     "from": 100,
+     "v": 1335,
+     "m": 3.9
+    },
+    {
+     "from": 200,
+     "v": 1725,
+     "m": 2.96
+    },
+    {
+     "from": 300,
+     "v": 2021,
+     "m": 2
+    },
+    {
+     "from": 400,
+     "v": 2221,
+     "m": 1
+    },
+    {
+     "from": 500,
+     "v": 2321,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Old single fields on page: base=844 multiplier=2.335 (not used)."
+  },
+  {
+   "name": "Firaja",
+   "url": "https://www.bg-wiki.com/ffxi/Firaja",
+   "revid": 614563,
+   "element": "Fire",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "ja",
+   "tier": 0,
+   "aoe": true,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 900,
+     "m": 4.8
+    },
+    {
+     "from": 50,
+     "v": 1140,
+     "m": 4.25
+    },
+    {
+     "from": 100,
+     "v": 1352,
+     "m": 3.85
+    },
+    {
+     "from": 200,
+     "v": 1737,
+     "m": 2.94
+    },
+    {
+     "from": 300,
+     "v": 2031,
+     "m": 2
+    },
+    {
+     "from": 400,
+     "v": 2231,
+     "m": 1
+    },
+    {
+     "from": 500,
+     "v": 2331,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Old single fields on page: base=902 multiplier=2.3 (not used)."
+  },
+  {
+   "name": "Blizzaja",
+   "url": "https://www.bg-wiki.com/ffxi/Blizzaja",
+   "revid": 604771,
+   "element": "Ice",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "ja",
+   "tier": 0,
+   "aoe": true,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 950,
+     "m": 4.4
+    },
+    {
+     "from": 50,
+     "v": 1170,
+     "m": 4
+    },
+    {
+     "from": 100,
+     "v": 1370,
+     "m": 3.8
+    },
+    {
+     "from": 200,
+     "v": 1750,
+     "m": 2.92
+    },
+    {
+     "from": 300,
+     "v": 2042,
+     "m": 2
+    },
+    {
+     "from": 400,
+     "v": 2242,
+     "m": 1
+    },
+    {
+     "from": 500,
+     "v": 2342,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Old single fields on page: base=953 multiplier=2.299 (not used)."
+  },
+  {
+   "name": "Thundaja",
+   "url": "https://www.bg-wiki.com/ffxi/Thundaja",
+   "revid": 649804,
+   "element": "Thunder",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "ja",
+   "tier": 0,
+   "aoe": true,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 1000,
+     "m": 4
+    },
+    {
+     "from": 50,
+     "v": 1200,
+     "m": 3.75
+    },
+    {
+     "from": 100,
+     "v": 1387,
+     "m": 3.75
+    },
+    {
+     "from": 200,
+     "v": 1762,
+     "m": 2.9
+    },
+    {
+     "from": 300,
+     "v": 2052,
+     "m": 2
+    },
+    {
+     "from": 400,
+     "v": 2252,
+     "m": 1
+    },
+    {
+     "from": 500,
+     "v": 2352,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Old single fields on page: base=1005 multiplier=2.3 (not used)."
+  },
+  {
+   "name": "Geohelix II",
+   "url": "https://www.bg-wiki.com/ffxi/Geohelix_II",
+   "revid": 471926,
+   "element": "Earth",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "helix",
+   "tier": 2,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 75,
+     "m": 2
+    },
+    {
+     "from": 50,
+     "v": 175,
+     "m": 1
+    },
+    {
+     "from": 100,
+     "v": 225,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": {
+    "forcesDayWeather": true
+   },
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Magic Damage table cell for the band from 100 carries {{Verification}} (number kept as printed). Old single fields on page: base={{question}} multiplier=1{{question}} (not used). Category:Helix (rev 728349): \"Helices will receive the day/weather damage bonus or penalty 100% of the time even without an Elemental Obi.\""
+  },
+  {
+   "name": "Hydrohelix II",
+   "url": "https://www.bg-wiki.com/ffxi/Hydrohelix_II",
+   "revid": 471928,
+   "element": "Water",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "helix",
+   "tier": 2,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 75,
+     "m": 2
+    },
+    {
+     "from": 50,
+     "v": 175,
+     "m": 1
+    },
+    {
+     "from": 100,
+     "v": 225,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": {
+    "forcesDayWeather": true
+   },
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Magic Damage table cell for the band from 100 carries {{Verification}} (number kept as printed). Old single fields on page: base={{question}} multiplier=1{{question}} (not used). Category:Helix (rev 728349): \"Helices will receive the day/weather damage bonus or penalty 100% of the time even without an Elemental Obi.\""
+  },
+  {
+   "name": "Anemohelix II",
+   "url": "https://www.bg-wiki.com/ffxi/Anemohelix_II",
+   "revid": 471929,
+   "element": "Wind",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "helix",
+   "tier": 2,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 75,
+     "m": 2
+    },
+    {
+     "from": 50,
+     "v": 175,
+     "m": 1
+    },
+    {
+     "from": 100,
+     "v": 225,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": {
+    "forcesDayWeather": true
+   },
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Magic Damage table cell for the band from 100 carries {{Verification}} (number kept as printed). Old single fields on page: base={{question}} multiplier=1{{question}} (not used). Category:Helix (rev 728349): \"Helices will receive the day/weather damage bonus or penalty 100% of the time even without an Elemental Obi.\""
+  },
+  {
+   "name": "Pyrohelix II",
+   "url": "https://www.bg-wiki.com/ffxi/Pyrohelix_II",
+   "revid": 471930,
+   "element": "Fire",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "helix",
+   "tier": 2,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 75,
+     "m": 2
+    },
+    {
+     "from": 50,
+     "v": 175,
+     "m": 1
+    },
+    {
+     "from": 100,
+     "v": 225,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": {
+    "forcesDayWeather": true
+   },
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Magic Damage table cell for the band from 100 carries {{Verification}} (number kept as printed). Old single fields on page: base={{question}} multiplier=1{{question}} (not used). Category:Helix (rev 728349): \"Helices will receive the day/weather damage bonus or penalty 100% of the time even without an Elemental Obi.\""
+  },
+  {
+   "name": "Cryohelix II",
+   "url": "https://www.bg-wiki.com/ffxi/Cryohelix_II",
+   "revid": 471931,
+   "element": "Ice",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "helix",
+   "tier": 2,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 75,
+     "m": 2
+    },
+    {
+     "from": 50,
+     "v": 175,
+     "m": 1
+    },
+    {
+     "from": 100,
+     "v": 225,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": {
+    "forcesDayWeather": true
+   },
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Magic Damage table cell for the band from 100 carries {{Verification}} (number kept as printed). Old single fields on page: base={{question}} multiplier=1{{question}} (not used). Category:Helix (rev 728349): \"Helices will receive the day/weather damage bonus or penalty 100% of the time even without an Elemental Obi.\""
+  },
+  {
+   "name": "Ionohelix II",
+   "url": "https://www.bg-wiki.com/ffxi/Ionohelix_II",
+   "revid": 471932,
+   "element": "Thunder",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "helix",
+   "tier": 2,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 75,
+     "m": 2
+    },
+    {
+     "from": 50,
+     "v": 175,
+     "m": 1
+    },
+    {
+     "from": 100,
+     "v": 225,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": {
+    "forcesDayWeather": true
+   },
+   "notes": "Page element template is {{lightning}}; element set to 'Thunder' per request. Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Magic Damage table cell for the band from 100 carries {{Verification}} (number kept as printed). Old single fields on page: base={{question}} multiplier=1{{question}} (not used). Category:Helix (rev 728349): \"Helices will receive the day/weather damage bonus or penalty 100% of the time even without an Elemental Obi.\""
+  },
+  {
+   "name": "Luminohelix II",
+   "url": "https://www.bg-wiki.com/ffxi/Luminohelix_II",
+   "revid": 471934,
+   "element": "Light",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "helix",
+   "tier": 2,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 75,
+     "m": 2
+    },
+    {
+     "from": 50,
+     "v": 175,
+     "m": 1
+    },
+    {
+     "from": 100,
+     "v": 225,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": {
+    "forcesDayWeather": true
+   },
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Magic Damage table cell for the band from 100 carries {{Verification}} (number kept as printed). Old single fields on page: base={{question}} multiplier=1{{question}} (not used). Category:Helix (rev 728349): \"Helices will receive the day/weather damage bonus or penalty 100% of the time even without an Elemental Obi.\""
+  },
+  {
+   "name": "Noctohelix II",
+   "url": "https://www.bg-wiki.com/ffxi/Noctohelix_II",
+   "revid": 471933,
+   "element": "Dark",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "helix",
+   "tier": 2,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 75,
+     "m": 2
+    },
+    {
+     "from": 50,
+     "v": 175,
+     "m": 1
+    },
+    {
+     "from": 100,
+     "v": 225,
+     "m": 0
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Magic_Damage",
+    "revid": 777379
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": {
+    "forcesDayWeather": true
+   },
+   "notes": "Spell page notes give no Magic Accuracy bonus (notes: empty or absent) -> 0. Magic Damage table cell for the band from 100 carries {{Verification}} (number kept as printed). Old single fields on page: base={{question}} multiplier=1{{question}} (not used). Category:Helix (rev 728349): \"Helices will receive the day/weather damage bonus or penalty 100% of the time even without an Elemental Obi.\""
+  },
+  {
+   "name": "Kaustra",
+   "url": "https://www.bg-wiki.com/ffxi/Kaustra",
+   "revid": 684622,
+   "element": "Dark",
+   "skill": "Dark",
+   "magicType": "Black",
+   "family": "kaustra",
+   "tier": 0,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Kaustra",
+    "revid": 684622
+   },
+   "ninjutsu": null,
+   "kaustra": {
+    "levelFactor": 0.067,
+    "constant": 37,
+    "dIntFactor": 0.67,
+    "dIntCap": 300
+   },
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Page formula: \"floor(floor(0.067*Lv)*(37+floor(0.67*dINT)))\"; \"dINT is caster's INT vs. target INT and caps at 300\"; \"0.067*Lv is floored to one decimal digit\". Page class is Dark Magic; no Magic Accuracy bonus on the page -> 0."
+  },
+  {
+   "name": "Impact",
+   "url": "https://www.bg-wiki.com/ffxi/Impact",
+   "revid": 736763,
+   "element": "Dark",
+   "skill": "Elemental",
+   "magicType": "Black",
+   "family": "impact",
+   "tier": 0,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": [
+    {
+     "from": 0,
+     "v": 939,
+     "m": 2.335
+    }
+   ],
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Impact",
+    "revid": 736763
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Page: base=939, multiplier=2.335 (single band; no banded fields on the page or in the Magic Damage tables). Page class is Elemental Magic; no Magic Accuracy bonus on the page -> 0."
+  },
+  {
+   "name": "Doton: Ichi",
+   "url": "https://www.bg-wiki.com/ffxi/Doton:_Ichi",
+   "revid": 776835,
+   "element": "Earth",
+   "skill": "Ninjutsu",
+   "magicType": "Ninjutsu",
+   "family": "ninjutsu",
+   "tier": 1,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Category:Ninjutsu",
+    "revid": 777033
+   },
+   "ninjutsu": {
+    "v": 28,
+    "m": 0.5,
+    "skillMin": 50,
+    "skillMax": 250
+   },
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "No Magic Accuracy bonus on the page -> 0."
+  },
+  {
+   "name": "Doton: Ni",
+   "url": "https://www.bg-wiki.com/ffxi/Doton:_Ni",
+   "revid": 776836,
+   "element": "Earth",
+   "skill": "Ninjutsu",
+   "magicType": "Ninjutsu",
+   "family": "ninjutsu",
+   "tier": 2,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Category:Ninjutsu",
+    "revid": 777033
+   },
+   "ninjutsu": {
+    "v": 69,
+    "m": 1,
+    "skillMin": 125,
+    "skillMax": 325
+   },
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page says base=68 multiplier=1.0; Category:Ninjutsu says V=69 M=1 (category used). No Magic Accuracy bonus on the page -> 0."
+  },
+  {
+   "name": "Doton: San",
+   "url": "https://www.bg-wiki.com/ffxi/Doton:_San",
+   "revid": 776837,
+   "element": "Earth",
+   "skill": "Ninjutsu",
+   "magicType": "Ninjutsu",
+   "family": "ninjutsu",
+   "tier": 3,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Category:Ninjutsu",
+    "revid": 777033
+   },
+   "ninjutsu": {
+    "v": 134,
+    "m": 1.5,
+    "skillMin": 275,
+    "skillMax": 475
+   },
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "No Magic Accuracy bonus on the page -> 0."
+  },
+  {
+   "name": "Suiton: Ichi",
+   "url": "https://www.bg-wiki.com/ffxi/Suiton:_Ichi",
+   "revid": 776827,
+   "element": "Water",
+   "skill": "Ninjutsu",
+   "magicType": "Ninjutsu",
+   "family": "ninjutsu",
+   "tier": 1,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Category:Ninjutsu",
+    "revid": 777033
+   },
+   "ninjutsu": {
+    "v": 28,
+    "m": 0.5,
+    "skillMin": 50,
+    "skillMax": 250
+   },
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "No Magic Accuracy bonus on the page -> 0."
+  },
+  {
+   "name": "Suiton: Ni",
+   "url": "https://www.bg-wiki.com/ffxi/Suiton:_Ni",
+   "revid": 776830,
+   "element": "Water",
+   "skill": "Ninjutsu",
+   "magicType": "Ninjutsu",
+   "family": "ninjutsu",
+   "tier": 2,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Category:Ninjutsu",
+    "revid": 777033
+   },
+   "ninjutsu": {
+    "v": 69,
+    "m": 1,
+    "skillMin": 125,
+    "skillMax": 325
+   },
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page says base=68 multiplier=1.0; Category:Ninjutsu says V=69 M=1 (category used). No Magic Accuracy bonus on the page -> 0."
+  },
+  {
+   "name": "Suiton: San",
+   "url": "https://www.bg-wiki.com/ffxi/Suiton:_San",
+   "revid": 776831,
+   "element": "Water",
+   "skill": "Ninjutsu",
+   "magicType": "Ninjutsu",
+   "family": "ninjutsu",
+   "tier": 3,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Category:Ninjutsu",
+    "revid": 777033
+   },
+   "ninjutsu": {
+    "v": 134,
+    "m": 1.5,
+    "skillMin": 275,
+    "skillMax": 475
+   },
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "No Magic Accuracy bonus on the page -> 0."
+  },
+  {
+   "name": "Huton: Ichi",
+   "url": "https://www.bg-wiki.com/ffxi/Huton:_Ichi",
+   "revid": 776838,
+   "element": "Wind",
+   "skill": "Ninjutsu",
+   "magicType": "Ninjutsu",
+   "family": "ninjutsu",
+   "tier": 1,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Category:Ninjutsu",
+    "revid": 777033
+   },
+   "ninjutsu": {
+    "v": 28,
+    "m": 0.5,
+    "skillMin": 50,
+    "skillMax": 250
+   },
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "No Magic Accuracy bonus on the page -> 0."
+  },
+  {
+   "name": "Huton: Ni",
+   "url": "https://www.bg-wiki.com/ffxi/Huton:_Ni",
+   "revid": 776839,
+   "element": "Wind",
+   "skill": "Ninjutsu",
+   "magicType": "Ninjutsu",
+   "family": "ninjutsu",
+   "tier": 2,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Category:Ninjutsu",
+    "revid": 777033
+   },
+   "ninjutsu": {
+    "v": 69,
+    "m": 1,
+    "skillMin": 125,
+    "skillMax": 325
+   },
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page says base=68 multiplier=1.0; Category:Ninjutsu says V=69 M=1 (category used). No Magic Accuracy bonus on the page -> 0."
+  },
+  {
+   "name": "Huton: San",
+   "url": "https://www.bg-wiki.com/ffxi/Huton:_San",
+   "revid": 776840,
+   "element": "Wind",
+   "skill": "Ninjutsu",
+   "magicType": "Ninjutsu",
+   "family": "ninjutsu",
+   "tier": 3,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Category:Ninjutsu",
+    "revid": 777033
+   },
+   "ninjutsu": {
+    "v": 134,
+    "m": 1.5,
+    "skillMin": 275,
+    "skillMax": 475
+   },
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "No Magic Accuracy bonus on the page -> 0."
+  },
+  {
+   "name": "Katon: Ichi",
+   "url": "https://www.bg-wiki.com/ffxi/Katon:_Ichi",
+   "revid": 776824,
+   "element": "Fire",
+   "skill": "Ninjutsu",
+   "magicType": "Ninjutsu",
+   "family": "ninjutsu",
+   "tier": 1,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Category:Ninjutsu",
+    "revid": 777033
+   },
+   "ninjutsu": {
+    "v": 28,
+    "m": 0.5,
+    "skillMin": 50,
+    "skillMax": 250
+   },
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "No Magic Accuracy bonus on the page -> 0."
+  },
+  {
+   "name": "Katon: Ni",
+   "url": "https://www.bg-wiki.com/ffxi/Katon:_Ni",
+   "revid": 776825,
+   "element": "Fire",
+   "skill": "Ninjutsu",
+   "magicType": "Ninjutsu",
+   "family": "ninjutsu",
+   "tier": 2,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Category:Ninjutsu",
+    "revid": 777033
+   },
+   "ninjutsu": {
+    "v": 69,
+    "m": 1,
+    "skillMin": 125,
+    "skillMax": 325
+   },
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "No Magic Accuracy bonus on the page -> 0."
+  },
+  {
+   "name": "Katon: San",
+   "url": "https://www.bg-wiki.com/ffxi/Katon:_San",
+   "revid": 776826,
+   "element": "Fire",
+   "skill": "Ninjutsu",
+   "magicType": "Ninjutsu",
+   "family": "ninjutsu",
+   "tier": 3,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Category:Ninjutsu",
+    "revid": 777033
+   },
+   "ninjutsu": {
+    "v": 134,
+    "m": 1.5,
+    "skillMin": 275,
+    "skillMax": 475
+   },
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "No Magic Accuracy bonus on the page -> 0."
+  },
+  {
+   "name": "Hyoton: Ichi",
+   "url": "https://www.bg-wiki.com/ffxi/Hyoton:_Ichi",
+   "revid": 776842,
+   "element": "Ice",
+   "skill": "Ninjutsu",
+   "magicType": "Ninjutsu",
+   "family": "ninjutsu",
+   "tier": 1,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Category:Ninjutsu",
+    "revid": 777033
+   },
+   "ninjutsu": {
+    "v": 28,
+    "m": 0.5,
+    "skillMin": 50,
+    "skillMax": 250
+   },
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "No Magic Accuracy bonus on the page -> 0."
+  },
+  {
+   "name": "Hyoton: Ni",
+   "url": "https://www.bg-wiki.com/ffxi/Hyoton:_Ni",
+   "revid": 776844,
+   "element": "Ice",
+   "skill": "Ninjutsu",
+   "magicType": "Ninjutsu",
+   "family": "ninjutsu",
+   "tier": 2,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Category:Ninjutsu",
+    "revid": 777033
+   },
+   "ninjutsu": {
+    "v": 69,
+    "m": 1,
+    "skillMin": 125,
+    "skillMax": 325
+   },
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Spell page says base=68 multiplier=1.0; Category:Ninjutsu says V=69 M=1 (category used). No Magic Accuracy bonus on the page -> 0."
+  },
+  {
+   "name": "Hyoton: San",
+   "url": "https://www.bg-wiki.com/ffxi/Hyoton:_San",
+   "revid": 776845,
+   "element": "Ice",
+   "skill": "Ninjutsu",
+   "magicType": "Ninjutsu",
+   "family": "ninjutsu",
+   "tier": 3,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Category:Ninjutsu",
+    "revid": 777033
+   },
+   "ninjutsu": {
+    "v": 134,
+    "m": 1.5,
+    "skillMin": 275,
+    "skillMax": 475
+   },
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "No Magic Accuracy bonus on the page -> 0."
+  },
+  {
+   "name": "Raiton: Ichi",
+   "url": "https://www.bg-wiki.com/ffxi/Raiton:_Ichi",
+   "revid": 776832,
+   "element": "Thunder",
+   "skill": "Ninjutsu",
+   "magicType": "Ninjutsu",
+   "family": "ninjutsu",
+   "tier": 1,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Category:Ninjutsu",
+    "revid": 777033
+   },
+   "ninjutsu": {
+    "v": 28,
+    "m": 0.5,
+    "skillMin": 50,
+    "skillMax": 250
+   },
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Page element template is {{lightning}}; element set to 'Thunder' per request. No Magic Accuracy bonus on the page -> 0."
+  },
+  {
+   "name": "Raiton: Ni",
+   "url": "https://www.bg-wiki.com/ffxi/Raiton:_Ni",
+   "revid": 776833,
+   "element": "Thunder",
+   "skill": "Ninjutsu",
+   "magicType": "Ninjutsu",
+   "family": "ninjutsu",
+   "tier": 2,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Category:Ninjutsu",
+    "revid": 777033
+   },
+   "ninjutsu": {
+    "v": 69,
+    "m": 1,
+    "skillMin": 125,
+    "skillMax": 325
+   },
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Page element template is {{lightning}}; element set to 'Thunder' per request. Spell page says base=68 multiplier=1.0; Category:Ninjutsu says V=69 M=1 (category used). No Magic Accuracy bonus on the page -> 0."
+  },
+  {
+   "name": "Raiton: San",
+   "url": "https://www.bg-wiki.com/ffxi/Raiton:_San",
+   "revid": 776834,
+   "element": "Thunder",
+   "skill": "Ninjutsu",
+   "magicType": "Ninjutsu",
+   "family": "ninjutsu",
+   "tier": 3,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Category:Ninjutsu",
+    "revid": 777033
+   },
+   "ninjutsu": {
+    "v": 134,
+    "m": 1.5,
+    "skillMin": 275,
+    "skillMax": 475
+   },
+   "kaustra": null,
+   "quickDraw": null,
+   "helix": null,
+   "notes": "Page element template is {{lightning}}; element set to 'Thunder' per request. No Magic Accuracy bonus on the page -> 0."
+  },
+  {
+   "name": "Earth Shot",
+   "url": "https://www.bg-wiki.com/ffxi/Quick_Draw",
+   "revid": 775674,
+   "element": "Earth",
+   "skill": "None",
+   "magicType": "Ability",
+   "family": "quickDraw",
+   "tier": 0,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Quick_Draw",
+    "revid": 775674
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": {
+    "gearMultiplier": 2
+   },
+   "helix": null,
+   "notes": "No page 'Earth Shot' on BG Wiki (api.php reports it missing); damage formula from Quick Draw: \"Base Damage = [(Gun DMG + Bullet DMG) * 2]\"."
+  },
+  {
+   "name": "Water Shot",
+   "url": "https://www.bg-wiki.com/ffxi/Quick_Draw",
+   "revid": 775674,
+   "element": "Water",
+   "skill": "None",
+   "magicType": "Ability",
+   "family": "quickDraw",
+   "tier": 0,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Quick_Draw",
+    "revid": 775674
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": {
+    "gearMultiplier": 2
+   },
+   "helix": null,
+   "notes": "No page 'Water Shot' on BG Wiki (api.php reports it missing); damage formula from Quick Draw: \"Base Damage = [(Gun DMG + Bullet DMG) * 2]\"."
+  },
+  {
+   "name": "Wind Shot",
+   "url": "https://www.bg-wiki.com/ffxi/Quick_Draw",
+   "revid": 775674,
+   "element": "Wind",
+   "skill": "None",
+   "magicType": "Ability",
+   "family": "quickDraw",
+   "tier": 0,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Quick_Draw",
+    "revid": 775674
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": {
+    "gearMultiplier": 2
+   },
+   "helix": null,
+   "notes": "No page 'Wind Shot' on BG Wiki (api.php reports it missing); damage formula from Quick Draw: \"Base Damage = [(Gun DMG + Bullet DMG) * 2]\"."
+  },
+  {
+   "name": "Fire Shot",
+   "url": "https://www.bg-wiki.com/ffxi/Quick_Draw",
+   "revid": 775674,
+   "element": "Fire",
+   "skill": "None",
+   "magicType": "Ability",
+   "family": "quickDraw",
+   "tier": 0,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Quick_Draw",
+    "revid": 775674
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": {
+    "gearMultiplier": 2
+   },
+   "helix": null,
+   "notes": "No page 'Fire Shot' on BG Wiki (api.php reports it missing); damage formula from Quick Draw: \"Base Damage = [(Gun DMG + Bullet DMG) * 2]\"."
+  },
+  {
+   "name": "Ice Shot",
+   "url": "https://www.bg-wiki.com/ffxi/Quick_Draw",
+   "revid": 775674,
+   "element": "Ice",
+   "skill": "None",
+   "magicType": "Ability",
+   "family": "quickDraw",
+   "tier": 0,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Quick_Draw",
+    "revid": 775674
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": {
+    "gearMultiplier": 2
+   },
+   "helix": null,
+   "notes": "No page 'Ice Shot' on BG Wiki (api.php reports it missing); damage formula from Quick Draw: \"Base Damage = [(Gun DMG + Bullet DMG) * 2]\"."
+  },
+  {
+   "name": "Thunder Shot",
+   "url": "https://www.bg-wiki.com/ffxi/Quick_Draw",
+   "revid": 775674,
+   "element": "Thunder",
+   "skill": "None",
+   "magicType": "Ability",
+   "family": "quickDraw",
+   "tier": 0,
+   "aoe": false,
+   "magicAccuracyBonus": 0,
+   "dInt": null,
+   "coefficientSource": {
+    "url": "https://www.bg-wiki.com/ffxi/Quick_Draw",
+    "revid": 775674
+   },
+   "ninjutsu": null,
+   "kaustra": null,
+   "quickDraw": {
+    "gearMultiplier": 2
+   },
+   "helix": null,
+   "notes": "No page 'Thunder Shot' on BG Wiki (api.php reports it missing); damage formula from Quick Draw: \"Base Damage = [(Gun DMG + Bullet DMG) * 2]\"."
+  }
+ ]
+}

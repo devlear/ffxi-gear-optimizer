@@ -1,0 +1,4423 @@
+{
+  "source": {
+    "page": "Category:Combat Skills",
+    "section": "Skill Caps",
+    "url": "https://www.bg-wiki.com/ffxi/Category:Combat_Skills",
+    "revid": 782857,
+    "read": "2026-12-02"
+  },
+  "note": "Skill cap by job level for each skill rank (one table for every skill and job). The Merit column is omitted.",
+  "ranks": {
+    "A+": {
+      "url": "https://www.bg-wiki.com/ffxi/Category:Combat_Skills#Skill_Caps",
+      "byLevel": [
+        {
+          "level": 1,
+          "cap": 6
+        },
+        {
+          "level": 2,
+          "cap": 9
+        },
+        {
+          "level": 3,
+          "cap": 12
+        },
+        {
+          "level": 4,
+          "cap": 15
+        },
+        {
+          "level": 5,
+          "cap": 18
+        },
+        {
+          "level": 6,
+          "cap": 21
+        },
+        {
+          "level": 7,
+          "cap": 24
+        },
+        {
+          "level": 8,
+          "cap": 27
+        },
+        {
+          "level": 9,
+          "cap": 30
+        },
+        {
+          "level": 10,
+          "cap": 33
+        },
+        {
+          "level": 11,
+          "cap": 36
+        },
+        {
+          "level": 12,
+          "cap": 39
+        },
+        {
+          "level": 13,
+          "cap": 42
+        },
+        {
+          "level": 14,
+          "cap": 45
+        },
+        {
+          "level": 15,
+          "cap": 48
+        },
+        {
+          "level": 16,
+          "cap": 51
+        },
+        {
+          "level": 17,
+          "cap": 54
+        },
+        {
+          "level": 18,
+          "cap": 57
+        },
+        {
+          "level": 19,
+          "cap": 60
+        },
+        {
+          "level": 20,
+          "cap": 63
+        },
+        {
+          "level": 21,
+          "cap": 66
+        },
+        {
+          "level": 22,
+          "cap": 69
+        },
+        {
+          "level": 23,
+          "cap": 72
+        },
+        {
+          "level": 24,
+          "cap": 75
+        },
+        {
+          "level": 25,
+          "cap": 78
+        },
+        {
+          "level": 26,
+          "cap": 81
+        },
+        {
+          "level": 27,
+          "cap": 84
+        },
+        {
+          "level": 28,
+          "cap": 87
+        },
+        {
+          "level": 29,
+          "cap": 90
+        },
+        {
+          "level": 30,
+          "cap": 93
+        },
+        {
+          "level": 31,
+          "cap": 96
+        },
+        {
+          "level": 32,
+          "cap": 99
+        },
+        {
+          "level": 33,
+          "cap": 102
+        },
+        {
+          "level": 34,
+          "cap": 105
+        },
+        {
+          "level": 35,
+          "cap": 108
+        },
+        {
+          "level": 36,
+          "cap": 111
+        },
+        {
+          "level": 37,
+          "cap": 114
+        },
+        {
+          "level": 38,
+          "cap": 117
+        },
+        {
+          "level": 39,
+          "cap": 120
+        },
+        {
+          "level": 40,
+          "cap": 123
+        },
+        {
+          "level": 41,
+          "cap": 126
+        },
+        {
+          "level": 42,
+          "cap": 129
+        },
+        {
+          "level": 43,
+          "cap": 132
+        },
+        {
+          "level": 44,
+          "cap": 135
+        },
+        {
+          "level": 45,
+          "cap": 138
+        },
+        {
+          "level": 46,
+          "cap": 141
+        },
+        {
+          "level": 47,
+          "cap": 144
+        },
+        {
+          "level": 48,
+          "cap": 147
+        },
+        {
+          "level": 49,
+          "cap": 150
+        },
+        {
+          "level": 50,
+          "cap": 153
+        },
+        {
+          "level": 51,
+          "cap": 158
+        },
+        {
+          "level": 52,
+          "cap": 163
+        },
+        {
+          "level": 53,
+          "cap": 168
+        },
+        {
+          "level": 54,
+          "cap": 173
+        },
+        {
+          "level": 55,
+          "cap": 178
+        },
+        {
+          "level": 56,
+          "cap": 183
+        },
+        {
+          "level": 57,
+          "cap": 188
+        },
+        {
+          "level": 58,
+          "cap": 193
+        },
+        {
+          "level": 59,
+          "cap": 198
+        },
+        {
+          "level": 60,
+          "cap": 203
+        },
+        {
+          "level": 61,
+          "cap": 207
+        },
+        {
+          "level": 62,
+          "cap": 212
+        },
+        {
+          "level": 63,
+          "cap": 217
+        },
+        {
+          "level": 64,
+          "cap": 222
+        },
+        {
+          "level": 65,
+          "cap": 227
+        },
+        {
+          "level": 66,
+          "cap": 232
+        },
+        {
+          "level": 67,
+          "cap": 236
+        },
+        {
+          "level": 68,
+          "cap": 241
+        },
+        {
+          "level": 69,
+          "cap": 246
+        },
+        {
+          "level": 70,
+          "cap": 251
+        },
+        {
+          "level": 71,
+          "cap": 256
+        },
+        {
+          "level": 72,
+          "cap": 261
+        },
+        {
+          "level": 73,
+          "cap": 266
+        },
+        {
+          "level": 74,
+          "cap": 271
+        },
+        {
+          "level": 75,
+          "cap": 276
+        },
+        {
+          "level": 76,
+          "cap": 281
+        },
+        {
+          "level": 77,
+          "cap": 286
+        },
+        {
+          "level": 78,
+          "cap": 291
+        },
+        {
+          "level": 79,
+          "cap": 296
+        },
+        {
+          "level": 80,
+          "cap": 301
+        },
+        {
+          "level": 81,
+          "cap": 307
+        },
+        {
+          "level": 82,
+          "cap": 313
+        },
+        {
+          "level": 83,
+          "cap": 319
+        },
+        {
+          "level": 84,
+          "cap": 325
+        },
+        {
+          "level": 85,
+          "cap": 331
+        },
+        {
+          "level": 86,
+          "cap": 337
+        },
+        {
+          "level": 87,
+          "cap": 343
+        },
+        {
+          "level": 88,
+          "cap": 349
+        },
+        {
+          "level": 89,
+          "cap": 355
+        },
+        {
+          "level": 90,
+          "cap": 361
+        },
+        {
+          "level": 91,
+          "cap": 368
+        },
+        {
+          "level": 92,
+          "cap": 375
+        },
+        {
+          "level": 93,
+          "cap": 382
+        },
+        {
+          "level": 94,
+          "cap": 389
+        },
+        {
+          "level": 95,
+          "cap": 396
+        },
+        {
+          "level": 96,
+          "cap": 403
+        },
+        {
+          "level": 97,
+          "cap": 410
+        },
+        {
+          "level": 98,
+          "cap": 417
+        },
+        {
+          "level": 99,
+          "cap": 424
+        }
+      ]
+    },
+    "A": {
+      "url": "https://www.bg-wiki.com/ffxi/Category:Combat_Skills#Skill_Caps",
+      "byLevel": [
+        {
+          "level": 1,
+          "cap": 6
+        },
+        {
+          "level": 2,
+          "cap": 9
+        },
+        {
+          "level": 3,
+          "cap": 12
+        },
+        {
+          "level": 4,
+          "cap": 15
+        },
+        {
+          "level": 5,
+          "cap": 18
+        },
+        {
+          "level": 6,
+          "cap": 21
+        },
+        {
+          "level": 7,
+          "cap": 24
+        },
+        {
+          "level": 8,
+          "cap": 27
+        },
+        {
+          "level": 9,
+          "cap": 30
+        },
+        {
+          "level": 10,
+          "cap": 33
+        },
+        {
+          "level": 11,
+          "cap": 36
+        },
+        {
+          "level": 12,
+          "cap": 39
+        },
+        {
+          "level": 13,
+          "cap": 42
+        },
+        {
+          "level": 14,
+          "cap": 45
+        },
+        {
+          "level": 15,
+          "cap": 48
+        },
+        {
+          "level": 16,
+          "cap": 51
+        },
+        {
+          "level": 17,
+          "cap": 54
+        },
+        {
+          "level": 18,
+          "cap": 57
+        },
+        {
+          "level": 19,
+          "cap": 60
+        },
+        {
+          "level": 20,
+          "cap": 63
+        },
+        {
+          "level": 21,
+          "cap": 66
+        },
+        {
+          "level": 22,
+          "cap": 69
+        },
+        {
+          "level": 23,
+          "cap": 72
+        },
+        {
+          "level": 24,
+          "cap": 75
+        },
+        {
+          "level": 25,
+          "cap": 78
+        },
+        {
+          "level": 26,
+          "cap": 81
+        },
+        {
+          "level": 27,
+          "cap": 84
+        },
+        {
+          "level": 28,
+          "cap": 87
+        },
+        {
+          "level": 29,
+          "cap": 90
+        },
+        {
+          "level": 30,
+          "cap": 93
+        },
+        {
+          "level": 31,
+          "cap": 96
+        },
+        {
+          "level": 32,
+          "cap": 99
+        },
+        {
+          "level": 33,
+          "cap": 102
+        },
+        {
+          "level": 34,
+          "cap": 105
+        },
+        {
+          "level": 35,
+          "cap": 108
+        },
+        {
+          "level": 36,
+          "cap": 111
+        },
+        {
+          "level": 37,
+          "cap": 114
+        },
+        {
+          "level": 38,
+          "cap": 117
+        },
+        {
+          "level": 39,
+          "cap": 120
+        },
+        {
+          "level": 40,
+          "cap": 123
+        },
+        {
+          "level": 41,
+          "cap": 126
+        },
+        {
+          "level": 42,
+          "cap": 129
+        },
+        {
+          "level": 43,
+          "cap": 132
+        },
+        {
+          "level": 44,
+          "cap": 135
+        },
+        {
+          "level": 45,
+          "cap": 138
+        },
+        {
+          "level": 46,
+          "cap": 141
+        },
+        {
+          "level": 47,
+          "cap": 144
+        },
+        {
+          "level": 48,
+          "cap": 147
+        },
+        {
+          "level": 49,
+          "cap": 150
+        },
+        {
+          "level": 50,
+          "cap": 153
+        },
+        {
+          "level": 51,
+          "cap": 158
+        },
+        {
+          "level": 52,
+          "cap": 163
+        },
+        {
+          "level": 53,
+          "cap": 168
+        },
+        {
+          "level": 54,
+          "cap": 173
+        },
+        {
+          "level": 55,
+          "cap": 178
+        },
+        {
+          "level": 56,
+          "cap": 183
+        },
+        {
+          "level": 57,
+          "cap": 188
+        },
+        {
+          "level": 58,
+          "cap": 193
+        },
+        {
+          "level": 59,
+          "cap": 198
+        },
+        {
+          "level": 60,
+          "cap": 203
+        },
+        {
+          "level": 61,
+          "cap": 207
+        },
+        {
+          "level": 62,
+          "cap": 211
+        },
+        {
+          "level": 63,
+          "cap": 215
+        },
+        {
+          "level": 64,
+          "cap": 219
+        },
+        {
+          "level": 65,
+          "cap": 223
+        },
+        {
+          "level": 66,
+          "cap": 227
+        },
+        {
+          "level": 67,
+          "cap": 231
+        },
+        {
+          "level": 68,
+          "cap": 235
+        },
+        {
+          "level": 69,
+          "cap": 239
+        },
+        {
+          "level": 70,
+          "cap": 244
+        },
+        {
+          "level": 71,
+          "cap": 249
+        },
+        {
+          "level": 72,
+          "cap": 254
+        },
+        {
+          "level": 73,
+          "cap": 259
+        },
+        {
+          "level": 74,
+          "cap": 264
+        },
+        {
+          "level": 75,
+          "cap": 269
+        },
+        {
+          "level": 76,
+          "cap": 274
+        },
+        {
+          "level": 77,
+          "cap": 279
+        },
+        {
+          "level": 78,
+          "cap": 284
+        },
+        {
+          "level": 79,
+          "cap": 289
+        },
+        {
+          "level": 80,
+          "cap": 294
+        },
+        {
+          "level": 81,
+          "cap": 300
+        },
+        {
+          "level": 82,
+          "cap": 306
+        },
+        {
+          "level": 83,
+          "cap": 312
+        },
+        {
+          "level": 84,
+          "cap": 318
+        },
+        {
+          "level": 85,
+          "cap": 324
+        },
+        {
+          "level": 86,
+          "cap": 330
+        },
+        {
+          "level": 87,
+          "cap": 336
+        },
+        {
+          "level": 88,
+          "cap": 342
+        },
+        {
+          "level": 89,
+          "cap": 348
+        },
+        {
+          "level": 90,
+          "cap": 354
+        },
+        {
+          "level": 91,
+          "cap": 361
+        },
+        {
+          "level": 92,
+          "cap": 368
+        },
+        {
+          "level": 93,
+          "cap": 375
+        },
+        {
+          "level": 94,
+          "cap": 382
+        },
+        {
+          "level": 95,
+          "cap": 389
+        },
+        {
+          "level": 96,
+          "cap": 396
+        },
+        {
+          "level": 97,
+          "cap": 403
+        },
+        {
+          "level": 98,
+          "cap": 410
+        },
+        {
+          "level": 99,
+          "cap": 417
+        }
+      ]
+    },
+    "B+": {
+      "url": "https://www.bg-wiki.com/ffxi/Category:Combat_Skills#Skill_Caps",
+      "byLevel": [
+        {
+          "level": 1,
+          "cap": 5
+        },
+        {
+          "level": 2,
+          "cap": 7
+        },
+        {
+          "level": 3,
+          "cap": 10
+        },
+        {
+          "level": 4,
+          "cap": 13
+        },
+        {
+          "level": 5,
+          "cap": 16
+        },
+        {
+          "level": 6,
+          "cap": 19
+        },
+        {
+          "level": 7,
+          "cap": 22
+        },
+        {
+          "level": 8,
+          "cap": 25
+        },
+        {
+          "level": 9,
+          "cap": 28
+        },
+        {
+          "level": 10,
+          "cap": 31
+        },
+        {
+          "level": 11,
+          "cap": 34
+        },
+        {
+          "level": 12,
+          "cap": 36
+        },
+        {
+          "level": 13,
+          "cap": 39
+        },
+        {
+          "level": 14,
+          "cap": 42
+        },
+        {
+          "level": 15,
+          "cap": 45
+        },
+        {
+          "level": 16,
+          "cap": 48
+        },
+        {
+          "level": 17,
+          "cap": 51
+        },
+        {
+          "level": 18,
+          "cap": 54
+        },
+        {
+          "level": 19,
+          "cap": 57
+        },
+        {
+          "level": 20,
+          "cap": 60
+        },
+        {
+          "level": 21,
+          "cap": 63
+        },
+        {
+          "level": 22,
+          "cap": 65
+        },
+        {
+          "level": 23,
+          "cap": 68
+        },
+        {
+          "level": 24,
+          "cap": 71
+        },
+        {
+          "level": 25,
+          "cap": 74
+        },
+        {
+          "level": 26,
+          "cap": 77
+        },
+        {
+          "level": 27,
+          "cap": 80
+        },
+        {
+          "level": 28,
+          "cap": 83
+        },
+        {
+          "level": 29,
+          "cap": 86
+        },
+        {
+          "level": 30,
+          "cap": 89
+        },
+        {
+          "level": 31,
+          "cap": 92
+        },
+        {
+          "level": 32,
+          "cap": 94
+        },
+        {
+          "level": 33,
+          "cap": 97
+        },
+        {
+          "level": 34,
+          "cap": 100
+        },
+        {
+          "level": 35,
+          "cap": 103
+        },
+        {
+          "level": 36,
+          "cap": 106
+        },
+        {
+          "level": 37,
+          "cap": 109
+        },
+        {
+          "level": 38,
+          "cap": 112
+        },
+        {
+          "level": 39,
+          "cap": 115
+        },
+        {
+          "level": 40,
+          "cap": 118
+        },
+        {
+          "level": 41,
+          "cap": 121
+        },
+        {
+          "level": 42,
+          "cap": 123
+        },
+        {
+          "level": 43,
+          "cap": 126
+        },
+        {
+          "level": 44,
+          "cap": 129
+        },
+        {
+          "level": 45,
+          "cap": 132
+        },
+        {
+          "level": 46,
+          "cap": 135
+        },
+        {
+          "level": 47,
+          "cap": 138
+        },
+        {
+          "level": 48,
+          "cap": 141
+        },
+        {
+          "level": 49,
+          "cap": 144
+        },
+        {
+          "level": 50,
+          "cap": 147
+        },
+        {
+          "level": 51,
+          "cap": 151
+        },
+        {
+          "level": 52,
+          "cap": 156
+        },
+        {
+          "level": 53,
+          "cap": 161
+        },
+        {
+          "level": 54,
+          "cap": 166
+        },
+        {
+          "level": 55,
+          "cap": 171
+        },
+        {
+          "level": 56,
+          "cap": 176
+        },
+        {
+          "level": 57,
+          "cap": 181
+        },
+        {
+          "level": 58,
+          "cap": 186
+        },
+        {
+          "level": 59,
+          "cap": 191
+        },
+        {
+          "level": 60,
+          "cap": 196
+        },
+        {
+          "level": 61,
+          "cap": 199
+        },
+        {
+          "level": 62,
+          "cap": 203
+        },
+        {
+          "level": 63,
+          "cap": 207
+        },
+        {
+          "level": 64,
+          "cap": 210
+        },
+        {
+          "level": 65,
+          "cap": 214
+        },
+        {
+          "level": 66,
+          "cap": 218
+        },
+        {
+          "level": 67,
+          "cap": 221
+        },
+        {
+          "level": 68,
+          "cap": 225
+        },
+        {
+          "level": 69,
+          "cap": 229
+        },
+        {
+          "level": 70,
+          "cap": 233
+        },
+        {
+          "level": 71,
+          "cap": 237
+        },
+        {
+          "level": 72,
+          "cap": 241
+        },
+        {
+          "level": 73,
+          "cap": 246
+        },
+        {
+          "level": 74,
+          "cap": 251
+        },
+        {
+          "level": 75,
+          "cap": 256
+        },
+        {
+          "level": 76,
+          "cap": 261
+        },
+        {
+          "level": 77,
+          "cap": 266
+        },
+        {
+          "level": 78,
+          "cap": 271
+        },
+        {
+          "level": 79,
+          "cap": 276
+        },
+        {
+          "level": 80,
+          "cap": 281
+        },
+        {
+          "level": 81,
+          "cap": 287
+        },
+        {
+          "level": 82,
+          "cap": 293
+        },
+        {
+          "level": 83,
+          "cap": 299
+        },
+        {
+          "level": 84,
+          "cap": 305
+        },
+        {
+          "level": 85,
+          "cap": 311
+        },
+        {
+          "level": 86,
+          "cap": 317
+        },
+        {
+          "level": 87,
+          "cap": 323
+        },
+        {
+          "level": 88,
+          "cap": 329
+        },
+        {
+          "level": 89,
+          "cap": 335
+        },
+        {
+          "level": 90,
+          "cap": 341
+        },
+        {
+          "level": 91,
+          "cap": 348
+        },
+        {
+          "level": 92,
+          "cap": 355
+        },
+        {
+          "level": 93,
+          "cap": 362
+        },
+        {
+          "level": 94,
+          "cap": 369
+        },
+        {
+          "level": 95,
+          "cap": 376
+        },
+        {
+          "level": 96,
+          "cap": 383
+        },
+        {
+          "level": 97,
+          "cap": 390
+        },
+        {
+          "level": 98,
+          "cap": 397
+        },
+        {
+          "level": 99,
+          "cap": 404
+        }
+      ]
+    },
+    "B": {
+      "url": "https://www.bg-wiki.com/ffxi/Category:Combat_Skills#Skill_Caps",
+      "byLevel": [
+        {
+          "level": 1,
+          "cap": 5
+        },
+        {
+          "level": 2,
+          "cap": 7
+        },
+        {
+          "level": 3,
+          "cap": 10
+        },
+        {
+          "level": 4,
+          "cap": 13
+        },
+        {
+          "level": 5,
+          "cap": 16
+        },
+        {
+          "level": 6,
+          "cap": 19
+        },
+        {
+          "level": 7,
+          "cap": 22
+        },
+        {
+          "level": 8,
+          "cap": 25
+        },
+        {
+          "level": 9,
+          "cap": 28
+        },
+        {
+          "level": 10,
+          "cap": 31
+        },
+        {
+          "level": 11,
+          "cap": 34
+        },
+        {
+          "level": 12,
+          "cap": 36
+        },
+        {
+          "level": 13,
+          "cap": 39
+        },
+        {
+          "level": 14,
+          "cap": 42
+        },
+        {
+          "level": 15,
+          "cap": 45
+        },
+        {
+          "level": 16,
+          "cap": 48
+        },
+        {
+          "level": 17,
+          "cap": 51
+        },
+        {
+          "level": 18,
+          "cap": 54
+        },
+        {
+          "level": 19,
+          "cap": 57
+        },
+        {
+          "level": 20,
+          "cap": 60
+        },
+        {
+          "level": 21,
+          "cap": 63
+        },
+        {
+          "level": 22,
+          "cap": 65
+        },
+        {
+          "level": 23,
+          "cap": 68
+        },
+        {
+          "level": 24,
+          "cap": 71
+        },
+        {
+          "level": 25,
+          "cap": 74
+        },
+        {
+          "level": 26,
+          "cap": 77
+        },
+        {
+          "level": 27,
+          "cap": 80
+        },
+        {
+          "level": 28,
+          "cap": 83
+        },
+        {
+          "level": 29,
+          "cap": 86
+        },
+        {
+          "level": 30,
+          "cap": 89
+        },
+        {
+          "level": 31,
+          "cap": 92
+        },
+        {
+          "level": 32,
+          "cap": 94
+        },
+        {
+          "level": 33,
+          "cap": 97
+        },
+        {
+          "level": 34,
+          "cap": 100
+        },
+        {
+          "level": 35,
+          "cap": 103
+        },
+        {
+          "level": 36,
+          "cap": 106
+        },
+        {
+          "level": 37,
+          "cap": 109
+        },
+        {
+          "level": 38,
+          "cap": 112
+        },
+        {
+          "level": 39,
+          "cap": 115
+        },
+        {
+          "level": 40,
+          "cap": 118
+        },
+        {
+          "level": 41,
+          "cap": 121
+        },
+        {
+          "level": 42,
+          "cap": 123
+        },
+        {
+          "level": 43,
+          "cap": 126
+        },
+        {
+          "level": 44,
+          "cap": 129
+        },
+        {
+          "level": 45,
+          "cap": 132
+        },
+        {
+          "level": 46,
+          "cap": 135
+        },
+        {
+          "level": 47,
+          "cap": 138
+        },
+        {
+          "level": 48,
+          "cap": 141
+        },
+        {
+          "level": 49,
+          "cap": 144
+        },
+        {
+          "level": 50,
+          "cap": 147
+        },
+        {
+          "level": 51,
+          "cap": 151
+        },
+        {
+          "level": 52,
+          "cap": 156
+        },
+        {
+          "level": 53,
+          "cap": 161
+        },
+        {
+          "level": 54,
+          "cap": 166
+        },
+        {
+          "level": 55,
+          "cap": 171
+        },
+        {
+          "level": 56,
+          "cap": 176
+        },
+        {
+          "level": 57,
+          "cap": 181
+        },
+        {
+          "level": 58,
+          "cap": 186
+        },
+        {
+          "level": 59,
+          "cap": 191
+        },
+        {
+          "level": 60,
+          "cap": 196
+        },
+        {
+          "level": 61,
+          "cap": 199
+        },
+        {
+          "level": 62,
+          "cap": 202
+        },
+        {
+          "level": 63,
+          "cap": 205
+        },
+        {
+          "level": 64,
+          "cap": 208
+        },
+        {
+          "level": 65,
+          "cap": 212
+        },
+        {
+          "level": 66,
+          "cap": 215
+        },
+        {
+          "level": 67,
+          "cap": 218
+        },
+        {
+          "level": 68,
+          "cap": 221
+        },
+        {
+          "level": 69,
+          "cap": 225
+        },
+        {
+          "level": 70,
+          "cap": 228
+        },
+        {
+          "level": 71,
+          "cap": 232
+        },
+        {
+          "level": 72,
+          "cap": 236
+        },
+        {
+          "level": 73,
+          "cap": 240
+        },
+        {
+          "level": 74,
+          "cap": 245
+        },
+        {
+          "level": 75,
+          "cap": 250
+        },
+        {
+          "level": 76,
+          "cap": 255
+        },
+        {
+          "level": 77,
+          "cap": 260
+        },
+        {
+          "level": 78,
+          "cap": 265
+        },
+        {
+          "level": 79,
+          "cap": 270
+        },
+        {
+          "level": 80,
+          "cap": 275
+        },
+        {
+          "level": 81,
+          "cap": 281
+        },
+        {
+          "level": 82,
+          "cap": 287
+        },
+        {
+          "level": 83,
+          "cap": 293
+        },
+        {
+          "level": 84,
+          "cap": 299
+        },
+        {
+          "level": 85,
+          "cap": 305
+        },
+        {
+          "level": 86,
+          "cap": 311
+        },
+        {
+          "level": 87,
+          "cap": 317
+        },
+        {
+          "level": 88,
+          "cap": 323
+        },
+        {
+          "level": 89,
+          "cap": 329
+        },
+        {
+          "level": 90,
+          "cap": 335
+        },
+        {
+          "level": 91,
+          "cap": 342
+        },
+        {
+          "level": 92,
+          "cap": 349
+        },
+        {
+          "level": 93,
+          "cap": 356
+        },
+        {
+          "level": 94,
+          "cap": 363
+        },
+        {
+          "level": 95,
+          "cap": 370
+        },
+        {
+          "level": 96,
+          "cap": 377
+        },
+        {
+          "level": 97,
+          "cap": 384
+        },
+        {
+          "level": 98,
+          "cap": 391
+        },
+        {
+          "level": 99,
+          "cap": 398
+        }
+      ]
+    },
+    "B-": {
+      "url": "https://www.bg-wiki.com/ffxi/Category:Combat_Skills#Skill_Caps",
+      "byLevel": [
+        {
+          "level": 1,
+          "cap": 5
+        },
+        {
+          "level": 2,
+          "cap": 7
+        },
+        {
+          "level": 3,
+          "cap": 10
+        },
+        {
+          "level": 4,
+          "cap": 13
+        },
+        {
+          "level": 5,
+          "cap": 16
+        },
+        {
+          "level": 6,
+          "cap": 19
+        },
+        {
+          "level": 7,
+          "cap": 22
+        },
+        {
+          "level": 8,
+          "cap": 25
+        },
+        {
+          "level": 9,
+          "cap": 28
+        },
+        {
+          "level": 10,
+          "cap": 31
+        },
+        {
+          "level": 11,
+          "cap": 34
+        },
+        {
+          "level": 12,
+          "cap": 36
+        },
+        {
+          "level": 13,
+          "cap": 39
+        },
+        {
+          "level": 14,
+          "cap": 42
+        },
+        {
+          "level": 15,
+          "cap": 45
+        },
+        {
+          "level": 16,
+          "cap": 48
+        },
+        {
+          "level": 17,
+          "cap": 51
+        },
+        {
+          "level": 18,
+          "cap": 54
+        },
+        {
+          "level": 19,
+          "cap": 57
+        },
+        {
+          "level": 20,
+          "cap": 60
+        },
+        {
+          "level": 21,
+          "cap": 63
+        },
+        {
+          "level": 22,
+          "cap": 65
+        },
+        {
+          "level": 23,
+          "cap": 68
+        },
+        {
+          "level": 24,
+          "cap": 71
+        },
+        {
+          "level": 25,
+          "cap": 74
+        },
+        {
+          "level": 26,
+          "cap": 77
+        },
+        {
+          "level": 27,
+          "cap": 80
+        },
+        {
+          "level": 28,
+          "cap": 83
+        },
+        {
+          "level": 29,
+          "cap": 86
+        },
+        {
+          "level": 30,
+          "cap": 89
+        },
+        {
+          "level": 31,
+          "cap": 92
+        },
+        {
+          "level": 32,
+          "cap": 94
+        },
+        {
+          "level": 33,
+          "cap": 97
+        },
+        {
+          "level": 34,
+          "cap": 100
+        },
+        {
+          "level": 35,
+          "cap": 103
+        },
+        {
+          "level": 36,
+          "cap": 106
+        },
+        {
+          "level": 37,
+          "cap": 109
+        },
+        {
+          "level": 38,
+          "cap": 112
+        },
+        {
+          "level": 39,
+          "cap": 115
+        },
+        {
+          "level": 40,
+          "cap": 118
+        },
+        {
+          "level": 41,
+          "cap": 121
+        },
+        {
+          "level": 42,
+          "cap": 123
+        },
+        {
+          "level": 43,
+          "cap": 126
+        },
+        {
+          "level": 44,
+          "cap": 129
+        },
+        {
+          "level": 45,
+          "cap": 132
+        },
+        {
+          "level": 46,
+          "cap": 135
+        },
+        {
+          "level": 47,
+          "cap": 138
+        },
+        {
+          "level": 48,
+          "cap": 141
+        },
+        {
+          "level": 49,
+          "cap": 144
+        },
+        {
+          "level": 50,
+          "cap": 147
+        },
+        {
+          "level": 51,
+          "cap": 151
+        },
+        {
+          "level": 52,
+          "cap": 156
+        },
+        {
+          "level": 53,
+          "cap": 161
+        },
+        {
+          "level": 54,
+          "cap": 166
+        },
+        {
+          "level": 55,
+          "cap": 171
+        },
+        {
+          "level": 56,
+          "cap": 176
+        },
+        {
+          "level": 57,
+          "cap": 181
+        },
+        {
+          "level": 58,
+          "cap": 186
+        },
+        {
+          "level": 59,
+          "cap": 191
+        },
+        {
+          "level": 60,
+          "cap": 196
+        },
+        {
+          "level": 61,
+          "cap": 198
+        },
+        {
+          "level": 62,
+          "cap": 201
+        },
+        {
+          "level": 63,
+          "cap": 204
+        },
+        {
+          "level": 64,
+          "cap": 206
+        },
+        {
+          "level": 65,
+          "cap": 209
+        },
+        {
+          "level": 66,
+          "cap": 212
+        },
+        {
+          "level": 67,
+          "cap": 214
+        },
+        {
+          "level": 68,
+          "cap": 217
+        },
+        {
+          "level": 69,
+          "cap": 220
+        },
+        {
+          "level": 70,
+          "cap": 223
+        },
+        {
+          "level": 71,
+          "cap": 226
+        },
+        {
+          "level": 72,
+          "cap": 229
+        },
+        {
+          "level": 73,
+          "cap": 232
+        },
+        {
+          "level": 74,
+          "cap": 236
+        },
+        {
+          "level": 75,
+          "cap": 240
+        },
+        {
+          "level": 76,
+          "cap": 245
+        },
+        {
+          "level": 77,
+          "cap": 250
+        },
+        {
+          "level": 78,
+          "cap": 255
+        },
+        {
+          "level": 79,
+          "cap": 260
+        },
+        {
+          "level": 80,
+          "cap": 265
+        },
+        {
+          "level": 81,
+          "cap": 271
+        },
+        {
+          "level": 82,
+          "cap": 277
+        },
+        {
+          "level": 83,
+          "cap": 283
+        },
+        {
+          "level": 84,
+          "cap": 289
+        },
+        {
+          "level": 85,
+          "cap": 295
+        },
+        {
+          "level": 86,
+          "cap": 301
+        },
+        {
+          "level": 87,
+          "cap": 307
+        },
+        {
+          "level": 88,
+          "cap": 313
+        },
+        {
+          "level": 89,
+          "cap": 319
+        },
+        {
+          "level": 90,
+          "cap": 325
+        },
+        {
+          "level": 91,
+          "cap": 332
+        },
+        {
+          "level": 92,
+          "cap": 339
+        },
+        {
+          "level": 93,
+          "cap": 346
+        },
+        {
+          "level": 94,
+          "cap": 353
+        },
+        {
+          "level": 95,
+          "cap": 360
+        },
+        {
+          "level": 96,
+          "cap": 367
+        },
+        {
+          "level": 97,
+          "cap": 374
+        },
+        {
+          "level": 98,
+          "cap": 381
+        },
+        {
+          "level": 99,
+          "cap": 388
+        }
+      ]
+    },
+    "C+": {
+      "url": "https://www.bg-wiki.com/ffxi/Category:Combat_Skills#Skill_Caps",
+      "byLevel": [
+        {
+          "level": 1,
+          "cap": 5
+        },
+        {
+          "level": 2,
+          "cap": 7
+        },
+        {
+          "level": 3,
+          "cap": 10
+        },
+        {
+          "level": 4,
+          "cap": 13
+        },
+        {
+          "level": 5,
+          "cap": 16
+        },
+        {
+          "level": 6,
+          "cap": 19
+        },
+        {
+          "level": 7,
+          "cap": 21
+        },
+        {
+          "level": 8,
+          "cap": 24
+        },
+        {
+          "level": 9,
+          "cap": 27
+        },
+        {
+          "level": 10,
+          "cap": 30
+        },
+        {
+          "level": 11,
+          "cap": 33
+        },
+        {
+          "level": 12,
+          "cap": 35
+        },
+        {
+          "level": 13,
+          "cap": 38
+        },
+        {
+          "level": 14,
+          "cap": 41
+        },
+        {
+          "level": 15,
+          "cap": 44
+        },
+        {
+          "level": 16,
+          "cap": 47
+        },
+        {
+          "level": 17,
+          "cap": 49
+        },
+        {
+          "level": 18,
+          "cap": 52
+        },
+        {
+          "level": 19,
+          "cap": 55
+        },
+        {
+          "level": 20,
+          "cap": 58
+        },
+        {
+          "level": 21,
+          "cap": 61
+        },
+        {
+          "level": 22,
+          "cap": 63
+        },
+        {
+          "level": 23,
+          "cap": 66
+        },
+        {
+          "level": 24,
+          "cap": 69
+        },
+        {
+          "level": 25,
+          "cap": 72
+        },
+        {
+          "level": 26,
+          "cap": 75
+        },
+        {
+          "level": 27,
+          "cap": 77
+        },
+        {
+          "level": 28,
+          "cap": 80
+        },
+        {
+          "level": 29,
+          "cap": 83
+        },
+        {
+          "level": 30,
+          "cap": 86
+        },
+        {
+          "level": 31,
+          "cap": 89
+        },
+        {
+          "level": 32,
+          "cap": 91
+        },
+        {
+          "level": 33,
+          "cap": 94
+        },
+        {
+          "level": 34,
+          "cap": 97
+        },
+        {
+          "level": 35,
+          "cap": 100
+        },
+        {
+          "level": 36,
+          "cap": 103
+        },
+        {
+          "level": 37,
+          "cap": 105
+        },
+        {
+          "level": 38,
+          "cap": 108
+        },
+        {
+          "level": 39,
+          "cap": 111
+        },
+        {
+          "level": 40,
+          "cap": 114
+        },
+        {
+          "level": 41,
+          "cap": 117
+        },
+        {
+          "level": 42,
+          "cap": 119
+        },
+        {
+          "level": 43,
+          "cap": 122
+        },
+        {
+          "level": 44,
+          "cap": 125
+        },
+        {
+          "level": 45,
+          "cap": 128
+        },
+        {
+          "level": 46,
+          "cap": 131
+        },
+        {
+          "level": 47,
+          "cap": 133
+        },
+        {
+          "level": 48,
+          "cap": 136
+        },
+        {
+          "level": 49,
+          "cap": 139
+        },
+        {
+          "level": 50,
+          "cap": 142
+        },
+        {
+          "level": 51,
+          "cap": 146
+        },
+        {
+          "level": 52,
+          "cap": 151
+        },
+        {
+          "level": 53,
+          "cap": 156
+        },
+        {
+          "level": 54,
+          "cap": 161
+        },
+        {
+          "level": 55,
+          "cap": 166
+        },
+        {
+          "level": 56,
+          "cap": 170
+        },
+        {
+          "level": 57,
+          "cap": 175
+        },
+        {
+          "level": 58,
+          "cap": 180
+        },
+        {
+          "level": 59,
+          "cap": 185
+        },
+        {
+          "level": 60,
+          "cap": 190
+        },
+        {
+          "level": 61,
+          "cap": 192
+        },
+        {
+          "level": 62,
+          "cap": 195
+        },
+        {
+          "level": 63,
+          "cap": 197
+        },
+        {
+          "level": 64,
+          "cap": 200
+        },
+        {
+          "level": 65,
+          "cap": 202
+        },
+        {
+          "level": 66,
+          "cap": 205
+        },
+        {
+          "level": 67,
+          "cap": 207
+        },
+        {
+          "level": 68,
+          "cap": 210
+        },
+        {
+          "level": 69,
+          "cap": 212
+        },
+        {
+          "level": 70,
+          "cap": 215
+        },
+        {
+          "level": 71,
+          "cap": 218
+        },
+        {
+          "level": 72,
+          "cap": 221
+        },
+        {
+          "level": 73,
+          "cap": 224
+        },
+        {
+          "level": 74,
+          "cap": 227
+        },
+        {
+          "level": 75,
+          "cap": 230
+        },
+        {
+          "level": 76,
+          "cap": 235
+        },
+        {
+          "level": 77,
+          "cap": 240
+        },
+        {
+          "level": 78,
+          "cap": 245
+        },
+        {
+          "level": 79,
+          "cap": 250
+        },
+        {
+          "level": 80,
+          "cap": 255
+        },
+        {
+          "level": 81,
+          "cap": 261
+        },
+        {
+          "level": 82,
+          "cap": 267
+        },
+        {
+          "level": 83,
+          "cap": 273
+        },
+        {
+          "level": 84,
+          "cap": 279
+        },
+        {
+          "level": 85,
+          "cap": 285
+        },
+        {
+          "level": 86,
+          "cap": 291
+        },
+        {
+          "level": 87,
+          "cap": 297
+        },
+        {
+          "level": 88,
+          "cap": 303
+        },
+        {
+          "level": 89,
+          "cap": 309
+        },
+        {
+          "level": 90,
+          "cap": 315
+        },
+        {
+          "level": 91,
+          "cap": 322
+        },
+        {
+          "level": 92,
+          "cap": 329
+        },
+        {
+          "level": 93,
+          "cap": 336
+        },
+        {
+          "level": 94,
+          "cap": 343
+        },
+        {
+          "level": 95,
+          "cap": 350
+        },
+        {
+          "level": 96,
+          "cap": 357
+        },
+        {
+          "level": 97,
+          "cap": 364
+        },
+        {
+          "level": 98,
+          "cap": 371
+        },
+        {
+          "level": 99,
+          "cap": 378
+        }
+      ]
+    },
+    "C": {
+      "url": "https://www.bg-wiki.com/ffxi/Category:Combat_Skills#Skill_Caps",
+      "byLevel": [
+        {
+          "level": 1,
+          "cap": 5
+        },
+        {
+          "level": 2,
+          "cap": 7
+        },
+        {
+          "level": 3,
+          "cap": 10
+        },
+        {
+          "level": 4,
+          "cap": 13
+        },
+        {
+          "level": 5,
+          "cap": 16
+        },
+        {
+          "level": 6,
+          "cap": 19
+        },
+        {
+          "level": 7,
+          "cap": 21
+        },
+        {
+          "level": 8,
+          "cap": 24
+        },
+        {
+          "level": 9,
+          "cap": 27
+        },
+        {
+          "level": 10,
+          "cap": 30
+        },
+        {
+          "level": 11,
+          "cap": 33
+        },
+        {
+          "level": 12,
+          "cap": 35
+        },
+        {
+          "level": 13,
+          "cap": 38
+        },
+        {
+          "level": 14,
+          "cap": 41
+        },
+        {
+          "level": 15,
+          "cap": 44
+        },
+        {
+          "level": 16,
+          "cap": 47
+        },
+        {
+          "level": 17,
+          "cap": 49
+        },
+        {
+          "level": 18,
+          "cap": 52
+        },
+        {
+          "level": 19,
+          "cap": 55
+        },
+        {
+          "level": 20,
+          "cap": 58
+        },
+        {
+          "level": 21,
+          "cap": 61
+        },
+        {
+          "level": 22,
+          "cap": 63
+        },
+        {
+          "level": 23,
+          "cap": 66
+        },
+        {
+          "level": 24,
+          "cap": 69
+        },
+        {
+          "level": 25,
+          "cap": 72
+        },
+        {
+          "level": 26,
+          "cap": 75
+        },
+        {
+          "level": 27,
+          "cap": 77
+        },
+        {
+          "level": 28,
+          "cap": 80
+        },
+        {
+          "level": 29,
+          "cap": 83
+        },
+        {
+          "level": 30,
+          "cap": 86
+        },
+        {
+          "level": 31,
+          "cap": 89
+        },
+        {
+          "level": 32,
+          "cap": 91
+        },
+        {
+          "level": 33,
+          "cap": 94
+        },
+        {
+          "level": 34,
+          "cap": 97
+        },
+        {
+          "level": 35,
+          "cap": 100
+        },
+        {
+          "level": 36,
+          "cap": 103
+        },
+        {
+          "level": 37,
+          "cap": 105
+        },
+        {
+          "level": 38,
+          "cap": 108
+        },
+        {
+          "level": 39,
+          "cap": 111
+        },
+        {
+          "level": 40,
+          "cap": 114
+        },
+        {
+          "level": 41,
+          "cap": 117
+        },
+        {
+          "level": 42,
+          "cap": 119
+        },
+        {
+          "level": 43,
+          "cap": 122
+        },
+        {
+          "level": 44,
+          "cap": 125
+        },
+        {
+          "level": 45,
+          "cap": 128
+        },
+        {
+          "level": 46,
+          "cap": 131
+        },
+        {
+          "level": 47,
+          "cap": 133
+        },
+        {
+          "level": 48,
+          "cap": 136
+        },
+        {
+          "level": 49,
+          "cap": 139
+        },
+        {
+          "level": 50,
+          "cap": 142
+        },
+        {
+          "level": 51,
+          "cap": 146
+        },
+        {
+          "level": 52,
+          "cap": 151
+        },
+        {
+          "level": 53,
+          "cap": 156
+        },
+        {
+          "level": 54,
+          "cap": 161
+        },
+        {
+          "level": 55,
+          "cap": 166
+        },
+        {
+          "level": 56,
+          "cap": 170
+        },
+        {
+          "level": 57,
+          "cap": 175
+        },
+        {
+          "level": 58,
+          "cap": 180
+        },
+        {
+          "level": 59,
+          "cap": 185
+        },
+        {
+          "level": 60,
+          "cap": 190
+        },
+        {
+          "level": 61,
+          "cap": 192
+        },
+        {
+          "level": 62,
+          "cap": 194
+        },
+        {
+          "level": 63,
+          "cap": 196
+        },
+        {
+          "level": 64,
+          "cap": 199
+        },
+        {
+          "level": 65,
+          "cap": 201
+        },
+        {
+          "level": 66,
+          "cap": 203
+        },
+        {
+          "level": 67,
+          "cap": 205
+        },
+        {
+          "level": 68,
+          "cap": 208
+        },
+        {
+          "level": 69,
+          "cap": 210
+        },
+        {
+          "level": 70,
+          "cap": 212
+        },
+        {
+          "level": 71,
+          "cap": 214
+        },
+        {
+          "level": 72,
+          "cap": 217
+        },
+        {
+          "level": 73,
+          "cap": 219
+        },
+        {
+          "level": 74,
+          "cap": 222
+        },
+        {
+          "level": 75,
+          "cap": 225
+        },
+        {
+          "level": 76,
+          "cap": 230
+        },
+        {
+          "level": 77,
+          "cap": 235
+        },
+        {
+          "level": 78,
+          "cap": 240
+        },
+        {
+          "level": 79,
+          "cap": 245
+        },
+        {
+          "level": 80,
+          "cap": 250
+        },
+        {
+          "level": 81,
+          "cap": 256
+        },
+        {
+          "level": 82,
+          "cap": 262
+        },
+        {
+          "level": 83,
+          "cap": 268
+        },
+        {
+          "level": 84,
+          "cap": 274
+        },
+        {
+          "level": 85,
+          "cap": 280
+        },
+        {
+          "level": 86,
+          "cap": 286
+        },
+        {
+          "level": 87,
+          "cap": 292
+        },
+        {
+          "level": 88,
+          "cap": 298
+        },
+        {
+          "level": 89,
+          "cap": 304
+        },
+        {
+          "level": 90,
+          "cap": 310
+        },
+        {
+          "level": 91,
+          "cap": 317
+        },
+        {
+          "level": 92,
+          "cap": 324
+        },
+        {
+          "level": 93,
+          "cap": 331
+        },
+        {
+          "level": 94,
+          "cap": 338
+        },
+        {
+          "level": 95,
+          "cap": 345
+        },
+        {
+          "level": 96,
+          "cap": 352
+        },
+        {
+          "level": 97,
+          "cap": 359
+        },
+        {
+          "level": 98,
+          "cap": 366
+        },
+        {
+          "level": 99,
+          "cap": 373
+        }
+      ]
+    },
+    "C-": {
+      "url": "https://www.bg-wiki.com/ffxi/Category:Combat_Skills#Skill_Caps",
+      "byLevel": [
+        {
+          "level": 1,
+          "cap": 5
+        },
+        {
+          "level": 2,
+          "cap": 7
+        },
+        {
+          "level": 3,
+          "cap": 10
+        },
+        {
+          "level": 4,
+          "cap": 13
+        },
+        {
+          "level": 5,
+          "cap": 16
+        },
+        {
+          "level": 6,
+          "cap": 19
+        },
+        {
+          "level": 7,
+          "cap": 21
+        },
+        {
+          "level": 8,
+          "cap": 24
+        },
+        {
+          "level": 9,
+          "cap": 27
+        },
+        {
+          "level": 10,
+          "cap": 30
+        },
+        {
+          "level": 11,
+          "cap": 33
+        },
+        {
+          "level": 12,
+          "cap": 35
+        },
+        {
+          "level": 13,
+          "cap": 38
+        },
+        {
+          "level": 14,
+          "cap": 41
+        },
+        {
+          "level": 15,
+          "cap": 44
+        },
+        {
+          "level": 16,
+          "cap": 47
+        },
+        {
+          "level": 17,
+          "cap": 49
+        },
+        {
+          "level": 18,
+          "cap": 52
+        },
+        {
+          "level": 19,
+          "cap": 55
+        },
+        {
+          "level": 20,
+          "cap": 58
+        },
+        {
+          "level": 21,
+          "cap": 61
+        },
+        {
+          "level": 22,
+          "cap": 63
+        },
+        {
+          "level": 23,
+          "cap": 66
+        },
+        {
+          "level": 24,
+          "cap": 69
+        },
+        {
+          "level": 25,
+          "cap": 72
+        },
+        {
+          "level": 26,
+          "cap": 75
+        },
+        {
+          "level": 27,
+          "cap": 77
+        },
+        {
+          "level": 28,
+          "cap": 80
+        },
+        {
+          "level": 29,
+          "cap": 83
+        },
+        {
+          "level": 30,
+          "cap": 86
+        },
+        {
+          "level": 31,
+          "cap": 89
+        },
+        {
+          "level": 32,
+          "cap": 91
+        },
+        {
+          "level": 33,
+          "cap": 94
+        },
+        {
+          "level": 34,
+          "cap": 97
+        },
+        {
+          "level": 35,
+          "cap": 100
+        },
+        {
+          "level": 36,
+          "cap": 103
+        },
+        {
+          "level": 37,
+          "cap": 105
+        },
+        {
+          "level": 38,
+          "cap": 108
+        },
+        {
+          "level": 39,
+          "cap": 111
+        },
+        {
+          "level": 40,
+          "cap": 114
+        },
+        {
+          "level": 41,
+          "cap": 117
+        },
+        {
+          "level": 42,
+          "cap": 119
+        },
+        {
+          "level": 43,
+          "cap": 122
+        },
+        {
+          "level": 44,
+          "cap": 125
+        },
+        {
+          "level": 45,
+          "cap": 128
+        },
+        {
+          "level": 46,
+          "cap": 131
+        },
+        {
+          "level": 47,
+          "cap": 133
+        },
+        {
+          "level": 48,
+          "cap": 136
+        },
+        {
+          "level": 49,
+          "cap": 139
+        },
+        {
+          "level": 50,
+          "cap": 142
+        },
+        {
+          "level": 51,
+          "cap": 146
+        },
+        {
+          "level": 52,
+          "cap": 151
+        },
+        {
+          "level": 53,
+          "cap": 156
+        },
+        {
+          "level": 54,
+          "cap": 161
+        },
+        {
+          "level": 55,
+          "cap": 166
+        },
+        {
+          "level": 56,
+          "cap": 170
+        },
+        {
+          "level": 57,
+          "cap": 175
+        },
+        {
+          "level": 58,
+          "cap": 180
+        },
+        {
+          "level": 59,
+          "cap": 185
+        },
+        {
+          "level": 60,
+          "cap": 190
+        },
+        {
+          "level": 61,
+          "cap": 192
+        },
+        {
+          "level": 62,
+          "cap": 194
+        },
+        {
+          "level": 63,
+          "cap": 196
+        },
+        {
+          "level": 64,
+          "cap": 198
+        },
+        {
+          "level": 65,
+          "cap": 200
+        },
+        {
+          "level": 66,
+          "cap": 202
+        },
+        {
+          "level": 67,
+          "cap": 204
+        },
+        {
+          "level": 68,
+          "cap": 206
+        },
+        {
+          "level": 69,
+          "cap": 208
+        },
+        {
+          "level": 70,
+          "cap": 210
+        },
+        {
+          "level": 71,
+          "cap": 212
+        },
+        {
+          "level": 72,
+          "cap": 214
+        },
+        {
+          "level": 73,
+          "cap": 216
+        },
+        {
+          "level": 74,
+          "cap": 218
+        },
+        {
+          "level": 75,
+          "cap": 220
+        },
+        {
+          "level": 76,
+          "cap": 225
+        },
+        {
+          "level": 77,
+          "cap": 230
+        },
+        {
+          "level": 78,
+          "cap": 235
+        },
+        {
+          "level": 79,
+          "cap": 240
+        },
+        {
+          "level": 80,
+          "cap": 245
+        },
+        {
+          "level": 81,
+          "cap": 251
+        },
+        {
+          "level": 82,
+          "cap": 257
+        },
+        {
+          "level": 83,
+          "cap": 263
+        },
+        {
+          "level": 84,
+          "cap": 269
+        },
+        {
+          "level": 85,
+          "cap": 275
+        },
+        {
+          "level": 86,
+          "cap": 281
+        },
+        {
+          "level": 87,
+          "cap": 287
+        },
+        {
+          "level": 88,
+          "cap": 293
+        },
+        {
+          "level": 89,
+          "cap": 299
+        },
+        {
+          "level": 90,
+          "cap": 305
+        },
+        {
+          "level": 91,
+          "cap": 312
+        },
+        {
+          "level": 92,
+          "cap": 319
+        },
+        {
+          "level": 93,
+          "cap": 326
+        },
+        {
+          "level": 94,
+          "cap": 333
+        },
+        {
+          "level": 95,
+          "cap": 340
+        },
+        {
+          "level": 96,
+          "cap": 347
+        },
+        {
+          "level": 97,
+          "cap": 354
+        },
+        {
+          "level": 98,
+          "cap": 361
+        },
+        {
+          "level": 99,
+          "cap": 368
+        }
+      ]
+    },
+    "D": {
+      "url": "https://www.bg-wiki.com/ffxi/Category:Combat_Skills#Skill_Caps",
+      "byLevel": [
+        {
+          "level": 1,
+          "cap": 4
+        },
+        {
+          "level": 2,
+          "cap": 6
+        },
+        {
+          "level": 3,
+          "cap": 9
+        },
+        {
+          "level": 4,
+          "cap": 12
+        },
+        {
+          "level": 5,
+          "cap": 14
+        },
+        {
+          "level": 6,
+          "cap": 17
+        },
+        {
+          "level": 7,
+          "cap": 20
+        },
+        {
+          "level": 8,
+          "cap": 22
+        },
+        {
+          "level": 9,
+          "cap": 25
+        },
+        {
+          "level": 10,
+          "cap": 28
+        },
+        {
+          "level": 11,
+          "cap": 31
+        },
+        {
+          "level": 12,
+          "cap": 33
+        },
+        {
+          "level": 13,
+          "cap": 36
+        },
+        {
+          "level": 14,
+          "cap": 39
+        },
+        {
+          "level": 15,
+          "cap": 41
+        },
+        {
+          "level": 16,
+          "cap": 44
+        },
+        {
+          "level": 17,
+          "cap": 47
+        },
+        {
+          "level": 18,
+          "cap": 49
+        },
+        {
+          "level": 19,
+          "cap": 52
+        },
+        {
+          "level": 20,
+          "cap": 55
+        },
+        {
+          "level": 21,
+          "cap": 58
+        },
+        {
+          "level": 22,
+          "cap": 60
+        },
+        {
+          "level": 23,
+          "cap": 63
+        },
+        {
+          "level": 24,
+          "cap": 66
+        },
+        {
+          "level": 25,
+          "cap": 68
+        },
+        {
+          "level": 26,
+          "cap": 71
+        },
+        {
+          "level": 27,
+          "cap": 74
+        },
+        {
+          "level": 28,
+          "cap": 76
+        },
+        {
+          "level": 29,
+          "cap": 79
+        },
+        {
+          "level": 30,
+          "cap": 82
+        },
+        {
+          "level": 31,
+          "cap": 85
+        },
+        {
+          "level": 32,
+          "cap": 87
+        },
+        {
+          "level": 33,
+          "cap": 90
+        },
+        {
+          "level": 34,
+          "cap": 93
+        },
+        {
+          "level": 35,
+          "cap": 95
+        },
+        {
+          "level": 36,
+          "cap": 98
+        },
+        {
+          "level": 37,
+          "cap": 101
+        },
+        {
+          "level": 38,
+          "cap": 103
+        },
+        {
+          "level": 39,
+          "cap": 106
+        },
+        {
+          "level": 40,
+          "cap": 109
+        },
+        {
+          "level": 41,
+          "cap": 112
+        },
+        {
+          "level": 42,
+          "cap": 114
+        },
+        {
+          "level": 43,
+          "cap": 117
+        },
+        {
+          "level": 44,
+          "cap": 120
+        },
+        {
+          "level": 45,
+          "cap": 122
+        },
+        {
+          "level": 46,
+          "cap": 125
+        },
+        {
+          "level": 47,
+          "cap": 128
+        },
+        {
+          "level": 48,
+          "cap": 130
+        },
+        {
+          "level": 49,
+          "cap": 133
+        },
+        {
+          "level": 50,
+          "cap": 136
+        },
+        {
+          "level": 51,
+          "cap": 140
+        },
+        {
+          "level": 52,
+          "cap": 145
+        },
+        {
+          "level": 53,
+          "cap": 150
+        },
+        {
+          "level": 54,
+          "cap": 154
+        },
+        {
+          "level": 55,
+          "cap": 159
+        },
+        {
+          "level": 56,
+          "cap": 164
+        },
+        {
+          "level": 57,
+          "cap": 168
+        },
+        {
+          "level": 58,
+          "cap": 173
+        },
+        {
+          "level": 59,
+          "cap": 178
+        },
+        {
+          "level": 60,
+          "cap": 183
+        },
+        {
+          "level": 61,
+          "cap": 184
+        },
+        {
+          "level": 62,
+          "cap": 186
+        },
+        {
+          "level": 63,
+          "cap": 188
+        },
+        {
+          "level": 64,
+          "cap": 190
+        },
+        {
+          "level": 65,
+          "cap": 192
+        },
+        {
+          "level": 66,
+          "cap": 194
+        },
+        {
+          "level": 67,
+          "cap": 195
+        },
+        {
+          "level": 68,
+          "cap": 197
+        },
+        {
+          "level": 69,
+          "cap": 199
+        },
+        {
+          "level": 70,
+          "cap": 201
+        },
+        {
+          "level": 71,
+          "cap": 203
+        },
+        {
+          "level": 72,
+          "cap": 205
+        },
+        {
+          "level": 73,
+          "cap": 207
+        },
+        {
+          "level": 74,
+          "cap": 208
+        },
+        {
+          "level": 75,
+          "cap": 210
+        },
+        {
+          "level": 76,
+          "cap": 214
+        },
+        {
+          "level": 77,
+          "cap": 218
+        },
+        {
+          "level": 78,
+          "cap": 222
+        },
+        {
+          "level": 79,
+          "cap": 226
+        },
+        {
+          "level": 80,
+          "cap": 230
+        },
+        {
+          "level": 81,
+          "cap": 235
+        },
+        {
+          "level": 82,
+          "cap": 240
+        },
+        {
+          "level": 83,
+          "cap": 245
+        },
+        {
+          "level": 84,
+          "cap": 250
+        },
+        {
+          "level": 85,
+          "cap": 255
+        },
+        {
+          "level": 86,
+          "cap": 260
+        },
+        {
+          "level": 87,
+          "cap": 265
+        },
+        {
+          "level": 88,
+          "cap": 270
+        },
+        {
+          "level": 89,
+          "cap": 275
+        },
+        {
+          "level": 90,
+          "cap": 280
+        },
+        {
+          "level": 91,
+          "cap": 286
+        },
+        {
+          "level": 92,
+          "cap": 292
+        },
+        {
+          "level": 93,
+          "cap": 298
+        },
+        {
+          "level": 94,
+          "cap": 304
+        },
+        {
+          "level": 95,
+          "cap": 310
+        },
+        {
+          "level": 96,
+          "cap": 316
+        },
+        {
+          "level": 97,
+          "cap": 322
+        },
+        {
+          "level": 98,
+          "cap": 328
+        },
+        {
+          "level": 99,
+          "cap": 334
+        }
+      ]
+    },
+    "E": {
+      "url": "https://www.bg-wiki.com/ffxi/Category:Combat_Skills#Skill_Caps",
+      "byLevel": [
+        {
+          "level": 1,
+          "cap": 4
+        },
+        {
+          "level": 2,
+          "cap": 6
+        },
+        {
+          "level": 3,
+          "cap": 9
+        },
+        {
+          "level": 4,
+          "cap": 11
+        },
+        {
+          "level": 5,
+          "cap": 14
+        },
+        {
+          "level": 6,
+          "cap": 16
+        },
+        {
+          "level": 7,
+          "cap": 19
+        },
+        {
+          "level": 8,
+          "cap": 21
+        },
+        {
+          "level": 9,
+          "cap": 24
+        },
+        {
+          "level": 10,
+          "cap": 26
+        },
+        {
+          "level": 11,
+          "cap": 29
+        },
+        {
+          "level": 12,
+          "cap": 31
+        },
+        {
+          "level": 13,
+          "cap": 34
+        },
+        {
+          "level": 14,
+          "cap": 36
+        },
+        {
+          "level": 15,
+          "cap": 39
+        },
+        {
+          "level": 16,
+          "cap": 41
+        },
+        {
+          "level": 17,
+          "cap": 44
+        },
+        {
+          "level": 18,
+          "cap": 46
+        },
+        {
+          "level": 19,
+          "cap": 49
+        },
+        {
+          "level": 20,
+          "cap": 51
+        },
+        {
+          "level": 21,
+          "cap": 54
+        },
+        {
+          "level": 22,
+          "cap": 56
+        },
+        {
+          "level": 23,
+          "cap": 59
+        },
+        {
+          "level": 24,
+          "cap": 60
+        },
+        {
+          "level": 25,
+          "cap": 64
+        },
+        {
+          "level": 26,
+          "cap": 66
+        },
+        {
+          "level": 27,
+          "cap": 69
+        },
+        {
+          "level": 28,
+          "cap": 71
+        },
+        {
+          "level": 29,
+          "cap": 74
+        },
+        {
+          "level": 30,
+          "cap": 76
+        },
+        {
+          "level": 31,
+          "cap": 79
+        },
+        {
+          "level": 32,
+          "cap": 81
+        },
+        {
+          "level": 33,
+          "cap": 84
+        },
+        {
+          "level": 34,
+          "cap": 86
+        },
+        {
+          "level": 35,
+          "cap": 89
+        },
+        {
+          "level": 36,
+          "cap": 91
+        },
+        {
+          "level": 37,
+          "cap": 94
+        },
+        {
+          "level": 38,
+          "cap": 96
+        },
+        {
+          "level": 39,
+          "cap": 99
+        },
+        {
+          "level": 40,
+          "cap": 101
+        },
+        {
+          "level": 41,
+          "cap": 104
+        },
+        {
+          "level": 42,
+          "cap": 106
+        },
+        {
+          "level": 43,
+          "cap": 109
+        },
+        {
+          "level": 44,
+          "cap": 111
+        },
+        {
+          "level": 45,
+          "cap": 114
+        },
+        {
+          "level": 46,
+          "cap": 116
+        },
+        {
+          "level": 47,
+          "cap": 119
+        },
+        {
+          "level": 48,
+          "cap": 121
+        },
+        {
+          "level": 49,
+          "cap": 124
+        },
+        {
+          "level": 50,
+          "cap": 126
+        },
+        {
+          "level": 51,
+          "cap": 130
+        },
+        {
+          "level": 52,
+          "cap": 135
+        },
+        {
+          "level": 53,
+          "cap": 139
+        },
+        {
+          "level": 54,
+          "cap": 144
+        },
+        {
+          "level": 55,
+          "cap": 148
+        },
+        {
+          "level": 56,
+          "cap": 153
+        },
+        {
+          "level": 57,
+          "cap": 157
+        },
+        {
+          "level": 58,
+          "cap": 162
+        },
+        {
+          "level": 59,
+          "cap": 166
+        },
+        {
+          "level": 60,
+          "cap": 171
+        },
+        {
+          "level": 61,
+          "cap": 172
+        },
+        {
+          "level": 62,
+          "cap": 174
+        },
+        {
+          "level": 63,
+          "cap": 176
+        },
+        {
+          "level": 64,
+          "cap": 178
+        },
+        {
+          "level": 65,
+          "cap": 180
+        },
+        {
+          "level": 66,
+          "cap": 182
+        },
+        {
+          "level": 67,
+          "cap": 184
+        },
+        {
+          "level": 68,
+          "cap": 186
+        },
+        {
+          "level": 69,
+          "cap": 188
+        },
+        {
+          "level": 70,
+          "cap": 190
+        },
+        {
+          "level": 71,
+          "cap": 192
+        },
+        {
+          "level": 72,
+          "cap": 194
+        },
+        {
+          "level": 73,
+          "cap": 196
+        },
+        {
+          "level": 74,
+          "cap": 198
+        },
+        {
+          "level": 75,
+          "cap": 200
+        },
+        {
+          "level": 76,
+          "cap": 203
+        },
+        {
+          "level": 77,
+          "cap": 206
+        },
+        {
+          "level": 78,
+          "cap": 209
+        },
+        {
+          "level": 79,
+          "cap": 212
+        },
+        {
+          "level": 80,
+          "cap": 215
+        },
+        {
+          "level": 81,
+          "cap": 219
+        },
+        {
+          "level": 82,
+          "cap": 223
+        },
+        {
+          "level": 83,
+          "cap": 227
+        },
+        {
+          "level": 84,
+          "cap": 231
+        },
+        {
+          "level": 85,
+          "cap": 235
+        },
+        {
+          "level": 86,
+          "cap": 239
+        },
+        {
+          "level": 87,
+          "cap": 243
+        },
+        {
+          "level": 88,
+          "cap": 247
+        },
+        {
+          "level": 89,
+          "cap": 251
+        },
+        {
+          "level": 90,
+          "cap": 255
+        },
+        {
+          "level": 91,
+          "cap": 260
+        },
+        {
+          "level": 92,
+          "cap": 265
+        },
+        {
+          "level": 93,
+          "cap": 270
+        },
+        {
+          "level": 94,
+          "cap": 275
+        },
+        {
+          "level": 95,
+          "cap": 280
+        },
+        {
+          "level": 96,
+          "cap": 285
+        },
+        {
+          "level": 97,
+          "cap": 290
+        },
+        {
+          "level": 98,
+          "cap": 295
+        },
+        {
+          "level": 99,
+          "cap": 300
+        }
+      ]
+    },
+    "F": {
+      "url": "https://www.bg-wiki.com/ffxi/Category:Combat_Skills#Skill_Caps",
+      "byLevel": [
+        {
+          "level": 1,
+          "cap": 4
+        },
+        {
+          "level": 2,
+          "cap": 6
+        },
+        {
+          "level": 3,
+          "cap": 8
+        },
+        {
+          "level": 4,
+          "cap": 10
+        },
+        {
+          "level": 5,
+          "cap": 13
+        },
+        {
+          "level": 6,
+          "cap": 15
+        },
+        {
+          "level": 7,
+          "cap": 17
+        },
+        {
+          "level": 8,
+          "cap": 20
+        },
+        {
+          "level": 9,
+          "cap": 22
+        },
+        {
+          "level": 10,
+          "cap": 24
+        },
+        {
+          "level": 11,
+          "cap": 27
+        },
+        {
+          "level": 12,
+          "cap": 29
+        },
+        {
+          "level": 13,
+          "cap": 31
+        },
+        {
+          "level": 14,
+          "cap": 33
+        },
+        {
+          "level": 15,
+          "cap": 36
+        },
+        {
+          "level": 16,
+          "cap": 38
+        },
+        {
+          "level": 17,
+          "cap": 40
+        },
+        {
+          "level": 18,
+          "cap": 43
+        },
+        {
+          "level": 19,
+          "cap": 45
+        },
+        {
+          "level": 20,
+          "cap": 47
+        },
+        {
+          "level": 21,
+          "cap": 50
+        },
+        {
+          "level": 22,
+          "cap": 52
+        },
+        {
+          "level": 23,
+          "cap": 54
+        },
+        {
+          "level": 24,
+          "cap": 56
+        },
+        {
+          "level": 25,
+          "cap": 59
+        },
+        {
+          "level": 26,
+          "cap": 61
+        },
+        {
+          "level": 27,
+          "cap": 63
+        },
+        {
+          "level": 28,
+          "cap": 66
+        },
+        {
+          "level": 29,
+          "cap": 68
+        },
+        {
+          "level": 30,
+          "cap": 70
+        },
+        {
+          "level": 31,
+          "cap": 73
+        },
+        {
+          "level": 32,
+          "cap": 75
+        },
+        {
+          "level": 33,
+          "cap": 77
+        },
+        {
+          "level": 34,
+          "cap": 79
+        },
+        {
+          "level": 35,
+          "cap": 82
+        },
+        {
+          "level": 36,
+          "cap": 84
+        },
+        {
+          "level": 37,
+          "cap": 86
+        },
+        {
+          "level": 38,
+          "cap": 89
+        },
+        {
+          "level": 39,
+          "cap": 91
+        },
+        {
+          "level": 40,
+          "cap": 93
+        },
+        {
+          "level": 41,
+          "cap": 96
+        },
+        {
+          "level": 42,
+          "cap": 98
+        },
+        {
+          "level": 43,
+          "cap": 100
+        },
+        {
+          "level": 44,
+          "cap": 102
+        },
+        {
+          "level": 45,
+          "cap": 105
+        },
+        {
+          "level": 46,
+          "cap": 107
+        },
+        {
+          "level": 47,
+          "cap": 109
+        },
+        {
+          "level": 48,
+          "cap": 112
+        },
+        {
+          "level": 49,
+          "cap": 114
+        },
+        {
+          "level": 50,
+          "cap": 116
+        },
+        {
+          "level": 51,
+          "cap": 120
+        },
+        {
+          "level": 52,
+          "cap": 124
+        },
+        {
+          "level": 53,
+          "cap": 128
+        },
+        {
+          "level": 54,
+          "cap": 133
+        },
+        {
+          "level": 55,
+          "cap": 137
+        },
+        {
+          "level": 56,
+          "cap": 141
+        },
+        {
+          "level": 57,
+          "cap": 146
+        },
+        {
+          "level": 58,
+          "cap": 150
+        },
+        {
+          "level": 59,
+          "cap": 154
+        },
+        {
+          "level": 60,
+          "cap": 159
+        },
+        {
+          "level": 61,
+          "cap": 161
+        },
+        {
+          "level": 62,
+          "cap": 163
+        },
+        {
+          "level": 63,
+          "cap": 165
+        },
+        {
+          "level": 64,
+          "cap": 167
+        },
+        {
+          "level": 65,
+          "cap": 169
+        },
+        {
+          "level": 66,
+          "cap": 171
+        },
+        {
+          "level": 67,
+          "cap": 173
+        },
+        {
+          "level": 68,
+          "cap": 175
+        },
+        {
+          "level": 69,
+          "cap": 177
+        },
+        {
+          "level": 70,
+          "cap": 179
+        },
+        {
+          "level": 71,
+          "cap": 181
+        },
+        {
+          "level": 72,
+          "cap": 183
+        },
+        {
+          "level": 73,
+          "cap": 185
+        },
+        {
+          "level": 74,
+          "cap": 187
+        },
+        {
+          "level": 75,
+          "cap": 189
+        },
+        {
+          "level": 76,
+          "cap": 191
+        },
+        {
+          "level": 77,
+          "cap": 193
+        },
+        {
+          "level": 78,
+          "cap": 195
+        },
+        {
+          "level": 79,
+          "cap": 197
+        },
+        {
+          "level": 80,
+          "cap": 199
+        },
+        {
+          "level": 81,
+          "cap": 202
+        },
+        {
+          "level": 82,
+          "cap": 205
+        },
+        {
+          "level": 83,
+          "cap": 208
+        },
+        {
+          "level": 84,
+          "cap": 211
+        },
+        {
+          "level": 85,
+          "cap": 214
+        },
+        {
+          "level": 86,
+          "cap": 217
+        },
+        {
+          "level": 87,
+          "cap": 220
+        },
+        {
+          "level": 88,
+          "cap": 223
+        },
+        {
+          "level": 89,
+          "cap": 226
+        },
+        {
+          "level": 90,
+          "cap": 229
+        },
+        {
+          "level": 91,
+          "cap": 233
+        },
+        {
+          "level": 92,
+          "cap": 237
+        },
+        {
+          "level": 93,
+          "cap": 241
+        },
+        {
+          "level": 94,
+          "cap": 245
+        },
+        {
+          "level": 95,
+          "cap": 249
+        },
+        {
+          "level": 96,
+          "cap": 253
+        },
+        {
+          "level": 97,
+          "cap": 257
+        },
+        {
+          "level": 98,
+          "cap": 261
+        },
+        {
+          "level": 99,
+          "cap": 265
+        }
+      ]
+    }
+  }
+}

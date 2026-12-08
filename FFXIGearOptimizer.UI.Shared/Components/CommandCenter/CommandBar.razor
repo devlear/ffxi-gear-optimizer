@@ -1,0 +1,293 @@
+@using System.ComponentModel
+@using FFXIGearOptimizer.Core.PlayerConfig
+@using FFXIGearOptimizer.Core.Enemies.Models
+@using FFXIGearOptimizer.Core.Enemies.Services
+@using FFXIGearOptimizer.UI.Shared.Services
+@implements IDisposable
+@inject PlayerState State
+@inject CharacterState CharacterState
+@inject OptimizerState OptimizerState
+@inject IEnemyService EnemyService
+@inject IDialogService DialogService
+
+@* The slim top bar: job, levels, merits, target and debuffs (replaces the Identity and Target cards). *@
+<div class="cc-bar">
+    <h1 class="cc-title">Command Center</h1>
+
+    <div class="cc-bar-group cc-identity">
+        <span class="cc-char-pick">
+        <label class="cc-inline-label" for="cc-character">Character</label>
+        <select id="cc-character" class="cc-select cc-character-select" value="@(CharacterState.ActiveCharacter?.Id.ToString() ?? "")"
+                @onchange="OnCharacterChanged">
+            <option value="">No character (everything max)</option>
+            @foreach (var character in CharacterState.Characters)
+            {
+                <option value="@character.Id">@character.Name</option>
+            }
+        </select>
+        @if (CharacterState.IsLoaded && CharacterState.Characters.Count == 0)
+        {
+            <a class="cc-link" href="characters">Create a character</a>
+        }
+        </span>
+
+        <label class="cc-inline-label" for="cc-main-job">Job</label>
+        <select id="cc-main-job" @key="_selectKey" class="cc-select" value="@State.MainJob" @onchange="OnMainJobChanged">
+            @foreach (var job in Jobs)
+            {
+                <option value="@job">@job.ToUpper()</option>
+            }
+        </select>
+        <span class="cc-muted" aria-hidden="true">/</span>
+        <select aria-label="Sub job" class="cc-select" @bind="State.SubJob">
+            <option value="none">NONE</option>
+            @foreach (var job in Jobs)
+            {
+                if (job != State.MainJob)
+                {
+                    <option value="@job">@job.ToUpper()</option>
+                }
+            }
+        </select>
+
+        @* With a character these show its values read-only; with none they are free entry (starting at the max: 99 / 59 / ML 50 / 2100). *@
+        <span class="cc-levels @(HasCharacter ? "cc-levels-ro" : "")">
+            <label class="cc-num" title="@(HasCharacter ? "Main job level (from the character)" : "Main job level")">
+                <span>Lv</span>
+                <input type="number" @bind="State.MainJobLevel" min="1" max="99" readonly="@HasCharacter" />
+            </label>
+            <label class="cc-num" title="@(HasCharacter ? "Sub job level (from the character)" : $"Sub job level (max {State.MaxSubJobLevel})")">
+                <span>Sub</span>
+                <input type="number" @bind="State.SubJobLevel" min="1" max="@State.MaxSubJobLevel" readonly="@HasCharacter" />
+            </label>
+            <label class="cc-num" title="@(HasCharacter ? "Master level (from the character)" : "Master level")">
+                <span>ML</span>
+                <input type="number" @bind="State.MasterLevel" min="0" max="@CharacterProgress.MaxMasterLevel" readonly="@HasCharacter" />
+            </label>
+            <label class="cc-num cc-num-wide" title="@(HasCharacter ? "Job points (from the character)" : "Job points")">
+                <span>JP</span>
+                <input type="number" @bind="State.JobPoints" min="0" max="2100" step="100" readonly="@HasCharacter" />
+            </label>
+        </span>
+        @if (CharacterState.ActiveJobNotLeveled)
+        {
+            <span class="cc-subchip" role="status">Main job not leveled</span>
+        }
+        @if (SubJobNotLeveled)
+        {
+            <span class="cc-subchip" role="status">Sub job not leveled</span>
+        }
+
+        <button type="button" class="cc-btn" @onclick="OpenMerits">Merits</button>
+    </div>
+
+    <div class="cc-bar-group cc-target">
+        <label class="cc-inline-label" for="cc-target">Target</label>
+        <select id="cc-target" class="cc-select cc-target-select" value="@(OptimizerState.SelectedEnemyId ?? "")" @onchange="OnEnemyChanged">
+            <option value="">-- Select Enemy --</option>
+            @if (_enemies != null)
+            {
+                @foreach (var enemy in _enemies)
+                {
+                    <option value="@enemy.Id">@enemy.Name (Lv @enemy.Level)</option>
+                }
+            }
+        </select>
+        <button type="button" class="cc-btn" @onclick="OpenDebuffs">Debuffs (@CommandCenterSummary.ActiveDebuffs(OptimizerState.Debuffs))</button>
+    </div>
+
+    @if (CharacterState.ActiveCharacter is { MissionsReviewed: false } unreviewed)
+    {
+        <div class="cc-bar-note" role="note">
+            <a class="cc-link" href="@($"characters?character={unreviewed.Id}&tab=missions")">Set this character's missions to choose their rewards</a>
+        </div>
+    }
+    @if (CharacterState.SaveError != null)
+    {
+        <div class="cc-bar-note cc-bar-note-error" role="alert">@CharacterState.SaveError</div>
+    }
+    @if (_loadError != null)
+    {
+        <div class="cc-bar-note cc-bar-note-error" role="alert">Saved characters could not be loaded: @_loadError</div>
+    }
+</div>
+
+<MudMessageBox @ref="_mbox" Title="Reset Gear?" CancelText="Cancel">
+    <MessageContent>
+        Changing your main job will reset your equipped gear. Do you want to continue?
+    </MessageContent>
+    <YesButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Error">Reset</MudButton>
+    </YesButton>
+</MudMessageBox>
+
+<style>
+    .cc-bar {
+        display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap;
+        padding: 12px 20px; background: #fff; border-bottom: 1px solid #d9dee8;
+    }
+    .cc-title { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; color: #1b2230; }
+    .cc-bar-group { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; font-size: 14px; }
+    .cc-target { margin-left: auto; }
+    .cc-inline-label { color: #5a6576; margin: 0; }
+    .cc-muted { color: #5a6576; }
+    .cc-select, .cc-btn {
+        height: 36px; padding: 0 10px; border: 1px solid #c9d0dc; border-radius: 6px;
+        background: #fff; font: inherit; color: #1b2230;
+    }
+    .cc-btn { padding: 0 12px; cursor: pointer; white-space: nowrap; }
+    .cc-btn:hover, .cc-select:hover { border-color: #1d5fd1; }
+    .cc-btn:focus-visible, .cc-select:focus-visible, .cc-num input:focus-visible { outline: 2px solid #1d5fd1; outline-offset: 2px; }
+    .cc-target-select { max-width: 260px; }
+    .cc-char-pick { display: inline-flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; min-width: 0; }
+    .cc-character-select { max-width: 280px; }
+    .cc-link { color: #1d5fd1; text-decoration: underline; }
+    .cc-link:focus-visible { outline: 2px solid #1d5fd1; outline-offset: 2px; }
+    .cc-levels-ro .cc-num { background: #f3f5f9; }
+    .cc-levels-ro .cc-num input { color: #3a4352; cursor: default; }
+    .cc-subchip { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 14px; font-size: 13px; white-space: nowrap;
+        background: #fff4e0; color: #7a4a00; border: 1px solid #f0c674; }
+    .cc-bar-note { flex: 1 0 100%; font-size: 14px; color: #5a6576; }
+    .cc-bar-note-error { color: #b3261e; }
+    .cc-levels { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+    .cc-num {
+        display: inline-flex; align-items: center; height: 36px; margin: 0;
+        border: 1px solid #c9d0dc; border-radius: 6px; background: #fff; overflow: hidden;
+    }
+    .cc-num span { padding: 0 6px; color: #5a6576; font-size: 12px; background: #f3f5f9; align-self: stretch; display: flex; align-items: center; }
+    .cc-num input { width: 3.2em; border: 0; height: 100%; padding: 0 4px; font: inherit; background: transparent; -moz-appearance: textfield; }
+    .cc-num-wide input { width: 4.4em; }
+    .cc-num input::-webkit-inner-spin-button, .cc-num input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+    @@media (max-width: 700px) {
+        /* nowrap: a wrapping column flex sizes its line to the widest child, which would overflow a phone. */
+        .cc-bar { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 10px; padding: 12px 16px; }
+        .cc-title { font-size: 20px; }
+        .cc-target { margin-left: 0; flex-wrap: nowrap; }
+        .cc-target-select { max-width: none; flex: 1 1 auto; min-width: 0; }
+        .cc-char-pick { flex: 1 0 100%; }
+        .cc-char-pick .cc-link { flex: 1 0 100%; } /* its own line, so the select keeps its full text */
+        .cc-character-select { max-width: none; flex: 1 1 0; min-width: 0; }
+        .cc-select, .cc-btn, .cc-num { height: 44px; }
+    }
+</style>
+
+@code {
+    private static readonly List<string> Jobs = new()
+    {
+        "war", "mnk", "whm", "blm", "rdm", "thf", "pld", "drk", "bst", "brd", "rng",
+        "sam", "nin", "drg", "smn", "blu", "cor", "pup", "dnc", "sch", "geo", "run"
+    };
+
+    private MudMessageBox _mbox = default!;
+    private int _selectKey;
+    private List<EnemyDto>? _enemies;
+    private string? _loadError;
+
+    private bool HasCharacter => CharacterState.ActiveCharacter != null;
+
+    // With a character, a sub job it hasn't leveled gives sub level 0.
+    private bool SubJobNotLeveled => HasCharacter && State.SubJob != "none" && State.SubJobLevel <= 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        State.PropertyChanged += HandlePropertyChanged;
+        OptimizerState.StateChanged += HandleOptimizerStateChanged;
+        CharacterState.OnChanged += HandleCharacterStateChanged;
+        // Coming back to the page: pick up edits made to the active character on the Characters page.
+        if (CharacterState.ActiveCharacter is { } active)
+            CharacterState.SetActiveCharacter(active, State.MainJob);
+        try
+        {
+            _enemies = (await EnemyService.GetAllEnemiesAsync()).ToList();
+        }
+        catch
+        {
+            _enemies = new List<EnemyDto>();
+        }
+    }
+
+    // Saved characters load after first render: on the website they live in browser storage,
+    // which is unreachable while the page prerenders.
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || CharacterState.IsLoaded) return;
+        try
+        {
+            await CharacterState.LoadAsync();
+        }
+        catch (Exception ex)
+        {
+            _loadError = ex.Message;
+        }
+        StateHasChanged();
+    }
+
+    private void OnCharacterChanged(ChangeEventArgs e)
+    {
+        var character = Guid.TryParse(e.Value?.ToString(), out var id)
+            ? CharacterState.Characters.FirstOrDefault(c => c.Id == id)
+            : null;
+        // The Command Center's main job stays; its level, JP and ML come from the character (R14).
+        CharacterState.SetActiveCharacter(character, character != null ? State.MainJob : null);
+    }
+
+    private EnemyDto? SelectedEnemy =>
+        int.TryParse(OptimizerState.SelectedEnemyId, out var id) ? _enemies?.FirstOrDefault(e => e.Id == id) : null;
+
+    private async Task OnMainJobChanged(ChangeEventArgs e)
+    {
+        var newJob = e.Value?.ToString();
+        if (string.IsNullOrEmpty(newJob)) return;
+
+        if (State.MainJob != newJob && State.HasEquippedGear())
+        {
+            bool? confirmed = await _mbox.ShowAsync();
+            if (confirmed == true)
+            {
+                State.ResetGear();
+                State.MainJob = newJob;
+            }
+            else
+            {
+                _selectKey++;
+            }
+        }
+        else
+        {
+            State.MainJob = newJob;
+        }
+    }
+
+    private void OnEnemyChanged(ChangeEventArgs e)
+    {
+        var id = e.Value?.ToString() ?? "";
+        OptimizerState.SelectedEnemyId = id;
+        OptimizerState.SelectedEnemy = int.TryParse(id, out var enemyId) ? _enemies?.FirstOrDefault(x => x.Id == enemyId) : null;
+        OptimizerState.NotifyChanged();
+    }
+
+    private Task OpenMerits()
+    {
+        var options = new DialogOptions { CloseOnEscapeKey = true, MaxWidth = MaxWidth.ExtraSmall, FullWidth = true };
+        return DialogService.ShowAsync<MeritsDialog>("General Merits", options);
+    }
+
+    private Task OpenDebuffs()
+    {
+        var options = new DialogOptions { CloseOnEscapeKey = true, MaxWidth = MaxWidth.ExtraSmall, FullWidth = true };
+        var parameters = new DialogParameters<DebuffsDialog> { { x => x.Enemy, SelectedEnemy } };
+        return DialogService.ShowAsync<DebuffsDialog>("Target debuffs", parameters, options);
+    }
+
+    private void HandlePropertyChanged(object? sender, PropertyChangedEventArgs e) => InvokeAsync(StateHasChanged);
+    private void HandleOptimizerStateChanged() => InvokeAsync(StateHasChanged);
+    private void HandleCharacterStateChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        State.PropertyChanged -= HandlePropertyChanged;
+        OptimizerState.StateChanged -= HandleOptimizerStateChanged;
+        CharacterState.OnChanged -= HandleCharacterStateChanged;
+    }
+}

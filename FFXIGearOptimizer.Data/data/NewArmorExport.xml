@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<thing-list>
+  <thing type="Item">
+    <field name="id">26503</field>
+    <field name="flags">F840</field>
+    <field name="stack-size">1</field>
+    <field name="type">0005</field>
+    <field name="resource-id">50001</field>
+    <field name="valid-targets">0000</field>
+    <field name="name">Telopanos Shield</field>
+    <field name="description">DEF:152 Accuracy+32 Magic Accuracy+32
+Shield skill +121 Haste+5% Damage taken II -5%</field>
+    <field name="log-name-singular">telopanos shield</field>
+    <field name="log-name-plural">telopanos shields</field>
+    <field name="level">99</field>
+    <field name="iLevel">119</field>
+    <field name="slots">0002</field>
+    <field name="races">01FE</field>
+    <field name="jobs">00000080</field>
+    <field name="superior-level">5</field>
+    <field name="shield-size">3</field>
+    <field name="max-charges">0</field>
+    <field name="casting-time">0</field>
+    <field name="use-delay">0</field>
+    <field name="reuse-delay">0</field>
+    <field name="icon">
+      <thing type="Graphic">
+        <field name="format">8-bit Bitmap</field>
+        <field name="flag">145</field>
+        <field name="category">armor</field>
+        <field name="id">26500</field>
+        <field name="width">32</field>
+        <field name="height">32</field>
+        <field name="planes">1</field>
+        <field name="bits">8</field>
+        <field name="compression">0</field>
+        <field name="size">0</field>
+        <field name="horizontal-resolution">0</field>
+        <field name="vertical-resolution">0</field>
+        <field name="used-colors">0</field>
+        <field name="important-colors">32</field>
+        <field name="image" format="image/png" encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAOZSURBVFhHpZcvl+sgEMUrVz4ZiUQikUgkEolEIiMjIyMrV+5HeN9u3rkXSJO2r9ukOWdO213C/ObOH5KLmX7kkI0/otMkxhhRSonWWpSxYsryuPYNu9z/4aWVRZRP4p0V56xM0yRGa9FaEULnWcz4/XjfC1sBXFlWs2mqltsnIo5FrLXinZMUo1yvVwKUnCV4T5BhGERZJyaNtz3StNu72/8BmiNsCJmdtWKtYcT4viyLzPMspRT+TikRKMJCEK0UU0MbFKGsj+JiFp/GNwBC5sYlFxnHSXIudILNl3lh5NYYySkRchxHfoYQqAahIqBwT5QQIiFggPgdAIsgtfeMCmrAxjISBnLHmPj/7hgGlYyBarrVhRbvvOSUjwIUbtDlRc4h9xyCzNO8RgyFuuxGK3HWcD1gcA8AkA7vA51fLpfLWynAIi52jlFBytlZ+bssspiBTlgXxhCAtaIVFcK6n+xlMlqccyvIKYBefABAVKtz5whQHdcWRKRjKXSYtRbbACqsE2vscQBs/H39ZuEhj4gWjtEN3Tki12ogAJyWnAgdgidM7yJ0xGGAYfhD58xzjKyDnCvILvoGAYdwjJrAdxQp5EcnqDMpwIVBA4fYjK2I74jsCQA+a4dgfV2D+xD919fXOQBEjZbrBdc37vLXFNzSgE/UC2AgPwDQwn2/4wAYs2gzo9ca2OV/BegQA2ug5l/XGdIK8BQAph37vAFAiecANwXwd+ZfqdYx7jwAZnxXgNNuBWjybwE2HQEFkHsAIBUfAVQF0FqB0647v+X/DqApgMr/GAA10FPA05AzYBt9zfvWat4NAXoXnAa4TbP6HNDn/oP83bmp50E/kgHzMQCGD/obG088iLaS7yEQNQeVMRxCuP9DAMsJCClZjA/936xBddlROzhDmIpPALA5NuMhw6O5z4HmdAOC/uesaK3Hp6pWC6cB6lOvYu5TimsKdips2o8KtFENiO1RfAqAN3nPEYx01JGMw8bu5Geb+rA+JQG8PwXt9joDUIupPhtk7yQ5S6nX6NH3zvGJCc8CgKHzP3vnuE4B4GKUON0aBGC2ncDH9Taie/T3e+A6DYDcUgkeRjVi/IZjAHDi/eIc12kAXLdqx/tBBQBYbzX+3rTcs+ttgGdmfVod9VELGETc3xPxAnJ/3739CvDK8HoGRx0EzrsSysWH9a/sAeBdwwvooKrT1blPh19Kux0GoOEt2dg18rPOYf8AG3cLHjIOFn0AAAAASUVORK5CYII=</field>
+      </thing>
+    </field>
+    <field name="unknown-2">0</field>
+    <field name="unknown-3">16777216</field>
+    <field name="unknown-5">1</field>
+  </thing>
+</thing-list>

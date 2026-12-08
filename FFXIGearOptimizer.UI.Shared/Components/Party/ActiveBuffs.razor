@@ -1,0 +1,245 @@
+@using FFXIGearOptimizer.Core.PlayerConfig
+@using FFXIGearOptimizer.Core.Combat.Models
+@using FFXIGearOptimizer.Core.Gear
+@using FFXIGearOptimizer.UI.Shared.Components.JobBuffsPanels
+@using MudBlazor
+@inject OptimizerState OptimizerState
+@implements IDisposable
+
+<div class="active-buffs p-3 border rounded bg-white shadow-sm">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h6 class="mb-0 fw-bold"><i class="bi bi-people-fill me-2"></i>Party Composition & Buffs</h6>
+        <MudButton Variant="Variant.Outlined" Size="Size.Small" OnClick="ResetBuffs" Color="Color.Error">Reset Party</MudButton>
+    </div>
+
+    @* Select Party Members *@
+    <div class="mb-3">
+        <MudText Typo="Typo.caption" Class="fw-bold text-uppercase color-muted mb-2 d-block">Add Party Members</MudText>
+        <JobIconGrid />
+    </div>
+
+    @* Player + Party Member Cards *@
+    <div class="party-cards">
+        <JobBuffs />
+        @foreach (var member in OptimizerState.ActivePartyMembers)
+        {
+            var memberId = member.Id;
+            @if (IsLegacyJob(member.MainJob))
+            {
+                @RenderLegacyForm(member, () => OptimizerState.RemovePartyMember(memberId))
+            }
+            else
+            {
+                <SupportCard Member="@member" />
+            }
+        }
+    </div>
+
+    @* Storm element: gear weather stats ("Rainy weather: Accuracy+30") count under a storm of their element. *@
+    @if (OptimizerState.Buffs.Storm || OptimizerState.Buffs.Storm2)
+    {
+        <div class="storm-element-row mt-2 d-flex align-items-center gap-2">
+            <label class="support-buff-label fw-bold" for="storm-element-select">Storm element</label>
+            <select id="storm-element-select" class="storm-element-select" value="@OptimizerState.Buffs.StormElement" @onchange="OnStormElementChanged">
+                <option value="@GearWeather.None">None</option>
+                @foreach (var element in GearWeather.Elements)
+                {
+                    <option value="@element">@element</option>
+                }
+            </select>
+        </div>
+    }
+</div>
+
+@code {
+    private bool IsLegacyJob(string job) => job.ToLower() switch {
+        "brd" or "cor" or "geo" => true,
+        _ => false
+    };
+
+    private RenderFragment RenderLegacyForm(PartyMemberState member, Action onClose) => member.MainJob.ToLower() switch {
+        "brd" => RenderBrdForm(member, onClose),
+        "cor" => RenderCorForm(member, onClose),
+        "geo" => RenderGeoForm(member, onClose),
+        _ => builder => { }
+    };
+
+    private RenderFragment RenderBrdForm(PartyMemberState member, Action onClose) => __builder => {
+        <BardBuffs Member="@member" onClose="@onClose" />
+    };
+
+    private RenderFragment RenderCorForm(PartyMemberState member, Action onClose) => __builder =>
+    {
+        <CorsairBuffs Member="@member" onClose="@onClose" />
+    };
+
+    private RenderFragment RenderGeoForm(PartyMemberState member, Action onClose) => __builder =>
+    {
+        <GeomancerBuffs Member="@member" onClose="@onClose" />
+    };
+
+    protected override void OnInitialized()
+    {
+        OptimizerState.StateChanged += OnStateChanged;
+    }
+
+    private void OnStateChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        OptimizerState.StateChanged -= OnStateChanged;
+    }
+
+    private void NotifyChanged() => OptimizerState.NotifyChanged();
+
+    private void OnStormElementChanged(ChangeEventArgs e)
+    {
+        OptimizerState.Buffs.StormElement = GearWeather.Canonical(e.Value?.ToString()) ?? GearWeather.None;
+        NotifyChanged();
+    }
+
+    private void ResetBuffs()
+    {
+        OptimizerState.ActivePartyMembers.Clear();
+
+        var b = OptimizerState.Buffs;
+        b.Haste = b.Haste2 = b.BoostStr = false;
+        b.ProtectV = b.ShellV = b.ShellIV = b.ProtectIV = false;
+        b.Phalanx = b.Phalanx2 = b.Flurry = b.Flurry2 = false;
+        b.Storm = b.Storm2 = b.Embrava = false;
+        b.StormElement = GearWeather.None;
+        b.AvatarFavor = false;
+        b.MightyGuard = false;
+
+        b.Song1 = b.Song2 = b.Song3 = b.Song4 = b.Song5 = "None";
+        b.SoulVoice = b.Marcato = false;
+        b.Roll1 = b.Roll2 = "None";
+        b.Roll1Value = b.Roll2Value = 11;
+        b.CrookedCards = false;
+        b.Indi = b.Geo = b.Entrust = "None";
+        b.Bolster = b.BlazeOfGlory = false;
+
+        NotifyChanged();
+    }
+}
+
+<style>
+    .party-cards {
+        display: grid;
+        gap: 0.75rem;
+        grid-template-columns: repeat(2, 1fr);
+        align-items: start;
+    }
+    @@media (min-width: 768px) {
+        .party-cards { grid-template-columns: repeat(3, 1fr); }
+    }
+    @@media (min-width: 992px) {
+        .party-cards { grid-template-columns: repeat(4, 1fr); }
+    }
+    @@media (min-width: 1400px) {
+        .party-cards { grid-template-columns: repeat(5, 1fr); }
+    }
+    @@media (min-width: 1800px) {
+        .party-cards { grid-template-columns: repeat(6, 1fr); }
+    }
+    .buff-card {
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        background: #fafafa;
+        height: 100%;
+    }
+    .card-header-mini {
+        background: #f1f3f5;
+        border-bottom: 1px solid #e0e0e0;
+        padding: 4px 8px;
+        font-size: 0.65rem;
+        font-weight: 800;
+        color: #666;
+        text-transform: uppercase;
+        letter-spacing: 0.05rem;
+    }
+    .card-body-mini {
+        padding: 8px;
+    }
+    .storm-element-select {
+        font-size: 0.68rem;
+        padding: 1px 4px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        background: #fff;
+        color: #444;
+    }
+    .support-buff-label {
+        font-size: 0.68rem;
+        color: #444;
+    }
+    .job-buff-row {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 2px 4px;
+        border-radius: 3px;
+        cursor: pointer;
+        user-select: none;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    .job-buff-row:last-child {
+        border-bottom: none;
+    }
+    .job-buff-row:hover {
+        background: #f1f3f5;
+    }
+    .job-buff-row.active {
+        background: #e7f1ff;
+    }
+    .job-buff-row.active .support-buff-label {
+        color: #0d6efd;
+        font-weight: 700;
+    }
+    .job-buff-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #dee2e6;
+        flex-shrink: 0;
+    }
+    .job-buff-row.active .job-buff-dot {
+        background: #0d6efd;
+    }
+    .buff-toggle-btn {
+        flex: 1;
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 3px;
+        font-size: 0.62rem;
+        font-weight: 700;
+        color: #888;
+        padding: 2px 4px;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 0.04rem;
+        text-align: center;
+    }
+    .buff-toggle-btn:hover {
+        background: #f1f3f5;
+        border-color: #adb5bd;
+    }
+    .buff-toggle-btn.active {
+        background: #e7f1ff;
+        border-color: #0d6efd;
+        color: #0d6efd;
+    }
+    .support-close-btn {
+        background: none;
+        border: none;
+        color: #999;
+        cursor: pointer;
+        font-size: 0.75rem;
+        padding: 0 2px;
+        line-height: 1;
+        flex-shrink: 0;
+    }
+    .support-close-btn:hover {
+        color: #333;
+    }
+</style>

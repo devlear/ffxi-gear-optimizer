@@ -1,0 +1,88 @@
+@using FFXIGearOptimizer.Core.GearSwap.Models
+
+<MudGrid Spacing="1" Class="paper-doll">
+    @foreach (var slot in SlotOrder)
+    {
+        var slotKey = slot.Key;
+        var slotLabel = slot.Value;
+        Slots.TryGetValue(slotKey, out var item);
+        var tooltipText = GetTooltip(item);
+
+        <MudItem xs="3" @key="slotKey">
+            <MudPaper Class="slot-box" Elevation="0">
+                <div class="px-2 pt-1">
+                    <MudText Typo="Typo.caption" Class="slot-name">@slotLabel.ToUpper()</MudText>
+                </div>
+                <div class="px-2 pb-2 text-truncate">
+                    @if (tooltipText != null)
+                    {
+                        <MudTooltip Text="@tooltipText" Placement="Placement.Top">
+                            <ChildContent>
+                                <MudText Typo="Typo.body2" Class="item-name" Style="@GetItemStyle(item)">
+                                    @(item != null ? item.ItemName : "—")
+                                </MudText>
+                            </ChildContent>
+                        </MudTooltip>
+                    }
+                    else
+                    {
+                        <MudText Typo="Typo.body2" Class="item-name" Style="@GetItemStyle(item)">
+                            @(item != null ? item.ItemName : "—")
+                        </MudText>
+                    }
+                </div>
+            </MudPaper>
+        </MudItem>
+    }
+</MudGrid>
+
+@code {
+    [Parameter] public Dictionary<string, GearSwapSlotItem?> Slots { get; set; } = new();
+
+    private static readonly Dictionary<string, string> SlotOrder = new()
+    {
+        { "main",   "Main"   }, { "sub",   "Sub"    },
+        { "ranged", "Ranged" }, { "ammo",  "Ammo"   },
+        { "head",   "Head"   }, { "neck",  "Neck"   },
+        { "ear1",   "Ear 1"  }, { "ear2",  "Ear 2"  },
+        { "body",   "Body"   }, { "hands", "Hands"  },
+        { "ring1",  "Ring 1" }, { "ring2", "Ring 2" },
+        { "back",   "Back"   }, { "waist", "Waist"  },
+        { "legs",   "Legs"   }, { "feet",  "Feet"   }
+    };
+
+    private static string GetItemStyle(GearSwapSlotItem? item)
+    {
+        if (item == null) return string.Empty;
+        return item.FoundInDatabase
+            ? string.Empty
+            : "color: var(--mud-palette-warning);";
+    }
+
+    private static string? GetTooltip(GearSwapSlotItem? item)
+    {
+        if (item == null) return null;
+        var parts = new List<string>();
+        if (item.Augments.Count > 0) parts.Add(string.Join(", ", item.Augments));
+        if (!item.FoundInDatabase) parts.Add("Not found in database");
+        return parts.Count > 0 ? string.Join("\n", parts) : null;
+    }
+}
+
+<style>
+    .paper-doll {
+        background-color: #f1f3f5;
+        padding: 8px;
+        border-radius: 4px;
+    }
+    .slot-box {
+        border: 1px solid #dee2e6;
+        background-color: #fff;
+        height: 54px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .slot-name { font-size: 0.6rem; font-weight: 800; color: #868e96; letter-spacing: 0.05em; }
+    .item-name { font-size: 0.75rem; font-weight: 500; }
+</style>

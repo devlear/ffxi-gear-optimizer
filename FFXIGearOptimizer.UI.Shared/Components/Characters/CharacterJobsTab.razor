@@ -1,0 +1,191 @@
+@using FFXIGearOptimizer.Core.PlayerConfig
+@inject CharacterState CharacterState
+@inject IDialogService DialogService
+
+@* The Character tab: the 22-job grid (level, ★ Mastered, JP, ML), general merits and one job's merits. *@
+<div class="cc-char-tab">
+    <section class="cc-char-section" aria-labelledby="cc-char-jobs-title">
+        <div class="cc-char-head">
+            <div>
+                <h2 id="cc-char-jobs-title" class="cc-char-title">Jobs</h2>
+                <span class="cc-char-hint">@CharacterProgressView.JobsHeader(Character)</span>
+            </div>
+            <button type="button" class="cc-btn" @onclick="ConfirmMarkEverythingComplete">Mark everything complete</button>
+        </div>
+
+        <div class="cc-char-jobs">
+            @foreach (var job in CharacterProgressView.JobsInOrder(Character))
+            {
+                var name = CharacterProgressView.JobName(job.JobId);
+                <div class="cc-char-job @(job.Mastered ? "mastered" : "")" @key="job.JobId">
+                    <div class="cc-char-job-head">
+                        <span class="cc-char-job-name" title="@name">@name</span>
+                        <button type="button" class="cc-char-star @(job.Mastered ? "on" : "")"
+                                aria-pressed="@(job.Mastered ? "true" : "false")" aria-label="@($"{name} mastered")"
+                                title="@(job.Mastered ? $"Mastered: {name} is 99 / 2100 JP" : $"Mark {name} mastered (99 / 2100 JP / ML 30)")"
+                                @onclick="() => ToggleMastered(job)">
+                            <span aria-hidden="true">@(job.Mastered ? "★" : "☆")</span> Mastered
+                        </button>
+                    </div>
+                    <div class="cc-char-job-boxes">
+                        @if (job.Mastered)
+                        {
+                            <span class="cc-char-mastered-note">Lv @CharacterProgress.MaxLevel · @CharacterProgress.MaxJobPoints JP</span>
+                        }
+                        else
+                        {
+                            <label class="cc-num" title="@name level">
+                                <span>Lv</span>
+                                <input type="number" min="0" max="@CharacterProgress.MaxLevel"
+                                       aria-label="@($"{name} level")"
+                                       @bind:get="job.Level" @bind:set="v => SetLevel(job, v)" />
+                            </label>
+                            <label class="cc-num cc-num-wide" title="@name job points">
+                                <span>JP</span>
+                                <input type="number" min="0" max="@CharacterProgress.MaxJobPoints" step="100"
+                                       aria-label="@($"{name} job points")"
+                                       @bind:get="job.JobPoints" @bind:set="v => SetJobPoints(job, v)" />
+                            </label>
+                        }
+                        <label class="cc-num" title="@name master level">
+                            <span>ML</span>
+                            <input type="number" min="0" max="@CharacterProgress.MaxMasterLevel"
+                                   aria-label="@($"{name} master level")"
+                                   @bind:get="job.MasterLevel" @bind:set="v => SetMasterLevel(job, v)" />
+                        </label>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="cc-char-section" aria-labelledby="cc-char-merits-title">
+        <div class="cc-char-head">
+            <h2 id="cc-char-merits-title" class="cc-char-title">General merits</h2>
+        </div>
+        @foreach (var (category, merits) in MeritCatalog.General)
+        {
+            <details class="cc-char-merit-group" open="@OpenByDefault(category)" @key="category">
+                <summary>@category</summary>
+                <div class="cc-char-merits">
+                    @foreach (var merit in merits)
+                    {
+                        <label class="cc-char-merit" @key="merit.Key">
+                            <span class="cc-char-merit-name" title="@merit.Name">@merit.Name</span>
+                            <span class="cc-char-merit-box">
+                                <input type="number" min="0" max="@merit.MaxLevel" aria-label="@merit.Name"
+                                       @bind:get="CharacterProgressView.MeritLevel(Character.GeneralMerits, merit)"
+                                       @bind:set="v => SetMerit(Character.GeneralMerits, merit, v)" />
+                                <span class="cc-char-merit-max">/ @merit.MaxLevel</span>
+                            </span>
+                        </label>
+                    }
+                </div>
+            </details>
+        }
+    </section>
+
+    <section class="cc-char-section" aria-labelledby="cc-char-job-merits-title">
+        <div class="cc-char-head">
+            <h2 id="cc-char-job-merits-title" class="cc-char-title">Job merits</h2>
+            <MudSelect T="string" @bind-Value="_meritJobId" Dense="true" Margin="Margin.Dense"
+                       Variant="Variant.Outlined" Label="Job" Class="cc-char-job-picker">
+                @foreach (var jobId in CharacterProgress.AllJobs)
+                {
+                    <MudSelectItem T="string" Value="@jobId">@CharacterProgressView.JobName(jobId)</MudSelectItem>
+                }
+            </MudSelect>
+        </div>
+        @if (MeritJob is { } meritJob)
+        {
+            <div class="cc-char-merits">
+                @foreach (var merit in MeritCatalog.ForJob(meritJob.JobId))
+                {
+                    <label class="cc-char-merit" @key="merit.Key">
+                        <span class="cc-char-merit-name" title="@merit.Name">@merit.Name</span>
+                        <span class="cc-char-merit-box">
+                            <input type="number" min="0" max="@merit.MaxLevel" aria-label="@merit.Name"
+                                   @bind:get="CharacterProgressView.MeritLevel(meritJob.JobMerits, merit)"
+                                   @bind:set="v => SetMerit(meritJob.JobMerits, merit, v)" />
+                            <span class="cc-char-merit-max">/ @merit.MaxLevel</span>
+                        </span>
+                    </label>
+                }
+            </div>
+            <p class="cc-char-hint">Job merits are saved but don't change calculations yet.</p>
+        }
+    </section>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Character Character { get; set; } = default!;
+
+    private Guid _characterId;
+    private string _meritJobId = "WAR";
+
+    private CharacterJob? MeritJob =>
+        Character.Jobs.FirstOrDefault(j => string.Equals(j.JobId, _meritJobId, StringComparison.OrdinalIgnoreCase));
+
+    protected override void OnParametersSet()
+    {
+        // Migrated characters may lack rows for jobs they never saved (R10).
+        CharacterProgress.EnsureAllJobs(Character);
+        if (_characterId == Character.Id) return;
+        _characterId = Character.Id;
+        _meritJobId = DefaultMeritJob();
+    }
+
+    // The active job when this is the active character, else the highest-level job, else WAR.
+    private string DefaultMeritJob()
+    {
+        if (CharacterState.ActiveCharacter?.Id == Character.Id && CharacterState.ActiveJobId is { } active)
+            return active.ToUpperInvariant();
+        return CharacterProgressView.JobsInOrder(Character)
+            .OrderByDescending(j => j.Mastered ? int.MaxValue : j.Level)
+            .Select(j => j.JobId.ToUpperInvariant())
+            .FirstOrDefault() ?? "WAR";
+    }
+
+    private static bool OpenByDefault(string category) => category is "HP/MP" or "Attributes";
+
+    private Task ToggleMastered(CharacterJob job)
+    {
+        CharacterProgress.SetMastered(job, !job.Mastered);
+        return CharacterState.SaveAsync();
+    }
+
+    private Task SetLevel(CharacterJob job, int value)
+    {
+        job.Level = Math.Clamp(value, 0, CharacterProgress.MaxLevel);
+        return CharacterState.SaveAsync();
+    }
+
+    private Task SetJobPoints(CharacterJob job, int value)
+    {
+        job.JobPoints = Math.Clamp(value, 0, CharacterProgress.MaxJobPoints);
+        return CharacterState.SaveAsync();
+    }
+
+    private Task SetMasterLevel(CharacterJob job, int value)
+    {
+        job.MasterLevel = Math.Clamp(value, 0, CharacterProgress.MaxMasterLevel);
+        return CharacterState.SaveAsync();
+    }
+
+    private Task SetMerit(Dictionary<string, int> stored, MeritDef merit, int value)
+    {
+        CharacterProgressView.SetMeritLevel(stored, merit, value);
+        return CharacterState.SaveAsync();
+    }
+
+    private async Task ConfirmMarkEverythingComplete()
+    {
+        var confirmed = await DialogService.ShowMessageBoxAsync(
+            "Mark everything complete",
+            "Every job becomes mastered (99 / 2100 JP / ML 30), every storyline complete, and Odyssey and Nyame R30. Reward picks stay as they are.",
+            yesText: "Mark complete", cancelText: "Cancel");
+        if (confirmed != true) return;
+        CharacterProgress.MarkEverythingComplete(Character);
+        await CharacterState.SaveAsync();
+    }
+}

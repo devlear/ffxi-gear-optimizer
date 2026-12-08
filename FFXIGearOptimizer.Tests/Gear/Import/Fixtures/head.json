@@ -1,0 +1,23 @@
+[
+    {
+        "Name":  "Kaykaus Cap +1",
+        "HP":  50,
+        "Jobs":  [
+                     "whm"
+                 ],
+        "Name2":  "Kaykaus Cap +1",
+        "Aliases":  [
+                        "Kaykaus Cap+1"
+                    ],
+        "IconId":  1
+    },
+    {
+        "Name":  "Ebers Cap",
+        "MND":  40,
+        "Jobs":  [
+                     "whm"
+                 ],
+        "Name2":  "Ebers Cap",
+        "IconId":  2
+    }
+]

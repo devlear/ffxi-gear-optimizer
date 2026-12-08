@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<thing-list>
+  <thing type="Item">
+    <field name="id">1</field>
+    <field name="name">Multi Cap</field>
+    <field name="description">DEF:10 HP+5
+"Cure" potency +3%
+Enmity-2</field>
+    <field name="log-name-singular">multi cap</field>
+    <field name="slots">0010</field>
+    <field name="icon">
+      <thing type="Graphic">
+        <field name="id">99</field>
+        <field name="name">nested-should-be-ignored</field>
+      </thing>
+    </field>
+  </thing>
+  <thing type="Item">
+    <field name="id">2</field>
+    <field name="name">.</field>
+    <field name="description">.</field>
+    <field name="log-name-singular">.</field>
+  </thing>
+  <thing type="Item">
+    <field name="id">3</field>
+    <field name="name">Hexed Cap</field>
+    <field name="description">"Cure" potency +9%</field>
+    <field name="log-name-singular">hexed cap</field>
+  </thing>
+  <thing type="Item">
+    <field name="id">4</field>
+    <field name="name">Kaykaus Cap +1</field>
+    <field name="description">DEF:12 "Cure" potency +10%</field>
+    <field name="log-name-singular">kaykaus cap +1</field>
+  </thing>
+</thing-list>

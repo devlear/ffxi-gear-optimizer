@@ -1,0 +1,239 @@
+@using FFXIGearOptimizer.Core.PlayerConfig
+@using FFXIGearOptimizer.Core.Jobs.Models
+@using FFXIGearOptimizer.Core.Jobs.Services
+@inject ITraitService TraitService
+@inject ISkillService SkillService
+@inject IMasteryBonusService MasteryBonusService
+@inject PlayerState State
+
+<MudDialog>
+    <DialogContent>
+        <div class="full-job-info">
+            <MudTabs Elevation="2" Rounded="true" ApplyEffectsToContainer="true" PanelClass="pa-4">
+                <MudTabPanel Text="Stats & Traits">
+                    <MudGrid>
+                        <MudItem xs="6">
+                            <MudText Typo="Typo.h6" GutterBottom="true">Base Stats</MudText>
+                            <div class="stats-list">
+                                <div class="stat-row"><span>STR:</span> <strong>@State.FinalStats.STR</strong></div>
+                                <div class="stat-row"><span>DEX:</span> <strong>@State.FinalStats.DEX</strong></div>
+                                <div class="stat-row"><span>VIT:</span> <strong>@State.FinalStats.VIT</strong></div>
+                                <div class="stat-row"><span>AGI:</span> <strong>@State.FinalStats.AGI</strong></div>
+                                <div class="stat-row"><span>INT:</span> <strong>@State.FinalStats.INT</strong></div>
+                                <div class="stat-row"><span>MND:</span> <strong>@State.FinalStats.MND</strong></div>
+                                <div class="stat-row"><span>CHR:</span> <strong>@State.FinalStats.CHR</strong></div>
+                                <hr class="my-2" />
+                                <div class="stat-row"><span>Max HP:</span> <strong>@State.FinalStats.MaxHP</strong></div>
+                                <div class="stat-row"><span>Max MP:</span> <strong>@State.FinalStats.MaxMP</strong></div>
+                            </div>
+                        </MudItem>
+                        <MudItem xs="6">
+                            <MudText Typo="Typo.h6" GutterBottom="true">Active Traits</MudText>
+                            <div class="traits-list">
+                                @if (_traits.Any())
+                                {
+                                    @foreach (var trait in _traits)
+                                    {
+                                        bool isSub = _subOnlyTraitNames.Contains(trait.Name);
+                                        <div class="trait-item @(isSub ? "sub-trait" : "")">
+                                            <span class="trait-name">@trait.Name</span>
+                                            <div class="d-flex align-items-center gap-1">
+                                                @if (isSub)
+                                                {
+                                                    <span class="sub-badge">sub</span>
+                                                }
+                                                @if (trait.Value != 0)
+                                                {
+                                                    <span class="trait-value">@(trait.Value > 0 ? "+" : "")@trait.Value</span>
+                                                }
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                                else
+                                {
+                                    <MudText Typo="Typo.body2" Class="italicized">Loading traits...</MudText>
+                                }
+                            </div>
+                        </MudItem>
+                    </MudGrid>
+                </MudTabPanel>
+
+                <MudTabPanel Text="Skills">
+                    <MudGrid>
+                        <MudItem xs="6">
+                            <MudText Typo="Typo.h6" GutterBottom="true">Combat Skills</MudText>
+                            <div class="skills-list">
+                                <MudText Typo="Typo.caption" Class="mb-2 d-block">L99 + ML @State.MasterLevel + cap bonus (sub job scaled to L@(State.SubJobLevel))</MudText>
+                                @foreach (var skill in _combatSkills)
+                                {
+                                    bool isSub = _subOnlySkillNames.Contains(skill.Name);
+                                    <div class="stat-row @(isSub ? "sub-skill-row" : "")">
+                                        <span>@skill.Name@(isSub ? " (sub)" : ""):</span>
+                                        <strong>@EffectiveSkillValue(skill)</strong>
+                                    </div>
+                                }
+                            </div>
+                        </MudItem>
+                        <MudItem xs="6">
+                            <MudText Typo="Typo.h6" GutterBottom="true">Magic Skills</MudText>
+                            <div class="skills-list">
+                                @foreach (var skill in _magicSkills)
+                                {
+                                    bool isSub = _subOnlySkillNames.Contains(skill.Name);
+                                    <div class="stat-row @(isSub ? "sub-skill-row" : "")">
+                                        <span>@skill.Name@(isSub ? " (sub)" : ""):</span>
+                                        <strong>@EffectiveSkillValue(skill)</strong>
+                                    </div>
+                                }
+                            </div>
+                        </MudItem>
+                    </MudGrid>
+                </MudTabPanel>
+
+                <MudTabPanel Text="Abilities & Gifts">
+                    <MudText Typo="Typo.h6" GutterBottom="true">Job Mastery Bonuses (@State.JobPoints / 2100 JP)</MudText>
+                    <div class="gifts-container mb-4">
+                        @if (_masteryBonuses.Any())
+                        {
+                            @foreach (var (stat, value) in _masteryBonuses)
+                            {
+                                <div class="gift-row">
+                                    <span class="gift-desc">@stat</span>
+                                    <span class="gift-value">+@value</span>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <MudText Typo="Typo.body2" Class="italicized pa-2">Job not yet mastered.</MudText>
+                        }
+                    </div>
+
+                    <MudText Typo="Typo.h6" GutterBottom="true">Job Abilities</MudText>
+                    <div class="abilities-list">
+                        <MudChip T="string" Color="Color.Primary" Size="Size.Small">Berserk</MudChip>
+                        <MudChip T="string" Color="Color.Primary" Size="Size.Small">Warcry</MudChip>
+                        <MudChip T="string" Color="Color.Primary" Size="Size.Small">Aggressor</MudChip>
+                        <div class="text-muted italicized small mt-2">Dynamic ability list based on current job coming soon.</div>
+                    </div>
+                </MudTabPanel>
+
+                <MudTabPanel Text="Equipment">
+                    <MudText Typo="Typo.h6" GutterBottom="true">Current Gearset</MudText>
+                    <div class="equipment-summary">
+                        <MudGrid>
+                            @foreach (var kvp in State.Equipment)
+                            {
+                                <MudItem xs="6">
+                                    <div class="equipment-row">
+                                        <span class="slot-label">@kvp.Key.ToUpper():</span>
+                                        <span class="item-name @(kvp.Value.EquippedItem == null ? "empty" : "")">
+                                            @(kvp.Value.EquippedItem?.Name ?? "None")
+                                        </span>
+                                    </div>
+                                </MudItem>
+                            }
+                        </MudGrid>
+                    </div>
+                </MudTabPanel>
+            </MudTabs>
+        </div>
+    </DialogContent>
+    <DialogActions>
+        <MudButton Color="Color.Primary" OnClick="Submit">Close</MudButton>
+    </DialogActions>
+</MudDialog>
+
+<style>
+    .full-job-info { min-width: 600px; min-height: 450px; }
+    .stat-row { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 0.9rem; border-bottom: 1px solid #eee; }
+    .trait-item { display: flex; justify-content: space-between; padding: 4px 8px; background: #f8f9fa; border-radius: 4px; margin-bottom: 4px; font-size: 0.85rem; }
+    .trait-name { font-weight: 600; }
+    .trait-value { color: #2e7d32; font-weight: 700; }
+    .italicized { font-style: italic; }
+    .skills-list { max-height: 300px; overflow-y: auto; padding-right: 8px; }
+    .gifts-container { max-height: 250px; overflow-y: auto; background: #f8f9fa; border-radius: 4px; border: 1px solid #e0e0e0; }
+    .gift-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; border-bottom: 1px solid #e0e0e0; font-size: 0.85rem; }
+    .gift-row:last-child { border-bottom: none; }
+    .gift-desc { color: #424242; }
+    .gift-value { font-weight: 700; color: #2e7d32; }
+
+    .equipment-row { display: flex; justify-content: space-between; padding: 4px; border-bottom: 1px solid #eee; font-size: 0.85rem; }
+    .slot-label { font-weight: 700; color: #666; }
+    .item-name { font-weight: 500; text-align: right; }
+    .item-name.empty { color: #ccc; font-style: italic; }
+    .sub-badge { font-size: 0.6rem; background: #e3f2fd; color: #1565c0; border-radius: 3px; padding: 1px 4px; font-weight: 700; text-transform: uppercase; }
+    .sub-trait { background: #f3f7ff; }
+    .sub-skill-row { opacity: 0.8; font-style: italic; }
+</style>
+
+@code {
+    [CascadingParameter] IMudDialogInstance MudDialog { get; set; } = default!;
+
+    private List<JobTrait> _traits = new();
+    private HashSet<string> _subOnlyTraitNames = new(StringComparer.OrdinalIgnoreCase);
+    private List<JobSkill> _combatSkills = new();
+    private List<JobSkill> _magicSkills = new();
+    private HashSet<string> _subOnlySkillNames = new(StringComparer.OrdinalIgnoreCase);
+    private Dictionary<string, int> _masteryBonuses = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var traitsMainTask   = TraitService.GetActiveTraitsAsync(State.MainJob, State.MainJobLevel);
+        var traitsSubTask    = TraitService.GetActiveTraitsAsync(State.SubJob, State.SubJobLevel);
+        var skillsMainTask   = SkillService.GetJobSkillsAsync(State.MainJob);
+        var skillsSubTask    = SkillService.GetJobSkillsAsync(State.SubJob);
+        var masteryTask      = State.JobPoints >= 2100
+                               ? MasteryBonusService.GetMasteryBonusesAsync(State.MainJob)
+                               : Task.FromResult(new Dictionary<string, int>());
+
+        await Task.WhenAll(traitsMainTask, traitsSubTask, skillsMainTask, skillsSubTask, masteryTask);
+
+        // Traits: deduplicate by name — keep the higher value; track sub-only entries
+        var mainTraitsByName = traitsMainTask.Result.ToDictionary(t => t.Name, StringComparer.OrdinalIgnoreCase);
+        _traits = mainTraitsByName.Values.ToList();
+        _subOnlyTraitNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var subTrait in traitsSubTask.Result)
+        {
+            if (!mainTraitsByName.TryGetValue(subTrait.Name, out var mainTrait))
+            {
+                _traits.Add(subTrait);
+                _subOnlyTraitNames.Add(subTrait.Name);
+            }
+            else if (subTrait.Value > mainTrait.Value)
+            {
+                _traits[_traits.IndexOf(mainTrait)] = subTrait;
+            }
+        }
+        _traits = _traits.OrderBy(t => t.Name).ToList();
+
+        // Skills: main job wins for shared skills; sub-only skills scaled to sub job level (no ML bonus)
+        var mainSkillsByName = skillsMainTask.Result.ToDictionary(s => s.Name, StringComparer.OrdinalIgnoreCase);
+        var mergedSkills = mainSkillsByName.Values.ToList();
+        _subOnlySkillNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var subSkill in skillsSubTask.Result)
+        {
+            if (!mainSkillsByName.ContainsKey(subSkill.Name))
+            {
+                int scaled = (int)(subSkill.Value * State.SubJobLevel / 99.0);
+                mergedSkills.Add(new JobSkill { Name = subSkill.Name, Value = scaled });
+                _subOnlySkillNames.Add(subSkill.Name);
+            }
+        }
+
+        _combatSkills = mergedSkills.Where(s => !s.Name.Contains("Magic")).OrderByDescending(s => s.Value).ToList();
+        _magicSkills  = mergedSkills.Where(s =>  s.Name.Contains("Magic")).OrderByDescending(s => s.Value).ToList();
+
+        _masteryBonuses = masteryTask.Result;
+    }
+
+    // Sub-only skills are already scaled; main job skills get master level + cap bonus applied here.
+    private int EffectiveSkillValue(JobSkill skill) =>
+        _subOnlySkillNames.Contains(skill.Name) ? skill.Value : skill.Value + State.MasterLevel + 16;
+
+    private void Submit() => MudDialog.Close(DialogResult.Ok(true));
+}
+
