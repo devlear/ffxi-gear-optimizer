@@ -18,11 +18,6 @@ using EngineJob = FFXIGearOptimizer.Engine.Job;
 
 namespace FFXIGearOptimizer.Core.Engine;
 
-/// <summary>
-/// The gear-independent half of an engine computation for one player and one set of buffs: the <see cref="CharacterBuild"/>, the buffs mapped to a <see cref="BuffSelection"/> and resolved
-/// once, and the storm the spell and WS conditions read. Immutable and thread-safe; make one per run and reuse it for every
-/// gear set. <see cref="Error"/> is set (and <see cref="Build"/> null) when the jobs or the build inputs are not valid.
-/// </summary>
 public sealed class EnginePlayerSetup
 {
     internal EnginePlayerSetup(string mainJob, string subJob, BuffState? buffs, CharacterBuild? build, string? error,
@@ -42,59 +37,38 @@ public sealed class EnginePlayerSetup
     public string MainJob { get; }
     public string SubJob { get; }
 
-    /// <summary>The app's buffs the setup was made for (the spell conditions and casting time read them too).</summary>
     public BuffState? Buffs { get; }
 
     public CharacterBuild? Build { get; }
     public string? Error { get; }
     public bool Ok => Build is not null;
 
-    /// <summary>The buffs as the engine takes them.</summary>
     public BuffSelection Selection { get; }
 
-    /// <summary><see cref="Selection"/> resolved (the melee round and Mighty Strikes read it).</summary>
     public BuffEffects Effects { get; }
 
-    /// <summary>The element of the player's storm, or null (spell and WS conditions, item effect weather).</summary>
     public Element? Storm { get; }
 
-    /// <summary>Build and buff warnings (what the engine cannot take as picked).</summary>
     public IReadOnlyList<EngineWarning> Warnings { get; }
+
+    public NinjutsuMeritExtra NinjutsuExtra { get; init; } = NinjutsuMeritExtra.None;
 }
 
-/// <summary>
-/// A player computed by the engine: the gear as the engine found it, and the stat sheet
-/// for a melee round's situation (item effects resolved with no weapon skill). <see cref="Stats"/> is null when
-/// <see cref="Error"/> is set. <see cref="Warnings"/> holds the setup's warnings, then the gear's.
-/// </summary>
 public sealed record EnginePlayer(EnginePlayerSetup Setup, GearSet? Gear, PlayerStats? Stats, ItemEffectTotals ItemEffects,
     IReadOnlyList<GearSlot> EmptiedSlots, IReadOnlyList<EngineWarning> Warnings, string? Error)
 {
     public bool Ok => Stats is not null;
 }
 
-/// <summary>The target after its debuffs (engine spec 03), or the reason there is none (a user-made enemy the engine rejects).</summary>
 public sealed record EngineEnemySetup(EnemyStats? Stats, string? Error, IReadOnlyList<EngineWarning> Warnings)
 {
     public bool Ok => Stats is not null;
 }
 
-/// <summary>
-/// The app's calculations on the engine: player stats, weapon skills, spells and TP per hit. Each takes a setup made once
-/// (<see cref="CreateSetup"/>, <see cref="CreateEnemy"/>) and an app gear set, translates them with <see cref="EngineMapping"/>
-/// and calls the engine the way the comparison harness does (item effects resolved for the situation, then the stat sheet
-/// with the same totals). Nothing is dropped silently: every result carries the warnings of its inputs, and a result the
-/// engine cannot give carries its status and reason instead of a 0. Register as a singleton.
-/// </summary>
 public sealed class EngineCalculator(EngineMapping mapping)
 {
-    /// <summary>
-    /// The item level the magical weapon skill formula is given for the weapon (spec 05 [A1]). The gear data has no item
-    /// level; every weapon the optimizer works with is item level 119.
-    /// </summary>
     public const int WeaponItemLevel = 119;
 
-    /// <summary>A target for the enemy-independent parts of a melee round (TP per hit).</summary>
     private static readonly Lazy<EnemyStats> NeutralTarget = new(() =>
         EnemyCalculator.Apply(new EngineEnemy("(no target)", 1, 100, 100, 100, 100, 100, 100, 100, 0, 0, 0), DebuffSelection.None));
 
@@ -102,12 +76,6 @@ public sealed class EngineCalculator(EngineMapping mapping)
 
     private GameData Data => Mapping.Host.Data;
 
-    // ------------------------------------------------------------------------------------------------ setups
-
-    /// <summary>
-    /// The player's build (<paramref name="inputs"/>, or the capped character when null) and buffs, mapped and resolved once.
-    /// Never throws for bad user input: an unknown job or an invalid merit gives <see cref="EnginePlayerSetup.Error"/>.
-    /// </summary>
     public EnginePlayerSetup CreateSetup(string mainJob, string subJob, BuffState? buffs, BuildInputs? inputs = null)
     {
         var buildMapping = inputs is null ? EngineMapping.CreateBuild(mainJob, subJob) : EngineMapping.CreateBuild(mainJob, subJob, inputs);
@@ -121,13 +89,10 @@ public sealed class EngineCalculator(EngineMapping mapping)
         var effects = buffMapping.Selection == BuffSelection.None || Data.Resolver is null
             ? BuffEffects.None
             : Data.Resolver.Resolve(buffMapping.Selection);
-        return new(mainJob, subJob, buffs, build, null, buffMapping.Selection, effects, warnings);
+        return new(mainJob, subJob, buffs, build, null, buffMapping.Selection, effects, warnings)
+            { NinjutsuExtra = buildMapping.NinjutsuExtra };
     }
 
-    /// <summary>
-    /// <paramref name="enemy"/> with the target's debuffs and the player's party Geomancy debuffs (from <paramref name="buffs"/>)
-    /// applied (spec 03). A user-made enemy the engine rejects gives <see cref="EngineEnemySetup.Error"/>.
-    /// </summary>
     public static EngineEnemySetup CreateEnemy(EnemyDto enemy, DebuffState? debuffs, BuffState? buffs)
     {
         ArgumentNullException.ThrowIfNull(enemy);
@@ -137,9 +102,6 @@ public sealed class EngineCalculator(EngineMapping mapping)
         return new(EnemyCalculator.Apply(engineEnemy, debuffMapping.Selection), null, debuffMapping.Warnings);
     }
 
-    // ------------------------------------------------------------------------------------------------ player
-
-    /// <summary>The player with <paramref name="gear"/> (app slot key → item; null = empty).</summary>
     public EnginePlayer ComputePlayer(EnginePlayerSetup setup, IEnumerable<KeyValuePair<string, GearItem?>> gear)
     {
         ArgumentNullException.ThrowIfNull(setup);
@@ -156,11 +118,6 @@ public sealed class EngineCalculator(EngineMapping mapping)
         return new(setup, gearMapping.Gear, stats, totals, gearMapping.EmptiedSlots, warnings, error);
     }
 
-    /// <summary>
-    /// The stat sheet of <paramref name="gear"/> in a melee round's situation (item effects resolved with no weapon skill and the
-    /// storm's weather), as <see cref="ComputePlayer"/> and <see cref="ComputeSpell"/> use it; null with <paramref name="error"/>
-    /// when the setup has no build or the engine rejects the input. The hill climb's hot path: no gear mapping, no warnings.
-    /// </summary>
     internal PlayerStats? StatsCore(EnginePlayerSetup setup, GearSet gear, out ItemEffectTotals totals, out string? error)
     {
         totals = ItemEffectTotals.None;
@@ -182,11 +139,6 @@ public sealed class EngineCalculator(EngineMapping mapping)
         }
     }
 
-    /// <summary>
-    /// The stats the app's own casting-time code reads (<see cref="SpellTiming"/>), named as it reads them: "Fast Cast", "Gear Haste"
-    /// (percent), "Magic Haste" (a fraction), every casting-time and recast gear key summed over the engine's gear, and the
-    /// Arts / Grimoire ability keys of the app items (<see cref="GearAbilityStats"/>), which the engine does not carry.
-    /// </summary>
     public static Dictionary<string, double> TimingStats(EnginePlayer player, IEnumerable<KeyValuePair<string, GearItem?>> gear)
     {
         ArgumentNullException.ThrowIfNull(player);
@@ -194,7 +146,6 @@ public sealed class EngineCalculator(EngineMapping mapping)
         return TimingStats(player.Stats, player.Gear, gear);
     }
 
-    /// <summary><see cref="TimingStats(EnginePlayer, IEnumerable{KeyValuePair{string, GearItem?}})"/> from a stat sheet and the engine's gear.</summary>
     internal static Dictionary<string, double> TimingStats(PlayerStats? stats, GearSet? engineGear, IEnumerable<KeyValuePair<string, GearItem?>> gear)
     {
         var timing = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
@@ -223,13 +174,6 @@ public sealed class EngineCalculator(EngineMapping mapping)
 
     private static readonly GearSlot[] AllSlots = Enum.GetValues<GearSlot>();
 
-    // ------------------------------------------------------------------------------------------------ weapon skills
-
-    /// <summary>
-    /// The expected damage of <paramref name="wsName"/> at <paramref name="tp"/> (1000–3000) on <paramref name="enemy"/>: physical
-    /// (spec 04), magical or hybrid (spec 05). Item effects are resolved for this WS and TP and the storm's weather; Mighty
-    /// Strikes, Sharpshot, Sneak Attack and Trick Attack are the WS options; the storm is the magical part's weather.
-    /// </summary>
     public WsCalculationResult ComputeWs(EnginePlayerSetup setup, EngineEnemySetup enemy, string wsName, int tp,
         IEnumerable<KeyValuePair<string, GearItem?>> gear)
     {
@@ -259,18 +203,12 @@ public sealed class EngineCalculator(EngineMapping mapping)
         return new(o.Damage, breakdown) { TpReturn = o.TpReturn, Warnings = warnings };
     }
 
-    /// <summary>The engine's weapon skill called <paramref name="wsName"/>, or null.</summary>
     internal WeaponSkill? FindWeaponSkill(string? wsName) =>
         string.IsNullOrWhiteSpace(wsName) ? null : Data.WeaponSkills?.Find(wsName);
 
     internal static string MissingWeaponSkillReason(string? wsName) =>
         $"'{wsName}' is not in the engine's weapon skill data; it has no damage figure.";
 
-    /// <summary>
-    /// <see cref="ComputeWs"/>'s calculation on an engine gear set, for a setup with a build and a TP in 1000–3000. With
-    /// <paramref name="breakdown"/> and <paramref name="warnings"/> null (the hill climb's hot path) nothing is allocated beyond the
-    /// engine's own results; otherwise they are filled as <see cref="ComputeWs"/> reports them (the engine's notes only when Ok).
-    /// </summary>
     internal EngineOutcome WsCore(EnginePlayerSetup setup, EnemyStats target, WeaponSkill ws, int tp, GearSet gearSet,
         Dictionary<string, object>? breakdown, List<EngineWarning>? warnings)
     {
@@ -341,7 +279,6 @@ public sealed class EngineCalculator(EngineMapping mapping)
         };
     }
 
-    /// <summary>Sneak Attack (THF 15) and Trick Attack (THF 30) need THF as the main job or the sub job (any sub job level reaches 30).</summary>
     private static bool Thief(CharacterBuild build) => build.MainJob == EngineJob.Thf || build.SubJob == EngineJob.Thf;
 
     internal static IEnumerable<EngineWarning> WsOptionWarnings(EnginePlayerSetup setup)
@@ -393,14 +330,6 @@ public sealed class EngineCalculator(EngineMapping mapping)
         _ => CalculationStatus.Unsupported,
     };
 
-    // ------------------------------------------------------------------------------------------------ spells
-
-    /// <summary>
-    /// The expected damage of one cast of <paramref name="spell"/> (spec 08), matched by name in the engine's spell data. A
-    /// magic burst is a 2-step skillchain that has lowered the target's resistance rank one step (100% → 115%). The storm,
-    /// Klimaform, Ebullience, Futae (ninjutsu), Innin (ninjutsu, main NIN) and the Quick Draw and Futae job points are the
-    /// spell conditions.
-    /// </summary>
     public SpellCalculationResult ComputeSpell(EnginePlayerSetup setup, EngineEnemySetup enemy, AppSpell spell, bool magicBurst,
         IEnumerable<KeyValuePair<string, GearItem?>> gear)
     {
@@ -429,18 +358,12 @@ public sealed class EngineCalculator(EngineMapping mapping)
         return new(o.Damage, 0, breakdown) { Warnings = warnings };
     }
 
-    /// <summary>The engine's damage spell called <paramref name="spellName"/>, or null.</summary>
     internal FFXIGearOptimizer.Engine.Spells.Spell? FindSpell(string? spellName) =>
         string.IsNullOrWhiteSpace(spellName) ? null : Data.Spells?.Find(spellName);
 
     internal static string MissingSpellReason(string? spellName) =>
         $"'{spellName}' is not in the engine's spell damage data; it has no damage figure.";
 
-    /// <summary>
-    /// <see cref="ComputeSpell"/>'s calculation on an engine gear set, for a setup with a build. <paramref name="stats"/> and
-    /// <paramref name="totals"/> are the gear's sheet from <see cref="StatsCore"/> when the caller has it (the spell is cast in the
-    /// same situation), else computed here. <paramref name="breakdown"/> and <paramref name="warnings"/> as in <see cref="WsCore"/>.
-    /// </summary>
     internal EngineOutcome SpellCore(EnginePlayerSetup setup, EnemyStats target, FFXIGearOptimizer.Engine.Spells.Spell engineSpell,
         bool magicBurst, GearSet gearSet, PlayerStats? stats, ItemEffectTotals? totals, Dictionary<string, double>? breakdown,
         List<EngineWarning>? warnings)
@@ -485,7 +408,7 @@ public sealed class EngineCalculator(EngineMapping mapping)
         var buffs = setup.Buffs;
         bool ninjutsu = spell.Family == SpellFamily.Ninjutsu;
         bool quickDraw = spell.Family == SpellFamily.QuickDraw;
-        bool burst = magicBurst && !quickDraw; // Quick Draw cannot burst (spec 08 §6)
+        bool burst = magicBurst && !quickDraw;
         return new SpellConditions
         {
             Storm = setup.Storm,
@@ -498,13 +421,13 @@ public sealed class EngineCalculator(EngineMapping mapping)
             // Innin's ninjutsu bonus starts at 30% and decays to 10% (spec 08 [A15]); the app takes it as just used.
             InninPercent = ninjutsu && setup.Selection.JobAbilities.Any(a => a.Ability == JobAbility.Innin) ? 30 : 0,
             QuickDrawJobPointDamage = quickDraw && build.MainJob == EngineJob.Cor ? JobPointValue(build, "Quick Draw Effect") : 0,
+            ExtraMagicAccuracy = ninjutsu && build.MainJob == EngineJob.Nin ? setup.NinjutsuExtra.MagicAccuracy : 0,
+            ExtraMagicAttackBonus = ninjutsu && build.MainJob == EngineJob.Nin ? setup.NinjutsuExtra.MagicAttack : 0,
         };
     }
 
-    /// <summary>Klimaform (SCH 46) and Ebullience (SCH 55) are in reach of SCH as the main job or any sub job level.</summary>
     private static bool Scholar(CharacterBuild build) => build.MainJob == EngineJob.Sch || build.SubJob == EngineJob.Sch;
 
-    /// <summary>Warnings for spell-condition buffs the player's jobs cannot use (they are then not applied).</summary>
     private static IEnumerable<EngineWarning> ConditionWarnings(BuffState? buffs, CharacterBuild build)
     {
         if (buffs is null) yield break;
@@ -521,9 +444,6 @@ public sealed class EngineCalculator(EngineMapping mapping)
             ? c.PerLevel * build.JobPoints.CategoryLevel(build.MainJob, c.Index)
             : 0;
 
-    // ------------------------------------------------------------------------------------------------ TP
-
-    /// <summary>TP per landed melee hit (spec 06) and the hits to 1000 TP.</summary>
     public TpCalculationResult ComputeTp(EnginePlayerSetup setup, IEnumerable<KeyValuePair<string, GearItem?>> gear)
     {
         var player = ComputePlayer(setup, gear);
@@ -542,15 +462,11 @@ public sealed class EngineCalculator(EngineMapping mapping)
         }
     }
 
-    // ------------------------------------------------------------------------------------------------ helpers
-
-    /// <summary>The item-effect situation of the player's sheet, a spell cast and a melee round: no weapon skill, the storm's weather.</summary>
     internal static EffectContext PlayerContext(EnginePlayerSetup setup) => new(Weather: Weather(setup));
 
     internal ItemEffectTotals Totals(GearSet gear, EffectContext context) =>
         Data.ItemEffects is { } catalog ? ItemEffectResolver.Resolve(catalog, gear, context) : ItemEffectTotals.None;
 
-    /// <summary>The weather item effects see: the storm's, single weather (spec 05: the storm replaces area weather).</summary>
     private static WeatherCondition? Weather(EnginePlayerSetup setup) =>
         setup.Storm is { } storm ? new WeatherCondition(storm, false) : null;
 
@@ -562,7 +478,6 @@ public sealed class EngineCalculator(EngineMapping mapping)
     internal static string Format(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);
 }
 
-/// <summary>The figure of one engine calculation, or its status and the reason there is none.</summary>
 internal readonly record struct EngineOutcome(CalculationStatus Status, double Damage, double TpReturn, string? Reason)
 {
     public static EngineOutcome Failed(CalculationStatus status, string reason) => new(status, 0, 0, reason);

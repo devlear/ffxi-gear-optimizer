@@ -34,6 +34,8 @@ public class PlayerState : INotifyPropertyChanged
     private int _meritMND = 15;
     private int _meritCHR = 15;
     private int _meritCritRate = 5;
+    private IReadOnlyDictionary<string, int>? _generalMerits;
+    private IReadOnlyDictionary<string, IReadOnlyDictionary<string, int>>? _jobMerits;
     private CharacterAttributes _finalStats = new();
     public string MainJobAbbreviation => MainJob;
     public string SubJobAbbreviation => SubJob;
@@ -44,7 +46,6 @@ public class PlayerState : INotifyPropertyChanged
     private readonly EngineCalculator? _engine;
     private readonly OptimizerState? _optimizerState;
 
-    /// <summary>Legacy-calculation state without skills or buffs (used where only base stats and gear matter).</summary>
     public PlayerState(StaticDataStore store)
     {
         (_jobStats, _masteryBonuses) = LoadJobData(store);
@@ -52,7 +53,6 @@ public class PlayerState : INotifyPropertyChanged
         Recalculate();
     }
 
-    /// <summary>The app's state: stats from the engine (<see cref="EngineCalculator"/>) with the character's build and the buffs.</summary>
     public PlayerState(ISkillService skillService, EngineCalculator engine, OptimizerState optimizerState, StaticDataStore store)
     {
         (_jobStats, _masteryBonuses) = LoadJobData(store);
@@ -95,7 +95,6 @@ public class PlayerState : INotifyPropertyChanged
             if (newVal != null && _mainJob != newVal)
             {
                 _mainJob = newVal;
-                // If subjob is now the same as main, set subjob to none
                 if (_mainJob == _subJob)
                 {
                     _subJob = "none";
@@ -115,7 +114,6 @@ public class PlayerState : INotifyPropertyChanged
         set
         {
             var newVal = MapJobNameToAbbreviation(value);
-            // Allow "none" as a valid subjob, but prevent it being same as main
             if (newVal == "none" || (newVal != null && _subJob != newVal && newVal != _mainJob))
             {
                 _subJob = newVal ?? "none";
@@ -169,7 +167,6 @@ public class PlayerState : INotifyPropertyChanged
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(MaxSubJobLevel));
                 
-                // If the new cap is lower than current subjob level, lower the level
                 if (_subJobLevel > MaxSubJobLevel)
                 {
                     _subJobLevel = MaxSubJobLevel;
@@ -286,29 +283,12 @@ public class PlayerState : INotifyPropertyChanged
         }
     }
 
-    /// <summary>
-    /// The current player as the engine computed it (stat sheet, gear as the engine found it, warnings), set before
-    /// <see cref="FinalStats"/> changes; null without the engine (the store-only constructor) or when it has no player.
-    /// </summary>
     public EnginePlayer? EnginePlayer { get; private set; }
 
-    /// <summary>
-    /// What the engine could not take as picked for the current player (unknown gear, buffs it does not compute, a build input
-    /// it cannot take) and, when it could not compute at all, why. Empty without the engine.
-    /// </summary>
     public IReadOnlyList<EngineWarning> EngineWarnings { get; private set; } = [];
 
-    /// <summary>
-    /// The stats the app's casting-time code reads (<see cref="Spells.SpellTiming"/>) for the current gear and buffs
-    /// (<see cref="EngineCalculator.TimingStats"/>); empty without the engine.
-    /// </summary>
     public IReadOnlyDictionary<string, double> TimingStats { get; private set; } = new Dictionary<string, double>();
 
-    /// <summary>
-    /// The value of a stat or goal name (as the hill climb and the stat lines name them: "Store TP", "MAB", "Quick Cast", "DT",
-    /// ...) for the current player, through <see cref="EngineStatNames"/>; null when the name has no engine equivalent, is not a
-    /// plain stat (weapon skill or spell damage, casting time), or there is no engine player.
-    /// </summary>
     public double? StatValue(string name)
     {
         if (EnginePlayer is not { Stats: { } stats, Gear: { } gear }) return null;
@@ -359,7 +339,6 @@ public class PlayerState : INotifyPropertyChanged
                     errors.Add("Bolts require a Crossbow.");
             }
 
-            // Main and Sub validation
             var main = Equipment.GetValueOrDefault("main")?.EquippedItem;
             var sub = Equipment.GetValueOrDefault("sub")?.EquippedItem;
 
@@ -373,7 +352,6 @@ public class PlayerState : INotifyPropertyChanged
                 if (main.Type == "Grip" || main.Type == "Shield")
                     errors.Add($"{main.Type}s cannot be equipped in the Main slot.");
 
-                // Hand-to-Hand is validated like a two-handed weapon here (long-standing PlayerState behaviour).
                 if (GearCompatibility.Is2H(main) || GearCompatibility.IsHandToHand(main))
                 {
                     if (sub != null && !GearCompatibility.IsGrip(sub))
@@ -385,12 +363,10 @@ public class PlayerState : INotifyPropertyChanged
                     {
                         if (GearCompatibility.IsGrip(sub))
                             errors.Add("Grips cannot be equipped with one-handed weapons.");
-                        // Sub weapons are classified by SkillType: weapons.json leaves "Type" unset for most weapons.
                         if (GearCompatibility.IsWeapon(sub))
                         {
                             if (!GearCompatibility.Is1H(sub))
                                 errors.Add("Only one-handed weapons can be dual-wielded.");
-                            // Note: Dual Wield trait check could be added here if we had trait access in PlayerState
                         }
                     }
                 }
@@ -403,7 +379,6 @@ public class PlayerState : INotifyPropertyChanged
                     errors.Add("A weapon in the Sub slot requires a one-handed weapon in the Main slot.");
             }
 
-            // Global Rare/Exclusive validation
             var equippedRareItems = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             foreach (var slot in Equipment)
             {
@@ -433,8 +408,31 @@ public class PlayerState : INotifyPropertyChanged
     public int Attack => FinalStats.Attack;
     public int Defense => FinalStats.Defense;
 
+    public IReadOnlyDictionary<string, int>? GeneralMerits => _generalMerits;
+
+    public IReadOnlyDictionary<string, int>? JobMeritsFor(string? jobId)
+    {
+        if (_jobMerits is null) return null;
+        return jobId is not null && _jobMerits.TryGetValue(jobId, out var merits) ? merits : NoMerits;
+    }
+
+    private static readonly IReadOnlyDictionary<string, int> NoMerits = new Dictionary<string, int>();
+
+    public void ClearCharacterMerits()
+    {
+        if (_generalMerits is null && _jobMerits is null) return;
+        _generalMerits = null;
+        _jobMerits = null;
+        Recalculate();
+    }
+
     public void LoadFromCharacter(Character character, CharacterJob job)
     {
+        _generalMerits = new Dictionary<string, int>(character.GeneralMerits);
+        _jobMerits = character.Jobs
+            .GroupBy(j => j.JobId, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => (IReadOnlyDictionary<string, int>)new Dictionary<string, int>(g.First().JobMerits),
+                StringComparer.OrdinalIgnoreCase);
         MainJob = job.JobId;
         MainJobLevel = job.Level;
         JobPoints = job.JobPoints;
@@ -451,6 +449,7 @@ public class PlayerState : INotifyPropertyChanged
         MeritMND = Merit("MND");
         MeritCHR = Merit("CHR");
         MeritCritRate = Merit("Crit Rate");
+        Recalculate();
     }
 
     public void SetMainJob(string? jobName)
@@ -481,8 +480,6 @@ public class PlayerState : INotifyPropertyChanged
     public event Action<string, GearItem?>? SelectedEquipmentChanged;
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    // Parsed once per instance from the in-memory store, so every lookup below stays synchronous.
-    // Instance fields (not static): states built over different stores must not share data.
     private readonly Dictionary<string, JobStats> _jobStats;
     private readonly Dictionary<string, Dictionary<string, double>> _masteryBonuses;
 
@@ -507,7 +504,6 @@ public class PlayerState : INotifyPropertyChanged
 
     private void Recalculate()
     {
-        // The engine's stats when it is available (it has its own job data).
         if (_engine != null && _optimizerState != null && TryEngineStats())
             return;
 
@@ -516,7 +512,6 @@ public class PlayerState : INotifyPropertyChanged
 
         if (cachedStats.TryGetValue(MainJob.ToLower(), out var mainStats))
         {
-            // Legacy calculation without the engine (the store-only constructor), or when the engine has no player
             int str = mainStats.Base.GetValueOrDefault("STR");
             int dex = mainStats.Base.GetValueOrDefault("DEX");
             int vit = mainStats.Base.GetValueOrDefault("VIT");
@@ -545,7 +540,6 @@ public class PlayerState : INotifyPropertyChanged
             mnd += _masterLevel;
             chr += _masterLevel;
 
-            // Add Merit bonuses
             str += _meritSTR;
             dex += _meritDEX;
             vit += _meritVIT;
@@ -554,7 +548,6 @@ public class PlayerState : INotifyPropertyChanged
             mnd += _meritMND;
             chr += _meritCHR;
 
-            // Add Gear stats
             int gearSTR = 0, gearDEX = 0, gearVIT = 0, gearAGI = 0, gearINT = 0, gearMND = 0, gearCHR = 0;
             int gearHP = 0, gearMP = 0, gearAttack = 0, gearAccuracy = 0, gearCritRate = 0;
             int gearRangedAttack = 0, gearRangedAccuracy = 0, gearMagicAttack = 0, gearMagicAccuracy = 0;
@@ -625,7 +618,6 @@ public class PlayerState : INotifyPropertyChanged
             mnd += gearMND;
             chr += gearCHR;
 
-            // Combat Skill Calculations
             int mainSkillLevel = 0;
             int subSkillLevel = 0;
             int evasionSkillLevel = 0;
@@ -635,7 +627,6 @@ public class PlayerState : INotifyPropertyChanged
 
             if (_skillService != null)
             {
-                // Base skills for main job
                 evasionSkillLevel = _skillService.GetSkillValue(MainJob, "Evasion Skill") + _masterLevel + 16;
                 
                 var mainItem = Equipment["main"].EquippedItem;
@@ -657,7 +648,6 @@ public class PlayerState : INotifyPropertyChanged
                 throwingSkillLevel = _skillService.GetSkillValue(MainJob, "Throwing Skill") + _masterLevel + 16;
             }
 
-            // Accuracy & Attack base logic
             int baseAcc = 8 + (int)(dex * 0.75) + GetSkillAccuracy(mainSkillLevel);
             int baseAttack = 8 + str + mainSkillLevel;
             
@@ -688,7 +678,6 @@ public class PlayerState : INotifyPropertyChanged
 
             int baseEvasion = (int)(agi * 0.5) + (evasionSkillLevel > 300 ? (int)(300 + (evasionSkillLevel - 300) * 0.8) : evasionSkillLevel);
 
-            // Apply Mastery Bonuses (at 2100 JP)
             if (_jobPoints >= 2100 && masteryBonuses.TryGetValue(MainJob.ToLower(), out var mastery))
             {
                 baseAttack += (int)mastery.GetValueOrDefault("Attack");
@@ -757,11 +746,6 @@ public class PlayerState : INotifyPropertyChanged
         }
     }
 
-    /// <summary>
-    /// Computes the player with the engine and sets <see cref="EnginePlayer"/>, the warnings, the timing stats and
-    /// <see cref="FinalStats"/>. False when the engine has no player (bad jobs or build inputs, or game data that cannot be
-    /// built): the warnings then say why, and the legacy calculation fills <see cref="FinalStats"/>.
-    /// </summary>
     private bool TryEngineStats()
     {
         var gear = Equipment.Select(e => new KeyValuePair<string, GearItem?>(e.Key, e.Value.EquippedItem)).ToList();
@@ -774,7 +758,6 @@ public class PlayerState : INotifyPropertyChanged
         catch (Exception e) when (e is InvalidOperationException or System.IO.InvalidDataException or KeyNotFoundException
                                        or JsonException or ArgumentException)
         {
-            // The game data could not be built (a missing or bad file): keep the app usable and say so.
             EnginePlayer = null;
             TimingStats = new Dictionary<string, double>();
             EngineWarnings = [new EngineWarning("Game data", $"the engine could not load it ({e.Message}); the stats shown are a rough estimate.")];
@@ -796,11 +779,6 @@ public class PlayerState : INotifyPropertyChanged
 
     private static int Whole(double v) => (int)Math.Round(v, MidpointRounding.AwayFromZero);
 
-    /// <summary>
-    /// The engine's stat sheet in the app's <see cref="CharacterAttributes"/>. Haste is in percent (the total and each capped
-    /// part); PDT and MDT are the parts beyond DT (the engine's PDT and MDT include DT, the app adds DT back), so
-    /// <c>PDT + DT</c> is the engine's physical damage taken. Stats the sheet does not carry are gear totals of the raw key.
-    /// </summary>
     internal static CharacterAttributes ToAttributes(PlayerStats s, GearSet gear)
     {
         double G(string key)

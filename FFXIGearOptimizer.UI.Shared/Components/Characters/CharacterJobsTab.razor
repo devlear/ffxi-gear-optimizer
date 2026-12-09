@@ -125,7 +125,6 @@
                 }
             }
         </div>
-        <p class="cc-char-hint">Job merits are saved but don't change calculations yet.</p>
     </section>
 </div>
 
@@ -161,28 +160,28 @@
     private Task ToggleMastered(CharacterJob job)
     {
         CharacterProgress.SetMastered(job, !job.Mastered);
-        return CharacterState.SaveAsync();
+        return CharacterState.SaveCharacterAsync(Character);
     }
 
     private Task SetLevel(CharacterJob job, int value)
     {
         job.Level = Math.Clamp(value, 0, CharacterProgress.MaxLevel);
-        return CharacterState.SaveAsync();
+        return CharacterState.SaveCharacterAsync(Character);
     }
 
     private Task SetJobPoints(CharacterJob job, int value)
     {
         job.JobPoints = Math.Clamp(value, 0, CharacterProgress.MaxJobPoints);
-        return CharacterState.SaveAsync();
+        return CharacterState.SaveCharacterAsync(Character);
     }
 
     private Task SetMasterLevel(CharacterJob job, int value)
     {
         job.MasterLevel = Math.Clamp(value, 0, CharacterProgress.MaxMasterLevel);
-        return CharacterState.SaveAsync();
+        return CharacterState.SaveCharacterAsync(Character);
     }
 
-    private Task Save() => CharacterState.SaveAsync();
+    private Task Save() => CharacterState.SaveCharacterAsync(Character);
 
     private Task MaxAll(Dictionary<string, int> stored, IReadOnlyList<MeritDef> merits, int? cap) =>
         MeritLimits.MaxAll(stored, merits, cap) ? Save() : Task.CompletedTask;
@@ -195,6 +194,6 @@
             yesText: "Mark complete", cancelText: "Cancel");
         if (confirmed != true) return;
         CharacterProgress.MarkEverythingComplete(Character);
-        await CharacterState.SaveAsync();
+        await CharacterState.SaveCharacterAsync(Character);
     }
 }
