@@ -504,9 +504,8 @@ public class PlayerStatsTests
 
         Game.Items.Find("no such item").Should().BeNull();
         Game.Items.Find("chango r15")!.Name2.Should().Be("Chango R15");
-        // Neo Animator is in ammo.json and ranged.json; Find(name, slot) searches only that slot's files.
         Game.Items.Find("Seki Shuriken", GearSlot.Ammo)!.SourceFile.Should().Be("ammo.json");
-        Game.Items.Find("Seki Shuriken", GearSlot.Ranged)!.SourceFile.Should().Be("ranged.json");
+        Game.Items.Find("Seki Shuriken", GearSlot.Ranged).Should().BeNull();
     }
 
     [Fact]
