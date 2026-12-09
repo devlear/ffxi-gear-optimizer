@@ -1,4 +1,3 @@
-// FFXIGearOptimizer.Core/Player/CharacterState.cs
 using FFXIGearOptimizer.Core.Data;
 using FFXIGearOptimizer.Core.Data.UserData;
 using FFXIGearOptimizer.Core.GearSets;
@@ -12,13 +11,9 @@ public class CharacterState
     private readonly PlayerState _playerState;
     private bool _loaded;
 
-    // The no-character values (levels and global merits) from before a character was made active; restored when
-    // "No character" is selected again, so the character's values don't become the global ones.
     private NoCharacterValues? _noCharacterValues;
     private bool _applying;
 
-    // The active character and job last saved (or read back by LoadAsync); a change is saved once. Saves run one after
-    // another, each after the previous (which never throws).
     private ActiveCharacterSelection? _savedActive;
     private Task _activeSave = Task.CompletedTask;
 
@@ -26,7 +21,6 @@ public class CharacterState
     {
         _repo = repo;
         _playerState = playerState;
-        // With a character, the main job's level, JP and ML and the sub job's level come from the character (R14).
         _playerState.MainJobChanged += _ => OnJobChanged();
         _playerState.SubJobChanged += _ => OnJobChanged();
     }
@@ -36,22 +30,14 @@ public class CharacterState
     public string? ActiveJobId { get; private set; }
     public event Action? OnChanged;
 
-    /// <summary>True when the active character hasn't leveled its active job (level 0), so the Command Center can say so.</summary>
     public bool ActiveJobNotLeveled =>
         ActiveCharacter?.Jobs.FirstOrDefault(j => string.Equals(j.JobId, ActiveJobId, StringComparison.OrdinalIgnoreCase))
             is { Level: <= 0 };
 
-    /// <summary>True once <see cref="LoadAsync"/> has read the saved characters.</summary>
     public bool IsLoaded { get; private set; }
 
-    /// <summary>The message of the last failed save (for example, browser storage full); null after a successful save.</summary>
     public string? SaveError { get; private set; }
 
-    /// <summary>
-    /// Reads the saved characters once and makes the last active character (and its main job) active again, through
-    /// <see cref="SetActiveCharacter"/>; with no saved one, or one since deleted, it stays "no character". On the website
-    /// this must run after first render (browser storage is unreachable during prerender).
-    /// </summary>
     public async Task LoadAsync()
     {
         if (_loaded) return;
@@ -67,16 +53,11 @@ public class CharacterState
         }
         catch
         {
-            _loaded = false; // allow a retry
+            _loaded = false;
             throw;
         }
     }
 
-    /// <summary>
-    /// Migrates characters saved before the current schema (<see cref="CharacterProgress.MigrateToV2"/>), taking
-    /// general merits from the global <see cref="PlayerState"/> values so results don't change, and saves once if
-    /// any character changed.
-    /// </summary>
     private async Task MigrateAsync()
     {
         var old = Characters.Where(c => c.SchemaVersion < CharacterProgress.CurrentSchemaVersion).ToList();
@@ -87,8 +68,6 @@ public class CharacterState
         await SaveAsync();
     }
 
-    // The last session's active character, when it still exists. Its saved main job is used unless gear is already
-    // equipped (changing the job then would leave that gear on the wrong job); then the current main job is kept.
     private async Task RestoreActiveAsync()
     {
         ActiveCharacterSelection? saved;
@@ -98,21 +77,18 @@ public class CharacterState
         }
         catch (Exception)
         {
-            return; // unreadable: start with no character rather than fail the load
+            return;
         }
         _savedActive = saved ?? new ActiveCharacterSelection(null, null);
         if (ActiveCharacter != null || saved?.CharacterId is not { } id) return;
         var character = Characters.FirstOrDefault(c => c.Id == id);
-        if (character == null) return; // deleted since: no character
+        if (character == null) return;
         var jobId = _playerState.HasEquippedGear() ? _playerState.MainJob : saved.JobId ?? _playerState.MainJob;
         SetActiveCharacter(character, jobId);
     }
 
-    /// <summary>Test seam: the save of the active character started by the last change (complete when none is pending).</summary>
     internal Task PendingActiveSave => _activeSave;
 
-    // Saves the active character and job when they changed since the last save. Only after LoadAsync has read the saved
-    // one, so a change before then can't overwrite it. A failure goes to SaveError, like SaveAsync's.
     private void SaveActive()
     {
         if (!IsLoaded) return;
@@ -150,10 +126,6 @@ public class CharacterState
         ["Crit Rate"] = _playerState.MeritCritRate,
     };
 
-    /// <summary>
-    /// Saves the characters. A store failure does not throw: the in-memory state is kept,
-    /// <see cref="SaveError"/> carries the message and <see cref="OnChanged"/> fires so the UI can show it.
-    /// </summary>
     public async Task SaveAsync()
     {
         try
@@ -172,20 +144,16 @@ public class CharacterState
         }
     }
 
-    /// <summary>
-    /// The gear the optimizers may use: the active character's (<see cref="GearAvailability.ForCharacter"/>), else
-    /// <see cref="GearAvailability.NoCharacter"/> (everything max, rewards suggested).
-    /// </summary>
+    public Task SaveCharacterAsync(Character character)
+    {
+        if (ActiveCharacter is { } active && ReferenceEquals(active, character))
+            SetActiveCharacter(character, ActiveJobId);
+        return SaveAsync();
+    }
+
     public GearAvailability CurrentAvailability =>
         ActiveCharacter is { } c ? GearAvailability.ForCharacter(c) : GearAvailability.NoCharacter;
 
-    /// <summary>
-    /// Makes <paramref name="character"/> active and loads its job <paramref name="jobId"/> (level, JP, ML, merits and the
-    /// sub job's level) into <see cref="PlayerState"/>. With no <paramref name="jobId"/> the character's first job is used;
-    /// a valid job the character has no row for gets one at level 0. Null returns to no-character mode and restores the
-    /// level and merit values from before the first character was made active. The choice is saved, so the next
-    /// session's <see cref="LoadAsync"/> restores it.
-    /// </summary>
     public void SetActiveCharacter(Character? character, string? jobId = null)
     {
         if (character != null && ActiveCharacter == null)
@@ -211,6 +179,7 @@ public class CharacterState
         else
         {
             ActiveJobId = null;
+            if (character == null) _playerState.ClearCharacterMerits();
             if (character == null && _noCharacterValues is { } saved)
             {
                 _noCharacterValues = null;
@@ -224,8 +193,6 @@ public class CharacterState
         OnChanged?.Invoke();
     }
 
-    // The job row for jobId; for a valid job the character lacks (characters saved before every job had a row), the rows
-    // are added at level 0 first. Null when jobId is null or not a job.
     private static CharacterJob? FindJob(Character character, string? jobId)
     {
         if (!IsKnownJob(jobId)) return null;
@@ -242,7 +209,6 @@ public class CharacterState
         _playerState.SubJobLevel = CharacterProgress.SubJobLevel(character, _playerState.SubJob,
             _playerState.MainJobLevel, _playerState.MasterLevel);
 
-    // Main or sub job changed in the Command Center while a character is active: reload that job's values.
     private void OnJobChanged()
     {
         if (_applying || ActiveCharacter is not { } character) return;
@@ -258,7 +224,7 @@ public class CharacterState
         public void Restore(PlayerState p)
         {
             p.MainJobLevel = MainLevel;
-            p.MasterLevel = MasterLevel; // before the sub level, whose cap depends on it
+            p.MasterLevel = MasterLevel;
             p.SubJobLevel = SubLevel;
             p.JobPoints = JobPoints;
             p.MeritHP = HP; p.MeritMP = MP;

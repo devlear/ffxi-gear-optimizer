@@ -20,12 +20,6 @@ using AppWeaponSkill = FFXIGearOptimizer.Core.WeaponSkills.Models.WeaponSkill;
 
 namespace FFXIGearOptimizer.Tests.Mechanics;
 
-/// <summary>
-/// The calculator on the engine. Each figure is checked against the engine called directly the way the comparison harness
-/// calls it (item effects for the situation, then the stat sheet with the same totals), so these tests pin the wiring, not
-/// old-engine numbers; the engine's own worked examples are in FFXIGearOptimizer.Engine.Tests. Every status but Ok comes with
-/// a reason.
-/// </summary>
 [Trait("Category", "Data")]
 public class CalculatorServiceTests
 {
@@ -38,7 +32,6 @@ public class CalculatorServiceTests
 
     private static GameData Data => TestEngine.Host.Data;
 
-    // Apex Bat (Lv 135), as the app's enemy list has it.
     private static EnemyDto ApexBat() => new()
     {
         Name = "Apex Bat", Level = 135, Defense = 1338, Evasion = 1224, VIT = 289, AGI = 340, MND = 267, INT = 267, CHR = 282,
@@ -67,8 +60,6 @@ public class CalculatorServiceTests
     private static readonly Dictionary<string, GearItem> SavageSet = Set(
         ("main", "Naegling"), ("sub", "Blurred Shield +1"), ("head", "Nyame Helm"), ("body", "Nyame Mail"),
         ("hands", "Nyame Gauntlets"), ("legs", "Nyame Flanchard"), ("feet", "Nyame Sollerets"));
-
-    // ---- weapon skills ----
 
     [Fact]
     public async Task PhysicalWs_IsTheEnginesPhysicalWs()
@@ -204,8 +195,6 @@ public class CalculatorServiceTests
         noMerits.Damage.Should().BeLessThan(capped.Damage, "Savage Blade's modifiers are STR and MND");
     }
 
-    // ---- spells ----
-
     private static AppSpell Spell(string name, SpellType type = SpellType.ElementalMagic) => new() { Name = name, Type = type };
 
     private static readonly Dictionary<string, GearItem> NukeSet = Set(("head", "Nyame Helm"), ("body", "Nyame Mail"));
@@ -236,7 +225,6 @@ public class CalculatorServiceTests
     {
         var storm = new BuffState { Storm = true, StormElement = "Earth" };
         var klima = new BuffState { Storm = true, StormElement = "Earth", Klimaform = true };
-        // Klimaform's damage comes from "Klimaform Damage%" gear (spec 08 [A8]).
         var set = new Dictionary<string, GearItem>(NukeSet) { ["feet"] = Item("Arbatel Loafers +3") };
 
         var calm = await Service().CalculateSpellAsync(new SpellCalculationRequest("SCH", "RDM", set, ApexBat(), Spell("Stone V"), false));
@@ -279,6 +267,34 @@ public class CalculatorServiceTests
     }
 
     [Fact]
+    public async Task NinjaMagicAttackMerit_RaisesNinjutsuDamage_OnItsOwn()
+    {
+        Task<SpellCalculationResult> Cast(int accuracy, int attack) => Service().CalculateSpellAsync(new SpellCalculationRequest("NIN", "WAR",
+            NukeSet, ApexBat(), Spell("Doton: San", SpellType.Ninjutsu), false,
+            Build: new BuildInputs(50, 2100)
+            {
+                JobMerits = new Dictionary<string, int>
+                {
+                    [EngineMapping.NinjutsuMagicAccuracyKey] = accuracy, [EngineMapping.NinjutsuMagicAttackKey] = attack,
+                },
+            }));
+
+        var capped = await Service().CalculateSpellAsync(new SpellCalculationRequest("NIN", "WAR", NukeSet, ApexBat(),
+            Spell("Doton: San", SpellType.Ninjutsu), false));
+        var both = await Cast(5, 5);
+        var attackOnly = await Cast(0, 5);
+        var accuracyOnly = await Cast(5, 0);
+        var none = await Cast(0, 0);
+
+        both.Status.Should().Be(CalculationStatus.Ok, both.Reason);
+        both.Damage.Should().Be(capped.Damage);
+        attackOnly.Damage.Should().BeGreaterThan(none.Damage);
+        both.Damage.Should().BeGreaterThanOrEqualTo(attackOnly.Damage);
+        accuracyOnly.Damage.Should().BeGreaterThanOrEqualTo(none.Damage);
+        accuracyOnly.Damage.Should().BeLessThan(both.Damage);
+    }
+
+    [Fact]
     public async Task QuickDraw_TakesNoBurst_AndGetsTheCorsairsJobPoints()
     {
         var gun = Set(("ranged", "Death Penalty"), ("ammo", "Living Bullet"));
@@ -302,8 +318,6 @@ public class CalculatorServiceTests
         result.Reason.Should().Contain("Cure IV");
         result.Damage.Should().Be(0);
     }
-
-    // ---- TP ----
 
     [Fact]
     public async Task Tp_IsTheEnginesTpPerHit()

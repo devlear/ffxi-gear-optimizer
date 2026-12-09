@@ -8,20 +8,10 @@ using EngineJob = FFXIGearOptimizer.Engine.Job;
 
 namespace FFXIGearOptimizer.Core.Engine;
 
-/// <summary>
-/// Translates the app's models to the engine's: gear sets (this file), jobs and enemies (this file), buffs
-/// (<c>EngineMapping.Buffs.cs</c>) and debuffs (<c>EngineMapping.Debuffs.cs</c>). Stat and goal names are in
-/// <see cref="EngineStatNames"/>. Nothing the user picked is dropped silently: whatever has no engine input comes back as an
-/// <see cref="EngineWarning"/>. Register as a singleton beside <see cref="EngineHost"/>.
-/// </summary>
 public sealed partial class EngineMapping(EngineHost host)
 {
-    /// <summary>The engine host this mapping looks items, songs and foods up in.</summary>
     public EngineHost Host { get; } = host ?? throw new ArgumentNullException(nameof(host));
 
-    // ------------------------------------------------------------------------------------------------ gear
-
-    /// <summary>The app's slot keys (as in <c>PlayerState.Equipment</c> and the hill climb's sets) → engine slots.</summary>
     private static readonly Dictionary<string, GearSlot> SlotsByKey = new(StringComparer.OrdinalIgnoreCase)
     {
         ["main"] = GearSlot.Main, ["sub"] = GearSlot.Sub, ["ranged"] = GearSlot.Ranged, ["range"] = GearSlot.Ranged,
@@ -32,15 +22,9 @@ public sealed partial class EngineMapping(EngineHost host)
         ["back"] = GearSlot.Back, ["waist"] = GearSlot.Waist, ["legs"] = GearSlot.Legs, ["feet"] = GearSlot.Feet,
     };
 
-    /// <summary>The engine slot of an app slot key ("main", "ear1", ...), or null.</summary>
     public static GearSlot? ToSlot(string? slotKey) =>
         slotKey is not null && SlotsByKey.TryGetValue(slotKey, out var slot) ? slot : null;
 
-    /// <summary>
-    /// The app gear set (slot key → item, null = empty) as an engine <see cref="GearSet"/>. Items are found by name and slot
-    /// (Name2, or Name when Name2 is blank). An item the engine's catalog does not have for that slot (renamed, or from an older export)
-    /// leaves the slot empty and adds a warning; an unknown slot key adds a warning too. Never throws for bad saved data.
-    /// </summary>
     public GearMapping MapGear(IEnumerable<KeyValuePair<string, GearItem?>> slots)
     {
         ArgumentNullException.ThrowIfNull(slots);
@@ -58,8 +42,6 @@ public sealed partial class EngineMapping(EngineHost host)
                 continue;
             }
 
-            // Name2 names the exact variant (augment path, rank). Only when it is blank is Name used: a saved variant that is gone
-            // must not quietly become another variant with the same Name.
             var found = Host.FindItem(string.IsNullOrWhiteSpace(item.Name2) ? item.Name : item.Name2, slot);
             if (found is null)
             {
@@ -73,9 +55,6 @@ public sealed partial class EngineMapping(EngineHost host)
         return new(gear, (IReadOnlyList<GearSlot>?)emptied ?? [], (IReadOnlyList<EngineWarning>?)warnings ?? []);
     }
 
-    // ------------------------------------------------------------------------------------------------ jobs
-
-    /// <summary>Parses a job abbreviation or name as the app stores it ("war", "WAR", "War"). "None", numbers and blanks fail.</summary>
     public static bool TryParseJob(string? text, out EngineJob job)
     {
         job = default;
@@ -83,20 +62,9 @@ public sealed partial class EngineMapping(EngineHost host)
         return JobInfo.TryParse(text.Trim(), out job);
     }
 
-    /// <summary>
-    /// Main and sub job as the capped build (<see cref="CharacterBuild.Capped"/>: master level 50, capped merits, 2,100 job
-    /// points), for when there is no character. Unknown jobs, no sub job, or a sub job equal to the main job give an error.
-    /// </summary>
     public static BuildMapping CreateBuild(string? mainJob, string? subJob) =>
         CreateBuild(mainJob, subJob, new BuildInputs(CharacterBuild.MaxMasterLevel, JobPointSet.MaxSpent));
 
-    /// <summary>
-    /// The character's build: its master level, main-job job points and general merits from <paramref name="inputs"/>.
-    /// Merits the app does not store (skills, enemy critical hit rate, the job's group 1/2 choices) keep their capped values.
-    /// The app stores only the job point total, so each of the main job's 10 categories gets the highest level that total
-    /// pays for. A main job below 99 or a sub job below the master level's cap is a warning (the engine computes neither).
-    /// Invalid values give an error, never an exception.
-    /// </summary>
     public static BuildMapping CreateBuild(string? mainJob, string? subJob, BuildInputs inputs)
     {
         ArgumentNullException.ThrowIfNull(inputs);
@@ -105,9 +73,11 @@ public sealed partial class EngineMapping(EngineHost host)
         if (main == sub) return new(null, "The sub job must differ from the main job.");
 
         CharacterBuild build;
+        NinjutsuMeritExtra extra;
         try
         {
-            build = new CharacterBuild(main, sub, inputs.MasterLevel, Merits(main, inputs), JobPoints(main, inputs.JobPoints));
+            var merits = Merits(main, inputs, out extra);
+            build = new CharacterBuild(main, sub, inputs.MasterLevel, merits, JobPoints(main, inputs.JobPoints));
         }
         catch (ArgumentException e)
         {
@@ -119,18 +89,79 @@ public sealed partial class EngineMapping(EngineHost host)
             warnings.Add(new($"Main job level {inputs.MainJobLevel}", "the engine computes a level 99 main job."));
         if (inputs.SubJobLevel is { } subLevel && subLevel < build.SubJobLevel)
             warnings.Add(new($"Sub job level {subLevel}", $"the engine uses the master level's sub job level, {build.SubJobLevel}."));
-        return new(build, null) { Warnings = warnings };
+        return new(build, null) { Warnings = warnings, NinjutsuExtra = extra };
     }
 
-    private static MeritSet Merits(EngineJob main, BuildInputs i)
+    private static readonly Merit[] OtherMerits =
+        [Merit.CriticalHitRate, Merit.EnemyCriticalHitRate, Merit.Enmity, Merit.SpellInterruptionRate];
+
+    private static readonly Dictionary<string, Merit> GroupMeritsByKey = new(StringComparer.OrdinalIgnoreCase)
     {
-        var capped = MeritSet.Capped(main);
-        // Value equality: a fully capped character gives a build equal to CharacterBuild.Capped (one shared profile cache entry).
-        // HP/MP merits have 15 levels; PlayerState's no-character default is 45 (another unit), so anything above 15 is full.
-        return capped.With(Merit.HP, Math.Min(i.MeritHP, 15)).With(Merit.MP, Math.Min(i.MeritMP, 15))
+        ["g1-double-attack-rate"] = Merit.WarDoubleAttackRate,
+        ["g1-berserk-recast"] = Merit.WarBerserkRecast,
+        ["g1-triple-attack-rate"] = Merit.ThfTripleAttackRate,
+        ["g1-store-tp-effect"] = Merit.SamStoreTP,
+        ["g1-zanshin-attack-rate"] = Merit.SamZanshin,
+        ["g1-subtle-blow-effect"] = Merit.NinSubtleBlow,
+        ["g1-rapid-shot-rate"] = Merit.RngRapidShot,
+        ["g2-magic-accuracy"] = Merit.RdmMagicAccuracy,
+        ["g2-accuracy"] = Merit.RdmAccuracy,
+        ["g2-elemental-magic-magic-accuracy"] = Merit.BlmElementalMagicAccuracy,
+    };
+
+    private static readonly Dictionary<Merit, EngineJob> GroupMeritJobs = new()
+    {
+        [Merit.WarDoubleAttackRate] = EngineJob.War, [Merit.WarBerserkRecast] = EngineJob.War,
+        [Merit.ThfTripleAttackRate] = EngineJob.Thf, [Merit.SamStoreTP] = EngineJob.Sam, [Merit.SamZanshin] = EngineJob.Sam,
+        [Merit.NinSubtleBlow] = EngineJob.Nin, [Merit.RngRapidShot] = EngineJob.Rng,
+        [Merit.RdmMagicAccuracy] = EngineJob.Rdm, [Merit.RdmAccuracy] = EngineJob.Rdm,
+        [Merit.BlmElementalMagicAccuracy] = EngineJob.Blm,
+    };
+
+    internal const string NinjutsuMagicAccuracyKey = "g2-ninjutsu-magic-accuracy";
+    internal const string NinjutsuMagicAttackKey = "g2-ninjutsu-magic-attack-bonus";
+
+    private static MeritSet Merits(EngineJob main, BuildInputs i, out NinjutsuMeritExtra extra)
+    {
+        extra = NinjutsuMeritExtra.None;
+        var m = MeritSet.Capped(main).With(Merit.HP, Math.Min(i.MeritHP, 15)).With(Merit.MP, Math.Min(i.MeritMP, 15))
             .With(Merit.STR, i.MeritSTR).With(Merit.DEX, i.MeritDEX).With(Merit.VIT, i.MeritVIT).With(Merit.AGI, i.MeritAGI)
-            .With(Merit.INT, i.MeritINT).With(Merit.MND, i.MeritMND).With(Merit.CHR, i.MeritCHR)
-            .With(Merit.CriticalHitRate, i.MeritCritRate);
+            .With(Merit.INT, i.MeritINT).With(Merit.MND, i.MeritMND).With(Merit.CHR, i.MeritCHR);
+
+        if (i.GeneralMerits is { } general)
+        {
+            int Level(string key) => general.GetValueOrDefault(key);
+            foreach (var other in OtherMerits) m = m.With(other, 0);
+            m = m.With(Merit.CriticalHitRate, i.MeritCritRate)
+                .With(Merit.EnemyCriticalHitRate, Level("Enemy Crit Rate"))
+                .With(Merit.Enmity, Level("Enmity Increase") - Level("Enmity Decrease"))
+                .With(Merit.SpellInterruptionRate, Level("Spell Interruption Rate"));
+            foreach (var skill in Enum.GetValues<Skill>()) m = m.WithSkill(skill, 0);
+            foreach (var (key, level) in general)
+                if (key.StartsWith("skill-", StringComparison.OrdinalIgnoreCase) && TryEnum<Skill>(key[6..], out var skill))
+                    m = m.WithSkill(skill, level);
+        }
+        else
+        {
+            m = m.With(Merit.CriticalHitRate, i.MeritCritRate);
+        }
+
+        if (i.JobMerits is { } job)
+        {
+            for (var g = Merit.WarDoubleAttackRate; g <= Merit.Group2Other; g++) m = m.With(g, 0);
+            foreach (var (key, level) in job)
+                if (GroupMeritsByKey.TryGetValue(key, out var merit) && GroupMeritJobs[merit] == main)
+                    m = m.With(merit, level);
+            if (main == EngineJob.Nin)
+            {
+                int accuracy = job.GetValueOrDefault(NinjutsuMagicAccuracyKey), attack = job.GetValueOrDefault(NinjutsuMagicAttackKey);
+                int shared = Math.Min(accuracy, attack);
+                m = m.With(Merit.NinElementalNinjutsu, shared);
+                // NinElementalNinjutsu gives +5 ninjutsu MAcc and +4 Ninjutsu Magic Attack per level (erratum E16).
+                extra = new(5 * (accuracy - shared), 4 * (attack - shared));
+            }
+        }
+        return m;
     }
 
     private static JobPointSet JobPoints(EngineJob main, int spent)
@@ -146,12 +177,6 @@ public sealed partial class EngineMapping(EngineHost host)
         return set;
     }
 
-    // ------------------------------------------------------------------------------------------------ enemy
-
-    /// <summary>
-    /// The app's enemy as the engine's base enemy (before debuffs). Values are passed as they are;
-    /// <c>EnemyCalculator.Apply</c> validates them (e.g. Defense ≥ 0, MDB ≥ −50).
-    /// </summary>
     public static EngineEnemy ToEnemy(EnemyDto enemy)
     {
         ArgumentNullException.ThrowIfNull(enemy);
@@ -159,10 +184,6 @@ public sealed partial class EngineMapping(EngineHost host)
             enemy.MagicEvasion, enemy.MagicDefense, enemy.MagicDt);
     }
 
-    /// <summary>
-    /// <see cref="ToEnemy"/>, checked the way <c>EnemyCalculator.Apply</c> checks it (level ≥ 1, no negative defense, evasion
-    /// or magic evasion, MDB ≥ −50), so a bad user-made enemy is an error message instead of an exception mid-calculation.
-    /// </summary>
     public static bool TryToEnemy(EnemyDto dto, [NotNullWhen(true)] out EngineEnemy? enemy, [NotNullWhen(false)] out string? error)
     {
         var candidate = ToEnemy(dto);
@@ -181,15 +202,8 @@ public sealed partial class EngineMapping(EngineHost host)
         return true;
     }
 
-    // ------------------------------------------------------------------------------------------------ names
-
-    /// <summary>Letters and digits only: "Tachi: Ageha" → "TachiAgeha", "Hunter's Roll" → "HuntersRoll".</summary>
     internal static string Key(string? text) => text is null ? "" : new string(text.Where(char.IsLetterOrDigit).ToArray());
 
-    /// <summary>
-    /// <paramref name="text"/> as a member of <typeparamref name="T"/> by its letters (case-insensitive). Numbers, "None" and
-    /// "Custom" (which need a value the app does not have) never match.
-    /// </summary>
     internal static bool TryEnum<T>(string? text, out T value) where T : struct, Enum
     {
         value = default;
@@ -200,6 +214,5 @@ public sealed partial class EngineMapping(EngineHost host)
         return Enum.TryParse(key, ignoreCase: true, out value) && Enum.IsDefined(value);
     }
 
-    /// <summary>True when an app selection string means "nothing picked".</summary>
     internal static bool IsNone(string? text) => string.IsNullOrWhiteSpace(text) || text.Trim().Equals("None", StringComparison.OrdinalIgnoreCase);
 }
