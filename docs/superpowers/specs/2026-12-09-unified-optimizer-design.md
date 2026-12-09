@@ -32,7 +32,6 @@ Longer runs are fine. A run shows the best set found so far and has a Stop butto
 ## Non-goals
 
 - The "best X alternatives" panel itself (a follow-up).
-- New stats beyond those the two optimizers have today, plus the engine goals above.
 - **Weighted blends.** The user accepted losing the Hill Climb's weights (for example "Attack 3, Accuracy 1"): goals are requirements plus a priority order only.
 - The desktop app's layout beyond what the shared components give it.
 
@@ -60,9 +59,38 @@ The user picked **A**.
 
 ### Goal model
 
-`StatGoal` stays as it is. The catalog (`BuilderStatCatalog`) grows to cover the Hill Climb's stats: STR, DEX, VIT, AGI, INT, MND, CHR, HP, MP, Gear Haste, Evasion, Attack, Accuracy, Store TP, DT, PDT, MDT (as today's Physical / Magic Reduction), Fast Cast, Quick Cast, Conserve MP, SIRD, Enhancing Duration, WSD, PDL, Crit Rate, the magic skills, plus the 24 it has. Stats both optimizers had keep one name each.
+`StatGoal` stays as it is. The catalog (`BuilderStatCatalog`) grows from 24 stats to **every stat the gear data has**, plus a few combined goals (see "The full stat catalog" below). Stats both optimizers had keep one name each.
 
-Three **engine goals** join the catalog: `WS Damage`, `Spell Damage`, `Time to TP`. They are only offered when their inputs are set (a weapon skill; a spell; a target TP), and only one engine goal can be in a run. Engine goals can be `Maximize` / `Minimize` (Time to TP is `Minimize`) or requirements (for example "Time to TP at most 6 s" with "Physical Reduction at least 50" as the goal).
+Three **engine goals** join the catalog: `WS Damage`, `Spell Damage`, `Time to TP`. They are only offered when their inputs are set (a weapon skill; a spell; a target TP), and only one of these three can be in a run. The engine-computed totals in the catalog (Total Accuracy, Total Magic Accuracy) can sit beside it, for example "WS Damage, with Total Accuracy at least 1,200". Engine goals can be `Maximize` / `Minimize` (Time to TP is `Minimize`) or requirements (for example "Time to TP at most 6 s" with "Physical Reduction at least 50" as the goal).
+
+### The full stat catalog
+
+The user wants nothing missing: recast reduction, magic accuracy, cure potency, resistances and the rest. So the catalog is built from the data, not a hand-picked list.
+
+**Rule.** Every numeric stat key that appears on an item in the gear files (`ammo`, `back`, `body`, `earrings`, `feet`, `grip`, `hands`, `head`, `legs`, `neck`, `ranged`, `rings`, `shields`, `waist`, `weapons`) is a selectable goal. Today that is **288 keys**. Excluded: item facts that aren't stats (`DMG`, `Delay`, `Level`, `Item Level`, `IconId`, `MainHandOnly`, `SubHandOnly`). A test reads the gear files and fails if a stat key has no catalog entry, so new data can't silently go missing.
+
+Each entry says how items combine (sum, or the largest single value as proc chances do today with `StatAggregation.Max`), its default cap where the game has one, and its group in the UI. Groups, with examples from the data:
+
+- **Attributes**: STR, DEX, VIT, AGI, INT, MND, CHR, HP, MP, HP%, MP%.
+- **Melee**: Accuracy, Attack, Gear Haste, Store TP, Dual Wield, DA, TA, QA, Crit Rate, Crit Damage, Subtle Blow, Subtle Blow II, Zanshin, Counter, Martial Arts, Kick Attacks, Double Damage%, Regain.
+- **Ranged**: Ranged Accuracy, Ranged Attack, Snapshot, Rapid Shot, Double/Triple Shot, Barrage, True Shot, Recycle.
+- **Weapon skills**: Weapon Skill Damage, Weapon Skill Accuracy, TP Bonus, PDL, Skillchain Bonus, Elemental WS Damage%.
+- **Magic offense**: Magic Accuracy, Magic Accuracy Skill, Magic Attack, Magic Damage, Magic Burst Damage, Magic Burst Damage II, Magic Burst Accuracy, Elemental Bonus (and per element), Occult Acumen, Ninjutsu Magic Attack, Drain and Aspir Potency%.
+- **Casting**: Fast Cast, Quick Cast%, the spell-family casting time reductions (Cure, Elemental, Song, Utsusemi, Healing, Enhancing, Enfeebling, Dark, Blue, Stoneskin Spellcasting Time%), the recast reductions (Elemental, Blue, Healing, Ninjutsu Recast% and Song / Ninjutsu Recast (s)), Conserve MP, SIRD.
+- **Healing and support**: Cure Potency, Cure Potency II, Cure Potency Received, Cure MP Conversion, Divine Benison, Waltz Potency, Regen, Regen Potency, Regen Duration, Refresh, Enhancing Magic Duration, Phalanx Received, All Songs.
+- **Defense**: Defense, Evasion, Magic Evasion, Magic Defense, DT, PDT, MDT, BDT, PDT2, MDT2, Shield Block Rate, Parrying Rate, the absorb/annul chances, Enmity.
+- **Resistances**: Fire, Ice, Wind, Earth, Lightning, Water, Light and Dark Resist; Resist All Status and each status (Silence, Charm, Gravity, Amnesia, Stun, Petrify, Bind, Sleep, Paralyze, Slow, Poison).
+- **Skills**: every combat, magic and instrument skill.
+- **Pet**: every Pet, Automaton, Avatar and Blood Pact stat (61 keys).
+- **Job-specific**: the rest (Treasure Hunter, Phantom Roll, Daken, Sneak/Trick Attack Bonus, Fencer, Hasso+ JA Haste, Futae Bonus and so on).
+
+**Combined goals**, for what players actually aim at:
+
+- **Physical Reduction** (DT + PDT + PDT2) and **Magic Reduction** (DT + MDT + MDT2), as the Builder has today, with the game's caps.
+- **Cast time** and **Recast** (the Hill Climb's `SpellTiming` goals) for the selected spell: these fold Fast Cast, the spell family's casting time reduction, Gear Haste and the recast reductions into seconds, so "recast timer reduction" is a goal in seconds, not just a list of percentages.
+- **Total Magic Accuracy** and **Total Accuracy**, the figures the Stats panel shows, which include skill and the governing attribute, not just the gear stat. These come from the engine, so they are engine goals bounded like the damage goals (below).
+
+**What a goal's value means.** A stat goal's value is the same total the Stats panel shows for that stat, where the panel shows it: the gear sum plus the character's base for this run (jobs, traits, merits, buffs), with that base computed once from the engine at the start of the run because nothing but gear changes during a run. Stats the panel doesn't show are the gear sum.
 
 ### The search
 
@@ -116,7 +144,7 @@ When the new panel covers every Hill Climb goal and its tests pass, the Hill Cli
 ## Delivery order
 
 1. **Spike (throwaway).** Measure node counts and run times for WS damage on two real jobs with the bound above, in the browser. Check that each formula used is non-decreasing in every stat it reads (or find the ones that aren't). **Threshold (the user's): a typical WS damage run in the browser must prove the best set within about 2 minutes.** If it doesn't, tighten the bound and the pruning and measure again before step 3; if that can't get under 2 minutes, stop and bring the numbers back to the user before building further.
-2. **Catalog and goal model**: the merged stat list (including Cast time and Recast) and presets on the Builder; still two tabs. Draft the `Time to TP` engine erratum.
+2. **Catalog and goal model**: the full stat catalog (every gear stat, the combined goals, Cast time and Recast) with its coverage test, and the presets, on the Builder; still two tabs. Draft the `Time to TP` engine erratum.
 3. **Engine goals: WS Damage and Spell Damage** in the exact search, with workers.
 4. **Engine erratum, then Time to TP.**
 5. **One panel**: replace the two tabs.
