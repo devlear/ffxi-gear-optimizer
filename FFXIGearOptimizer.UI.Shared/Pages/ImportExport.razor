@@ -1,0 +1,129 @@
+@page "/import-export"
+@using FFXIGearOptimizer.Core.Data.UserData
+@inject UserDataBackup Backup
+@inject IJSRuntime JS
+@inject IDialogService DialogService
+@inject NavigationManager Navigation
+
+<PageTitle>Import/Export</PageTitle>
+
+<h3>Import/Export</h3>
+
+<MudText Typo="Typo.body2" Class="mb-4">
+    Your characters, their jobs, merits, missions and gear, your settings and your saved profiles are kept in this browser.
+    Export them to a file to keep a backup or move them to another browser or device, then import that file there.
+</MudText>
+
+<MudPaper Class="pa-4 mb-4" Outlined="true">
+    <MudText Typo="Typo.h6">Export</MudText>
+    <MudText Typo="Typo.body2" Class="mb-3">Saves everything to a backup file (backup version @UserDataBackup.CurrentVersion).</MudText>
+    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Download"
+               Disabled="_busy" OnClick="ExportAsync">Export backup</MudButton>
+</MudPaper>
+
+<MudPaper Class="pa-4 mb-4" Outlined="true">
+    <MudText Typo="Typo.h6">Import</MudText>
+    <MudText Typo="Typo.body2" Class="mb-3">Replaces everything saved in this browser with what's in the backup file.</MudText>
+    <label class="mud-button-root mud-button mud-button-filled mud-button-filled-primary mud-button-filled-size-medium mud-ripple import-label @(_busy ? "mud-disabled" : "")">
+        <MudIcon Icon="@Icons.Material.Filled.Upload" Size="Size.Small" Class="mr-2" />Import backup
+        <InputFile OnChange="ImportAsync" accept=".json,application/json" disabled="@_busy" class="import-input" />
+    </label>
+</MudPaper>
+
+@if (_message is not null)
+{
+    <MudAlert Severity="_severity" ShowCloseIcon="true" CloseIconClicked="() => _message = null">@_message</MudAlert>
+}
+
+<style>
+    .import-label { cursor: pointer; position: relative; }
+    .import-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+</style>
+
+@code {
+    private const long MaxFileBytes = 20 * 1024 * 1024;
+
+    private bool _busy;
+    private string? _message;
+    private Severity _severity = Severity.Info;
+
+    private async Task ExportAsync()
+    {
+        _busy = true;
+        _message = null;
+        try
+        {
+            var now = DateTimeOffset.Now;
+            var json = await Backup.ExportAsync(now);
+            var module = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/FFXIGearOptimizer.UI.Shared/js/fileDownload.js");
+            await module.InvokeVoidAsync("downloadText", $"ffxi-gear-optimizer-backup-{now:yyyy-MM-dd}.json", json);
+            await module.DisposeAsync();
+            Show(Severity.Success, "Backup exported.");
+        }
+        catch (Exception ex) when (ex is BackupFormatException or UserDataStoreException or JSException)
+        {
+            Show(Severity.Error, ex.Message);
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private async Task ImportAsync(InputFileChangeEventArgs e)
+    {
+        _busy = true;
+        _message = null;
+        try
+        {
+            string contents;
+            try
+            {
+                using var reader = new StreamReader(e.File.OpenReadStream(MaxFileBytes));
+                contents = await reader.ReadToEndAsync();
+            }
+            catch (IOException)
+            {
+                Show(Severity.Error, "That file is too large to be a backup.");
+                return;
+            }
+
+            BackupSummary summary;
+            try
+            {
+                summary = UserDataBackup.Read(contents);
+            }
+            catch (BackupFormatException ex)
+            {
+                Show(Severity.Error, ex.Message);
+                return;
+            }
+
+            var made = summary.ExportedAt is { } at ? $" made {at.ToLocalTime():MMM d, yyyy h:mm tt}" : "";
+            var confirmed = await DialogService.ShowMessageBoxAsync(
+                "Import backup",
+                $"This backup{made} has {Count(summary.Characters, "character")}, {Count(summary.Profiles, "profile")} and {(summary.HasSettings ? "settings" : "no settings")}. Importing replaces everything saved in this browser.",
+                yesText: "Import", cancelText: "Cancel");
+            if (confirmed != true) return;
+
+            await Backup.ImportAsync(contents);
+            Navigation.NavigateTo(Navigation.Uri, forceLoad: true);
+        }
+        catch (Exception ex) when (ex is BackupFormatException or UserDataStoreException)
+        {
+            Show(Severity.Error, ex.Message);
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private static string Count(int n, string noun) => $"{n} {noun}{(n == 1 ? "" : "s")}";
+
+    private void Show(Severity severity, string message)
+    {
+        _severity = severity;
+        _message = message;
+    }
+}
