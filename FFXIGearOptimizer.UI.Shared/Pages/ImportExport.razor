@@ -10,7 +10,7 @@
 <h3>Import/Export</h3>
 
 <MudText Typo="Typo.body2" Class="mb-4">
-    Your characters, their jobs, merits, missions and gear, your settings and your saved profiles are kept in this browser.
+    Your characters, their jobs, merits, missions and gear, your saved gear sets, your settings and your saved profiles are kept in this browser.
     Export them to a file to keep a backup or move them to another browser or device, then import that file there.
 </MudText>
 
@@ -102,7 +102,7 @@
             var made = summary.ExportedAt is { } at ? $" made {at.ToLocalTime():MMM d, yyyy h:mm tt}" : "";
             var confirmed = await DialogService.ShowMessageBoxAsync(
                 "Import backup",
-                $"This backup{made} has {Count(summary.Characters, "character")}, {Count(summary.Profiles, "profile")} and {(summary.HasSettings ? "settings" : "no settings")}. Importing replaces everything saved in this browser.",
+                $"This backup{made} has {Count(summary.Characters, "character")}, {Count(summary.GearSets, "gear set")}, {Count(summary.Profiles, "profile")} and {(summary.HasSettings ? "settings" : "no settings")}. Importing replaces everything saved in this browser.",
                 yesText: "Import", cancelText: "Cancel");
             if (confirmed != true) return;
 

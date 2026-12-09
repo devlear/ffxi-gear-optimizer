@@ -1,12 +1,13 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using FFXIGearOptimizer.Core.Data;
+using FFXIGearOptimizer.Core.GearSets.Saved;
 using FFXIGearOptimizer.Core.Services;
 using FFXIGearOptimizer.Core.Settings;
 
 namespace FFXIGearOptimizer.Core.Data.UserData;
 
-public sealed record BackupSummary(int Version, DateTimeOffset? ExportedAt, int Characters, int Profiles, bool HasSettings);
+public sealed record BackupSummary(int Version, DateTimeOffset? ExportedAt, int Characters, int Profiles, bool HasSettings, int GearSets = 0);
 
 public sealed class BackupFormatException(string message, Exception? inner = null) : Exception(message, inner);
 
@@ -17,7 +18,7 @@ public sealed class UserDataBackup(IUserDataStore store)
 
     private static readonly JsonSerializerOptions WriteOptions = new() { WriteIndented = true };
 
-    private static readonly string[] SingleKeys = [CharacterRepository.Key, CharacterRepository.ActiveKey, AppSettingsService.Key];
+    private static readonly string[] SingleKeys = [CharacterRepository.Key, CharacterRepository.ActiveKey, AppSettingsService.Key, SavedGearSetRepository.Key];
 
     public async Task<string> ExportAsync(DateTimeOffset exportedAt, CancellationToken ct = default)
     {
@@ -93,6 +94,8 @@ public sealed class UserDataBackup(IUserDataStore store)
 
         if (documents[CharacterRepository.Key] is { } characters && characters is not JsonArray)
             throw new BackupFormatException("The characters in this backup aren't a list.");
+        if (documents[SavedGearSetRepository.Key] is { } gearSets && gearSets is not JsonArray)
+            throw new BackupFormatException("The saved gear sets in this backup aren't a list.");
 
         DateTimeOffset? exportedAt = root["exportedAt"] is JsonValue at && at.TryGetValue(out string? text)
             && DateTimeOffset.TryParse(text, out var parsed) ? parsed : null;
@@ -110,7 +113,8 @@ public sealed class UserDataBackup(IUserDataStore store)
         backup.ExportedAt,
         backup.Documents[CharacterRepository.Key] is JsonArray characters ? characters.Count : 0,
         backup.Documents.Count(d => d.Key.StartsWith(ProfileService.KeyPrefix, StringComparison.Ordinal)),
-        backup.Documents.ContainsKey(AppSettingsService.Key));
+        backup.Documents.ContainsKey(AppSettingsService.Key),
+        backup.Documents[SavedGearSetRepository.Key] is JsonArray gearSets ? gearSets.Count : 0);
 
     private async Task<IReadOnlyList<string>> BackedUpKeysAsync(CancellationToken ct)
     {
