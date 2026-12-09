@@ -3,17 +3,6 @@ using FFXIGearOptimizer.Core.PlayerConfig;
 
 namespace FFXIGearOptimizer.Core.Engine;
 
-/// <summary>
-/// What the app knows about the character for <see cref="EngineMapping.CreateBuild(string?, string?, BuildInputs)"/>: levels,
-/// the main job's total job points, and the general merits the app stores. Defaults are the capped values, used where the
-/// app has no data (<see cref="From(OptimizationRequest)"/> has no merits).
-/// </summary>
-/// <param name="MasterLevel">0–50.</param>
-/// <param name="JobPoints">Total job points spent in the main job, 0–2100.</param>
-/// <param name="MainJobLevel">The engine computes a level-99 main job; anything lower is a warning.</param>
-/// <param name="SubJobLevel">
-/// Null = the master level's cap. The engine derives the sub job level from the master level, so a lower one is a warning.
-/// </param>
 public sealed record BuildInputs(int MasterLevel, int JobPoints, int MainJobLevel = 99, int? SubJobLevel = null)
 {
     public int MeritHP { get; init; } = 15;
@@ -27,7 +16,10 @@ public sealed record BuildInputs(int MasterLevel, int JobPoints, int MainJobLeve
     public int MeritCHR { get; init; } = 15;
     public int MeritCritRate { get; init; } = 5;
 
-    /// <summary>Everything the player panel holds: levels, job points and the general merits.</summary>
+    public IReadOnlyDictionary<string, int>? GeneralMerits { get; init; }
+
+    public IReadOnlyDictionary<string, int>? JobMerits { get; init; }
+
     public static BuildInputs From(PlayerState state)
     {
         ArgumentNullException.ThrowIfNull(state);
@@ -36,13 +28,40 @@ public sealed record BuildInputs(int MasterLevel, int JobPoints, int MainJobLeve
             MeritHP = state.MeritHP, MeritMP = state.MeritMP,
             MeritSTR = state.MeritSTR, MeritDEX = state.MeritDEX, MeritVIT = state.MeritVIT, MeritAGI = state.MeritAGI,
             MeritINT = state.MeritINT, MeritMND = state.MeritMND, MeritCHR = state.MeritCHR, MeritCritRate = state.MeritCritRate,
+            GeneralMerits = state.GeneralMerits,
+            JobMerits = state.JobMeritsFor(state.MainJob),
         };
     }
 
-    /// <summary>A hill-climb request: levels and job points (it carries no merits or sub job level, so those are capped).</summary>
     public static BuildInputs From(OptimizationRequest request)
     {
         ArgumentNullException.ThrowIfNull(request);
         return new(request.MasterLevel, request.JobPoints, request.MainJobLevel);
+    }
+
+    public bool Equals(BuildInputs? other) =>
+        other is not null
+        && MasterLevel == other.MasterLevel && JobPoints == other.JobPoints
+        && MainJobLevel == other.MainJobLevel && SubJobLevel == other.SubJobLevel
+        && MeritHP == other.MeritHP && MeritMP == other.MeritMP
+        && MeritSTR == other.MeritSTR && MeritDEX == other.MeritDEX && MeritVIT == other.MeritVIT && MeritAGI == other.MeritAGI
+        && MeritINT == other.MeritINT && MeritMND == other.MeritMND && MeritCHR == other.MeritCHR
+        && MeritCritRate == other.MeritCritRate
+        && SameLevels(GeneralMerits, other.GeneralMerits) && SameLevels(JobMerits, other.JobMerits);
+
+    public override int GetHashCode()
+    {
+        var h = new HashCode();
+        h.Add(MasterLevel); h.Add(JobPoints); h.Add(MainJobLevel); h.Add(SubJobLevel);
+        h.Add(MeritHP); h.Add(MeritMP); h.Add(MeritSTR); h.Add(MeritDEX); h.Add(MeritVIT);
+        h.Add(MeritAGI); h.Add(MeritINT); h.Add(MeritMND); h.Add(MeritCHR); h.Add(MeritCritRate);
+        h.Add(GeneralMerits?.Count ?? -1); h.Add(JobMerits?.Count ?? -1);
+        return h.ToHashCode();
+    }
+
+    private static bool SameLevels(IReadOnlyDictionary<string, int>? a, IReadOnlyDictionary<string, int>? b)
+    {
+        if (a is null || b is null) return a is null && b is null;
+        return a.Count == b.Count && a.All(kv => b.TryGetValue(kv.Key, out var v) && v == kv.Value);
     }
 }
