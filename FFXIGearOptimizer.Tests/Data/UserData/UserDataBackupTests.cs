@@ -3,6 +3,7 @@ using System.Text.Json.Nodes;
 using AwesomeAssertions;
 using FFXIGearOptimizer.Core.Data;
 using FFXIGearOptimizer.Core.Data.UserData;
+using FFXIGearOptimizer.Core.GearSets.Saved;
 using FFXIGearOptimizer.Core.PlayerConfig;
 
 namespace FFXIGearOptimizer.Tests.Data.UserData;
@@ -22,6 +23,11 @@ public class UserDataBackupTests
         await store.SetAsync("settings", """{"Theme":"dark"}""");
         await store.SetAsync("profiles/Main", """{"MainJob":"sam"}""");
         await store.SetAsync("profiles/Alt", """{"MainJob":"nin"}""");
+        await new SavedGearSetRepository(store).SaveAsync(new SavedGearSet
+        {
+            Name = "Savage TP", MainJob = "war", SubJob = "thf", SavedAt = ExportTime,
+            Slots = { ["main"] = "Naegling", ["head"] = null },
+        });
         return store;
     }
 
@@ -35,7 +41,7 @@ public class UserDataBackupTests
         root["version"]!.GetValue<int>().Should().Be(UserDataBackup.CurrentVersion);
         DateTimeOffset.Parse(root["exportedAt"]!.GetValue<string>()).Should().Be(ExportTime);
         root["documents"]!.AsObject().Select(d => d.Key).Should().BeEquivalentTo(
-            ["characters", "active-character", "settings", "profiles/Main", "profiles/Alt"]);
+            ["characters", "active-character", "settings", "gear-sets", "profiles/Main", "profiles/Alt"]);
         root["documents"]!["characters"]!.AsArray().Should().HaveCount(2);
         root["documents"]!["settings"]!["Theme"]!.GetValue<string>().Should().Be("dark");
     }
@@ -58,10 +64,13 @@ public class UserDataBackupTests
 
         var summary = await new UserDataBackup(target).ImportAsync(json);
 
-        summary.Should().Be(new BackupSummary(1, ExportTime, 2, 2, true));
+        summary.Should().Be(new BackupSummary(1, ExportTime, 2, 2, true, 1));
         var characters = await new CharacterRepository(target).GetAllAsync();
         characters.Select(c => c.Name).Should().Equal("Testchar", "Alt");
         characters[0].GeneralMerits["STR"].Should().Be(5);
+        var set = (await new SavedGearSetRepository(target).GetForAsync(null, "war")).Should().ContainSingle().Subject;
+        set.Name.Should().Be("Savage TP");
+        set.Slots["main"].Should().Be("Naegling");
         foreach (var key in new[] { "active-character", "settings", "profiles/Main", "profiles/Alt" })
             JsonNode.DeepEquals(JsonNode.Parse((await target.GetAsync(key))!), JsonNode.Parse((await source.GetAsync(key))!))
                 .Should().BeTrue(key);
@@ -77,6 +86,7 @@ public class UserDataBackupTests
 
         (await target.GetAsync("characters")).Should().BeNull();
         (await target.GetAsync("settings")).Should().BeNull();
+        (await target.GetAsync("gear-sets")).Should().BeNull();
         (await target.ListKeysAsync("profiles/")).Should().BeEmpty();
     }
 
@@ -93,6 +103,7 @@ public class UserDataBackupTests
     [InlineData("""{"format":"ffxi-gear-optimizer-backup","version":1,"documents":{"profiles/":{}}}""", "unknown entry")]
     [InlineData("""{"format":"ffxi-gear-optimizer-backup","version":1,"documents":{"settings":null}}""", "is empty")]
     [InlineData("""{"format":"ffxi-gear-optimizer-backup","version":1,"documents":{"characters":{}}}""", "aren't a list")]
+    [InlineData("""{"format":"ffxi-gear-optimizer-backup","version":1,"documents":{"gear-sets":{}}}""", "gear sets in this backup aren't a list")]
     public async Task Import_RejectsBadFiles_AndLeavesSavedDataAlone(string file, string message)
     {
         var target = await FilledStoreAsync();
