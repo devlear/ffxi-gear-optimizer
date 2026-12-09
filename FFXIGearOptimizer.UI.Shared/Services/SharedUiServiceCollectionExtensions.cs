@@ -1,6 +1,7 @@
 using FFXIGearOptimizer.Core.Engine;
 using FFXIGearOptimizer.Core.Data;
 using FFXIGearOptimizer.Core.Data.StaticData;
+using FFXIGearOptimizer.Core.GearSets.Saved;
 using FFXIGearOptimizer.Core.Jobs.Services;
 using FFXIGearOptimizer.Core.Mechanics.Interfaces;
 using FFXIGearOptimizer.Core.Mechanics.Services;
@@ -32,6 +33,7 @@ public static class SharedUiServiceCollectionExtensions
             sp.GetRequiredService<PlayerState>()));
 
         services.AddSingleton<GearSetDefinitionRepository>();
+        services.AddSingleton<SavedGearSetRepository>();
         services.AddScoped<IOptimizationService, OptimizationService>();
         services.TryAddSingleton<IHillClimbWorkerWarmup, NullHillClimbWorkerWarmup>();
         services.AddInProcessBuilder();

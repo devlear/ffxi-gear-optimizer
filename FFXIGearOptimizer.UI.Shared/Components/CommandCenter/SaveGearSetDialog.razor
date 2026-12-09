@@ -1,0 +1,53 @@
+@using FFXIGearOptimizer.Core.GearSets.Saved
+
+<MudDialog>
+    <DialogContent>
+        <div class="cc-save-set">
+            <p class="cc-save-set-note">Saves the equipped gear as a @JobLabel set@(CharacterName != null ? $" for {CharacterName}" : "").</p>
+            <MudTextField T="string" @bind-Value="_name" Label="Set name" Variant="Variant.Outlined" Margin="Margin.Dense"
+                          AutoFocus="true" MaxLength="60" Immediate="true" OnKeyDown="OnKeyDown"
+                          aria-label="Set name" />
+            @if (Replaces)
+            {
+                <MudAlert Severity="Severity.Warning" Dense="true" Class="mt-2">A @JobLabel set named "@Trimmed" already exists. Saving replaces it.</MudAlert>
+            }
+        </div>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Cancel</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="@(Trimmed.Length == 0)" OnClick="Save">
+            @(Replaces ? "Replace" : "Save")
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+<style>
+    .cc-save-set-note { margin: 0 0 10px; font-size: 13px; color: #5a6576; }
+</style>
+
+@code {
+    [CascadingParameter] IMudDialogInstance MudDialog { get; set; } = default!;
+
+    [Parameter] public string MainJob { get; set; } = "";
+    [Parameter] public string? CharacterName { get; set; }
+    [Parameter] public IReadOnlyList<string> ExistingNames { get; set; } = [];
+
+    private string? _name;
+
+    private string Trimmed => (_name ?? "").Trim();
+    private string JobLabel => MainJob.ToUpperInvariant();
+    private bool Replaces => Trimmed.Length > 0 && ExistingNames.Any(n => string.Equals(n, Trimmed, StringComparison.OrdinalIgnoreCase));
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private void Save()
+    {
+        if (Trimmed.Length == 0) return;
+        MudDialog.Close(DialogResult.Ok(Trimmed));
+    }
+
+    private void OnKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter") Save();
+    }
+}

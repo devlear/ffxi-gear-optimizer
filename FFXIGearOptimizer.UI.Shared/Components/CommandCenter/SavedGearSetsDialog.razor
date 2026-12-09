@@ -1,0 +1,108 @@
+@using FFXIGearOptimizer.Core.GearSets.Saved
+@using FFXIGearOptimizer.Core.Data.UserData
+@using FFXIGearOptimizer.UI.Shared.Services
+@inject SavedGearSetRepository Repository
+
+<MudDialog>
+    <DialogContent>
+        <div class="cc-saved-sets">
+            <p class="cc-saved-sets-note">@JobLabel sets@(CharacterName != null ? $" for {CharacterName}" : " saved with no character"). Loading a set replaces the equipped gear; locked slots keep theirs.</p>
+            @if (_error != null)
+            {
+                <MudAlert Severity="Severity.Error" Dense="true" Class="mb-2">@_error</MudAlert>
+            }
+            @if (_sets == null)
+            {
+                <MudProgressLinear Indeterminate="true" />
+            }
+            else if (_sets.Count == 0)
+            {
+                <p class="cc-saved-sets-empty">No saved @JobLabel sets yet. Use Save Set to save the equipped gear.</p>
+            }
+            else
+            {
+                <ul class="cc-saved-sets-list">
+                    @foreach (var set in _sets)
+                    {
+                        var s = set;
+                        <li class="cc-saved-set" @key="s.Name">
+                            <div class="cc-saved-set-text">
+                                <span class="cc-saved-set-name">@s.Name</span>
+                                <span class="cc-saved-set-meta">@Summary(s)</span>
+                            </div>
+                            <MudButton Variant="Variant.Outlined" Size="Size.Small" Color="Color.Primary"
+                                       aria-label="@($"Load {s.Name}")" OnClick="() => Load(s)">Load</MudButton>
+                            <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small"
+                                           aria-label="@($"Delete {s.Name}")" Title="Delete this set" OnClick="() => Delete(s)" />
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Close">Close</MudButton>
+    </DialogActions>
+</MudDialog>
+
+<style>
+    .cc-saved-sets-note, .cc-saved-sets-empty { margin: 0 0 10px; font-size: 13px; color: #5a6576; }
+    .cc-saved-sets-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .cc-saved-set { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #dde2ea; border-radius: 8px; }
+    .cc-saved-set-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+    .cc-saved-set-name { font-weight: 600; color: #1b2230; overflow-wrap: anywhere; }
+    .cc-saved-set-meta { font-size: 12px; color: #5a6576; }
+</style>
+
+@code {
+    [CascadingParameter] IMudDialogInstance MudDialog { get; set; } = default!;
+
+    [Parameter] public string MainJob { get; set; } = "";
+    [Parameter] public Guid? CharacterId { get; set; }
+    [Parameter] public string? CharacterName { get; set; }
+
+    private List<SavedGearSet>? _sets;
+    private string? _error;
+
+    private string JobLabel => MainJob.ToUpperInvariant();
+
+    protected override async Task OnInitializedAsync() => await Reload();
+
+    private async Task Reload()
+    {
+        try
+        {
+            _sets = await Repository.GetForAsync(CharacterId, MainJob);
+        }
+        catch (Exception ex)
+        {
+            _sets = [];
+            _error = $"Saved sets could not be read: {ex.Message}";
+        }
+    }
+
+    private static string Summary(SavedGearSet set)
+    {
+        var count = set.Slots.Values.Count(v => !string.IsNullOrWhiteSpace(v));
+        var sub = string.IsNullOrEmpty(set.SubJob) || set.SubJob == "none" ? "" : $"/{set.SubJob.ToUpperInvariant()}";
+        return $"{set.MainJob.ToUpperInvariant()}{sub} · {count} item{(count == 1 ? "" : "s")} · saved {set.SavedAt.ToLocalTime():yyyy-MM-dd HH:mm}";
+    }
+
+    private void Load(SavedGearSet set) => MudDialog.Close(DialogResult.Ok(set));
+
+    private async Task Delete(SavedGearSet set)
+    {
+        try
+        {
+            await Repository.DeleteAsync(CharacterId, MainJob, set.Name);
+            _error = null;
+        }
+        catch (UserDataStoreException ex)
+        {
+            _error = $"The set could not be deleted: {ex.Message}";
+        }
+        await Reload();
+    }
+
+    private void Close() => MudDialog.Cancel();
+}
