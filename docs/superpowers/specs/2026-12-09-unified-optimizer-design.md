@@ -1,6 +1,27 @@
 # One optimizer for the Command Center
 
-Date: 2026-12-09. Status: draft for approval (builder check done; the user's answers are folded in).
+Date: 2026-12-09. Status: approved; revised the same day after the spike (see "Revision after the spike").
+
+## Revision after the spike
+
+The spike (`2026-12-09-unified-optimizer-spike.md`) showed an exact search can't prove the best set for engine goals in reasonable time. The optimistic bound is about 2× the real optimum, so the search barely prunes: an estimated 1.5 years for WAR Savage Blade and 1 month for SAM Tachi: Fudo on one desktop core, against a 2-minute limit. A second test showed the regular Hill Climb is already strong. Up to 10 rounds of re-running the Hill Climb without the items earlier rounds used, followed by an exact search over all the rounds' items, never beat the first Hill Climb set in either case.
+
+**The user's decision:** engine goals (WS Damage, Spell Damage, Time to TP) use the **plain Hill Climb**, labelled **"Best found"**. Stat-only runs keep the exact search and its **"Proven best"** label. Where this section and the rest of the document disagree, this section wins:
+
+- **Goal 4** ("an exact search for every goal") now covers stat-only runs only. A run with an engine goal is a Hill Climb run.
+- **"The search", items 1–6 and the bound** apply to nothing now. Items 7 (fixed context) and 8 (ignored and locked slots) still apply to both searches.
+- **The `PlayerStats` erratum isn't needed.** The Hill Climb evaluates real sets only, and the adapter already computes time to TP (`EngineCalculator.ComputeTp`).
+- **Requirements in a Hill Climb run** must be met before anything else, as in the exact search. The Hill Climb compares sets by shortfall on requirements first, then the goals in priority order, using the same `GoalEvaluator`. It doesn't use weights. If it ends without a set that meets every requirement, the result says "No set found that meets: …".
+- **Browser:** Hill Climb runs keep using the existing Web Worker pool. Stat-only runs keep their current path.
+- **Outcome chips:** "Proven best" (exact, finished), "Best found (stopped)", "Best found (time limit)", and "Best found" (Hill Climb finished).
+- **Removal (step 6)** removes the old Hill Climb *panel* (`OptimizationCommandRow.razor`) and its weighted goal model. The Hill Climb search core and its workers stay, driven by the new goal model.
+- **Delivery order (replaces the list below):**
+  1. Spike (done).
+  2. Catalog and goal model (unchanged), without the erratum.
+  3. Engine goals WS Damage and Spell Damage, run by the Hill Climb on the shared goal model (requirements first, then priorities), with workers.
+  4. Time to TP as an engine goal, from `ComputeTp`.
+  5. One panel.
+  6. Remove the old Hill Climb panel and weights.
 
 ## Why
 

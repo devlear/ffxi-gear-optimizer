@@ -24,6 +24,14 @@ The engine's `Item` constructor is internal (`FFXIGearOptimizer.Engine/Item.cs:1
 
 **Cost if wrong:** step 3 waits on the clean agent. The cost is time only; nothing gets rebuilt.
 
+## Update after the spike (2026-12-09)
+
+- Task 1 is done. The spike failed the gate.
+- The user's decision is to use the plain Hill Climb for engine goals; see the spec's "Revision after the spike".
+- **Task 6 (the erratum) is dropped:** nothing needs it now.
+- Tasks 2–5 and 7 are unchanged, and step 2 starts from `feature/unified-optimizer`.
+- The ruling above about the erratum no longer applies.
+
 ## Global Constraints
 
 - Never edit `FFXIGearOptimizer.Engine/` or `FFXIGearOptimizer.Engine.Tests/`. Engine gaps become an erratum in `docs/engine-specs/`.
