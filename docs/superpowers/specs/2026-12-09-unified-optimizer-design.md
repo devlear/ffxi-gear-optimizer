@@ -13,7 +13,7 @@ The spike (`2026-12-09-unified-optimizer-spike.md`) showed an exact search can't
 - **The `PlayerStats` erratum isn't needed.** The Hill Climb evaluates real sets only, and the adapter already computes time to TP (`EngineCalculator.ComputeTp`).
 - **Requirements in a Hill Climb run** must be met before anything else, as in the exact search. The Hill Climb compares sets by shortfall on requirements first, then the goals in priority order, using the same `GoalEvaluator`. It doesn't use weights. If it ends without a set that meets every requirement, the result says "No set found that meets: …".
 - **Browser:** Hill Climb runs keep using the existing Web Worker pool. Stat-only runs keep their current path.
-- **Outcome chips:** "Proven best" (exact, finished), "Best found (stopped)", "Best found (time limit)", and "Best found" (Hill Climb finished).
+- **Outcome chips:** "Proven best" (exact search, finished), "Best found" (Hill Climb finished, or an exact search that ended unproven) and "Best found (stopped)" (the user pressed Stop). The Hill Climb has no time limit: it runs until no move improves the set (user decision, 2026-12-10).
 - **Removal (step 6)** removes the old Hill Climb *panel* (`OptimizationCommandRow.razor`) and its weighted goal model. The Hill Climb search core and its workers stay, driven by the new goal model.
 - **Delivery order (replaces the list below):**
   1. Spike (done).
@@ -147,7 +147,7 @@ Goals: (catalog list, each with Off / At least / At most / Maximize / Minimize, 
 Engine goal: WS Damage  (uses Weapon skill: Savage Blade, TP 1000, Target: Apex Bat)
 ```
 
-While running: best set so far, its goal values, nodes checked, time, and Stop. Result: today's Builder result view, with the engine goal shown like any other goal, and an outcome chip of "Proven best", "Best found (stopped)" or "Best found (time limit)".
+While running: best set so far, its goal values, nodes checked, time, and Stop. Result: today's Builder result view, with the engine goal shown like any other goal, and an outcome chip of "Proven best", "Best found" or "Best found (stopped)".
 
 Presets: the Builder's three WHM presets stay. The Hill Climb's become requirement-and-priority presets: Tanky (PDT and MDT at least 50, then HP), TP (minimize Time to TP), WS Damage (maximize WS Damage), Nuke (maximize Spell Damage with Magic Burst). Exact preset contents are the builder's call, stated in the plan.
 
