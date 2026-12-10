@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using FFXIGearOptimizer.Core.Builder;
 using FFXIGearOptimizer.Core.Combat.Models;
 using FFXIGearOptimizer.Core.Engine;
 using FFXIGearOptimizer.Core.Enemies.Models;
@@ -114,6 +116,20 @@ public class OptimizationService : IOptimizationService
         return Task.Run(() => OptimizeCoreAsync(request, buffs, pacer: null, ct));
     }
 
+    internal const string NoEngineGoal = "Runs without WS Damage or Spell Damage use the Builder.";
+
+    public Task<BuilderResult> OptimizeGoalsAsync(OptimizationRequest request, IProgress<BuilderProgress>? progress = null,
+        CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var buffs = new BuffSnapshot(_optimizerState.Buffs.Clone(), _optimizerState.Debuffs.Clone());
+
+        if (OperatingSystem.IsBrowser() || ForceCooperative)
+            return OptimizeGoalsCoreAsync(request, buffs, new CooperativePacer(YieldAsync, CooperativeBatchSize, ct), progress, ct);
+
+        return Task.Run(() => OptimizeGoalsCoreAsync(request, buffs, pacer: null, progress, ct));
+    }
+
     /// <summary>The buffs and debuffs one run evaluates against, copied from <see cref="OptimizerState"/> when it starts.</summary>
     internal sealed record BuffSnapshot(BuffState Buffs, DebuffState Debuffs);
 
@@ -136,6 +152,28 @@ public class OptimizationService : IOptimizationService
         public CancellationToken Ct { get; } = ct;
     }
 
+    /// <summary>
+    /// One search's state as it goes: the best set (changed in place), the run's context once its inputs are known (without
+    /// candidates until they are loaded), the candidates, and, when the search finishes, its score and whether the last pass improved.
+    /// A goal run reads it after a stop to return the best set so far.
+    /// </summary>
+    private sealed class HillClimbSearch(OptimizationRequest request, bool goalRun)
+    {
+        public OptimizationRequest Request { get; } = request;
+        public bool GoalRun { get; } = goalRun;
+
+        /// <summary>Called after each slot and each swap pair.</summary>
+        public Action<HillClimbSearch>? AfterStep { get; init; }
+
+        public Dictionary<string, GearItem?> BestSet { get; set; } = new();
+        public double[] BestScore { get; set; } = [];
+        public bool Improved { get; set; }
+        public HillClimbRunContext? Context { get; set; }
+        public HillClimbRun? Run { get; set; }
+        public Dictionary<string, List<GearItem>>? Candidates { get; set; }
+        public Dictionary<string, int>? CandidatesBefore { get; set; }
+    }
+
     private Task CountEvaluation()
     {
         Interlocked.Increment(ref _evaluations);
@@ -145,14 +183,89 @@ public class OptimizationService : IOptimizationService
     private async Task<OptimizationResult> OptimizeCoreAsync(
         OptimizationRequest request, BuffSnapshot buffs, CooperativePacer? pacer, CancellationToken ct)
     {
-        string mainJob = request.MainJob;
-        string subJob = request.SubJob;
         Interlocked.Exchange(ref _evaluations, 0);
-
-        if (string.IsNullOrEmpty(mainJob))
+        if (string.IsNullOrEmpty(request.MainJob))
         {
             return new OptimizationResult(new Dictionary<string, GearItem?>(), 0, "Main job not selected.");
         }
+
+        var search = new HillClimbSearch(request, goalRun: false);
+        await SearchAsync(search, buffs, pacer, ct);
+
+        var warnings = _evaluator.RunStats(search.Run!.Context).Explain(search.BestSet);
+        return new OptimizationResult(search.BestSet, search.BestScore[0], search.Improved ? "Success" : "No further improvement found")
+            { Warnings = warnings };
+    }
+
+    private async Task<BuilderResult> OptimizeGoalsCoreAsync(OptimizationRequest request, BuffSnapshot buffs, CooperativePacer? pacer,
+        IProgress<BuilderProgress>? progress, CancellationToken ct)
+    {
+        var clock = Stopwatch.StartNew();
+        if (request.Goals == null) throw new ArgumentException(NoEngineGoal, nameof(request));
+        var goals = new GoalEvaluator(request.Goals, null, new DerivedContext(await FindSpellAsync(request.SelectedSpell), buffs.Buffs),
+            request.StatBase);
+        if (goals.EngineGoals.Count == 0) throw new ArgumentException(NoEngineGoal, nameof(request));
+
+        Interlocked.Exchange(ref _evaluations, 0);
+        if (string.IsNullOrEmpty(request.MainJob))
+            return new BuilderResult(new Dictionary<string, GearItem?>(), [], false, false, ["Main job not selected."],
+                new Dictionary<string, List<string>>(), Stats(null, clock), BuilderSearch.HillClimb);
+
+        var search = new HillClimbSearch(GoalRunScorer.PrepareRequest(request), goalRun: true)
+        {
+            AfterStep = progress == null ? null : s => progress.Report(GoalProgress(s, clock)),
+        };
+        var stopped = false;
+        try
+        {
+            await SearchAsync(search, buffs, pacer, ct);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested && search.Context != null)
+        {
+            stopped = true;
+        }
+        stopped |= ct.IsCancellationRequested;
+
+        var context = search.Run?.Context ?? search.Context!;
+        var scorer = _evaluator.GoalScorer(context);
+        var runStats = _evaluator.RunStats(context);
+        var raw = scorer.Raw(search.BestSet, runStats);
+        var totals = scorer.Evaluator.Totals(raw).ToList();
+        var met = scorer.Evaluator.IsFeasible(raw);
+        var warnings = runStats.Explain(search.BestSet).Select(w => w.ToString()).ToList();
+        if (!met)
+            warnings.Add("No set found that meets: "
+                + string.Join(", ", totals.Where(t => !t.Met).Select(t => BuilderResultSummary.DisplayName(t.StatId))));
+
+        return new BuilderResult(search.BestSet, totals, met, false, warnings, new Dictionary<string, List<string>>(),
+            Stats(search, clock), BuilderSearch.HillClimb, stopped);
+    }
+
+    private BuilderStats Stats(HillClimbSearch? search, Stopwatch clock) =>
+        new(Interlocked.Read(ref _evaluations), 0,
+            search?.CandidatesBefore ?? new Dictionary<string, int>(),
+            search?.Candidates?.ToDictionary(kv => kv.Key, kv => kv.Value.Count) ?? new Dictionary<string, int>(),
+            clock.ElapsedMilliseconds);
+
+    /// <summary>The goal run's progress: evaluations so far, elapsed time, and the totals of the best set and whether it meets every requirement.</summary>
+    private BuilderProgress GoalProgress(HillClimbSearch search, Stopwatch clock)
+    {
+        var context = search.Run!.Context;
+        var scorer = _evaluator.GoalScorer(context);
+        var raw = scorer.Raw(search.BestSet, _evaluator.RunStats(context));
+        return new BuilderProgress(Interlocked.Read(ref _evaluations), clock.ElapsedMilliseconds, scorer.Evaluator.Totals(raw),
+            scorer.Evaluator.IsFeasible(raw));
+    }
+
+    /// <summary>
+    /// The Hill Climb: seeds the best set from the request's gear, loads and filters the candidates, narrows them, then improves
+    /// one slot at a time and by two-slot swaps until a pass changes nothing (at most five passes). Results land in <paramref name="search"/>.
+    /// </summary>
+    private async Task SearchAsync(HillClimbSearch search, BuffSnapshot buffs, CooperativePacer? pacer, CancellationToken ct)
+    {
+        var request = search.Request;
+        string mainJob = request.MainJob;
+        string subJob = request.SubJob;
 
         string? wsName = request.SelectedWeaponSkill;
         int tp = request.SelectedTpLevel;
@@ -165,6 +278,7 @@ public class OptimizationService : IOptimizationService
         var spell = await FindSpellAsync(request.SelectedSpell);
 
         var bestSet = AllSlots.ToDictionary(slot => slot, slot => request.CurrentGear.TryGetValue(slot, out var item) ? item : null);
+        search.BestSet = bestSet;
 
         int subJobLevel = 49 + request.MasterLevel / 5;
         var mainTraits = await _traitService.GetActiveTraitsAsync(mainJob, request.MainJobLevel + request.MasterLevel);
@@ -182,6 +296,9 @@ public class OptimizationService : IOptimizationService
         }
 
         SanitizeSeed(bestSet, hasDualWield, wsName, request.LockedSlots);
+        var baseContext = new HillClimbRunContext(request, buffs.Buffs, buffs.Debuffs, mainJob, subJob, wsName, tp, enemyDto, hasDualWield,
+            new Dictionary<string, IReadOnlyList<GearItem?>>(), spell, request.MagicBurst);
+        search.Context = baseContext;
 
         bool improved = true;
         int iterations = 0;
@@ -211,17 +328,21 @@ public class OptimizationService : IOptimizationService
         FilterWeaponSkillCandidates(candidates, wsName);
 
         var candidatesBefore = candidates.ToDictionary(kv => kv.Key, kv => kv.Value.Count);
+        search.CandidatesBefore = candidatesBefore;
+        search.Candidates = candidates;
 
-        var context = new HillClimbRunContext(request, buffs.Buffs, buffs.Debuffs, mainJob, subJob, wsName, tp, enemyDto, hasDualWield,
-            SearchOrder(candidates), spell, request.MagicBurst);
+        var context = baseContext with { Candidates = SearchOrder(candidates) };
+        search.Context = context;
         var runStats = _evaluator.RunStats(context);
         await CountEvaluation();
         double[] bestScore = await _evaluator.ScoreAsync(context, bestSet);
 
         IReadOnlyList<int> unreadGoals = [];
         var inputs = DisableNarrowing ? null : CandidateNarrower.InputsFor(request, out unreadGoals);
+        var unnarrowed = search.GoalRun && inputs != null ? new Dictionary<string, List<GearItem>>(candidates) : null;
         bool narrowed = inputs != null
             && await NarrowCandidatesAsync(candidates, inputs, unreadGoals, bestSet, runStats, pacer);
+        if (narrowed && unnarrowed != null) KeepGoalUndominated(candidates, unnarrowed, context, bestSet, runStats);
 
         Func<Task> beforeEvaluation = pacer == null
             ? CountEvaluation
@@ -229,6 +350,8 @@ public class OptimizationService : IOptimizationService
         var searchContext = context with { Candidates = SearchOrder(candidates) };
         _evaluator.ShareRun(context, searchContext);
         var run = new HillClimbRun(searchContext, pacer, _remote, beforeEvaluation, ct);
+        search.Run = run;
+        void AfterStep() => search.AfterStep?.Invoke(search);
 
         while (improved && iterations < maxIterations)
         {
@@ -314,11 +437,12 @@ public class OptimizationService : IOptimizationService
                     }
                     bestScore = localBestScore;
                 }
+                AfterStep();
             }
 
             if (!improved)
             {
-                var (twoSlotImproved, newScore) = await TryTwoSlotSwapPacedAsync(run, bestSet, candidates, bestScore);
+                var (twoSlotImproved, newScore) = await TryTwoSlotSwapPacedAsync(run, bestSet, candidates, bestScore, AfterStep);
                 if (twoSlotImproved)
                 {
                     bestScore = newScore;
@@ -327,10 +451,39 @@ public class OptimizationService : IOptimizationService
             }
         }
 
+        search.BestScore = bestScore;
+        search.Improved = improved;
         LastDiagnostics = new OptimizationDiagnostics(candidatesBefore,
             candidates.ToDictionary(kv => kv.Key, kv => kv.Value.Count), Interlocked.Read(ref _evaluations), narrowed);
-        var warnings = _evaluator.RunStats(run.Context).Explain(bestSet);
-        return new OptimizationResult(bestSet, bestScore[0], improved ? "Success" : "No further improvement found") { Warnings = warnings };
+    }
+
+    /// <summary>
+    /// For a goal run, puts back the items narrowing dropped that no other item in their slot beats on the run's goal vector
+    /// (<see cref="GoalRunScorer.ItemVector"/>, compared as <see cref="CandidatePools.Dominates"/> does, with
+    /// <see cref="CandidateNarrower.Narrow"/>'s ties, paired and typed slots and protected items), and the pieces of a set with a bonus.
+    /// An item is kept when the run says to keep it, when narrowing on the engine goal's inputs kept it, or when no item dominates it.
+    /// </summary>
+    private void KeepGoalUndominated(Dictionary<string, List<GearItem>> candidates, Dictionary<string, List<GearItem>> unnarrowed,
+        HillClimbRunContext context, Dictionary<string, GearItem?> bestSet, IHillClimbRunStats runStats)
+    {
+        var scorer = _evaluator.GoalScorer(context);
+        var goals = scorer.Evaluator;
+        var entries = Enumerable.Range(0, goals.VectorLength).Select(i => i.ToString(System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+        var inputs = entries
+            .Select((entry, i) => new NarrowingInput(entry, goals.LowerIsBetter(i) ? InputDirection.Lower : InputDirection.Higher))
+            .ToList();
+        bool IsSetPiece(GearItem item) => goals.SetBonuses?.CountsOf([item]).Any(c => c > 0) == true;
+
+        foreach (var (slot, all) in unnarrowed)
+        {
+            if (candidates[slot].Count == all.Count) continue;
+            var kept = new HashSet<GearItem>(candidates[slot].Where(i => i != null), ReferenceEqualityComparer.Instance);
+            var undominated = CandidateNarrower.Narrow(slot, all, inputs,
+                item => entries.Zip(scorer.ItemVector(slot, item)).ToDictionary(e => e.First, e => e.Second),
+                bestSet[slot], item => runStats.AlwaysKeep(item, slot) || IsSetPiece(item), item => runStats.SkillOf(item, slot));
+            kept.UnionWith(undominated.Where(i => i != null));
+            candidates[slot] = all.Where(i => i == null || kept.Contains(i)).ToList();
+        }
     }
 
     /// <summary>The spell named <paramref name="name"/> (case-insensitive), or null when none is named or found.</summary>
@@ -538,7 +691,8 @@ public class OptimizationService : IOptimizationService
         HillClimbRun run,
         Dictionary<string, GearItem?> bestSet,
         Dictionary<string, List<GearItem>> candidates,
-        double[] bestScore)
+        double[] bestScore,
+        Action? afterPair = null)
     {
         bool improved = false;
         var ct = run.Ct;
@@ -586,6 +740,7 @@ public class OptimizationService : IOptimizationService
                 bestScore = pairBestScore;
                 improved = true;
             }
+            afterPair?.Invoke();
         }
 
         return (improved, bestScore);

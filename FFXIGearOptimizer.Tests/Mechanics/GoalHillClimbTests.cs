@@ -1,0 +1,182 @@
+using System.Text.Json;
+using AwesomeAssertions;
+using FFXIGearOptimizer.Core.Builder;
+using FFXIGearOptimizer.Core.Enemies.Models;
+using FFXIGearOptimizer.Core.Gear.Services;
+using FFXIGearOptimizer.Core.Jobs.Models;
+using FFXIGearOptimizer.Core.Jobs.Services;
+using FFXIGearOptimizer.Core.Mechanics.Models;
+using FFXIGearOptimizer.Core.Mechanics.Services;
+using FFXIGearOptimizer.Core.Models;
+using FFXIGearOptimizer.Core.PlayerConfig;
+using FFXIGearOptimizer.Core.Repositories;
+using Moq;
+
+namespace FFXIGearOptimizer.Tests.Mechanics;
+
+/// <summary>A Hill Climb goal run (WS Damage or Spell Damage among the Builder's goals) returns a Builder result.</summary>
+public class GoalHillClimbTests
+{
+    private const string WsDamage = "WS Damage";
+
+    private static GearItem Item(string name, string type, Dictionary<string, double>? stats = null, double damage = 0) => new()
+    {
+        Name = name, Type = type, Jobs = ["All"],
+        AdditionalData = (stats ?? new()).Append(new("Dmg", damage))
+            .ToDictionary(kv => kv.Key, kv => JsonSerializer.SerializeToElement(kv.Value)),
+    };
+
+    private static double Damage(IReadOnlyDictionary<string, GearItem?> set) =>
+        set.Values.Sum(i => i?.AdditionalData is { } d && d.TryGetValue("Dmg", out var v) ? v.GetDouble() : 0);
+
+    private static readonly GearItem GlassBody = Item("Glass Body", "Body", damage: 20_000);
+    private static readonly GearItem TankBody = Item("Tank Body", "Body", new() { ["PDT"] = -50 }, damage: 10_000);
+    private static readonly GearItem TankHat = Item("Tank Hat", "Head", new() { ["PDT2"] = -10 }, damage: 100);
+    private static readonly GearItem GlassHat = Item("Glass Hat", "Head", damage: 5_000);
+
+    private static OptimizationService Service(Dictionary<string, List<GearItem>> gear, bool cooperative = false, Func<Task>? yieldAsync = null)
+    {
+        var gearService = new Mock<IGearService>();
+        gearService.Setup(m => m.GetEquipmentBySlot(It.IsAny<string>()))
+            .ReturnsAsync((string slot) => gear.TryGetValue(slot, out var items) ? items.ToList() : new List<GearItem>());
+        var traits = new Mock<ITraitService>();
+        traits.Setup(m => m.GetActiveTraitsAsync(It.IsAny<string>(), It.IsAny<int>())).ReturnsAsync(Enumerable.Empty<JobTrait>());
+        return new OptimizationService(gearService.Object, traits.Object, new OptimizerState(), new PlayerState(TestStaticData.JobData()),
+            new TestStatSource((_, goal, set) => goal == WsDamage ? Damage(set) : null), new Mock<IRepository<Enemy>>().Object)
+        {
+            ForceCooperative = cooperative,
+            YieldAsync = yieldAsync ?? (() => Task.CompletedTask),
+        };
+    }
+
+    private static OptimizationRequest Request(List<StatGoal>? goals) => new(
+        [], [], [], "WAR", "NIN", 99, 0, 0, new Dictionary<string, GearItem?>(), Goals: goals);
+
+    private static List<StatGoal> TankGoals(double reduction) =>
+        [new("Physical Reduction", StatGoalKind.AtLeast, reduction), new(WsDamage, StatGoalKind.Maximize)];
+
+    private static Dictionary<string, List<GearItem>> Gear() => new()
+    {
+        ["body"] = [GlassBody, TankBody],
+        ["head"] = [GlassHat, TankHat],
+    };
+
+    [Fact]
+    public async Task MeetsTheRequirement_BeforeRaisingWsDamage()
+    {
+        var result = await Service(new() { ["body"] = [GlassBody, TankBody] })
+            .OptimizeGoalsAsync(Request(TankGoals(50)), ct: TestContext.Current.CancellationToken);
+
+        result.BestSet["body"].Should().BeSameAs(TankBody);
+        result.RequirementsMet.Should().BeTrue();
+        result.Search.Should().Be(BuilderSearch.HillClimb);
+        result.ProvenOptimal.Should().BeFalse();
+        result.Stopped.Should().BeFalse();
+        BuilderResultSummary.Outcome(result, false).Should().Be("Best found");
+    }
+
+    [Fact]
+    public async Task UnmeetableRequirement_SaysSo_AndKeepsTheClosestSet()
+    {
+        var result = await Service(Gear()).OptimizeGoalsAsync(Request(TankGoals(90)), ct: TestContext.Current.CancellationToken);
+
+        result.RequirementsMet.Should().BeFalse();
+        result.Warnings.Should().Contain("No set found that meets: Physical Reduction");
+        result.BestSet["body"].Should().BeSameAs(TankBody);
+        result.BestSet["head"].Should().BeSameAs(TankHat);
+        result.Totals.Single(t => t.StatId == "Physical Reduction").Raw.Should().Be(60);
+    }
+
+    [Fact]
+    public async Task Stop_ReturnsTheBestSetSoFar()
+    {
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);
+        var yields = 0;
+        var service = Service(Gear(), cooperative: true, yieldAsync: () =>
+        {
+            if (++yields == 3) cts.Cancel();
+            return Task.CompletedTask;
+        });
+
+        var result = await service.OptimizeGoalsAsync(Request(TankGoals(50)), ct: cts.Token);
+
+        result.Stopped.Should().BeTrue();
+        result.BestSet.Should().NotBeEmpty();
+        result.Totals.Should().HaveCount(2);
+        BuilderResultSummary.Outcome(result, false).Should().Be("Best found (stopped)");
+    }
+
+    [Fact]
+    public async Task WithoutAnEngineGoal_Throws()
+    {
+        var run = () => Service(Gear()).OptimizeGoalsAsync(Request([new("STR", StatGoalKind.Maximize)]),
+            ct: TestContext.Current.CancellationToken);
+
+        await run.Should().ThrowAsync<ArgumentException>().WithMessage("*use the Builder*");
+    }
+
+    [Fact]
+    public async Task WithoutGoals_Throws()
+    {
+        var run = () => Service(Gear()).OptimizeGoalsAsync(Request(null), ct: TestContext.Current.CancellationToken);
+
+        await run.Should().ThrowAsync<ArgumentException>().WithMessage("*use the Builder*");
+    }
+
+    [Fact]
+    public async Task GoalsTheEvaluatorRejects_Throw()
+    {
+        var run = () => Service(Gear()).OptimizeGoalsAsync(Request([new(WsDamage, StatGoalKind.Minimize)]),
+            ct: TestContext.Current.CancellationToken);
+
+        await run.Should().ThrowAsync<ArgumentException>().WithMessage("*maximized*");
+    }
+
+    [Fact]
+    public async Task OldWeightedRuns_AreUnchanged()
+    {
+        var gear = new Dictionary<string, List<GearItem>>
+        {
+            ["body"] = [new() { Name = "Strong Body", Type = "Equipment", Jobs = ["All"], STR = 30, DEX = 1 },
+                new() { Name = "Quick Body", Type = "Equipment", Jobs = ["All"], STR = 10, DEX = 25 }],
+            ["head"] = [new() { Name = "Strong Hat", Type = "Equipment", Jobs = ["All"], STR = 12 },
+                new() { Name = "Quick Hat", Type = "Equipment", Jobs = ["All"], STR = 2, DEX = 15 }],
+            ["ring1"] = [new() { Name = "Ring A", Type = "Equipment", Jobs = ["All"], STR = 5, DEX = 5 }],
+        };
+        var request = new OptimizationRequest(
+            [new("STR", OptimizationTarget.Maximize, 2), new("DEX", OptimizationTarget.Maximize, 1)],
+            [new("DEX", ConstraintOperator.GreaterThanOrEqual, 30)], [], "WAR", "NIN", 99, 0, 0, new Dictionary<string, GearItem?>());
+
+        var result = await Service(gear).OptimizeAsync(request, TestContext.Current.CancellationToken);
+
+        result.BestSet.Where(kv => kv.Value != null).ToDictionary(kv => kv.Key, kv => kv.Value!.Name).Should().BeEquivalentTo(
+            new Dictionary<string, string> { ["body"] = "Quick Body", ["head"] = "Strong Hat", ["ring1"] = "Ring A" });
+        result.FitnessScore.Should().Be(PinnedFitness);
+        result.Status.Should().Be(PinnedStatus);
+    }
+
+    private const double PinnedFitness = 84;
+    private const string PinnedStatus = "No further improvement found";
+
+    [Fact]
+    public async Task ReportsProgress()
+    {
+        var progress = new Recorder();
+        var goals = TankGoals(50);
+
+        await Service(Gear()).OptimizeGoalsAsync(Request(goals), progress, TestContext.Current.CancellationToken);
+
+        progress.Reports.Should().NotBeEmpty();
+        progress.Reports.Should().Contain(p => p.BestTotals != null && p.BestTotals.Select(t => t.StatId).SequenceEqual(goals.Select(g => g.StatId)));
+        progress.Reports[^1].HasFeasible.Should().BeTrue();
+    }
+
+    private sealed class Recorder : IProgress<BuilderProgress>
+    {
+        private readonly List<BuilderProgress> _reports = [];
+
+        public List<BuilderProgress> Reports { get { lock (_reports) return [.. _reports]; } }
+
+        public void Report(BuilderProgress value) { lock (_reports) _reports.Add(value); }
+    }
+}

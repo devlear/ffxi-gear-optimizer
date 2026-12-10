@@ -69,7 +69,7 @@ internal sealed class GoalRunScorer
         return score;
     }
 
-    private double[] ItemVector(string slot, GearItem item)
+    public double[] ItemVector(string slot, GearItem item)
     {
         var bySlot = _itemVectors.GetOrAdd(slot, _ => new ConcurrentDictionary<GearItem, double[]>(ReferenceEqualityComparer.Instance));
         return bySlot.GetOrAdd(item, i => _evaluator.ItemVector(i, _weather, slot));

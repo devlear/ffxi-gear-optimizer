@@ -31,6 +31,10 @@ public sealed record BuilderRequest(string MainJob, string SubJob, int MainJobLe
 
 public sealed record BuilderProgress(long NodesVisited, long ElapsedMs, IReadOnlyList<StatTotal>? BestTotals, bool HasFeasible);
 
+/// <summary>How a result was searched: the Builder's exact search, or the Hill Climb (runs with an engine goal).</summary>
+public enum BuilderSearch { Exact, HillClimb }
+
 public sealed record BuilderResult(Dictionary<string, GearItem?> BestSet, List<StatTotal> Totals,
     bool RequirementsMet, bool ProvenOptimal, List<string> Warnings,
-    Dictionary<string, List<string>> EquivalentOptions, BuilderStats Stats);
+    Dictionary<string, List<string>> EquivalentOptions, BuilderStats Stats,
+    BuilderSearch Search = BuilderSearch.Exact, bool Stopped = false);
