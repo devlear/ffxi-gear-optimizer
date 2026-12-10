@@ -377,7 +377,10 @@
     {
         _stats = BuilderStatCatalog.All.ToList();
         _rows = _stats.Select(s => new GoalRow(s)).ToList();
+        OptimizerState.StateChanged += HandleOptimizerChanged;
     }
+
+    private void HandleOptimizerChanged() => _ = InvokeAsync(StateHasChanged);
 
     private string? RewardLabel(BuilderResult r, string slot) =>
         BuilderResultSummary.SuggestedRewardLabel(r.BestSet.GetValueOrDefault(slot), _resultAvailability);
@@ -493,7 +496,9 @@
 
             if (goals.Count == 0)
             {
-                _error = "Turn on at least one stat goal (or apply a preset) before building.";
+                _error = _rows.Any(r => r.Kind.HasValue && IsDisabled(r))
+                    ? "Cast Time and Recast need a spell selected in the Command Center."
+                    : "Turn on at least one stat goal (or apply a preset) before building.";
                 return;
             }
             if (goals.Any(g => g.Kind is StatGoalKind.AtLeast or StatGoalKind.AtMost && g.Value == null))
@@ -596,6 +601,7 @@
 
     public void Dispose()
     {
+        OptimizerState.StateChanged -= HandleOptimizerChanged;
         try { _cts?.Cancel(); } catch (ObjectDisposedException) { }
     }
 }

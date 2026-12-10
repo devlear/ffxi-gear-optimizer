@@ -24,7 +24,6 @@ public class BuilderPresetsTests
     {
         BuilderPresets.All.Keys.Should().BeEquivalentTo(["WHM Cure", "WHM Idle", "WHM Enhancing", "Tanky"]);
 
-        // Spec §5.6. Priority on requirements is not meaningful; the presets leave it at the default 1.
         BuilderPresets.All["WHM Cure"].Select(Shape).Should().Equal(
             Shape(new StatGoal("Cure Potency", StatGoalKind.AtLeast, 50)),
             Shape(new StatGoal("Physical Reduction", StatGoalKind.AtLeast, 50)),
@@ -42,7 +41,6 @@ public class BuilderPresetsTests
             Shape(new StatGoal("Magic Defense Bonus", StatGoalKind.Maximize, Priority: 3)),
             Shape(new StatGoal("HP", StatGoalKind.Maximize, Priority: 4)));
 
-        // Fast Cast and SIRD are "available but Off": Off goals are not passed (every goal given is active).
         BuilderPresets.All["WHM Enhancing"].Select(Shape).Should().Equal(
             Shape(new StatGoal("Enhancing Magic Duration", StatGoalKind.Maximize, Priority: 1)),
             Shape(new StatGoal("Regen Potency", StatGoalKind.Maximize, Priority: 2)),
@@ -51,12 +49,11 @@ public class BuilderPresetsTests
         foreach (var (name, goals) in BuilderPresets.All)
         {
             goals.Should().OnlyContain(g => BuilderStatCatalog.All.Any(s => s.Id == g.StatId), name);
-            // Brief: "<= 6 active goals"; spec §5.6's WHM Cure lists 7 (3 requirements + 4 objectives).
             goals.Count.Should().BeLessThanOrEqualTo(7, name);
             goals.Should().OnlyContain(g => g.Cap == null, "presets use catalogue default caps");
             goals.Where(g => g.StatId == "SIRD").Should().OnlyContain(g => g.BaseAdjustment == 25);
             goals.Where(g => g.StatId == "Magic Reduction").Should().OnlyContain(g => g.BaseAdjustment == 0);
-            _ = new GoalEvaluator(goals); // validates
+            _ = new GoalEvaluator(goals);
         }
     }
 }
