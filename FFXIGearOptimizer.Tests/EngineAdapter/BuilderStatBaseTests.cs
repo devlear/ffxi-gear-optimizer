@@ -145,4 +145,31 @@ public class BuilderStatBaseTests(WebApplicationFactory<Program> factory) : ICla
         statBase["MND"].Should().Be(empty.Stats![FFXIGearOptimizer.Engine.Stat.MND]).And.BeGreaterThan(50);
         statBase["Magic Haste"].Should().Be(EngineCalculator.TimingStats(empty, [])["Magic Haste"]);
     }
+
+    [Fact]
+    public void CurePotency_StaysGearOnly_SoTheWhmCureRequirementStillNeeds50FromGear()
+    {
+        var statBase = BuilderStatBase.Compute(TestEngine.Calculator, Setup("WHM", "SCH"));
+        var empty = TestEngine.Calculator.ComputePlayer(Setup("WHM", "SCH"), []);
+
+        empty.Stats![FFXIGearOptimizer.Engine.Stat.CurePotency].Should().BeGreaterThan(0, "the WHM gift gives Cure Potency");
+        statBase.Should().NotContainKey("Cure Potency");
+
+        var evaluator = new GoalEvaluator([new StatGoal("Cure Potency", StatGoalKind.AtLeast, 50)], statBase: statBase);
+        var raw = evaluator.BaseVector();
+        raw[0].Should().Be(0);
+        raw[0] += 49;
+        evaluator.IsFeasible(raw).Should().BeFalse();
+        raw[0] += 1;
+        evaluator.IsFeasible(raw).Should().BeTrue();
+    }
+
+    [Theory]
+    [InlineData("WHM", "SCH")]
+    [InlineData("RDM", "SCH")]
+    public void QuickCast_IsAGearTotal_SoItGetsNoEngineBase(string main, string sub)
+    {
+        EngineStatNames.Translate("Quick Cast%").Source.Should().Be(EngineStatSource.GearTotal);
+        BuilderStatBase.Compute(TestEngine.Calculator, Setup(main, sub)).Should().NotContainKey("Quick Cast%");
+    }
 }

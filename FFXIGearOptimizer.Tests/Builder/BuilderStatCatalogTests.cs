@@ -32,7 +32,10 @@ public class BuilderStatCatalogTests
 
         ids.Should().Contain(expected);
 
-        var caps = new Dictionary<string, double> { ["Cure Potency"] = 50, ["Cure Potency II"] = 30, ["Fast Cast"] = 80, ["SIRD"] = 256 };
+        var caps = new Dictionary<string, double>
+        {
+            ["Cure Potency"] = 50, ["Cure Potency II"] = 30, ["Fast Cast"] = 80, ["SIRD"] = 256, ["Skillchain Bonus"] = 50,
+        };
         var maxIds = new[] { "Absorb Magic Chance", "Annul Magic Chance", "Annul Physical Chance" }
             .Concat(Elements.Select(e => $"{e} Absorb Chance")).ToHashSet();
         foreach (var id in expected.Where(i => i != "Physical Reduction" && i != "Magic Reduction"))
@@ -189,7 +192,7 @@ public class BuilderStatCatalogTests
         var caps = new Dictionary<string, double>
         {
             ["Cure Potency"] = 50, ["Cure Potency II"] = 30,
-            ["Fast Cast"] = 80, ["SIRD"] = 256, ["Gear Haste"] = 25, ["Quick Cast%"] = 10,
+            ["Fast Cast"] = 80, ["SIRD"] = 256, ["Gear Haste"] = 25, ["Quick Cast%"] = 10, ["Skillchain Bonus"] = 50,
         };
 
         foreach (var (id, cap) in caps)

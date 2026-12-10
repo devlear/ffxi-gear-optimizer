@@ -8,7 +8,7 @@ public static class BuilderStatBase
     public static IReadOnlySet<string> GearOnly { get; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
     {
         "Accuracy", "Attack", "Ranged Accuracy", "Ranged Attack", "Magic Accuracy", "Evasion", "Defense", "HP", "MP", "SIRD",
-        "Gear Haste",
+        "Gear Haste", "Cure Potency",
         "Hand-to-Hand Skill", "Dagger Skill", "Sword Skill", "Great Sword Skill", "Axe Skill", "Great Axe Skill", "Scythe Skill",
         "Polearm Skill", "Katana Skill", "Great Katana Skill", "Club Skill", "Staff Skill", "Archery Skill", "Marksmanship Skill",
         "Throwing Skill",

@@ -30,8 +30,8 @@ public static partial class BuilderStatCatalog
 
     private static IEnumerable<BuilderStatDefinition> WeaponSkillEntries()
         => Plains(WeaponSkills,
-            "Weapon Skill Damage", "Weapon Skill Accuracy", "TP Bonus", "PDL", "Elemental WS Damage%", "Skillchain Bonus",
-            "Sekkanoki WSD%");
+            "Weapon Skill Damage", "Weapon Skill Accuracy", "TP Bonus", "PDL", "Elemental WS Damage%", "Sekkanoki WSD%")
+        .Append(Plain("Skillchain Bonus", WeaponSkills, 50));
 
     private static IEnumerable<BuilderStatDefinition> MagicOffenseEntries()
         => Plains(MagicOffense,

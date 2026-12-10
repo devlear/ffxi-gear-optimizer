@@ -132,7 +132,7 @@ public static class GearStatReader
         double sum = 0;
         for (var k = 0; k < stat.SourceKeys.Count; k++)
             sum += Get(item, stat.SourceKeys[k], weather, slot) * (stat.SourceWeights?[k] ?? 1);
-        var value = sum * stat.Sign + 0.0; // + 0.0 normalises -0
+        var value = sum * stat.Sign + 0.0;
         return stat.Aggregation == StatAggregation.Max ? Math.Max(0, value) : value;
     }
 
