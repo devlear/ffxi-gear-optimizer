@@ -387,7 +387,8 @@
 
     private string DisplayName(string id) => _stats.FirstOrDefault(s => s.Id == id)?.DisplayName ?? id;
 
-    private static string UnitSuffix(BuilderStatDefinition d) => d.Denominator.HasValue ? $" (/{d.Denominator})" : "";
+    private static string UnitSuffix(BuilderStatDefinition d) =>
+        d.Denominator.HasValue ? $" (/{d.Denominator})" : BuilderResultSummary.IsSeconds(d) ? " (s)" : "";
 
     private void ClearAll()
     {
@@ -490,17 +491,15 @@
         _cts = cts;
         try
         {
-            var goals = _rows.Where(r => r.Kind.HasValue && !IsDisabled(r)).Select(r => new StatGoal(
-                r.Def.Id, r.Kind!.Value, r.NeedsValue ? r.Value : null, r.Priority,
-                r.NoCap ? double.PositiveInfinity : r.Cap, r.BaseAdjustment)).ToList();
-
-            if (goals.Count == 0)
+            var active = _rows.Where(r => r.Kind.HasValue).ToList();
+            if (BuilderGoalValidation.Check(active.Select(r => r.Def.Id), HasSpell) is { } goalError)
             {
-                _error = _rows.Any(r => r.Kind.HasValue && IsDisabled(r))
-                    ? "Cast Time and Recast need a spell selected in the Command Center."
-                    : "Turn on at least one stat goal (or apply a preset) before building.";
+                _error = goalError;
                 return;
             }
+            var goals = active.Select(r => new StatGoal(
+                r.Def.Id, r.Kind!.Value, r.NeedsValue ? r.Value : null, r.Priority,
+                r.NoCap ? double.PositiveInfinity : r.Cap, r.BaseAdjustment)).ToList();
             if (goals.Any(g => g.Kind is StatGoalKind.AtLeast or StatGoalKind.AtMost && g.Value == null))
             {
                 _error = "Every 'At least' / 'At most' goal needs a value.";
@@ -520,15 +519,16 @@
             foreach (var slot in lockedSlots.Distinct(StringComparer.OrdinalIgnoreCase))
                 locked[slot] = PlayerState.Equipment.TryGetValue(slot, out var s) ? s.EquippedItem : null;
 
-            var buffs = OptimizerState.Buffs;
+            var buffs = OptimizerState.Buffs.Clone();
             var setup = EngineCalculator.CreateSetup(PlayerState.MainJob, PlayerState.SubJob, buffs, BuildInputs.From(PlayerState));
+            var statBase = BuilderStatBase.Compute(EngineCalculator, setup);
             var request = new BuilderRequest(
                 PlayerState.MainJob, PlayerState.SubJob, PlayerState.MainJobLevel, PlayerState.MasterLevel,
                 goals, locked, await BuildExcludedItemNames(), TimeBudgetMs: null,
                 StormElement: FFXIGearOptimizer.Core.Gear.GearWeather.ActiveElement(buffs),
                 Availability: _resultAvailability = CharacterState.CurrentAvailability,
                 Spell: await SelectedSpellAsync(), Buffs: buffs,
-                StatBase: BuilderStatBase.Compute(EngineCalculator, setup));
+                StatBase: statBase.Base);
 
             var progress = new Progress<BuilderProgress>(p =>
             {
@@ -542,7 +542,7 @@
 
             var result = await Builder.BuildAsync(request, progress, cts.Token);
 
-            _result = result;
+            _result = BuilderResultSummary.WithBaseWarnings(result, statBase.Warnings.Select(w => w.ToString()));
             _resultApplied = false;
             _stoppedByUser = cts.IsCancellationRequested && !result.ProvenOptimal;
             if (BuilderResultApply.ShouldAutoApply(result, locked)) ApplyResult();

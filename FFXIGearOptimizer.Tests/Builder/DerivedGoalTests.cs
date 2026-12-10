@@ -154,6 +154,26 @@ public class DerivedGoalTests
     }
 
     [Fact]
+    public void CastTime_IgnoresLaterChangesToTheBuffsItWasGiven()
+    {
+        var buffs = new BuffState { LightArts = true };
+        var evaluator = new GoalEvaluator([new StatGoal(SpellTiming.CastTimeGoal, StatGoalKind.Minimize)],
+            context: new DerivedContext(CureIV, buffs));
+        var hat = Item("Hat", "Head", new() { ["Fast Cast"] = 20 }) with
+        {
+            AbilityStats = new() { ["Arts"] = new() { ["Spellcasting Time%"] = -12 } }
+        };
+        var before = evaluator.Totals(RawOf(evaluator, hat)).Single().Raw;
+
+        buffs.LightArts = false;
+        buffs.Celerity = true;
+        buffs.Alacrity = true;
+
+        evaluator.Totals(RawOf(evaluator, hat)).Single().Raw.Should().Be(before);
+        before.Should().BeApproximately(2.5 * (1 - 0.32), 1e-9);
+    }
+
+    [Fact]
     public void Recast_MatchesSpellTiming()
     {
         var statBase = new Dictionary<string, double> { ["Magic Haste"] = 0.1 };

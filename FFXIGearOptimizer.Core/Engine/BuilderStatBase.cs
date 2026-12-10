@@ -8,7 +8,7 @@ public static class BuilderStatBase
     public static IReadOnlySet<string> GearOnly { get; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
     {
         "Accuracy", "Attack", "Ranged Accuracy", "Ranged Attack", "Magic Accuracy", "Evasion", "Defense", "HP", "MP", "SIRD",
-        "Gear Haste", "Cure Potency",
+        "Gear Haste", "Cure Potency", "Magic Burst Damage",
         "Hand-to-Hand Skill", "Dagger Skill", "Sword Skill", "Great Sword Skill", "Axe Skill", "Great Axe Skill", "Scythe Skill",
         "Polearm Skill", "Katana Skill", "Great Katana Skill", "Club Skill", "Staff Skill", "Archery Skill", "Marksmanship Skill",
         "Throwing Skill",
@@ -16,13 +16,15 @@ public static class BuilderStatBase
 
     private static readonly KeyValuePair<string, GearItem?>[] EmptyGear = [];
 
-    public static IReadOnlyDictionary<string, double> Compute(EngineCalculator calculator, EnginePlayerSetup setup)
+    public static BuilderStatBaseResult Compute(EngineCalculator calculator, EnginePlayerSetup setup)
     {
         ArgumentNullException.ThrowIfNull(calculator);
         ArgumentNullException.ThrowIfNull(setup);
         var result = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
         var player = calculator.ComputePlayer(setup, EmptyGear);
-        if (player.Stats is not { } stats) return result;
+        if (player.Stats is not { } stats)
+            return new(result, [.. player.Warnings, new EngineWarning("Character stats",
+                $"{player.Error ?? "the engine could not compute them"} Goal values count gear only.")]);
 
         foreach (var def in BuilderStatCatalog.All)
         {
@@ -34,6 +36,8 @@ public static class BuilderStatBase
 
         foreach (var (key, value) in EngineCalculator.TimingStats(player, EmptyGear))
             if (!GearOnly.Contains(key)) result.TryAdd(key, value);
-        return result;
+        return new(result, player.Warnings);
     }
 }
+
+public sealed record BuilderStatBaseResult(IReadOnlyDictionary<string, double> Base, IReadOnlyList<EngineWarning> Warnings);

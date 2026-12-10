@@ -80,12 +80,23 @@ public static class BuilderResultSummary
         return new BuilderGoalLine(id, DisplayName(id), value, target, status, state);
     }
 
-    /// <summary>A stat value in its unit: plain ("50", "12.5"), or for a 256ths stat "77/256 (30.1%)".</summary>
     public static string FormatValue(string statId, double v)
     {
-        var d = Definition(statId)?.Denominator;
-        return d.HasValue ? $"{v:0.##}/{d} ({v / d.Value * 100:0.0}%)" : v.ToString("0.##");
+        var def = Definition(statId);
+        if (def?.Denominator is int d) return $"{v:0.##}/{d} ({v / d * 100:0.0}%)";
+        return v.ToString("0.##") + (IsSeconds(def) ? " s" : "");
     }
+
+    public static BuilderResult WithBaseWarnings(BuilderResult result, IEnumerable<string> baseWarnings)
+    {
+        ArgumentNullException.ThrowIfNull(result);
+        ArgumentNullException.ThrowIfNull(baseWarnings);
+        var merged = baseWarnings.Concat(result.Warnings).Distinct(StringComparer.Ordinal).ToList();
+        return merged.Count == result.Warnings.Count ? result : result with { Warnings = merged };
+    }
+
+    public static bool IsSeconds(BuilderStatDefinition? def) =>
+        def?.Id is Spells.SpellTiming.CastTimeGoal or Spells.SpellTiming.RecastGoal;
 
     /// <summary>The catalogue's display name, or the id for a stat it does not know.</summary>
     public static string DisplayName(string statId) => Definition(statId)?.DisplayName ?? statId;

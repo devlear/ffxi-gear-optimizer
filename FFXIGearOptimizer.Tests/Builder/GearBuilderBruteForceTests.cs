@@ -191,7 +191,7 @@ public class GearBuilderBruteForceTests
     private static string NamesKey(IEnumerable<GearItem?> items) =>
         string.Join('\u001f', items.OfType<GearItem>().Select(i => i.Name).Order(StringComparer.Ordinal));
 
-    private static Best BruteForce(IReadOnlyList<Pool> pools, GoalEvaluator evaluator)
+    private static Best BruteForce(IReadOnlyList<Pool> pools, GoalEvaluator evaluator, SetBonusCatalog? sets = null)
     {
         Best? best = null;
         // raws[p]: the base vector combined with the choices of pools 0..p-1 (Max stats take the largest value).
@@ -205,6 +205,12 @@ public class GearBuilderBruteForceTests
             if (p == pools.Count)
             {
                 var raw = raws[p];
+                if (sets?.BonusFor(chosen.SelectMany(c => c.Items.Values).Select(i => i?.Name)) is { } bonus)
+                {
+                    var withBonus = new double[raw.Length];
+                    evaluator.Combine(raw, evaluator.ItemVector(SetBonusItem(bonus)), withBonus);
+                    raw = withBonus;
+                }
                 var b = new Best(evaluator.Shortfall(raw), evaluator.Objective(raw), evaluator.IsFeasible(raw),
                     empty, unq, "");
                 var cmp = best == null ? 1 : b.CompareWithoutNames(best);
@@ -230,9 +236,9 @@ public class GearBuilderBruteForceTests
         return best!;
     }
 
-    private static Best KeyOf(BuilderResult result, GoalEvaluator evaluator)
+    private static Best KeyOf(BuilderResult result, GoalEvaluator evaluator, SetBonusCatalog? sets = null)
     {
-        var raw = RawOf(result.BestSet, evaluator);
+        var raw = RawOf(result.BestSet, evaluator, sets);
         var stats = evaluator.ActiveGoals.Select(g => BuilderStatCatalog.Get(g.StatId)).ToArray();
         return new Best(evaluator.Shortfall(raw), evaluator.Objective(raw), result.RequirementsMet,
             result.BestSet.Values.Count(i => i == null),
@@ -260,8 +266,9 @@ public class GearBuilderBruteForceTests
         var data = new Dictionary<string, JsonElement>();
         (string Key, int Min, int Max)[] keys =
         [
-            ("DT", -15, 1), ("PDT", -15, 1), ("PDT2", -6, 1), ("Fast Cast", 0, 16), ("Cure Spellcasting Time%", -12, 1),
-            ("Healing Magic Recast%", -10, 1), ("MND", -2, 16), ("Gear Haste", 0, 9)
+            ("DT", -15, 1), ("PDT", -15, 1), ("PDT2", -6, 1), ("MDT", -15, 1), ("MDT2", -6, 1), ("Fast Cast", 0, 16),
+            ("Cure Spellcasting Time%", -12, 1), ("Healing Magic Recast%", -10, 1), ("MND", -2, 16), ("Gear Haste", 0, 9),
+            ("Absorb Magic Chance", 0, 9)
         ];
         foreach (var (key, min, max) in keys)
         {
@@ -276,7 +283,16 @@ public class GearBuilderBruteForceTests
         return new GearItem { Name = name, Type = type, Jobs = ["WHM"], AdditionalData = data, AbilityStats = abilities };
     }
 
-    private static (Dictionary<string, IReadOnlyList<GearItem>> Items, GoalEvaluator Evaluator) GenerateDerived(int seed)
+    private static readonly (string Name, string Type)[] DtSetPieces =
+        [("Set Hat", "Head"), ("Set Coat", "Body"), ("Set Gloves", "Hands"), ("Set Pants", "Legs")];
+
+    private static readonly SetBonusCatalog DtSet = SetBonusCatalog.Parse("""
+        [ { "Id": "DT set", "Text": "", "Jobs": ["whm"], "Items": ["Set Hat", "Set Coat", "Set Gloves", "Set Pants"],
+            "Tiers": { "2": {"DT": -4}, "3": {"DT": -8, "MDT2": -2},
+                       "4": {"DT": -8, "PDT": -6, "MDT2": -4, "Absorb Magic Chance": 12} } } ]
+        """);
+
+    private static (Dictionary<string, IReadOnlyList<GearItem>> Items, GoalEvaluator Evaluator, SetBonusCatalog? Sets) GenerateDerived(int seed)
     {
         var rng = new Random(seed * 31 + 7);
         var goals = new List<StatGoal>
@@ -294,6 +310,12 @@ public class GearBuilderBruteForceTests
         }
         if (rng.Next(3) == 0)
             goals.Add(new StatGoal("Magic Reduction", StatGoalKind.AtLeast, rng.Next(10, 40), BaseAdjustment: rng.Next(2) == 0 ? 29 : 0));
+        if (rng.Next(3) == 0)
+            goals.Add(new StatGoal("Magic Reduction", StatGoalKind.Maximize, Priority: rng.Next(1, 3)));
+        if (rng.Next(3) == 0)
+            goals.Add(rng.Next(2) == 0
+                ? new StatGoal("Absorb Magic Chance", StatGoalKind.Maximize, Priority: rng.Next(1, 3), Cap: rng.Next(2) == 0 ? rng.Next(4, 10) : null)
+                : new StatGoal("Absorb Magic Chance", StatGoalKind.AtLeast, rng.Next(1, 13)));
 
         GearItem R(string name, string type) => DerivedItem(rng, name, type, true);
         var items = new Dictionary<string, IReadOnlyList<GearItem>>
@@ -305,29 +327,58 @@ public class GearBuilderBruteForceTests
         foreach (var (slot, type) in OptionalSlots.OrderBy(_ => rng.Next()).Take(rng.Next(0, 4)))
             items[slot] = Enumerable.Range(0, rng.Next(2, 5)).Select(k => R($"{type} {k}", type)).ToList();
 
+        var sets = rng.Next(2) == 0 ? DtSet : null;
+        if (sets != null)
+            foreach (var (name, type) in DtSetPieces)
+            {
+                var slot = type.ToLowerInvariant();
+                items[slot] = [.. items.GetValueOrDefault(slot) ?? [], R(name, type)];
+            }
+
         var statBase = rng.Next(2) == 0 ? new Dictionary<string, double> { ["Magic Haste"] = 0.15, ["DT"] = -10 } : null;
         var buffs = rng.Next(3) == 0 ? new BuffState { LightArts = true } : rng.Next(2) == 0 ? new BuffState { DarkArts = true } : null;
-        return (items, new GoalEvaluator(goals, context: new DerivedContext(CureIV, buffs), statBase: statBase));
+        return (items, new GoalEvaluator(goals, sets, new DerivedContext(CureIV, buffs), statBase), sets);
     }
 
     [Theory]
     [MemberData(nameof(DerivedSeeds))]
     public void Search_DerivedGoals_MatchesBruteForce(int seed)
     {
-        var (items, evaluator) = GenerateDerived(seed);
-        AssertMatchesBruteForce(items, evaluator, dualWield: false, seed);
+        var (items, evaluator, sets) = GenerateDerived(seed);
+        AssertMatchesBruteForce(items, evaluator, dualWield: false, seed, sets);
     }
 
-    private static double[] RawOf(IReadOnlyDictionary<string, GearItem?> set, GoalEvaluator evaluator)
+    [Fact]
+    public void DerivedSeeds_CoverSetsReductionsAndAMaxStat()
+    {
+        var generated = DerivedSeeds().Select(s => GenerateDerived((int)s[0])).ToList();
+        var goalIds = generated.Select(g => g.Evaluator.ActiveGoals.Select(x => x.StatId).ToHashSet()).ToList();
+
+        generated.Count(g => g.Sets != null).Should().BeGreaterThan(20);
+        goalIds.Count(ids => ids.Contains("Magic Reduction")).Should().BeGreaterThan(20);
+        goalIds.Count(ids => ids.Contains("Absorb Magic Chance")).Should().BeGreaterThan(20);
+        generated.Count(g => g.Sets != null && g.Evaluator.ActiveGoals.Any(x => x.StatId == "Magic Reduction")).Should().BeGreaterThan(5);
+        generated.SelectMany(g => g.Items.Values.SelectMany(i => i))
+            .Count(i => i.AdditionalData!.ContainsKey("MDT2")).Should().BeGreaterThan(50);
+    }
+
+    private static GearItem SetBonusItem(IReadOnlyDictionary<string, double> bonus) => new()
+    {
+        Name = "(set bonus)", AdditionalData = bonus.ToDictionary(kv => kv.Key, kv => JsonSerializer.SerializeToElement(kv.Value))
+    };
+
+    private static double[] RawOf(IReadOnlyDictionary<string, GearItem?> set, GoalEvaluator evaluator, SetBonusCatalog? sets = null)
     {
         var raw = evaluator.BaseVector();
         foreach (var (slot, item) in set)
             evaluator.Combine(raw, evaluator.ItemVector(item, slot: slot), raw);
+        if (sets?.BonusFor(set.Values.Select(i => i?.Name)) is { } bonus)
+            evaluator.Combine(raw, evaluator.ItemVector(SetBonusItem(bonus)), raw);
         return raw;
     }
 
     private static void AssertMatchesBruteForce(Dictionary<string, IReadOnlyList<GearItem>> items, GoalEvaluator evaluator,
-        bool dualWield, int seed)
+        bool dualWield, int seed, SetBonusCatalog? sets = null)
     {
         var locked = new Dictionary<string, GearItem?>();
 
@@ -343,11 +394,11 @@ public class GearBuilderBruteForceTests
             .Select(c => $"{c.Items["main"]?.Name ?? "-"}|{c.Items["sub"]?.Name ?? "-"}")
             .Should().BeEquivalentTo(oraclePairs, "weapon pairs must follow the main/sub rules (seed {0}, DW {1})", seed, dualWield);
 
-        var expected = BruteForce(unpruned, evaluator);
+        var expected = BruteForce(unpruned, evaluator, sets);
         var result = GearBuilderService.Search(pruned, evaluator, TimeSpan.FromSeconds(30), CancellationToken.None);
 
         result.ProvenOptimal.Should().BeTrue();
-        var raw = RawOf(result.BestSet, evaluator);
+        var raw = RawOf(result.BestSet, evaluator, sets);
         evaluator.Totals(raw).Select(t => t.Raw).Should().Equal(result.Totals.Select(t => t.Raw), "seed {0}", seed);
         result.RequirementsMet.Should().Be(expected.Feasible, "feasibility must match brute force (seed {0})", seed);
         GoalEvaluator.Compare(evaluator.Objective(raw), expected.Objective).Should()
@@ -359,13 +410,13 @@ public class GearBuilderBruteForceTests
         // Tie-break (spec §5.2): more empty slots, then fewer unquantified items, must also match.
         // Item names are compared on the unpruned search below: dominance pruning may legitimately drop
         // a lower-named item that only ties after capping (e.g. MND 12 vs 10 under cap 10).
-        var actual = KeyOf(result, evaluator);
+        var actual = KeyOf(result, evaluator, sets);
         actual.Empty.Should().Be(expected.Empty, "empty slots must match brute force (seed {0})", seed);
         actual.Unquantified.Should().Be(expected.Unquantified, "unquantified count must match brute force (seed {0})", seed);
 
         var unprunedResult = GearBuilderService.Search(unpruned, evaluator, TimeSpan.FromSeconds(30), CancellationToken.None);
         unprunedResult.ProvenOptimal.Should().BeTrue();
-        var full = KeyOf(unprunedResult, evaluator);
+        var full = KeyOf(unprunedResult, evaluator, sets);
         (full.BetterThan(expected) || expected.BetterThan(full)).Should().BeFalse(
             "the unpruned search must match brute force on the full order (seed {0}): got {1}, expected {2}", seed,
             $"E={full.Empty} U={full.Unquantified} [{full.Names}]", $"E={expected.Empty} U={expected.Unquantified} [{expected.Names}]");
@@ -376,7 +427,7 @@ public class GearBuilderBruteForceTests
         OracleWeaponPair(result.BestSet.GetValueOrDefault("main"), result.BestSet.GetValueOrDefault("sub"), dualWield)
             .Should().BeTrue("the returned weapon pair must be legal (seed {0})", seed);
         var stats = evaluator.ActiveGoals.Select(g => BuilderStatCatalog.Get(g.StatId)).ToArray();
-        if (stats.All(s => s.Derived == null))
+        if (sets == null && stats.All(s => s.Derived == null))
         {
             var recomputed = evaluator.BaseVector();
             foreach (var item in result.BestSet.Values)

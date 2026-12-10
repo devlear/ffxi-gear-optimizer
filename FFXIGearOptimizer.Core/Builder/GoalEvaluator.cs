@@ -33,7 +33,7 @@ public sealed class GoalEvaluator
         _defs = new BuilderStatDefinition[_goals.Length];
         _caps = new double[_goals.Length];
         _componentStart = new int[_goals.Length];
-        _context = context ?? new DerivedContext(null, null);
+        _context = context is null ? new DerivedContext(null, null) : context with { Buffs = context.Buffs?.Clone() };
         var components = new List<DerivedComponent>();
 
         for (var i = 0; i < _goals.Length; i++)

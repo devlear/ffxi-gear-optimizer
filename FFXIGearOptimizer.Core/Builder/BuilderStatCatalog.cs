@@ -83,7 +83,15 @@ public static partial class BuilderStatCatalog
         => new(id, id, category, new[] { sourceKey ?? id }, 1, cap);
 
     private static IEnumerable<BuilderStatDefinition> Plains(string category, params string[] ids)
-        => ids.Select(id => Plain(id, category));
+        => ids.Select(id => Plain(id, category, PlainCap(id)));
+
+    // Spec 01 §4.11: Subtle Blow (gear + trait + merits) 50, Subtle Blow II 50; Magic Burst Damage 40 on the gear term only.
+    private static double? PlainCap(string id) => id switch
+    {
+        "Subtle Blow" or "Subtle Blow II" => 50,
+        "Magic Burst Damage" => 40,
+        _ => null,
+    };
 
     private static BuilderStatDefinition PetStat(string name)
         => new($"Pet {name}", $"Pet {name}", Pet, new[] { $"Pet {name}", $"Pet:{name}" }, 1, null);
