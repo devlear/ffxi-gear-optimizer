@@ -8,9 +8,21 @@ public class BuilderPresetsTests
     private static object Shape(StatGoal g) => new { g.StatId, g.Kind, g.Value, g.Priority };
 
     [Fact]
+    public void Presets_IncludeTanky()
+    {
+        BuilderPresets.All["Tanky"].Select(Shape).Should().Equal(
+            Shape(new StatGoal("Physical Reduction", StatGoalKind.AtLeast, 50)),
+            Shape(new StatGoal("Magic Reduction", StatGoalKind.AtLeast, 50)),
+            Shape(new StatGoal("HP", StatGoalKind.Maximize, Priority: 1)));
+
+        foreach (var (name, goals) in BuilderPresets.All)
+            goals.Should().OnlyContain(g => BuilderStatCatalog.All.Any(s => s.Id == g.StatId), name);
+    }
+
+    [Fact]
     public void Presets_MatchSpec()
     {
-        BuilderPresets.All.Keys.Should().BeEquivalentTo(["WHM Cure", "WHM Idle", "WHM Enhancing"]);
+        BuilderPresets.All.Keys.Should().BeEquivalentTo(["WHM Cure", "WHM Idle", "WHM Enhancing", "Tanky"]);
 
         // Spec §5.6. Priority on requirements is not meaningful; the presets leave it at the default 1.
         BuilderPresets.All["WHM Cure"].Select(Shape).Should().Equal(

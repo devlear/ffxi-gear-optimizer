@@ -169,56 +169,95 @@
         <MudAlert Severity="Severity.Error" Class="mb-3" ShowCloseIcon="true" CloseIconClicked="() => _error = null">@_error</MudAlert>
     }
 
-    <MudSimpleTable Dense="true" Hover="true" Class="mb-4">
-        <thead>
-            <tr>
-                <th>Stat</th><th>Goal</th><th>Value</th><th>Priority</th><th>Cap</th><th>No cap</th><th>Base adj.</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var group in _rows.GroupBy(r => r.Def.Category))
+    <MudTextField T="string" @bind-Value="_filter" Immediate="true" Clearable="true" Placeholder="Find a stat"
+                  Variant="Variant.Outlined" Margin="Margin.Dense" Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search"
+                  Class="mb-3" />
+
+    @{
+        var groups = VisibleGroups();
+    }
+    @if (groups.Count == 0)
+    {
+        <div class="text-muted mb-4">No stats match.</div>
+    }
+    else
+    {
+        <MudExpansionPanels MultiExpansion="true" Class="mb-4">
+            @foreach (var group in groups)
             {
-                var visible = group.Where(r => !_showActiveOnly || r.Kind.HasValue).ToList();
-                if (visible.Count == 0) continue;
-                <tr><td colspan="7" class="fw-bold text-uppercase">@group.Key</td></tr>
-                @foreach (var row in visible)
-                {
-                    <tr @key="row.Def.Id" style="@(row.Kind.HasValue ? "" : "opacity:0.5")">
-                        <td>@row.Def.DisplayName@(UnitSuffix(row.Def))</td>
-                        <td style="min-width:130px">
-                            <MudSelect T="StatGoalKind?" @bind-Value="row.Kind" Dense="true" Margin="Margin.Dense" Variant="Variant.Text">
-                                <MudSelectItem T="StatGoalKind?" Value="@null">Off</MudSelectItem>
-                                <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.Maximize">Maximize</MudSelectItem>
-                                <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.Minimize">Minimize</MudSelectItem>
-                                <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.AtLeast">At least</MudSelectItem>
-                                <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.AtMost">At most</MudSelectItem>
-                            </MudSelect>
-                        </td>
-                        <td style="width:100px">
-                            <MudNumericField T="double?" @bind-Value="row.Value" Disabled="@(!row.NeedsValue)" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
-                        </td>
-                        <td style="width:80px">
-                            <MudNumericField T="int" @bind-Value="row.Priority" Disabled="@(!row.Kind.HasValue)" Min="1" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
-                        </td>
-                        <td style="width:100px">
-                            <MudNumericField T="double?" @bind-Value="row.Cap" Disabled="@(!row.Kind.HasValue || row.NoCap)"
-                                             Placeholder="@(row.Def.DefaultCap?.ToString("0.##") ?? "none")" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
-                        </td>
-                        <td>
-                            <MudCheckBox T="bool" @bind-Value="row.NoCap" Disabled="@(!row.Kind.HasValue)" Dense="true" />
-                        </td>
-                        <td style="width:100px">
-                            <MudNumericField T="double" @bind-Value="row.BaseAdjustment" Disabled="@(!row.Kind.HasValue)" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
-                        </td>
-                    </tr>
-                }
+                var groupName = group.Key;
+                var activeCount = group.Count(r => r.Kind.HasValue);
+                <MudExpansionPanel @key="groupName" Dense="true" Expanded="@IsOpen(groupName)"
+                                   ExpandedChanged="@(open => SetOpen(groupName, open))">
+                    <TitleContent>
+                        <span class="fw-bold text-uppercase">@groupName</span>
+                        <span class="text-muted ms-2">@group.Count() stats@(activeCount > 0 ? $" · {activeCount} active" : "")</span>
+                    </TitleContent>
+                    <ChildContent>
+                        @if (IsOpen(groupName))
+                        {
+                            <MudSimpleTable Dense="true" Hover="true">
+                                <thead>
+                                    <tr>
+                                        <th>Stat</th><th>Goal</th><th>Value</th><th>Priority</th><th>Cap</th><th>No cap</th><th>Base adj.</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var row in group)
+                                    {
+                                        var disabled = IsDisabled(row);
+                                        <tr @key="row.Def.Id" style="@(row.Kind.HasValue && !disabled ? "" : "opacity:0.5")">
+                                            <td>
+                                                @row.Def.DisplayName@(UnitSuffix(row.Def))
+                                                @if (disabled)
+                                                {
+                                                    <div class="small text-muted">@SpellHint</div>
+                                                }
+                                            </td>
+                                            <td style="min-width:130px">
+                                                <MudSelect T="StatGoalKind?" @bind-Value="row.Kind" Disabled="@disabled" Dense="true" Margin="Margin.Dense" Variant="Variant.Text">
+                                                    <MudSelectItem T="StatGoalKind?" Value="@null">Off</MudSelectItem>
+                                                    @if (row.Allows(StatGoalKind.Maximize)) { <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.Maximize">Maximize</MudSelectItem> }
+                                                    @if (row.Allows(StatGoalKind.Minimize)) { <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.Minimize">Minimize</MudSelectItem> }
+                                                    @if (row.Allows(StatGoalKind.AtLeast)) { <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.AtLeast">At least</MudSelectItem> }
+                                                    @if (row.Allows(StatGoalKind.AtMost)) { <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.AtMost">At most</MudSelectItem> }
+                                                </MudSelect>
+                                            </td>
+                                            <td style="width:100px">
+                                                <MudNumericField T="double?" @bind-Value="row.Value" Disabled="@(!row.NeedsValue)" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
+                                            </td>
+                                            <td style="width:80px">
+                                                <MudNumericField T="int" @bind-Value="row.Priority" Disabled="@(!row.Kind.HasValue)" Min="1" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
+                                            </td>
+                                            <td style="width:100px">
+                                                @if (row.HasCap)
+                                                {
+                                                    <MudNumericField T="double?" @bind-Value="row.Cap" Disabled="@(!row.Kind.HasValue || row.NoCap)"
+                                                                     Placeholder="@(row.Def.DefaultCap?.ToString("0.##") ?? "none")" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (row.HasCap)
+                                                {
+                                                    <MudCheckBox T="bool" @bind-Value="row.NoCap" Disabled="@(!row.Kind.HasValue)" Dense="true" />
+                                                }
+                                            </td>
+                                            <td style="width:100px">
+                                                <MudNumericField T="double" @bind-Value="row.BaseAdjustment" Disabled="@(!row.Kind.HasValue)" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </MudSimpleTable>
+                        }
+                    </ChildContent>
+                </MudExpansionPanel>
             }
-        </tbody>
-    </MudSimpleTable>
+        </MudExpansionPanels>
+    }
 </div>
 
 <style>
-    /* The build result, in the Command Center's panel style (see Calculator.razor's cc-panel). */
     .cc-bres {
         background: #fff; border: 1px solid #d9dee8; border-radius: 10px; padding: 14px 16px;
         display: flex; flex-direction: column; gap: 10px; min-width: 0; color: #1b2230;
@@ -260,7 +299,6 @@
     @@media (max-width: 700px) {
         .cc-bres { padding: 12px; }
         .cc-bres-meta { margin-left: 0; width: 100%; }
-        /* Two lines per goal: name and status, then value and goal. */
         .cc-bres-goal { grid-template-columns: minmax(0, 1fr) auto; }
         .cc-bres-name { grid-column: 1; grid-row: 1; }
         .cc-bres-status { grid-column: 2; grid-row: 1; text-align: right; }
@@ -301,6 +339,11 @@
         public bool NoCap { get; set; }
         public double BaseAdjustment { get; set; }
         public bool NeedsValue => Kind is StatGoalKind.AtLeast or StatGoalKind.AtMost;
+        public bool NeedsSpell => Def.Derived?.NeedsSpell == true;
+        public bool HasCap => Def.Derived?.LowerIsBetter != true;
+
+        public bool Allows(StatGoalKind kind) => Def.Derived is not { } d
+            || (kind is StatGoalKind.Minimize or StatGoalKind.AtMost) == d.LowerIsBetter;
 
         public void Reset()
         {
@@ -323,6 +366,9 @@
     private BuilderProgress? _progress;
     private BuilderProgressLine? _progressLine;
     private bool _showActiveOnly;
+    private string? _filter;
+    private readonly HashSet<string> _open = new(StringComparer.OrdinalIgnoreCase);
+    private const string SpellHint = "Select a spell in the Command Center";
     private bool _ignoreWeaponSlots = true;
     private bool _ignoreRangedSlots = true;
     private string? _error;
@@ -345,6 +391,37 @@
         foreach (var r in _rows) r.Reset();
     }
 
+    private bool HasSpell => !string.IsNullOrEmpty(OptimizerState.SelectedSpell);
+
+    private bool IsDisabled(GoalRow row) => row.NeedsSpell && !HasSpell;
+
+    private bool IsOpen(string group) => _showActiveOnly || !string.IsNullOrWhiteSpace(_filter) || _open.Contains(group);
+
+    private void SetOpen(string group, bool open)
+    {
+        if (open) _open.Add(group);
+        else _open.Remove(group);
+    }
+
+    private bool Matches(GoalRow row)
+    {
+        var f = _filter?.Trim();
+        if (string.IsNullOrEmpty(f)) return true;
+        return row.Def.Id.Contains(f, StringComparison.OrdinalIgnoreCase)
+            || row.Def.DisplayName.Contains(f, StringComparison.OrdinalIgnoreCase)
+            || row.Def.Category.Contains(f, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private List<IGrouping<string, GoalRow>> VisibleGroups() => _rows
+        .Where(r => Matches(r) && (!_showActiveOnly || r.Kind.HasValue))
+        .GroupBy(r => r.Def.Category)
+        .ToList();
+
+    private void OpenActiveGroups()
+    {
+        foreach (var r in _rows.Where(r => r.Kind.HasValue)) _open.Add(r.Def.Category);
+    }
+
     private void ApplyPreset(string name)
     {
         ClearAll();
@@ -360,6 +437,7 @@
             row.Cap = row.NoCap ? null : g.Cap;
             row.BaseAdjustment = g.BaseAdjustment;
         }
+        OpenActiveGroups();
     }
 
     private void ToggleFilterStatus(GearOwnershipStatus status, bool include)
@@ -409,7 +487,7 @@
         _cts = cts;
         try
         {
-            var goals = _rows.Where(r => r.Kind.HasValue).Select(r => new StatGoal(
+            var goals = _rows.Where(r => r.Kind.HasValue && !IsDisabled(r)).Select(r => new StatGoal(
                 r.Def.Id, r.Kind!.Value, r.NeedsValue ? r.Value : null, r.Priority,
                 r.NoCap ? double.PositiveInfinity : r.Cap, r.BaseAdjustment)).ToList();
 

@@ -1,11 +1,5 @@
 namespace FFXIGearOptimizer.Core.Builder;
 
-/// <summary>
-/// The WHM presets from spec §5.6. Every goal listed is active; "available but Off" stats are simply
-/// omitted (the UI adds them when the user turns them on). Caps use the catalogue defaults.
-/// SIRD, wherever a preset uses it, carries BaseAdjustment 25 (merits 5/5, in 256ths);
-/// Magic Reduction starts at 0 (the UI suggests Shell V).
-/// </summary>
 public static class BuilderPresets
 {
     public const double SirdMeritsBase = 25;
@@ -37,6 +31,12 @@ public static class BuilderPresets
                 new("Enhancing Magic Duration", StatGoalKind.Maximize, Priority: 1),
                 new("Regen Potency", StatGoalKind.Maximize, Priority: 2),
                 new("Regen Duration", StatGoalKind.Maximize, Priority: 3),
+            },
+            ["Tanky"] = new List<StatGoal>
+            {
+                new("Physical Reduction", StatGoalKind.AtLeast, 50),
+                new("Magic Reduction", StatGoalKind.AtLeast, 50),
+                new("HP", StatGoalKind.Maximize, Priority: 1),
             },
         };
 }
