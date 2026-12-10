@@ -1,3 +1,7 @@
+using System.Text.Json.Serialization;
+using FFXIGearOptimizer.Core.Combat.Models;
+using FFXIGearOptimizer.Core.Spells.Models;
+
 namespace FFXIGearOptimizer.Core.Builder;
 
 public enum StatAggregation
@@ -12,7 +16,26 @@ public enum StatAggregation
 /// </summary>
 public sealed record BuilderStatDefinition(string Id, string DisplayName, string Category,
     IReadOnlyList<string> SourceKeys, double Sign, double? DefaultCap, int? Denominator = null,
-    IReadOnlyList<double>? SourceWeights = null, StatAggregation Aggregation = StatAggregation.Sum);
+    IReadOnlyList<double>? SourceWeights = null, StatAggregation Aggregation = StatAggregation.Sum,
+    [property: JsonIgnore] DerivedStat? Derived = null);
+
+/// <summary>
+/// A goal computed from several gear keys. Value must be monotone in every component: more of
+/// Direction × key never moves it away from the goal's good direction (the search's bounds rely on it).
+/// </summary>
+public sealed record DerivedStat(IReadOnlyList<DerivedComponent> Components,
+    Func<IReadOnlyDictionary<string, double>, DerivedContext, double> Value, bool LowerIsBetter)
+{
+    public bool NeedsSpell { get; init; }
+}
+
+/// <summary>The component's entry is Direction × Σ Keys (SumOf, or just Key); Value reads that sum under Key.</summary>
+public sealed record DerivedComponent(string Key, int Direction, IReadOnlyList<string>? SumOf = null)
+{
+    public IReadOnlyList<string> Keys => SumOf ?? [Key];
+}
+
+public sealed record DerivedContext(Spell? Spell, BuffState? Buffs);
 
 public static partial class BuilderStatCatalog
 {

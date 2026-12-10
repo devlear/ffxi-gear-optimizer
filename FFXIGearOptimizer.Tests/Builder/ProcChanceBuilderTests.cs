@@ -35,8 +35,8 @@ public class ProcChanceBuilderTests(WebApplicationFactory<Program> factory)
         BuilderStatCatalog.Get("Fire Absorb Chance").SourceKeys.Should().Equal("Absorb Fire Chance");
         BuilderStatCatalog.All.Where(s => !ids.Contains(s.Id))
             .Should().OnlyContain(s => s.Aggregation == StatAggregation.Sum);
-        BuilderStatCatalog.Get("Magic Reduction").SourceKeys.Should().Equal("DT", "MDT");
-        BuilderStatCatalog.Get("Physical Reduction").SourceKeys.Should().Equal("DT", "PDT");
+        BuilderStatCatalog.Get("Magic Reduction").SourceKeys.Should().Equal("DT", "MDT", "MDT2");
+        BuilderStatCatalog.Get("Physical Reduction").SourceKeys.Should().Equal("DT", "PDT", "PDT2");
     }
 
     [Fact]

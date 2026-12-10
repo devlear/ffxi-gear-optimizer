@@ -122,7 +122,7 @@ public class BuilderStatCatalogTests
                 "Enhancing Magic Spellcasting Time%", "Enfeebling Magic Spellcasting Time%",
                 "Dark Magic Spellcasting Time%", "Blue Magic Spellcasting Time%", "Stoneskin Spellcasting Time%",
                 "Elemental Magic Recast%", "Blue Magic Recast%", "Healing Magic Recast%", "Ninjutsu Recast%",
-                "Song Recast (s)", "Ninjutsu Recast (s)", "Conserve MP", "SIRD"
+                "Song Recast (s)", "Ninjutsu Recast (s)", "Conserve MP", "SIRD", "Cast Time", "Recast"
             ],
             [BuilderStatCatalog.Healing] =
             [
@@ -188,7 +188,7 @@ public class BuilderStatCatalogTests
     {
         var caps = new Dictionary<string, double>
         {
-            ["Physical Reduction"] = 50, ["Magic Reduction"] = 50, ["Cure Potency"] = 50, ["Cure Potency II"] = 30,
+            ["Cure Potency"] = 50, ["Cure Potency II"] = 30,
             ["Fast Cast"] = 80, ["SIRD"] = 256, ["Gear Haste"] = 256, ["Quick Cast%"] = 10,
         };
 

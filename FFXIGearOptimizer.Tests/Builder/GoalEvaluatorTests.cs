@@ -27,7 +27,7 @@ public class GoalEvaluatorTests
         {
             new StatGoal("Cure Potency", StatGoalKind.AtLeast, 50),
             new StatGoal("SIRD", StatGoalKind.AtLeast, 256),
-            new StatGoal("Physical Reduction", StatGoalKind.AtMost, -50),
+            new StatGoal("Enmity", StatGoalKind.AtMost, -50),
             new StatGoal("MND", StatGoalKind.Maximize)
         });
 
@@ -126,7 +126,7 @@ public class GoalEvaluatorTests
         var ev = new GoalEvaluator(new[]
         {
             new StatGoal("SIRD", StatGoalKind.AtLeast, 256, BaseAdjustment: 25),
-            new StatGoal("Magic Reduction", StatGoalKind.Maximize)
+            new StatGoal("MND", StatGoalKind.Maximize)
         });
         ev.BaseVector().Should().Equal(25.0, 0.0);
         ev.ActiveGoals.Should().HaveCount(2);

@@ -3,27 +3,24 @@ using AwesomeAssertions;
 using FFXIGearOptimizer.Core.Builder;
 using FFXIGearOptimizer.Core.Gear;
 using FFXIGearOptimizer.Core.Models;
+using FFXIGearOptimizer.Core.Spells;
+using FFXIGearOptimizer.Core.Spells.Models;
 
 namespace FFXIGearOptimizer.Tests.Builder;
 
-/// <summary>
-/// Property test: the branch-and-bound search over PRUNED pools must match a brute force over the
-/// UNPRUNED pools built by the same validity code (CandidatePools.Build with prune: false).
-/// </summary>
 public class GearBuilderBruteForceTests
 {
     private const double Eps = 1e-9;
 
     private static readonly string[] StatIds =
         ["MND", "HP", "Cure Potency", "Cure Potency II", "Enmity", "Physical Reduction", "Fast Cast",
-         "Absorb Magic Chance"]; // a Max stat: the set takes the largest item value, not the sum
+         "Absorb Magic Chance"];
 
     private static readonly (string Slot, string Type)[] OptionalSlots =
         [("neck", "Neck"), ("hands", "Hands"), ("legs", "Legs"), ("feet", "Feet"), ("waist", "Waist"), ("back", "Back")];
 
     public static IEnumerable<object[]> Seeds() => Enumerable.Range(0, 200).Select(s => new object[] { s });
 
-    /// <param name="minValue">Lowest random stat value; negative in tie-heavy seeds so items trade one goal for another.</param>
     private static GearItem RandomItem(Random rng, string name, string type, string[] stats, bool mayBeUnquantified, int minValue)
     {
         var data = new Dictionary<string, JsonElement>();
@@ -47,10 +44,6 @@ public class GearBuilderBruteForceTests
         return new GearItem { Name = name, Type = type, Jobs = ["WHM"], AdditionalData = data };
     }
 
-    /// <summary>
-    /// Weapon candidates as they appear in weapons.json: most weapons have no "Type" (only a SkillType),
-    /// a few say Type = "Weapon"; shields and grips carry their Type.
-    /// </summary>
     private static readonly (string Name, string Type, string Skill)[] MainCandidates =
     [
         ("Typed Sword", "Weapon", "Sword"), ("Club A", "", "Club"), ("Club B", "", "Club"),
@@ -63,7 +56,6 @@ public class GearBuilderBruteForceTests
         ("Typed Dagger", "Weapon", "Dagger"), ("Staff B", "", "Staff"), ("Fists B", "", "Hand-to-Hand")
     ];
 
-    /// <summary>Test-local main/sub rule, written independently of GearCompatibility.</summary>
     private static bool OracleWeaponPair(GearItem? main, GearItem? sub, bool dualWield)
     {
         static string Kind(GearItem i) => i.Type switch
@@ -85,7 +77,7 @@ public class GearBuilderBruteForceTests
             "grip" => mainKind == "2h",
             "shield" => mainKind is "none" or "1h",
             "1h" => mainKind == "1h" && dualWield,
-            _ => false // 2H and H2H weapons never go in sub
+            _ => false
         };
     }
 
@@ -117,6 +109,8 @@ public class GearBuilderBruteForceTests
                     1 => rng.Next(3, 30),
                     _ => null
                 };
+            if (BuilderStatCatalog.Get(stat).Derived != null)
+                kind = kind switch { StatGoalKind.Minimize => StatGoalKind.Maximize, StatGoalKind.AtMost => StatGoalKind.AtLeast, _ => kind };
             goals.Add(new StatGoal(stat, kind, value, Priority: tieHeavy ? 1 : rng.Next(1, 4), Cap: cap,
                 BaseAdjustment: rng.Next(3) == 0 ? rng.Next(0, 6) : 0));
         }
@@ -125,7 +119,6 @@ public class GearBuilderBruteForceTests
             RandomItem(rng, name, type, stats, mayBeUnquantified, minValue);
 
         var items = new Dictionary<string, IReadOnlyList<GearItem>>();
-        // Rings: always present, one VR-group item, sometimes a second VR ring and a same-name copy.
         var rings = new List<GearItem> { R("Medada's Ring", "Ring") };
         if (rng.Next(2) == 0) rings.Add(R("Gurebu-Ogurebu's Ring", "Ring"));
         var ringCount = rng.Next(1, 5);
@@ -133,20 +126,15 @@ public class GearBuilderBruteForceTests
         if (rng.Next(2) == 0) rings.Add(R("Ring 0", "Ring"));
         items["ring1"] = rings;
 
-        // Body with a cloak, and head (so the cloak constraint matters).
-        // Unquantified flags only on single-slot items, so "unquantified candidates" == "unquantified items".
         var bodies = new List<GearItem> { R("Crepuscular Cloak", "Body", true) };
         var bodyCount = rng.Next(1, 5);
         for (var k = 0; k < bodyCount; k++) bodies.Add(R($"Body {k}", "Body", true));
         items["body"] = bodies;
         items["head"] = Enumerable.Range(0, rng.Next(2, 7)).Select(k => R($"Head {k}", "Head", true)).ToList();
 
-        // 0..3 more slots (3–6 slots in total).
         foreach (var (slot, type) in OptionalSlots.OrderBy(_ => rng.Next()).Take(rng.Next(0, 4)))
             items[slot] = Enumerable.Range(0, rng.Next(2, 7)).Select(k => R($"{type} {k}", type, true)).ToList();
 
-        // A third of the seeds add main/sub weapon pools, with Dual Wield on or off. A separate RNG keeps
-        // the rest of each seed's data unchanged.
         var weaponRng = new Random(seed * 7919 + 17);
         var dualWield = weaponRng.Next(2) == 0;
         if (weaponRng.Next(3) == 0)
@@ -161,9 +149,6 @@ public class GearBuilderBruteForceTests
             if (subs.Count > 0) items["sub"] = subs;
         }
 
-        // Half the seeds add slot blockers: Onca Suit (blocks legs) as a body, and sometimes Esthete's Hose
-        // (blocks feet) as legs, with legs and feet pools so the blocks matter. A separate RNG keeps the rest
-        // of each seed's data unchanged.
         var blockRng = new Random(seed * 104729 + 3);
         if (blockRng.Next(2) == 0)
         {
@@ -182,7 +167,6 @@ public class GearBuilderBruteForceTests
         return (items, new GoalEvaluator(goals), dualWield);
     }
 
-    /// <summary>A set's full key (spec §5.2): shortfall, objective, then more empty slots, fewer unquantified, names.</summary>
     private sealed record Best(double Shortfall, double[] Objective, bool Feasible, int Empty, int Unquantified, string Names)
     {
         public bool BetterThan(Best o)
@@ -191,7 +175,6 @@ public class GearBuilderBruteForceTests
             return c != 0 ? c > 0 : string.CompareOrdinal(Names, o.Names) < 0;
         }
 
-        /// <summary>Positive when better on (shortfall, objective, empty slots, unquantified); 0 on a tie.</summary>
         public int CompareWithoutNames(Best o)
         {
             if (Shortfall < o.Shortfall - Eps) return 1;
@@ -216,13 +199,11 @@ public class GearBuilderBruteForceTests
         for (var p = 1; p <= pools.Count; p++) raws[p] = new double[raws[0].Length];
         var chosen = new Candidate[pools.Count];
 
-        // blocked: the slots the chosen items block; occupied: the blockable slots they fill.
         void Walk(int p, int blocked, int occupied, int empty, int unq)
         {
             if (p == pools.Count)
             {
                 var raw = raws[p];
-                // Names only matter on a full tie; build them lazily.
                 var b = new Best(evaluator.Shortfall(raw), evaluator.Objective(raw), evaluator.IsFeasible(raw),
                     empty, unq, "");
                 var cmp = best == null ? 1 : b.CompareWithoutNames(best);
@@ -250,7 +231,7 @@ public class GearBuilderBruteForceTests
 
     private static Best KeyOf(BuilderResult result, GoalEvaluator evaluator)
     {
-        var raw = result.Totals.Select(t => t.Raw).ToArray();
+        var raw = RawOf(result.BestSet, evaluator);
         var stats = evaluator.ActiveGoals.Select(g => BuilderStatCatalog.Get(g.StatId)).ToArray();
         return new Best(evaluator.Shortfall(raw), evaluator.Objective(raw), result.RequirementsMet,
             result.BestSet.Values.Count(i => i == null),
@@ -263,13 +244,90 @@ public class GearBuilderBruteForceTests
     public void Search_MatchesBruteForce(int seed)
     {
         var (items, evaluator, dualWield) = Generate(seed);
+        AssertMatchesBruteForce(items, evaluator, dualWield, seed);
+    }
+
+    public static IEnumerable<object[]> DerivedSeeds() => Enumerable.Range(0, 120).Select(s => new object[] { s });
+
+    private static readonly Spell CureIV = new()
+    {
+        Name = "Cure IV", Skill = "Healing Magic", Magic = "WhiteMagic", CastTime = 2.5, Recast = 8
+    };
+
+    private static GearItem DerivedItem(Random rng, string name, string type, bool mayBeUnquantified)
+    {
+        var data = new Dictionary<string, JsonElement>();
+        (string Key, int Min, int Max)[] keys =
+        [
+            ("DT", -15, 1), ("PDT", -15, 1), ("PDT2", -6, 1), ("Fast Cast", 0, 16), ("Cure Spellcasting Time%", -12, 1),
+            ("Healing Magic Recast%", -10, 1), ("MND", -2, 16)
+        ];
+        foreach (var (key, min, max) in keys)
+        {
+            if (rng.NextDouble() < 0.5) continue;
+            data[key] = JsonSerializer.SerializeToElement(rng.Next(min, max));
+        }
+        if (mayBeUnquantified && rng.NextDouble() < 0.1)
+            data["Unquantified"] = JsonSerializer.SerializeToElement(new[] { keys[rng.Next(keys.Length)].Key });
+        return new GearItem { Name = name, Type = type, Jobs = ["WHM"], AdditionalData = data };
+    }
+
+    private static (Dictionary<string, IReadOnlyList<GearItem>> Items, GoalEvaluator Evaluator) GenerateDerived(int seed)
+    {
+        var rng = new Random(seed * 31 + 7);
+        var goals = new List<StatGoal>
+        {
+            new(SpellTiming.CastTimeGoal, StatGoalKind.Minimize, Priority: 1),
+            new("Physical Reduction", StatGoalKind.AtLeast, 50)
+        };
+        switch (rng.Next(5))
+        {
+            case 0: goals.Add(new StatGoal("MND", StatGoalKind.Maximize, Priority: 1, Cap: rng.Next(5, 30))); break;
+            case 1: goals.Add(new StatGoal("MND", StatGoalKind.Maximize, Priority: 2)); break;
+            case 2: goals.Add(new StatGoal(SpellTiming.RecastGoal, StatGoalKind.AtMost, rng.Next(3, 8))); break;
+            case 3: goals.Add(new StatGoal(SpellTiming.RecastGoal, StatGoalKind.Minimize, Priority: 2)); break;
+            default: goals.Add(new StatGoal("Physical Reduction", StatGoalKind.Maximize, Priority: 2)); break;
+        }
+        if (rng.Next(3) == 0) goals.Add(new StatGoal("Magic Reduction", StatGoalKind.AtLeast, rng.Next(10, 40)));
+
+        GearItem R(string name, string type) => DerivedItem(rng, name, type, true);
+        var items = new Dictionary<string, IReadOnlyList<GearItem>>
+        {
+            ["ring1"] = Enumerable.Range(0, rng.Next(1, 5)).Select(k => DerivedItem(rng, $"Ring {k}", "Ring", false)).ToList(),
+            ["body"] = [R("Crepuscular Cloak", "Body"), .. Enumerable.Range(0, rng.Next(1, 4)).Select(k => R($"Body {k}", "Body"))],
+            ["head"] = Enumerable.Range(0, rng.Next(2, 5)).Select(k => R($"Head {k}", "Head")).ToList(),
+        };
+        foreach (var (slot, type) in OptionalSlots.OrderBy(_ => rng.Next()).Take(rng.Next(0, 4)))
+            items[slot] = Enumerable.Range(0, rng.Next(2, 5)).Select(k => R($"{type} {k}", type)).ToList();
+
+        var statBase = rng.Next(2) == 0 ? new Dictionary<string, double> { ["Magic Haste"] = 0.15, ["DT"] = -10 } : null;
+        return (items, new GoalEvaluator(goals, context: new DerivedContext(CureIV, null), statBase: statBase));
+    }
+
+    [Theory]
+    [MemberData(nameof(DerivedSeeds))]
+    public void Search_DerivedGoals_MatchesBruteForce(int seed)
+    {
+        var (items, evaluator) = GenerateDerived(seed);
+        AssertMatchesBruteForce(items, evaluator, dualWield: false, seed);
+    }
+
+    private static double[] RawOf(IReadOnlyDictionary<string, GearItem?> set, GoalEvaluator evaluator)
+    {
+        var raw = evaluator.BaseVector();
+        foreach (var (slot, item) in set)
+            evaluator.Combine(raw, evaluator.ItemVector(item, slot: slot), raw);
+        return raw;
+    }
+
+    private static void AssertMatchesBruteForce(Dictionary<string, IReadOnlyList<GearItem>> items, GoalEvaluator evaluator,
+        bool dualWield, int seed)
+    {
         var locked = new Dictionary<string, GearItem?>();
 
         var unpruned = CandidatePools.Build(items, locked, dualWield, evaluator, prune: false);
         var pruned = CandidatePools.Build(items, locked, dualWield, evaluator);
 
-        // The unpruned weapon pool is exactly the oracle-valid (main, sub) pairs, so the brute force
-        // below enumerates every legal weapon pair and nothing else.
         List<GearItem?> mains = [null, .. items.GetValueOrDefault("main") ?? []];
         List<GearItem?> subs = [null, .. items.GetValueOrDefault("sub") ?? []];
         var oraclePairs = mains.SelectMany(m => subs.Select(s => (m, s)))
@@ -283,7 +341,8 @@ public class GearBuilderBruteForceTests
         var result = GearBuilderService.Search(pruned, evaluator, TimeSpan.FromSeconds(30), CancellationToken.None);
 
         result.ProvenOptimal.Should().BeTrue();
-        var raw = result.Totals.Select(t => t.Raw).ToArray();
+        var raw = RawOf(result.BestSet, evaluator);
+        evaluator.Totals(raw).Select(t => t.Raw).Should().Equal(result.Totals.Select(t => t.Raw), "seed {0}", seed);
         result.RequirementsMet.Should().Be(expected.Feasible, "feasibility must match brute force (seed {0})", seed);
         GoalEvaluator.Compare(evaluator.Objective(raw), expected.Objective).Should()
             .Be(0, "objective must match brute force (seed {0}): got [{1}], expected [{2}]", seed,
@@ -298,7 +357,6 @@ public class GearBuilderBruteForceTests
         actual.Empty.Should().Be(expected.Empty, "empty slots must match brute force (seed {0})", seed);
         actual.Unquantified.Should().Be(expected.Unquantified, "unquantified count must match brute force (seed {0})", seed);
 
-        // On the unpruned pools the search must return the brute-force set on the FULL order, names included.
         var unprunedResult = GearBuilderService.Search(unpruned, evaluator, TimeSpan.FromSeconds(30), CancellationToken.None);
         unprunedResult.ProvenOptimal.Should().BeTrue();
         var full = KeyOf(unprunedResult, evaluator);
@@ -307,17 +365,18 @@ public class GearBuilderBruteForceTests
             $"E={full.Empty} U={full.Unquantified} [{full.Names}]", $"E={expected.Empty} U={expected.Unquantified} [{expected.Names}]");
         full.Names.Should().Be(expected.Names, "seed {0}", seed);
 
-        // The returned set is valid: no item in a slot an item blocks (no head under a cloak, no legs with Onca
-        // Suit), and the totals match the returned items.
         GearCompatibility.Conflicts(result.BestSet).Should().BeFalse("the returned set must not equip a blocked slot (seed {0})", seed);
         GearCompatibility.Conflicts(unprunedResult.BestSet).Should().BeFalse("seed {0}", seed);
         OracleWeaponPair(result.BestSet.GetValueOrDefault("main"), result.BestSet.GetValueOrDefault("sub"), dualWield)
             .Should().BeTrue("the returned weapon pair must be legal (seed {0})", seed);
-        var recomputed = evaluator.BaseVector();
         var stats = evaluator.ActiveGoals.Select(g => BuilderStatCatalog.Get(g.StatId)).ToArray();
-        foreach (var item in result.BestSet.Values)
-            evaluator.Combine(recomputed, stats.Select(s => GearStatReader.Contribution(item, s)).ToArray(), recomputed);
-        recomputed.Should().Equal(raw);
+        if (stats.All(s => s.Derived == null))
+        {
+            var recomputed = evaluator.BaseVector();
+            foreach (var item in result.BestSet.Values)
+                evaluator.Combine(recomputed, stats.Select(s => GearStatReader.Contribution(item, s)).ToArray(), recomputed);
+            recomputed.Should().Equal(raw);
+        }
     }
 
     [Fact]

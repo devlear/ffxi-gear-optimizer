@@ -1,26 +1,39 @@
+using FFXIGearOptimizer.Core.Models;
+
 namespace FFXIGearOptimizer.Core.Builder;
 
 /// <summary>
-/// Turns raw per-stat vectors (BaseAdjustment included) into scored totals, feasibility, shortfall
-/// and a lexicographic objective. Vector index i corresponds to <see cref="ActiveGoals"/>[i].
+/// Raw vector layout: entries [0, goals) hold each goal's BaseAdjustment plus its items' contributions (a derived
+/// goal's entry only its BaseAdjustment); then, per derived goal, one entry per component holding Direction × the
+/// items' key total, so a larger entry always helps. A derived goal's value is
+/// Value(base + Direction × entry per component, base and entry summed over the component's keys) + its BaseAdjustment.
 /// </summary>
 public sealed class GoalEvaluator
 {
     private const double Epsilon = 1e-9;
 
     private readonly StatGoal[] _goals;
+    private readonly BuilderStatDefinition[] _defs;
     private readonly double[] _caps;
-    private readonly bool[] _max; // per goal: StatAggregation.Max (the largest item value counts, not the sum)
-    private readonly int[] _priorities; // distinct Maximize/Minimize priorities, ascending
-    private readonly int[] _priorityIndex; // per goal: index into _priorities, or -1 for requirements
+    private readonly bool[] _max;
+    private readonly int[] _priorities;
+    private readonly int[] _priorityIndex;
+    private readonly int[] _componentStart;
+    private readonly DerivedComponent[] _components;
+    private readonly double[] _componentBase;
+    private readonly DerivedContext _context;
+    private readonly ThreadLocal<Dictionary<string, double>[]>? _scratch;
 
-    /// <param name="setBonuses">Gear set bonuses the search adds for the pieces a set holds; null for none.</param>
-    public GoalEvaluator(IReadOnlyList<StatGoal> goals, Gear.SetBonusCatalog? setBonuses = null)
+    public GoalEvaluator(IReadOnlyList<StatGoal> goals, Gear.SetBonusCatalog? setBonuses = null,
+        DerivedContext? context = null, IReadOnlyDictionary<string, double>? statBase = null)
     {
         ArgumentNullException.ThrowIfNull(goals);
         _goals = goals.ToArray();
+        _defs = new BuilderStatDefinition[_goals.Length];
         _caps = new double[_goals.Length];
-        _max = new bool[_goals.Length];
+        _componentStart = new int[_goals.Length];
+        _context = context ?? new DerivedContext(null, null);
+        var components = new List<DerivedComponent>();
 
         for (var i = 0; i < _goals.Length; i++)
         {
@@ -32,100 +45,162 @@ public sealed class GoalEvaluator
             if (g.Kind is StatGoalKind.AtLeast or StatGoalKind.AtMost && g.Value == null)
                 throw new ArgumentException($"Goal '{g.StatId}' ({g.Kind}) requires a Value.", nameof(goals));
 
+            _defs[i] = def;
             _caps[i] = g.Cap ?? def.DefaultCap ?? double.PositiveInfinity;
-            _max[i] = def.Aggregation == StatAggregation.Max;
+            _componentStart[i] = -1;
+            if (def.Derived is { } derived)
+            {
+                ValidateDerived(g, def, derived, _context);
+                _componentStart[i] = _goals.Length + components.Count;
+                components.AddRange(derived.Components);
+            }
         }
+
+        _components = components.ToArray();
+        VectorLength = _goals.Length + _components.Length;
+        _max = new bool[VectorLength];
+        for (var i = 0; i < _goals.Length; i++) _max[i] = _defs[i].Aggregation == StatAggregation.Max;
+
+        var stats = statBase ?? new Dictionary<string, double>();
+        _componentBase = _components.Select(c => c.Keys.Sum(k => stats.GetValueOrDefault(k, 0))).ToArray();
+        if (_components.Length > 0)
+            _scratch = new ThreadLocal<Dictionary<string, double>[]>(() =>
+                _goals.Select(_ => stats.ToDictionary(kv => kv.Key, kv => kv.Value)).ToArray());
 
         _priorities = _goals
             .Where(g => g.Kind is StatGoalKind.Maximize or StatGoalKind.Minimize)
             .Select(g => g.Priority).Distinct().OrderBy(p => p).ToArray();
-        SetBonuses = BuilderSetBonuses.Create(setBonuses, _goals);
         _priorityIndex = _goals
             .Select(g => g.Kind is StatGoalKind.Maximize or StatGoalKind.Minimize
                 ? Array.IndexOf(_priorities, g.Priority)
                 : -1)
             .ToArray();
+        SetBonuses = BuilderSetBonuses.Create(setBonuses, this);
+    }
+
+    private static void ValidateDerived(StatGoal g, BuilderStatDefinition def, DerivedStat derived, DerivedContext context)
+    {
+        var lowerKind = g.Kind is StatGoalKind.Minimize or StatGoalKind.AtMost;
+        if (derived.LowerIsBetter && !lowerKind)
+            throw new ArgumentException($"{def.Id} can only be minimized or capped with At most.", "goals");
+        if (!derived.LowerIsBetter && lowerKind)
+            throw new ArgumentException($"{def.Id} can only be maximized or required with At least.", "goals");
+        if (derived.NeedsSpell && context.Spell == null)
+            throw new ArgumentException($"{def.Id} needs a selected spell.", "goals");
     }
 
     public IReadOnlyList<StatGoal> ActiveGoals => _goals;
 
-    /// <summary>The set bonuses that move an active goal; null when none do.</summary>
+    public int VectorLength { get; }
+
     internal BuilderSetBonuses? SetBonuses { get; }
 
-    /// <summary>
-    /// The start of every set's raw vector. A Max stat starts at max(0, BaseAdjustment), so it stays >= 0 and
-    /// adding an item can only raise it (the search's bounds rely on that).
-    /// </summary>
-    public double[] BaseVector() =>
-        _goals.Select((g, i) => _max[i] ? Math.Max(0, g.BaseAdjustment) : g.BaseAdjustment).ToArray();
+    internal bool IsDerived(int goal) => _componentStart[goal] >= 0;
 
-    /// <summary>True when goal i's stat takes the largest item value rather than the sum (<see cref="StatAggregation.Max"/>).</summary>
+    internal IEnumerable<int> ComponentEntries(int goal) =>
+        IsDerived(goal) ? Enumerable.Range(_componentStart[goal], _defs[goal].Derived!.Components.Count) : [];
+
+    /// <summary>
+    /// A Max stat starts at max(0, BaseAdjustment), so it stays >= 0 and adding an item can only raise it (the
+    /// search's bounds rely on that). Component entries start at 0: the run's base comes in at evaluation.
+    /// </summary>
+    public double[] BaseVector()
+    {
+        var v = new double[VectorLength];
+        for (var i = 0; i < _goals.Length; i++)
+            v[i] = _max[i] ? Math.Max(0, _goals[i].BaseAdjustment) : _goals[i].BaseAdjustment;
+        return v;
+    }
+
     public bool IsMax(int i) => _max[i];
 
-    /// <summary>
-    /// Adds a choice's (or item's) vector <paramref name="b"/> to <paramref name="a"/>: a sum per stat, or the
-    /// larger value for a Max stat. <paramref name="into"/> may be <paramref name="a"/>.
-    /// </summary>
+    public bool LowerIsBetter(int i) =>
+        i < _goals.Length && _goals[i].Kind is StatGoalKind.Minimize or StatGoalKind.AtMost;
+
+    public double[] ItemVector(GearItem? item, string? weather = null, string? slot = null)
+    {
+        var v = new double[VectorLength];
+        if (item == null) return v;
+        for (var i = 0; i < _goals.Length; i++)
+            if (!IsDerived(i)) v[i] = GearStatReader.Contribution(item, _defs[i], weather, slot);
+        for (var k = 0; k < _components.Length; k++)
+        {
+            double sum = 0;
+            foreach (var key in _components[k].Keys) sum += GearStatReader.Get(item, key, weather, slot);
+            v[_goals.Length + k] = _components[k].Direction * sum + 0.0;
+        }
+        return v;
+    }
+
     public void Combine(ReadOnlySpan<double> a, ReadOnlySpan<double> b, Span<double> into)
     {
         for (var i = 0; i < into.Length; i++)
             into[i] = _max[i] ? Math.Max(a[i], b[i]) : a[i] + b[i];
     }
 
-    /// <summary>Goal.Cap ?? catalogue default ?? +infinity.</summary>
     public double EffectiveCap(int i) => _caps[i];
+
+    private double GoalValue(int i, ReadOnlySpan<double> raw)
+    {
+        var start = _componentStart[i];
+        if (start < 0) return raw[i];
+        var derived = _defs[i].Derived!;
+        var stats = _scratch!.Value![i];
+        var components = derived.Components;
+        var offset = start - _goals.Length;
+        for (var k = 0; k < components.Count; k++) stats[components[k].Key] = _componentBase[offset + k];
+        for (var k = 0; k < components.Count; k++) stats[components[k].Key] += components[k].Direction * raw[start + k];
+        return derived.Value(stats, _context) + raw[i];
+    }
 
     private static bool IsRequirement(StatGoal g) => g.Kind is StatGoalKind.AtLeast or StatGoalKind.AtMost;
 
-    private bool Met(int i, double raw) => _goals[i].Kind switch
+    private bool Met(int i, double value) => _goals[i].Kind switch
     {
-        StatGoalKind.AtLeast => raw >= _goals[i].Value!.Value - Epsilon,
-        StatGoalKind.AtMost => raw <= _goals[i].Value!.Value + Epsilon,
+        StatGoalKind.AtLeast => value >= _goals[i].Value!.Value - Epsilon,
+        StatGoalKind.AtMost => value <= _goals[i].Value!.Value + Epsilon,
         _ => true
     };
 
-    /// <summary>Raw distance from an unmet requirement, in the stat's unit; 0 when met or not a requirement.</summary>
-    private double GapOf(int i, double raw)
+    private double GapOf(int i, double value)
     {
         var g = _goals[i];
         if (!IsRequirement(g)) return 0;
         var required = g.Value!.Value;
-        var gap = g.Kind == StatGoalKind.AtLeast ? required - raw : raw - required;
+        var gap = g.Kind == StatGoalKind.AtLeast ? required - value : value - required;
         return gap <= Epsilon ? 0 : gap;
     }
 
-    private double ShortfallOf(int i, double raw)
+    // Normalized shortfall: gap / max(|required|, 1).
+    private double ShortfallOf(int i, double value)
     {
-        var gap = GapOf(i, raw);
+        var gap = GapOf(i, value);
         return gap == 0 ? 0 : gap / Math.Max(Math.Abs(_goals[i].Value!.Value), 1);
     }
 
-    /// <summary>Raw value, clamped by the cap: min(raw, cap), or max(raw, -cap) for Minimize.</summary>
-    private double Scored(int i, double raw) => _goals[i].Kind switch
+    // Scored: min(value, cap), or max(value, -cap) for Minimize.
+    private double Scored(int i, double value) => _goals[i].Kind switch
     {
-        StatGoalKind.Minimize => Math.Max(raw, -_caps[i]),
-        StatGoalKind.AtMost => raw,
-        _ => Math.Min(raw, _caps[i])
+        StatGoalKind.Minimize => Math.Max(value, -_caps[i]),
+        StatGoalKind.AtMost => value,
+        _ => Math.Min(value, _caps[i])
     };
 
-    /// <summary>True when every AtLeast/AtMost requirement holds. Caps do not affect feasibility.</summary>
     public bool IsFeasible(ReadOnlySpan<double> raw)
     {
         for (var i = 0; i < _goals.Length; i++)
-            if (!Met(i, raw[i])) return false;
+            if (!Met(i, GoalValue(i, raw))) return false;
         return true;
     }
 
-    /// <summary>Sum over unmet requirements of the normalized shortfall.</summary>
     public double Shortfall(ReadOnlySpan<double> raw)
     {
         double total = 0;
         for (var i = 0; i < _goals.Length; i++)
-            total += ShortfallOf(i, raw[i]);
+            total += ShortfallOf(i, GoalValue(i, raw));
         return total;
     }
 
-    /// <summary>One entry per distinct priority, ascending; larger is better.</summary>
     public double[] Objective(ReadOnlySpan<double> raw)
     {
         var terms = new double[_priorities.Length];
@@ -133,10 +208,8 @@ public sealed class GoalEvaluator
         return terms;
     }
 
-    /// <summary>Number of entries in <see cref="Objective"/> (distinct Maximize/Minimize priorities).</summary>
     public int ObjectiveLength => _priorities.Length;
 
-    /// <summary>Allocation-free <see cref="Objective"/>: writes the terms into <paramref name="terms"/>.</summary>
     public void ObjectiveInto(ReadOnlySpan<double> raw, Span<double> terms)
     {
         terms[.._priorities.Length].Clear();
@@ -144,15 +217,13 @@ public sealed class GoalEvaluator
         {
             var p = _priorityIndex[i];
             if (p < 0) continue;
-            var scored = Scored(i, raw[i]);
+            var scored = Scored(i, GoalValue(i, raw));
             terms[p] += _goals[i].Kind == StatGoalKind.Minimize ? -scored : scored;
         }
     }
 
-    /// <summary>Lexicographic comparison with epsilon 1e-9; positive when a is better.</summary>
     public static int Compare(double[] a, double[] b) => CompareSpans(a, b);
 
-    /// <summary>Span form of <see cref="Compare"/>.</summary>
     public static int CompareSpans(ReadOnlySpan<double> a, ReadOnlySpan<double> b)
     {
         var n = Math.Min(a.Length, b.Length);
@@ -171,8 +242,9 @@ public sealed class GoalEvaluator
         for (var i = 0; i < _goals.Length; i++)
         {
             double? cap = double.IsPositiveInfinity(_caps[i]) ? null : _caps[i];
-            result[i] = new StatTotal(_goals[i].StatId, raw[i], Scored(i, raw[i]), cap, _goals[i],
-                Met(i, raw[i]), ShortfallOf(i, raw[i]), GapOf(i, raw[i]));
+            var value = GoalValue(i, raw);
+            result[i] = new StatTotal(_goals[i].StatId, value, Scored(i, value), cap, _goals[i],
+                Met(i, value), ShortfallOf(i, value), GapOf(i, value));
         }
         return result;
     }

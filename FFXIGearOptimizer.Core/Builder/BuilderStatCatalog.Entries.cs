@@ -1,3 +1,5 @@
+using FFXIGearOptimizer.Core.Spells;
+
 namespace FFXIGearOptimizer.Core.Builder;
 
 public static partial class BuilderStatCatalog
@@ -51,7 +53,46 @@ public static partial class BuilderStatCatalog
             "Song Recast (s)")
         .Append(Plain("Fast Cast", Casting, 80))
         .Append(Plain("Quick Cast%", Casting, 10))
-        .Append(new("SIRD", "SIRD", Casting, new[] { "SIRD" }, 1, 256, 256));
+        .Append(new("SIRD", "SIRD", Casting, new[] { "SIRD" }, 1, 256, 256))
+        .Append(DerivedEntry(SpellTiming.CastTimeGoal, Casting, 1, CastTimeComponents(),
+            (stats, context) => SpellTiming.CastTime(stats, context.Spell!, context.Buffs), lowerIsBetter: true, needsSpell: true))
+        .Append(DerivedEntry(SpellTiming.RecastGoal, Casting, 1, RecastComponents(),
+            (stats, context) => SpellTiming.Recast(stats, context.Spell!), lowerIsBetter: true, needsSpell: true));
+
+    private static readonly string[] AbilityCastTimeKeys = [SpellTiming.ArtsCastTimeKey, SpellTiming.GrimoireCastTimeKey];
+
+    private static DerivedComponent[] CastTimeComponents() =>
+    [
+        new("Fast Cast", 1),
+        .. SpellTiming.AllCastTimeKeys.Where(k => !AbilityCastTimeKeys.Contains(k)).Select(k => new DerivedComponent(k, -1)),
+    ];
+
+    private static DerivedComponent[] RecastComponents() =>
+    [
+        new("Fast Cast", 1),
+        new("Gear Haste", 1),
+        .. SpellTiming.AllRecastKeys.Select(k => new DerivedComponent(k, -1)),
+    ];
+
+    private static BuilderStatDefinition DerivedEntry(string id, string category, double sign, DerivedComponent[] components,
+        Func<IReadOnlyDictionary<string, double>, DerivedContext, double> value, bool lowerIsBetter, bool needsSpell = false)
+        => new(id, id, category, components.SelectMany(c => c.Keys).Distinct().ToArray(), sign, null,
+            Derived: new DerivedStat(components, value, lowerIsBetter) { NeedsSpell = needsSpell });
+
+    private static double ReductionOf(IReadOnlyDictionary<string, double> stats, string key) => -stats.GetValueOrDefault(key, 0);
+
+    // Damage taken: min(DT + <kind>, 50) + <kind> II, as reductions (gear stores them negative); II stacks past the cap.
+    // DT + <kind> is one component: the formula only reads their sum, and one entry keeps the optimistic bound and
+    // dominance as tight as a single stat (two entries would bound each at its own best item).
+    private static BuilderStatDefinition DamageReduction(string id, string kind, string kindII)
+    {
+        var sum = $"DT+{kind}";
+        return DerivedEntry(id, Defense, -1, [new(sum, -1, ["DT", kind]), new(kindII, -1)],
+            (stats, _) => Math.Min(ReductionOf(stats, sum), DamageTakenCap) + ReductionOf(stats, kindII),
+            lowerIsBetter: false);
+    }
+
+    public const double DamageTakenCap = 50;
 
     private static IEnumerable<BuilderStatDefinition> HealingEntries()
         => Plains(Healing,
@@ -63,8 +104,8 @@ public static partial class BuilderStatCatalog
 
     private static IEnumerable<BuilderStatDefinition> DefenseEntries()
     {
-        yield return new("Physical Reduction", "Physical Reduction", Defense, new[] { "DT", "PDT" }, -1, 50);
-        yield return new("Magic Reduction", "Magic Reduction", Defense, new[] { "DT", "MDT" }, -1, 50);
+        yield return DamageReduction("Physical Reduction", "PDT", "PDT2");
+        yield return DamageReduction("Magic Reduction", "MDT", "MDT2");
 
         foreach (var stat in Plains(Defense, "Evasion", "Magic Evasion", "Defense", "Enmity", "Utsusemi Enmity",
                      "Parrying Rate", "Shield Block Rate"))
