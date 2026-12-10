@@ -85,6 +85,8 @@ public sealed class GoalEvaluator
             throw new ArgumentException($"{def.Id} can only be minimized or capped with At most.", "goals");
         if (!derived.LowerIsBetter && lowerKind)
             throw new ArgumentException($"{def.Id} can only be maximized or required with At least.", "goals");
+        if (derived.LowerIsBetter && g.Cap is { } cap && !double.IsPositiveInfinity(cap))
+            throw new ArgumentException($"{def.Id} has no cap.", "goals");
         if (derived.NeedsSpell && context.Spell == null)
             throw new ArgumentException($"{def.Id} needs a selected spell.", "goals");
     }
@@ -108,8 +110,20 @@ public sealed class GoalEvaluator
     {
         var v = new double[VectorLength];
         for (var i = 0; i < _goals.Length; i++)
-            v[i] = _max[i] ? Math.Max(0, _goals[i].BaseAdjustment) : _goals[i].BaseAdjustment;
+        {
+            if (BaseAdjustmentEntry(i) is int entry) v[entry] += _goals[i].BaseAdjustment;
+            else v[i] = _max[i] ? Math.Max(0, _goals[i].BaseAdjustment) : _goals[i].BaseAdjustment;
+        }
         return v;
+    }
+
+    private int? BaseAdjustmentEntry(int goal)
+    {
+        if (_defs[goal].Derived?.BaseAdjustmentKey is not { } key) return null;
+        var components = _defs[goal].Derived!.Components;
+        for (var k = 0; k < components.Count; k++)
+            if (components[k].Key == key) return _componentStart[goal] + k;
+        return null;
     }
 
     public bool IsMax(int i) => _max[i];
@@ -126,10 +140,19 @@ public sealed class GoalEvaluator
         for (var k = 0; k < _components.Length; k++)
         {
             double sum = 0;
-            foreach (var key in _components[k].Keys) sum += GearStatReader.Get(item, key, weather, slot);
+            foreach (var key in _components[k].Keys) sum += GearStatReader.Get(item, key, weather, slot) + AbilityStat(item, key);
             v[_goals.Length + k] = _components[k].Direction * sum + 0.0;
         }
         return v;
+    }
+
+    private static double AbilityStat(GearItem item, string key)
+    {
+        if (item.AbilityStats is not { Count: > 0 }) return 0;
+        double sum = 0;
+        foreach (var (abilityKey, value) in Gear.GearAbilityStats.KeyedStats(item))
+            if (abilityKey == key) sum += value;
+        return sum;
     }
 
     public void Combine(ReadOnlySpan<double> a, ReadOnlySpan<double> b, Span<double> into)

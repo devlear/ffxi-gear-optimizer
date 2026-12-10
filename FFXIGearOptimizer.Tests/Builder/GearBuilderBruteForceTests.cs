@@ -1,6 +1,7 @@
 using System.Text.Json;
 using AwesomeAssertions;
 using FFXIGearOptimizer.Core.Builder;
+using FFXIGearOptimizer.Core.Combat.Models;
 using FFXIGearOptimizer.Core.Gear;
 using FFXIGearOptimizer.Core.Models;
 using FFXIGearOptimizer.Core.Spells;
@@ -260,7 +261,7 @@ public class GearBuilderBruteForceTests
         (string Key, int Min, int Max)[] keys =
         [
             ("DT", -15, 1), ("PDT", -15, 1), ("PDT2", -6, 1), ("Fast Cast", 0, 16), ("Cure Spellcasting Time%", -12, 1),
-            ("Healing Magic Recast%", -10, 1), ("MND", -2, 16)
+            ("Healing Magic Recast%", -10, 1), ("MND", -2, 16), ("Gear Haste", 0, 9)
         ];
         foreach (var (key, min, max) in keys)
         {
@@ -269,7 +270,10 @@ public class GearBuilderBruteForceTests
         }
         if (mayBeUnquantified && rng.NextDouble() < 0.1)
             data["Unquantified"] = JsonSerializer.SerializeToElement(new[] { keys[rng.Next(keys.Length)].Key });
-        return new GearItem { Name = name, Type = type, Jobs = ["WHM"], AdditionalData = data };
+        Dictionary<string, Dictionary<string, double>>? abilities = rng.NextDouble() < 0.3
+            ? new() { [rng.Next(2) == 0 ? "Arts" : "Grimoire"] = new() { ["Spellcasting Time%"] = -rng.Next(1, 13) } }
+            : null;
+        return new GearItem { Name = name, Type = type, Jobs = ["WHM"], AdditionalData = data, AbilityStats = abilities };
     }
 
     private static (Dictionary<string, IReadOnlyList<GearItem>> Items, GoalEvaluator Evaluator) GenerateDerived(int seed)
@@ -288,7 +292,8 @@ public class GearBuilderBruteForceTests
             case 3: goals.Add(new StatGoal(SpellTiming.RecastGoal, StatGoalKind.Minimize, Priority: 2)); break;
             default: goals.Add(new StatGoal("Physical Reduction", StatGoalKind.Maximize, Priority: 2)); break;
         }
-        if (rng.Next(3) == 0) goals.Add(new StatGoal("Magic Reduction", StatGoalKind.AtLeast, rng.Next(10, 40)));
+        if (rng.Next(3) == 0)
+            goals.Add(new StatGoal("Magic Reduction", StatGoalKind.AtLeast, rng.Next(10, 40), BaseAdjustment: rng.Next(2) == 0 ? 29 : 0));
 
         GearItem R(string name, string type) => DerivedItem(rng, name, type, true);
         var items = new Dictionary<string, IReadOnlyList<GearItem>>
@@ -301,7 +306,8 @@ public class GearBuilderBruteForceTests
             items[slot] = Enumerable.Range(0, rng.Next(2, 5)).Select(k => R($"{type} {k}", type)).ToList();
 
         var statBase = rng.Next(2) == 0 ? new Dictionary<string, double> { ["Magic Haste"] = 0.15, ["DT"] = -10 } : null;
-        return (items, new GoalEvaluator(goals, context: new DerivedContext(CureIV, null), statBase: statBase));
+        var buffs = rng.Next(3) == 0 ? new BuffState { LightArts = true } : rng.Next(2) == 0 ? new BuffState { DarkArts = true } : null;
+        return (items, new GoalEvaluator(goals, context: new DerivedContext(CureIV, buffs), statBase: statBase));
     }
 
     [Theory]

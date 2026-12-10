@@ -27,6 +27,9 @@ public sealed record DerivedStat(IReadOnlyList<DerivedComponent> Components,
     Func<IReadOnlyDictionary<string, double>, DerivedContext, double> Value, bool LowerIsBetter)
 {
     public bool NeedsSpell { get; init; }
+
+    /// <summary>The component a goal's BaseAdjustment adds to (Direction × BaseAdjustment, inside its caps); null: added to Value.</summary>
+    public string? BaseAdjustmentKey { get; init; }
 }
 
 /// <summary>The component's entry is Direction × Σ Keys (SumOf, or just Key); Value reads that sum under Key.</summary>

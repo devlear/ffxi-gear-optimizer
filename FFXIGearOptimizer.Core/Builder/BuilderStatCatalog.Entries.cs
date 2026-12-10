@@ -20,7 +20,7 @@ public static partial class BuilderStatCatalog
             "Striking Crit Rate", "Store TP", "Conserve TP", "Subtle Blow", "Subtle Blow II",
             "Regain", "TP During Evasion", "FUA", "Counter", "Dual Wield", "Martial Arts",
             "Kick Attacks", "Kick Attacks DMG", "Zanshin", "Zanshin OA2")
-        .Append(new("Gear Haste", "Gear Haste", Melee, new[] { "Gear Haste" }, 1, 256));
+        .Append(new("Gear Haste", "Gear Haste", Melee, new[] { "Gear Haste" }, 1, 25));
 
     private static IEnumerable<BuilderStatDefinition> RangedEntries()
         => Plains(Ranged,
@@ -59,12 +59,10 @@ public static partial class BuilderStatCatalog
         .Append(DerivedEntry(SpellTiming.RecastGoal, Casting, 1, RecastComponents(),
             (stats, context) => SpellTiming.Recast(stats, context.Spell!), lowerIsBetter: true, needsSpell: true));
 
-    private static readonly string[] AbilityCastTimeKeys = [SpellTiming.ArtsCastTimeKey, SpellTiming.GrimoireCastTimeKey];
-
     private static DerivedComponent[] CastTimeComponents() =>
     [
         new("Fast Cast", 1),
-        .. SpellTiming.AllCastTimeKeys.Where(k => !AbilityCastTimeKeys.Contains(k)).Select(k => new DerivedComponent(k, -1)),
+        .. SpellTiming.AllCastTimeKeys.Select(k => new DerivedComponent(k, -1)),
     ];
 
     private static DerivedComponent[] RecastComponents() =>
@@ -75,9 +73,13 @@ public static partial class BuilderStatCatalog
     ];
 
     private static BuilderStatDefinition DerivedEntry(string id, string category, double sign, DerivedComponent[] components,
-        Func<IReadOnlyDictionary<string, double>, DerivedContext, double> value, bool lowerIsBetter, bool needsSpell = false)
+        Func<IReadOnlyDictionary<string, double>, DerivedContext, double> value, bool lowerIsBetter, bool needsSpell = false,
+        string? baseAdjustmentKey = null)
         => new(id, id, category, components.SelectMany(c => c.Keys).Distinct().ToArray(), sign, null,
-            Derived: new DerivedStat(components, value, lowerIsBetter) { NeedsSpell = needsSpell });
+            Derived: new DerivedStat(components, value, lowerIsBetter)
+            {
+                NeedsSpell = needsSpell, BaseAdjustmentKey = baseAdjustmentKey
+            });
 
     private static double ReductionOf(IReadOnlyDictionary<string, double> stats, string key) => -stats.GetValueOrDefault(key, 0);
 
@@ -89,7 +91,7 @@ public static partial class BuilderStatCatalog
         var sum = $"DT+{kind}";
         return DerivedEntry(id, Defense, -1, [new(sum, -1, ["DT", kind]), new(kindII, -1)],
             (stats, _) => Math.Min(ReductionOf(stats, sum), DamageTakenCap) + ReductionOf(stats, kindII),
-            lowerIsBetter: false);
+            lowerIsBetter: false, baseAdjustmentKey: sum);
     }
 
     public const double DamageTakenCap = 50;

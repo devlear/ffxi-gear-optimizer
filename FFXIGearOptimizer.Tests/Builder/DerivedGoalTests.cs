@@ -69,6 +69,60 @@ public class DerivedGoalTests
     }
 
     [Fact]
+    public void MagicReduction_BaseAdjustment_StaysUnderTheDtCap()
+    {
+        var evaluator = new GoalEvaluator([new StatGoal("Magic Reduction", StatGoalKind.AtLeast, 50, BaseAdjustment: 29)]);
+
+        evaluator.Totals(RawOf(evaluator, Item("Hat", "Head", new() { ["DT"] = -10, ["MDT"] = -30 }))).Single().Raw.Should().Be(50);
+        evaluator.Totals(RawOf(evaluator, Item("Hat", "Head", new() { ["DT"] = -10, ["MDT"] = -30 }),
+            Item("Pants", "Legs", new() { ["MDT2"] = -5 }))).Single().Raw.Should().Be(55);
+        evaluator.Totals(evaluator.BaseVector()).Single().Raw.Should().Be(29);
+    }
+
+    [Fact]
+    public void CastTime_CountsArtsAndGrimoireGear_UnderTheArts()
+    {
+        var buffs = new BuffState { LightArts = true };
+        var evaluator = new GoalEvaluator([new StatGoal(SpellTiming.CastTimeGoal, StatGoalKind.Minimize)],
+            context: new DerivedContext(CureIV, buffs));
+        var hat = Item("Hat", "Head", new() { ["Fast Cast"] = 20 }) with
+        {
+            AbilityStats = new() { ["Arts"] = new() { ["Spellcasting Time%"] = -12 }, ["Grimoire"] = new() { ["Spellcasting Time%"] = -10 } }
+        };
+
+        var expected = SpellTiming.CastTime(new Dictionary<string, double>
+        {
+            ["Fast Cast"] = 20, [SpellTiming.ArtsCastTimeKey] = -12, [SpellTiming.GrimoireCastTimeKey] = -10
+        }, CureIV, buffs);
+        expected.Should().BeApproximately(2.5 * 0.58, 1e-9);
+        evaluator.Totals(RawOf(evaluator, hat)).Single().Raw.Should().BeApproximately(expected, 1e-9);
+        evaluator.ItemVector(hat).Should().Contain(12).And.Contain(10);
+    }
+
+    [Fact]
+    public void Recast_GearHaste_IsInPercent_CappedAt25()
+    {
+        var evaluator = new GoalEvaluator([new StatGoal(SpellTiming.RecastGoal, StatGoalKind.Minimize)],
+            context: new DerivedContext(CureIV, null));
+
+        evaluator.Totals(RawOf(evaluator, Item("Hat", "Head", new() { ["Gear Haste"] = 8 }))).Single().Raw
+            .Should().BeApproximately(8 * 0.92, 1e-9);
+        evaluator.Totals(RawOf(evaluator, Item("Hat", "Head", new() { ["Gear Haste"] = 20 }),
+            Item("Coat", "Body", new() { ["Gear Haste"] = 10 }))).Single().Raw.Should().BeApproximately(8 * 0.75, 1e-9);
+    }
+
+    [Fact]
+    public void CastTimeAndRecast_RejectACap()
+    {
+        var context = new DerivedContext(CureIV, null);
+        var castTime = () => new GoalEvaluator([new StatGoal("Cast Time", StatGoalKind.Minimize, Cap: 1)], context: context);
+        var recast = () => new GoalEvaluator([new StatGoal("Recast", StatGoalKind.AtMost, 5, Cap: 2)], context: context);
+
+        castTime.Should().Throw<ArgumentException>().WithMessage("*Cast Time has no cap*");
+        recast.Should().Throw<ArgumentException>().WithMessage("*Recast has no cap*");
+    }
+
+    [Fact]
     public void CastTime_MatchesSpellTiming()
     {
         var evaluator = new GoalEvaluator([new StatGoal(SpellTiming.CastTimeGoal, StatGoalKind.Minimize)],
@@ -130,7 +184,7 @@ public class DerivedGoalTests
         physical.LowerIsBetter.Should().BeFalse();
         castTime.Components.Single(c => c.Key == "Fast Cast").Direction.Should().Be(1);
         castTime.Components.Where(c => c.Key != "Fast Cast").Should().OnlyContain(c => c.Direction == -1);
-        castTime.Components.Select(c => c.Key).Should().Contain("Cure Spellcasting Time%");
+        castTime.Components.Select(c => c.Key).Should().Contain(["Cure Spellcasting Time%", SpellTiming.ArtsCastTimeKey, SpellTiming.GrimoireCastTimeKey]);
         recast.Components.Where(c => c.Key is "Fast Cast" or "Gear Haste").Should().HaveCount(2)
             .And.OnlyContain(c => c.Direction == 1);
         recast.Components.Where(c => c.Key is not ("Fast Cast" or "Gear Haste")).Should().OnlyContain(c => c.Direction == -1);
