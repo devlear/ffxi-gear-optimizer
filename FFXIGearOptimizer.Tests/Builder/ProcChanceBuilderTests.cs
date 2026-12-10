@@ -8,10 +8,6 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace FFXIGearOptimizer.Tests.Builder;
 
-/// <summary>
-/// Proc chances (absorb / annul damage) are builder goals that take the best single item's chance: only one
-/// item's chance applies, so two items never add up.
-/// </summary>
 public class ProcChanceBuilderTests(WebApplicationFactory<Program> factory)
     : IClassFixture<WebApplicationFactory<Program>>
 {
@@ -33,13 +29,12 @@ public class ProcChanceBuilderTests(WebApplicationFactory<Program> factory)
         {
             var def = BuilderStatCatalog.Get(id);
             def.Aggregation.Should().Be(StatAggregation.Max, id);
-            def.Category.Should().Be(BuilderStatCatalog.ProcDefense, id);
+            def.Category.Should().Be(BuilderStatCatalog.Defense, id);
             def.SourceKeys.Should().NotContain(["DT", "PDT", "MDT"], id);
         }
         BuilderStatCatalog.Get("Fire Absorb Chance").SourceKeys.Should().Equal("Absorb Fire Chance");
         BuilderStatCatalog.All.Where(s => !ids.Contains(s.Id))
             .Should().OnlyContain(s => s.Aggregation == StatAggregation.Sum);
-        // Proc chances stay out of the damage-taken stats.
         BuilderStatCatalog.Get("Magic Reduction").SourceKeys.Should().Equal("DT", "MDT");
         BuilderStatCatalog.Get("Physical Reduction").SourceKeys.Should().Equal("DT", "PDT");
     }
@@ -59,7 +54,6 @@ public class ProcChanceBuilderTests(WebApplicationFactory<Program> factory)
 
         result.ProvenOptimal.Should().BeTrue();
         result.Totals.Single().Raw.Should().Be(5);
-        // One item already gives the 5%; the tie-break keeps the other slot empty.
         result.BestSet.Values.Count(i => i != null).Should().Be(1);
     }
 
@@ -84,7 +78,6 @@ public class ProcChanceBuilderTests(WebApplicationFactory<Program> factory)
     [Fact]
     public async Task MaxStat_PicksTheBestSingleItem_AlongsideASummedGoal()
     {
-        // Annul is the top priority, then MEVA: the 12% ring wins over two 8% rings, and MEVA still adds up.
         var items = new Dictionary<string, List<GearItem>>
         {
             ["ring1"] =
