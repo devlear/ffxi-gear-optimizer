@@ -4,12 +4,6 @@ using FFXIGearOptimizer.Core.Models;
 
 namespace FFXIGearOptimizer.Core.Builder;
 
-/// <summary>
-/// Test seam: stop after <see cref="NodeLimit"/> nodes; run the tasks sequentially, in order; split the
-/// work at <see cref="TaskDepth"/> pools instead of the core-count-dependent default. <see cref="YieldSlice"/>:
-/// on the cooperative path, the longest the search runs between yields (null = <see cref="BranchAndBoundSearch.DefaultYieldSlice"/>;
-/// <see cref="TimeSpan.Zero"/> yields before every task).
-/// </summary>
 internal sealed record SearchLimits(long NodeLimit = long.MaxValue, bool Sequential = false, int? TaskDepth = null,
     TimeSpan? YieldSlice = null);
 
@@ -46,7 +40,6 @@ internal sealed class BranchAndBoundSearch
     private const double Eps = 1e-9;
     private const int CheckEvery = 1024;
 
-    /// <summary>Cooperative path: the longest the search runs before it yields to the host (about two frames).</summary>
     internal static readonly TimeSpan DefaultYieldSlice = TimeSpan.FromMilliseconds(30);
 
     private readonly IReadOnlyList<Pool> _originalPools;
@@ -71,6 +64,7 @@ internal sealed class BranchAndBoundSearch
 
     // Covering bound for ties (see MinEmptySlotsLost). Rows: one per objective term, then one per requirement.
     private readonly int[] _requirementGoal;          // goal index of requirement row m + j
+    private readonly bool[] _unboundedTerm;           // [t]: term t holds a derived goal, so its row bounds nothing
     private readonly double[][] _freeGain;            // [p][row]: Σ over "free" pools p..end of their best gain
     private readonly double[][][] _paidPrefix;        // [p][row][k]: sum of the k largest gains of "paid" pools p..end
     private readonly double[] _base;
@@ -88,8 +82,6 @@ internal sealed class BranchAndBoundSearch
     private readonly object _sharedLock = new();
     private long _nodes, _cuts;
 
-    // Progress: workers add their nodes in CheckEvery steps to _liveNodes (so it lags by < CheckEvery per
-    // worker); a report is sent by whichever worker wins the compare-exchange on _reporting (see MaybeReport).
     private static readonly long ReportIntervalTicks = Stopwatch.Frequency / 4; // 250 ms
     private readonly IProgress<BuilderProgress>? _progress;
     private long _liveNodes;
@@ -107,10 +99,11 @@ internal sealed class BranchAndBoundSearch
         _progress = progress;
 
         var goals = evaluator.ActiveGoals;
-        _n = goals.Count;
+        var g = goals.Count;
+        _n = evaluator.VectorLength;
         _m = evaluator.ObjectiveLength;
         _base = evaluator.BaseVector();
-        _optimisticUsesMax = goals.Select(g => g.Kind is StatGoalKind.Maximize or StatGoalKind.AtLeast).ToArray();
+        _optimisticUsesMax = Enumerable.Range(0, _n).Select(i => !evaluator.LowerIsBetter(i)).ToArray();
         _isMax = Enumerable.Range(0, _n).Select(evaluator.IsMax).ToArray();
 
         // Priority-1 goals: the Maximize/Minimize goals with the smallest priority.
@@ -118,16 +111,14 @@ internal sealed class BranchAndBoundSearch
             .Where(x => x.g.Kind is StatGoalKind.Maximize or StatGoalKind.Minimize).ToList();
         (int Index, double Sign)[] top = objectiveGoals.Count == 0 ? [] : objectiveGoals
             .Where(x => x.g.Priority == objectiveGoals.Min(y => y.g.Priority))
-            .Select(x => (Index: x.i, Sign: x.g.Kind == StatGoalKind.Maximize ? 1.0 : -1.0)).ToArray();
+            .SelectMany(x => evaluator.IsDerived(x.i)
+                ? evaluator.ComponentEntries(x.i).Select(e => (Index: e, Sign: 1.0))
+                : [(Index: x.i, Sign: x.g.Kind == StatGoalKind.Maximize ? 1.0 : -1.0)]).ToArray();
 
         double TopScore(Choice c) => top.Sum(t => t.Sign * c.Vector[t.Index]);
         double TopRange(Choice[] cs) => cs.Length == 0 ? 0
             : top.Sum(t => cs.Max(c => c.Vector[t.Index]) - cs.Min(c => c.Vector[t.Index]));
 
-        // Pools holding a set piece go first: a set's bonus is bounded by the most pieces the remaining pools can
-        // add, so fixing the set pools early makes that bound exact high in the tree. Left last (a set piece often
-        // has no top-goal value of its own), every branch above them keeps the full bonus open and is rarely cut
-        // (WHM Cure with the Kaykaus set: 208M nodes, against 1.9M).
         _pools = pools
             .Select((pool, index) => (Choices: pool.Candidates.Select(c => new Choice(c)).ToArray(), Index: index))
             .OrderByDescending(x => x.Choices.Any(c => c.HoldsSetPiece))
@@ -198,10 +189,16 @@ internal sealed class BranchAndBoundSearch
 
         // Rows for the covering bound: each objective term's contribution, then each requirement's
         // contribution in its "good" direction (AtLeast: +v, AtMost: -v).
-        var priorities = goals.Where(g => g.Kind is StatGoalKind.Maximize or StatGoalKind.Minimize)
-            .Select(g => g.Priority).Distinct().Order().ToArray();
-        _requirementGoal = Enumerable.Range(0, _n)
-            .Where(i => goals[i].Kind is StatGoalKind.AtLeast or StatGoalKind.AtMost).ToArray();
+        var priorities = goals.Where(x => x.Kind is StatGoalKind.Maximize or StatGoalKind.Minimize)
+            .Select(x => x.Priority).Distinct().Order().ToArray();
+        // A derived goal's value is not 1-Lipschitz in its entries, so it has no covering row: a term holding one
+        // is unbounded (it never forces a lost slot) and a derived requirement adds no row. Weaker tie cuts only.
+        _unboundedTerm = new bool[_m];
+        for (var i = 0; i < g; i++)
+            if (evaluator.IsDerived(i) && (goals[i].Kind is StatGoalKind.Maximize or StatGoalKind.Minimize))
+                _unboundedTerm[Array.IndexOf(priorities, goals[i].Priority)] = true;
+        _requirementGoal = Enumerable.Range(0, g)
+            .Where(i => (goals[i].Kind is StatGoalKind.AtLeast or StatGoalKind.AtMost) && !evaluator.IsDerived(i)).ToArray();
         var rows = _m + _requirementGoal.Length;
         double Gain(Choice c, int row)
         {
@@ -217,7 +214,7 @@ internal sealed class BranchAndBoundSearch
             // A Max stat (values and partial >= 0) gains max(partial, v) − partial <= max(0, v) from one pool,
             // and at most the largest such gain over all pools, so the summed gains still bound it.
             double sum = 0;
-            for (var i = 0; i < _n; i++)
+            for (var i = 0; i < g; i++)
             {
                 if (goals[i].Kind is not (StatGoalKind.Maximize or StatGoalKind.Minimize)) continue;
                 if (Array.IndexOf(priorities, goals[i].Priority) != row) continue;
@@ -286,7 +283,8 @@ internal sealed class BranchAndBoundSearch
         _evaluator.ObjectiveInto(partial, buffer);
         var lost = 0;
         for (var t = 0; t < _m; t++)
-            lost = Math.Max(lost, PoolsNeeded(p, t, target[t] - Eps - buffer[t] - SetGain(p, t, setCounts)));
+            if (!_unboundedTerm[t])
+                lost = Math.Max(lost, PoolsNeeded(p, t, target[t] - Eps - buffer[t] - SetGain(p, t, setCounts)));
         if (_phaseA)
             for (var j = 0; j < _requirementGoal.Length; j++)
             {
@@ -323,10 +321,8 @@ internal sealed class BranchAndBoundSearch
         return int.MaxValue;
     }
 
-    /// <summary>Runs the search, each phase's tasks on the thread pool (or in order with <see cref="SearchLimits.Sequential"/>).</summary>
     public BuilderResult Run()
     {
-        // This phase runner never returns an incomplete task, so the whole run completes synchronously.
         var run = RunCoreAsync((tasks, results) =>
         {
             RunTasks(tasks, results);
@@ -336,21 +332,12 @@ internal sealed class BranchAndBoundSearch
         return run.GetAwaiter().GetResult();
     }
 
-    /// <summary>
-    /// The same search and result as <see cref="Run"/>, for a single-threaded host (the browser): each
-    /// phase runs its tasks one at a time on the calling thread and awaits <paramref name="yieldAsync"/>
-    /// before the first and then about every <see cref="SearchLimits.YieldSlice"/>: a task still running when
-    /// its slice ends pauses, leaving the rest of its subtree as new tasks that run next (see
-    /// <see cref="Worker.Run"/>). So the host can repaint and deliver progress; a cancel or an elapsed budget
-    /// then stops the search before the next task.
-    /// </summary>
     public Task<BuilderResult> RunAsync(Func<Task> yieldAsync)
     {
         ArgumentNullException.ThrowIfNull(yieldAsync);
         return RunCoreAsync((tasks, results) => RunTasksCooperativelyAsync(tasks, results, yieldAsync));
     }
 
-    /// <summary>Seed, phase A, phase B and the result; <paramref name="runTasks"/> fills a phase's task results.</summary>
     private async Task<BuilderResult> RunCoreAsync(Func<List<SearchTask>, (Best? Best, Best? Fallback)[], Task> runTasks)
     {
         if (_budget <= TimeSpan.Zero || _ct.IsCancellationRequested) _stop = true;
@@ -361,7 +348,6 @@ internal sealed class BranchAndBoundSearch
         var candidates = new List<Best?> { seedValid ? seed : null };
         Best? feasible = null;
 
-        // Phase A: feasible sets only; also remembers the least-shortfall leaf it reached.
         _phaseA = true;
         _shared = seedValid && seed.Shortfall == 0 ? new Bound(0, seed.Objective, seed.Raw) : null;
         _lastReportTicks = _clock.ElapsedTicks;
@@ -373,7 +359,6 @@ internal sealed class BranchAndBoundSearch
         }
         if (seedValid && seed.Shortfall == 0 && (feasible == null || seed.BetterThan(feasible))) feasible = seed;
 
-        // Phase B: phase A finished without a feasible set, so none exists: least shortfall.
         if (feasible == null && !_stop)
         {
             _phaseA = false;
@@ -384,15 +369,10 @@ internal sealed class BranchAndBoundSearch
         var result = feasible ?? candidates.OfType<Best>().DefaultIfEmpty(seed).Aggregate((a, b) => b.BetterThan(a) ? b : a);
         var built = BuildResult(result, provenOptimal: !_stop);
 
-        // Every worker has finished (Parallel.For has joined, or the tasks ran in order), so no sampled
-        // report can follow this one.
         _progress?.Report(new BuilderProgress(built.Stats.NodesVisited, built.Stats.ElapsedMs, built.Totals, built.RequirementsMet));
         return built;
     }
 
-    // ---- set bonuses ---------------------------------------------------------------------------
-
-    /// <summary>Adds each set's bonus at its piece count to <paramref name="raw"/>.</summary>
     private void AddSetBonuses(int[] counts, double[] raw)
     {
         for (var s = 0; s < _sets!.Count; s++)
@@ -423,8 +403,6 @@ internal sealed class BranchAndBoundSearch
         }
     }
 
-    // ---- search ------------------------------------------------------------------------------
-
     private async Task<(Best? Best, Best? Fallback)> RunPhaseAsync(
         Func<List<SearchTask>, (Best? Best, Best? Fallback)[], Task> runTasks)
     {
@@ -441,14 +419,6 @@ internal sealed class BranchAndBoundSearch
         return (best, fallback);
     }
 
-    /// <summary>
-    /// One at a time on the calling thread, in DFS order, awaiting <paramref name="yieldAsync"/> before the
-    /// first task and then whenever <see cref="SearchLimits.YieldSlice"/> has passed since the last yield. A task
-    /// still running when the slice ends pauses (<see cref="Worker.PauseAtTicks"/>) and hands back the rest of
-    /// its subtree as tasks, which run next, after the yield. The worker keeps its best across tasks, as one
-    /// sequential search would, so the split costs no pruning; the full order is total, so the set found is the
-    /// same. The phase's best and fallback are the worker's, in <paramref name="results"/>[0].
-    /// </summary>
     private async Task RunTasksCooperativelyAsync(List<SearchTask> tasks, (Best? Best, Best? Fallback)[] results,
         Func<Task> yieldAsync)
     {
@@ -469,7 +439,6 @@ internal sealed class BranchAndBoundSearch
 
             worker.PauseAtTicks = lastYield.Value + sliceTicks;
             running = worker.Run(pending.Pop(), keepBest: true);
-            // The rest of a paused task, in DFS order: push it back so it runs before the tasks after it.
             for (var k = worker.Remainder.Count - 1; k >= 0; k--) pending.Push(worker.Remainder[k]);
         }
         if (results.Length > 0) results[0] = running;
@@ -503,12 +472,8 @@ internal sealed class BranchAndBoundSearch
         }
     }
 
-    /// <param name="Blocked">The slots the prefix's items block (<see cref="GearCompatibility.BlockedSlotMask"/>).</param>
-    /// <param name="Occupied">The blockable slots the prefix fills (<see cref="GearCompatibility.SlotMask"/>).</param>
-    /// <param name="Groups">The reward groups the prefix's items use (<see cref="GearCompatibility.RewardGroupMask"/>).</param>
     private sealed record SearchTask(Choice[] Prefix, int Blocked, int Occupied, ulong Groups);
 
-    /// <summary>Choices of the first pool (or the first two when the first is small), in DFS order.</summary>
     private List<SearchTask> MakeTasks()
     {
         var depth = _pools.Length == 0 ? 0
@@ -535,7 +500,6 @@ internal sealed class BranchAndBoundSearch
         return tasks;
     }
 
-    /// <summary>Called by a worker every <see cref="CheckEvery"/> nodes: budget/cancellation, then progress.</summary>
     private void Checkpoint()
     {
         CheckBudgetAndCancel();
@@ -549,24 +513,16 @@ internal sealed class BranchAndBoundSearch
         if (_clock.Elapsed >= _budget || _ct.IsCancellationRequested) _stop = true;
     }
 
-    /// <summary>
-    /// Sends a sample when at least 250 ms passed since the previous report <i>returned</i>. Thread-safe:
-    /// only the worker that wins the compare-exchange on <see cref="_reporting"/> reports, one at a time, and
-    /// it moves <see cref="_lastReportTicks"/> after Report returns. So two reports are always ≥ 250 ms apart,
-    /// even when the reporting thread is preempted between deciding to report and calling Report.
-    /// </summary>
     private void MaybeReport()
     {
         if (_clock.ElapsedTicks - Interlocked.Read(ref _lastReportTicks) < ReportIntervalTicks) return;
         if (Interlocked.CompareExchange(ref _reporting, 1, 0) != 0) return;
         try
         {
-            // Re-check: another worker may have reported between the first check and taking the flag.
             if (_clock.ElapsedTicks - Interlocked.Read(ref _lastReportTicks) < ReportIntervalTicks) return;
 
             Bound? best;
             lock (_sharedLock) best = _shared;
-            // In phase A the shared best is only ever a feasible set; in phase B none exists.
             var totals = best == null ? null : _evaluator.Totals(best.Raw);
             _progress!.Report(new BuilderProgress(Interlocked.Read(ref _liveNodes), _clock.ElapsedMilliseconds, totals,
                 best != null && _phaseA));
@@ -606,17 +562,8 @@ internal sealed class BranchAndBoundSearch
 
         public long Nodes, Cuts;
 
-        /// <summary>
-        /// Cooperative path: the search clock time (ticks) at which <see cref="Run"/> pauses, checked every
-        /// <see cref="CheckEvery"/> nodes. long.MaxValue (the default): never.
-        /// </summary>
         public long PauseAtTicks = long.MaxValue;
 
-        /// <summary>
-        /// After a paused <see cref="Run"/>: the part of its subtree it did not search, as tasks in DFS order
-        /// (the node it paused at, then the untried siblings of each node on its path, deepest first). Empty
-        /// when the task finished.
-        /// </summary>
         public List<SearchTask> Remainder { get; } = [];
 
         private bool _pausing;
@@ -642,7 +589,6 @@ internal sealed class BranchAndBoundSearch
             for (var s = 0; s < into.Length; s++) into[s] = a[s] + c.SetCount(s);
         }
 
-        /// <param name="keepBest">Start from the best and fallback of this worker's earlier tasks instead of none.</param>
         public (Best?, Best?) Run(SearchTask task, bool keepBest = false)
         {
             if (!keepBest)
@@ -666,14 +612,10 @@ internal sealed class BranchAndBoundSearch
             return (_local, _fallback);
         }
 
-        /// <param name="blocked">The slots the chosen items block.</param>
-        /// <param name="occupied">The blockable slots the chosen items fill.</param>
-        /// <param name="groups">The reward groups the chosen items use.</param>
         private void Dfs(int p, int blocked, int occupied, ulong groups, int empty, int unq)
         {
             if (_pausing)
             {
-                // Not visited yet: the whole subtree is left for later (and the node is counted then).
                 Remainder.Add(new SearchTask(_chosen[..p], blocked, occupied, groups));
                 return;
             }
@@ -718,7 +660,6 @@ internal sealed class BranchAndBoundSearch
                 if (_s._stop) return;
                 if (_pausing)
                 {
-                    // Paused below: this node's untried choices are left for later, after the deeper remainder.
                     for (var rest = k + 1; rest < pool.Length; rest++)
                     {
                         var r = pool[rest];
@@ -813,6 +754,8 @@ internal sealed class BranchAndBoundSearch
             }
 
             // Objective: Objective() applies the caps to partial + suffixMax (Maximize) / suffixMin (Minimize).
+            // A derived goal is monotone in each of its component entries, which hold Direction × value so the
+            // larger entry always helps; evaluated on the per-entry optimistic values it bounds every completion.
             // Only branches that cannot hold a set with a strictly smaller shortfall are compared.
             _s._evaluator.ObjectiveInto(_optimistic, _objective);
             if (_local != null && lowerBound >= _local.Shortfall - Eps)
@@ -847,7 +790,6 @@ internal sealed class BranchAndBoundSearch
             }
         }
 
-        /// <summary>True (with the new best) when this leaf beats <paramref name="current"/> on the full order.</summary>
         private bool Improves(Best? current, double[] raw, double shortfall, int empty, int unq, out Best? best)
         {
             best = null;
@@ -876,13 +818,6 @@ internal sealed class BranchAndBoundSearch
             new((Choice[])_chosen.Clone(), (double[])raw.Clone(), shortfall, (double[])_objective.Clone());
     }
 
-    /// <summary>
-    /// First valid choice per pool in search order: a quick starting answer and bound. A choice must also
-    /// fit beside what every choice of some pool fills or blocks (a locked item), so an unlocked pool never
-    /// takes, say, Onca Suit while legs is locked. Valid is false only when no valid set exists (the locked
-    /// items conflict with each other); the seed is then the first choice of each pool, and is used only if
-    /// the search finds nothing else.
-    /// </summary>
     private (Best Seed, bool Valid) Greedy()
     {
         var chosen = new Choice[_pools.Length];
@@ -925,8 +860,6 @@ internal sealed class BranchAndBoundSearch
         return (new Best(chosen, raw, _evaluator.Shortfall(raw), _evaluator.Objective(raw)), valid);
     }
 
-    // ---- result ------------------------------------------------------------------------------
-
     private BuilderResult BuildResult(Best best, bool provenOptimal)
     {
         var set = GearBuilderService.AllSlots.ToDictionary(s => s, _ => (GearItem?)null);
@@ -962,11 +895,8 @@ internal sealed class BranchAndBoundSearch
             provenOptimal, warnings, equivalents, stats);
     }
 
-    // ---- data ----------------------------------------------------------------------------------
-
     private sealed class Choice
     {
-        /// <summary>A bare vector, for bound arithmetic only (a set bonus scored like a choice).</summary>
         public Choice(double[] vector)
         {
             Candidate = new Candidate(new Dictionary<string, GearItem?>(), vector, false);
@@ -997,27 +927,18 @@ internal sealed class BranchAndBoundSearch
 
         private readonly int[]? _setCounts;
 
-        /// <summary>Pieces of tracked set <paramref name="s"/> this choice holds.</summary>
         public int SetCount(int s) => _setCounts == null ? 0 : _setCounts[s];
 
-        /// <summary>True when this choice holds a piece of any tracked set.</summary>
         public bool HoldsSetPiece => _setCounts != null && _setCounts.Any(n => n > 0);
 
         public Candidate Candidate { get; }
         public double[] Vector { get; }
-        /// <summary>The slots this choice's items block (a cloak blocks head, Onca Suit legs).</summary>
         public int Blocks { get; }
 
-        /// <summary>The blockable slots (head, hands, legs, feet) this choice fills.</summary>
         public int Occupies { get; }
 
-        /// <summary>The exclusive reward groups this choice's items use (<see cref="Candidate.RewardGroups"/>).</summary>
         public ulong Groups { get; }
 
-        /// <summary>
-        /// True when this choice can't join chosen items that block <paramref name="blocked"/>, fill <paramref name="occupied"/>
-        /// and use the reward groups <paramref name="groups"/> (a set holds one item of each group).
-        /// </summary>
         public bool ConflictsWith(int blocked, int occupied, ulong groups) =>
             (Blocks & occupied) != 0 || (Occupies & blocked) != 0 || (Groups & groups) != 0;
         public int Empty { get; }
@@ -1027,7 +948,6 @@ internal sealed class BranchAndBoundSearch
         public string SlotKey { get; }
     }
 
-    /// <summary>The shared bound: a key, plus the raw totals of the set it came from (for progress only).</summary>
     private sealed record Bound(double Shortfall, double[] Objective, double[] Raw)
     {
         public bool IsBeatenBy(double shortfall, double[] objective) =>
@@ -1061,7 +981,6 @@ internal sealed class BranchAndBoundSearch
 
         private static string SlotKey(Choice?[] set) => string.Join('\u001e', set.Select(c => c?.SlotKey));
 
-        /// <summary>The tie-break alone: more empty slots, fewer unquantified candidates, names, slot key.</summary>
         public static bool TieBreakBetter(Choice?[] a, Choice?[] b)
         {
             int emptyA = a.Sum(c => c?.Empty ?? 0), emptyB = b.Sum(c => c?.Empty ?? 0);
@@ -1073,7 +992,6 @@ internal sealed class BranchAndBoundSearch
             return string.CompareOrdinal(SlotKey(a), SlotKey(b)) < 0;
         }
 
-        /// <summary>Positive when (shortfall a, objective a) is better: lower shortfall, then larger objective.</summary>
         public static int CompareKeys(double shortfallA, double[] objectiveA, double shortfallB, double[] objectiveB)
         {
             if (shortfallA < shortfallB - Eps) return 1;
@@ -1081,7 +999,6 @@ internal sealed class BranchAndBoundSearch
             return GoalEvaluator.CompareSpans(objectiveA, objectiveB);
         }
 
-        /// <summary>Full order: key, then more empty slots, fewer unquantified candidates, item names (ordinal).</summary>
         public bool BetterThan(Best other)
         {
             var c = CompareKeys(Shortfall, Objective, other.Shortfall, other.Objective);

@@ -3,7 +3,6 @@ using FFXIGearOptimizer.Core.Models;
 
 namespace FFXIGearOptimizer.Core.Builder;
 
-/// <summary>One choice for a pool: the items it puts in the pool's slots and their summed contributions.</summary>
 public sealed class Candidate
 {
     public Candidate(IReadOnlyDictionary<string, GearItem?> items, double[] vector, bool hasUnquantified,
@@ -16,31 +15,16 @@ public sealed class Candidate
         foreach (var item in items.Values) RewardGroups |= GearCompatibility.RewardGroupMask(item);
     }
 
-    /// <summary>
-    /// The exclusive reward groups its items belong to (<see cref="GearCompatibility.RewardGroupMask"/>): a set holds at
-    /// most one item of each group, across pools, so two choices whose masks share a bit never go together.
-    /// </summary>
     public ulong RewardGroups { get; }
 
-    /// <summary>
-    /// Pieces this choice holds of each set in <see cref="GoalEvaluator.SetBonuses"/> (same order); null when the
-    /// run has no set bonuses.
-    /// </summary>
     internal int[]? SetCounts { get; init; }
 
-    /// <summary>Slot -> item ("main","sub" for the weapon pool; "ear1","ear2" for pair pools).</summary>
     public IReadOnlyDictionary<string, GearItem?> Items { get; }
 
-    /// <summary>
-    /// Per <see cref="GoalEvaluator.ActiveGoals"/> index, the items' contributions combined by
-    /// <see cref="GoalEvaluator.Combine"/> (summed; the largest for a Max stat), without BaseAdjustment.
-    /// </summary>
     public double[] Vector { get; }
 
-    /// <summary>True when any item has an unquantified value on an active stat.</summary>
     public bool HasUnquantified { get; }
 
-    /// <summary>Other choices with the same vector and conflict profile, collapsed into this one.</summary>
     public IReadOnlyList<IReadOnlyDictionary<string, GearItem?>> Equivalents { get; }
 }
 
@@ -69,12 +53,6 @@ public sealed class Pool
 public static class CandidatePools
 {
     private static readonly string[] SingleSlots = ["head", "neck", "body", "hands", "back", "waist", "legs", "feet"];
-    /// <param name="prune">
-    /// false builds every valid choice (no dominance pruning and no collapsing of equal choices), under the
-    /// same validity rules. Used to verify the search against a brute force; the builder always prunes.
-    /// </param>
-    /// <param name="weather">The run's storm element (<see cref="GearWeather.ActiveElement"/>): items' weather stats of
-    /// this element count as their own. null: no weather.</param>
     public static IReadOnlyList<Pool> Build(
         IReadOnlyDictionary<string, IReadOnlyList<GearItem>> itemsBySlot,
         IReadOnlyDictionary<string, GearItem?> lockedGear, bool hasDualWield, GoalEvaluator evaluator,
@@ -83,11 +61,6 @@ public static class CandidatePools
         return Makers(itemsBySlot, lockedGear, hasDualWield, evaluator, prune, weather).Select(make => make()).ToList();
     }
 
-    /// <summary>
-    /// <see cref="Build"/> for a single-threaded host (the browser): the same pools, built one at a time with
-    /// <paramref name="yieldAsync"/> awaited before each, so the host can repaint in between. Throws
-    /// <see cref="OperationCanceledException"/> when <paramref name="ct"/> is cancelled at a yield.
-    /// </summary>
     public static async Task<IReadOnlyList<Pool>> BuildAsync(
         IReadOnlyDictionary<string, IReadOnlyList<GearItem>> itemsBySlot,
         IReadOnlyDictionary<string, GearItem?> lockedGear, bool hasDualWield, GoalEvaluator evaluator,
@@ -104,7 +77,6 @@ public static class CandidatePools
         return pools;
     }
 
-    /// <summary>One builder per pool, in pool order.</summary>
     private static List<Func<Pool>> Makers(
         IReadOnlyDictionary<string, IReadOnlyList<GearItem>> itemsBySlot,
         IReadOnlyDictionary<string, GearItem?> lockedGear, bool hasDualWield, GoalEvaluator evaluator,
@@ -130,17 +102,14 @@ public static class CandidatePools
     }
 
     /// <summary>
-    /// True when a is at least as good as b on every active stat, in each goal's direction. Safe for Max stats
-    /// too: max(x, a) >= max(x, b) whenever a >= b, so a dominating choice still dominates inside any set.
+    /// True when a is at least as good as b on every vector entry, in each entry's direction. Safe for Max stats
+    /// too: max(x, a) >= max(x, b) whenever a >= b, so a dominating choice still dominates inside any set. Safe for
+    /// derived goals: their component entries hold Direction × value and the goal is monotone in each of them.
     /// </summary>
     public static bool Dominates(double[] a, double[] b, GoalEvaluator evaluator)
     {
-        var goals = evaluator.ActiveGoals;
-        for (var i = 0; i < goals.Count; i++)
-        {
-            var lowerIsBetter = goals[i].Kind is StatGoalKind.Minimize or StatGoalKind.AtMost;
-            if (lowerIsBetter ? a[i] > b[i] : a[i] < b[i]) return false;
-        }
+        for (var i = 0; i < a.Length; i++)
+            if (evaluator.LowerIsBetter(i) ? a[i] > b[i] : a[i] < b[i]) return false;
         return true;
     }
 
@@ -148,9 +117,6 @@ public static class CandidatePools
     private static bool Beats(double[] a, int indexA, double[] b, int indexB, GoalEvaluator evaluator)
         => Dominates(a, b, evaluator) && (!a.AsSpan().SequenceEqual(b) || indexA < indexB);
 
-    /// <param name="Blocks">The slots the choice's items block (<see cref="GearCompatibility.BlockedSlotMask"/>); 0 for most.</param>
-    /// <param name="SetCounts">Pieces per tracked set (<see cref="GoalEvaluator.SetBonuses"/>); null without set bonuses.</param>
-    /// <param name="Groups">The reward groups of the choice's items (<see cref="GearCompatibility.RewardGroupMask"/>); 0 for most.</param>
     private sealed record Raw(Dictionary<string, GearItem?> Items, double[] Vector, bool Unquantified, int Blocks, ulong Groups,
         int[]? SetCounts)
     {
@@ -191,26 +157,19 @@ public static class CandidatePools
 
         private bool IsLocked(string slot, out GearItem? item) => lockedGear.TryGetValue(slot, out item);
 
-        /// <summary>The item's contributions in <paramref name="slot"/> (its slot stats for that slot count; null: base only).</summary>
-        private double[] VectorOf(GearItem? item, string? slot = null)
-        {
-            var v = new double[_stats.Length];
-            for (var i = 0; i < v.Length; i++) v[i] = GearStatReader.Contribution(item, _stats[i], weather, slot);
-            return v;
-        }
+        private double[] VectorOf(GearItem? item, string? slot = null) => evaluator.ItemVector(item, weather, slot);
 
         private bool UnquantifiedOf(GearItem? item) => _stats.Any(s => GearStatReader.HasUnquantified(item, s));
 
         private readonly BuilderSetBonuses? _sets = evaluator.SetBonuses;
 
-        /// <summary>The set piece an item is (its base name, as SetBonusCatalog counts it); null for a non-set item.</summary>
         private string? SetPieceOf(GearItem item) =>
             _sets != null && _sets.CountsOf([item]).Any(c => c > 0) ? SetBonusCatalog.BaseName(item.Name) : null;
 
         private Raw MakeRaw(params (string Slot, GearItem? Item)[] entries)
         {
             var items = new Dictionary<string, GearItem?>();
-            var vector = new double[_stats.Length];
+            var vector = new double[evaluator.VectorLength];
             bool unq = false;
             var blocks = 0;
             ulong groups = 0;
@@ -218,7 +177,7 @@ public static class CandidatePools
             {
                 items[slot] = item;
                 if (item == null) continue;
-                evaluator.Combine(vector, VectorOf(item, slot), vector); // sum, or the larger value for a Max stat
+                evaluator.Combine(vector, VectorOf(item, slot), vector);
                 unq |= UnquantifiedOf(item);
                 blocks |= GearCompatibility.BlockedSlotMask(item);
                 groups |= GearCompatibility.RewardGroupMask(item);
@@ -236,7 +195,6 @@ public static class CandidatePools
             return Finalize(slot, raws, raws.Count, protectFirst: true, prune: true);
         }
 
-        /// <summary>Weapon (main+sub) or ranged (ranged+ammo) pairs; pruned like a single-slot pool.</summary>
         public Pool LinkedPool(string name, string slotA, string slotB, Func<GearItem?, GearItem?, bool> valid)
         {
             var aLocked = IsLocked(slotA, out var lockedA);
@@ -253,7 +211,6 @@ public static class CandidatePools
                     if (valid(a, b))
                         raws.Add(MakeRaw((slotA, a), (slotB, b)));
 
-            // With neither slot locked, raws[0] is the (empty, empty) choice and is kept.
             return Finalize(name, raws, raws.Count, protectFirst: !aLocked && !bLocked, prune: true);
         }
 
@@ -261,10 +218,6 @@ public static class CandidatePools
             a == null || b == null
             || (!ReferenceEquals(a, b) && !GearCompatibility.AreExclusive(a, b) && !GearCompatibility.AreExclusive(b, a));
 
-        /// <summary>
-        /// Ear1/ear2 or ring1/ring2 from one shared item list. Single items are pruned with k = 2
-        /// (two counted dominators), then unordered pairs are formed.
-        /// </summary>
         public Pool SharedPool(string name, string slotA, string slotB)
         {
             var aLocked = IsLocked(slotA, out var lockedA);
@@ -301,12 +254,6 @@ public static class CandidatePools
             return Finalize(name, pairs, sizeBefore, protectFirst: true, prune: false);
         }
 
-        /// <summary>
-        /// The number of unordered pairs of <paramref name="items"/> (distinct references) that <see cref="CanPair"/>.
-        /// Two items can only clash when they share a base name or both belong to an exclusivity group
-        /// (<see cref="GearCompatibility.AreExclusive"/>), so only those items are compared with each other:
-        /// comparing every pair of a few hundred rings or earrings was most of the time spent building the pools.
-        /// </summary>
         private static int CountPairs(List<GearItem> items)
         {
             var baseNames = items.Select(i => SetBonusCatalog.BaseName(i.Name)).ToArray();
@@ -387,23 +334,17 @@ public static class CandidatePools
             return kept;
         }
 
-        /// <summary>
-        /// The item's contributions at its best (or worst) over <paramref name="slots"/>, per goal in the goal's direction;
-        /// the plain vector for an item without slot stats.
-        /// </summary>
         private double[] SlotBound(GearItem item, string[] slots, bool best)
         {
             if (!GearSlotStats.Has(item) || slots.Length == 0) return VectorOf(item);
 
-            var goals = evaluator.ActiveGoals;
             var bound = VectorOf(item, slots[0]);
             foreach (var slot in slots.Skip(1))
             {
                 var other = VectorOf(item, slot);
                 for (var i = 0; i < bound.Length; i++)
                 {
-                    var lowerIsBetter = goals[i].Kind is StatGoalKind.Minimize or StatGoalKind.AtMost;
-                    var otherBetter = lowerIsBetter ? other[i] < bound[i] : other[i] > bound[i];
+                    var otherBetter = evaluator.LowerIsBetter(i) ? other[i] < bound[i] : other[i] > bound[i];
                     if (otherBetter == best) bound[i] = other[i];
                 }
             }

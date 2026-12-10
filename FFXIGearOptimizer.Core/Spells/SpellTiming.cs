@@ -133,12 +133,12 @@ public static class SpellTiming
     }
 
     /// <summary>
-    /// The recast reduction in percent: half the Fast Cast, gear haste (the engine's units, Gear Haste / 102.4, cap 25%),
+    /// The recast reduction in percent: half the Fast Cast, gear haste (in percent, as gear and the engine's Stat.GearHaste carry it; cap 25%),
     /// magic haste (a fraction, cap 43.75%) and the spell's own recast gear, capped at 80.
     /// </summary>
     public static double RecastReduction(IReadOnlyDictionary<string, double> stats, Spell spell)
     {
-        double gearHaste = Math.Min(stats.GetValueOrDefault("Gear Haste", 0) / 102.4, GearHasteCap) * 100;
+        double gearHaste = Math.Min(stats.GetValueOrDefault("Gear Haste", 0) / 100, GearHasteCap) * 100;
         double magicHaste = Math.Min(stats.GetValueOrDefault("Magic Haste", 0), MagicHasteCap) * 100;
         double total = stats.GetValueOrDefault(FastCast, 0) / 2 + gearHaste + magicHaste + Reduction(stats, RecastPercentKeys(spell));
         return Math.Clamp(total, 0, RecastCap);

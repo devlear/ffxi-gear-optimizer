@@ -72,7 +72,7 @@ public class SpellTimingTests
     public void Recast_HalfFastCast_PlusCappedHastes()
     {
         // FC 40 -> 20%, gear haste 26% -> capped 25%, magic haste 30%: 75% off an 8 s recast.
-        var stats = Stats(("Fast Cast", 40), ("Gear Haste", 26 * 1.024), ("Magic Haste", 0.30));
+        var stats = Stats(("Fast Cast", 40), ("Gear Haste", 26), ("Magic Haste", 0.30));
 
         SpellTiming.Recast(stats, CureIv).Should().BeApproximately(2.0, 1e-9);
     }

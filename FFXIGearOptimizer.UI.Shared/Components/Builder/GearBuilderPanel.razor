@@ -4,7 +4,12 @@
 @using FFXIGearOptimizer.Core.Data
 @using FFXIGearOptimizer.Core.GearSets
 @using FFXIGearOptimizer.Core.PlayerConfig
+@using FFXIGearOptimizer.Core.Engine
+@using FFXIGearOptimizer.Core.Repositories
+@using FFXIGearOptimizer.Core.Spells.Models
 @inject IGearBuilderService Builder
+@inject EngineCalculator EngineCalculator
+@inject IRepository<Spell> SpellRepository
 @inject PlayerState PlayerState
 @inject OptimizerState OptimizerState
 @inject CharacterState CharacterState
@@ -25,7 +30,6 @@
             <MudSwitch T="bool" @bind-Value="_showActiveOnly" Label="Show active only" Color="Color.Primary" />
             <MudSwitch T="bool" @bind-Value="_ignoreWeaponSlots" Label="Ignore Main/Sub" Color="Color.Primary" />
             <MudSwitch T="bool" @bind-Value="_ignoreRangedSlots" Label="Ignore Ranged" Color="Color.Primary" />
-            @* cc-run-pin: on a phone the Calculator pins this button to the bottom of the screen. *@
             <div class="cc-run-pin">
                 <MudButton Variant="Variant.Filled" Color="@(_isRunning ? Color.Error : Color.Primary)" OnClick="OnBuildOrStop" Disabled="@(_stopping || _stats.Count == 0)">
                     @if (_isRunning) { <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="me-2" /> }
@@ -165,56 +169,95 @@
         <MudAlert Severity="Severity.Error" Class="mb-3" ShowCloseIcon="true" CloseIconClicked="() => _error = null">@_error</MudAlert>
     }
 
-    <MudSimpleTable Dense="true" Hover="true" Class="mb-4">
-        <thead>
-            <tr>
-                <th>Stat</th><th>Goal</th><th>Value</th><th>Priority</th><th>Cap</th><th>No cap</th><th>Base adj.</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var group in _rows.GroupBy(r => r.Def.Category))
+    <MudTextField T="string" @bind-Value="_filter" Immediate="true" Clearable="true" Placeholder="Find a stat"
+                  Variant="Variant.Outlined" Margin="Margin.Dense" Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search"
+                  Class="mb-3" />
+
+    @{
+        var groups = VisibleGroups();
+    }
+    @if (groups.Count == 0)
+    {
+        <div class="text-muted mb-4">No stats match.</div>
+    }
+    else
+    {
+        <MudExpansionPanels MultiExpansion="true" Class="mb-4">
+            @foreach (var group in groups)
             {
-                var visible = group.Where(r => !_showActiveOnly || r.Kind.HasValue).ToList();
-                if (visible.Count == 0) continue;
-                <tr><td colspan="7" class="fw-bold text-uppercase">@group.Key</td></tr>
-                @foreach (var row in visible)
-                {
-                    <tr @key="row.Def.Id" style="@(row.Kind.HasValue ? "" : "opacity:0.5")">
-                        <td>@row.Def.DisplayName@(UnitSuffix(row.Def))</td>
-                        <td style="min-width:130px">
-                            <MudSelect T="StatGoalKind?" @bind-Value="row.Kind" Dense="true" Margin="Margin.Dense" Variant="Variant.Text">
-                                <MudSelectItem T="StatGoalKind?" Value="@null">Off</MudSelectItem>
-                                <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.Maximize">Maximize</MudSelectItem>
-                                <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.Minimize">Minimize</MudSelectItem>
-                                <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.AtLeast">At least</MudSelectItem>
-                                <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.AtMost">At most</MudSelectItem>
-                            </MudSelect>
-                        </td>
-                        <td style="width:100px">
-                            <MudNumericField T="double?" @bind-Value="row.Value" Disabled="@(!row.NeedsValue)" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
-                        </td>
-                        <td style="width:80px">
-                            <MudNumericField T="int" @bind-Value="row.Priority" Disabled="@(!row.Kind.HasValue)" Min="1" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
-                        </td>
-                        <td style="width:100px">
-                            <MudNumericField T="double?" @bind-Value="row.Cap" Disabled="@(!row.Kind.HasValue || row.NoCap)"
-                                             Placeholder="@(row.Def.DefaultCap?.ToString("0.##") ?? "none")" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
-                        </td>
-                        <td>
-                            <MudCheckBox T="bool" @bind-Value="row.NoCap" Disabled="@(!row.Kind.HasValue)" Dense="true" />
-                        </td>
-                        <td style="width:100px">
-                            <MudNumericField T="double" @bind-Value="row.BaseAdjustment" Disabled="@(!row.Kind.HasValue)" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
-                        </td>
-                    </tr>
-                }
+                var groupName = group.Key;
+                var activeCount = group.Count(r => r.Kind.HasValue);
+                <MudExpansionPanel @key="groupName" Dense="true" Expanded="@IsOpen(groupName)"
+                                   ExpandedChanged="@(open => SetOpen(groupName, open))">
+                    <TitleContent>
+                        <span class="fw-bold text-uppercase">@groupName</span>
+                        <span class="text-muted ms-2">@group.Count() stats@(activeCount > 0 ? $" · {activeCount} active" : "")</span>
+                    </TitleContent>
+                    <ChildContent>
+                        @if (IsOpen(groupName))
+                        {
+                            <MudSimpleTable Dense="true" Hover="true">
+                                <thead>
+                                    <tr>
+                                        <th>Stat</th><th>Goal</th><th>Value</th><th>Priority</th><th>Cap</th><th>No cap</th><th>Base adj.</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var row in group)
+                                    {
+                                        var disabled = IsDisabled(row);
+                                        <tr @key="row.Def.Id" style="@(row.Kind.HasValue && !disabled ? "" : "opacity:0.5")">
+                                            <td>
+                                                @row.Def.DisplayName@(UnitSuffix(row.Def))
+                                                @if (disabled)
+                                                {
+                                                    <div class="small text-muted">@SpellHint</div>
+                                                }
+                                            </td>
+                                            <td style="min-width:130px">
+                                                <MudSelect T="StatGoalKind?" @bind-Value="row.Kind" Disabled="@disabled" Dense="true" Margin="Margin.Dense" Variant="Variant.Text">
+                                                    <MudSelectItem T="StatGoalKind?" Value="@null">Off</MudSelectItem>
+                                                    @if (row.Allows(StatGoalKind.Maximize)) { <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.Maximize">Maximize</MudSelectItem> }
+                                                    @if (row.Allows(StatGoalKind.Minimize)) { <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.Minimize">Minimize</MudSelectItem> }
+                                                    @if (row.Allows(StatGoalKind.AtLeast)) { <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.AtLeast">At least</MudSelectItem> }
+                                                    @if (row.Allows(StatGoalKind.AtMost)) { <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.AtMost">At most</MudSelectItem> }
+                                                </MudSelect>
+                                            </td>
+                                            <td style="width:100px">
+                                                <MudNumericField T="double?" @bind-Value="row.Value" Disabled="@(!row.NeedsValue)" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
+                                            </td>
+                                            <td style="width:80px">
+                                                <MudNumericField T="int" @bind-Value="row.Priority" Disabled="@(!row.Kind.HasValue)" Min="1" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
+                                            </td>
+                                            <td style="width:100px">
+                                                @if (row.HasCap)
+                                                {
+                                                    <MudNumericField T="double?" @bind-Value="row.Cap" Disabled="@(!row.Kind.HasValue || row.NoCap)"
+                                                                     Placeholder="@(row.Def.DefaultCap?.ToString("0.##") ?? "none")" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (row.HasCap)
+                                                {
+                                                    <MudCheckBox T="bool" @bind-Value="row.NoCap" Disabled="@(!row.Kind.HasValue)" Dense="true" />
+                                                }
+                                            </td>
+                                            <td style="width:100px">
+                                                <MudNumericField T="double" @bind-Value="row.BaseAdjustment" Disabled="@(!row.Kind.HasValue)" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </MudSimpleTable>
+                        }
+                    </ChildContent>
+                </MudExpansionPanel>
             }
-        </tbody>
-    </MudSimpleTable>
+        </MudExpansionPanels>
+    }
 </div>
 
 <style>
-    /* The build result, in the Command Center's panel style (see Calculator.razor's cc-panel). */
     .cc-bres {
         background: #fff; border: 1px solid #d9dee8; border-radius: 10px; padding: 14px 16px;
         display: flex; flex-direction: column; gap: 10px; min-width: 0; color: #1b2230;
@@ -256,7 +299,6 @@
     @@media (max-width: 700px) {
         .cc-bres { padding: 12px; }
         .cc-bres-meta { margin-left: 0; width: 100%; }
-        /* Two lines per goal: name and status, then value and goal. */
         .cc-bres-goal { grid-template-columns: minmax(0, 1fr) auto; }
         .cc-bres-name { grid-column: 1; grid-row: 1; }
         .cc-bres-status { grid-column: 2; grid-row: 1; text-align: right; }
@@ -280,10 +322,8 @@
 
     private static string StateClass(GoalLineState s) => s.ToString().ToLowerInvariant();
 
-    /// <summary>Longer than one display frame (16.7 ms at 60 Hz), so the browser paints the running state before the build starts.</summary>
     private static readonly TimeSpan RenderFrameDelay = TimeSpan.FromMilliseconds(20);
 
-    // The equipment when the build started and the slots it kept (locked or ignored): the result panel lists the others that changed.
     private IReadOnlyDictionary<string, FFXIGearOptimizer.Core.Models.GearItem?> _equippedBefore =
         new Dictionary<string, FFXIGearOptimizer.Core.Models.GearItem?>();
     private IReadOnlyCollection<string> _keptSlots = [];
@@ -299,6 +339,11 @@
         public bool NoCap { get; set; }
         public double BaseAdjustment { get; set; }
         public bool NeedsValue => Kind is StatGoalKind.AtLeast or StatGoalKind.AtMost;
+        public bool NeedsSpell => Def.Derived?.NeedsSpell == true;
+        public bool HasCap => Def.Derived?.LowerIsBetter != true;
+
+        public bool Allows(StatGoalKind kind) => Def.Derived is not { } d
+            || (kind is StatGoalKind.Minimize or StatGoalKind.AtMost) == d.LowerIsBetter;
 
         public void Reset()
         {
@@ -310,7 +355,6 @@
     private List<BuilderStatDefinition> _stats = new();
     private List<GoalRow> _rows = new();
     private BuilderResult? _result;
-    // The availability the shown result was built with (its "Suggested reward" labels follow it, not the current mode).
     private FFXIGearOptimizer.Core.Missions.GearAvailability? _resultAvailability;
     private bool _resultApplied;
     private bool _isRunning;
@@ -322,29 +366,64 @@
     private BuilderProgress? _progress;
     private BuilderProgressLine? _progressLine;
     private bool _showActiveOnly;
+    private string? _filter;
+    private readonly HashSet<string> _open = new(StringComparer.OrdinalIgnoreCase);
+    private const string SpellHint = "Select a spell in the Command Center";
     private bool _ignoreWeaponSlots = true;
     private bool _ignoreRangedSlots = true;
     private string? _error;
 
     protected override void OnInitialized()
     {
-        // Core is referenced by this project and the catalogue is static (the API's builder stats endpoint
-        // serves the same BuilderStatCatalog.All), so render the rows immediately instead of waiting for
-        // the API, which took ~20 s to fail when it was unreachable.
         _stats = BuilderStatCatalog.All.ToList();
         _rows = _stats.Select(s => new GoalRow(s)).ToList();
+        OptimizerState.StateChanged += HandleOptimizerChanged;
     }
+
+    private void HandleOptimizerChanged() => _ = InvokeAsync(StateHasChanged);
 
     private string? RewardLabel(BuilderResult r, string slot) =>
         BuilderResultSummary.SuggestedRewardLabel(r.BestSet.GetValueOrDefault(slot), _resultAvailability);
 
     private string DisplayName(string id) => _stats.FirstOrDefault(s => s.Id == id)?.DisplayName ?? id;
 
-    private static string UnitSuffix(BuilderStatDefinition d) => d.Denominator.HasValue ? $" (/{d.Denominator})" : "";
+    private static string UnitSuffix(BuilderStatDefinition d) =>
+        d.Denominator.HasValue ? $" (/{d.Denominator})" : BuilderResultSummary.IsSeconds(d) ? " (s)" : "";
 
     private void ClearAll()
     {
         foreach (var r in _rows) r.Reset();
+    }
+
+    private bool HasSpell => !string.IsNullOrEmpty(OptimizerState.SelectedSpell);
+
+    private bool IsDisabled(GoalRow row) => row.NeedsSpell && !HasSpell;
+
+    private bool IsOpen(string group) => _showActiveOnly || !string.IsNullOrWhiteSpace(_filter) || _open.Contains(group);
+
+    private void SetOpen(string group, bool open)
+    {
+        if (open) _open.Add(group);
+        else _open.Remove(group);
+    }
+
+    private bool Matches(GoalRow row)
+    {
+        var f = _filter?.Trim();
+        if (string.IsNullOrEmpty(f)) return true;
+        return row.Def.Id.Contains(f, StringComparison.OrdinalIgnoreCase)
+            || row.Def.DisplayName.Contains(f, StringComparison.OrdinalIgnoreCase)
+            || row.Def.Category.Contains(f, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private List<IGrouping<string, GoalRow>> VisibleGroups() => _rows
+        .Where(r => Matches(r) && (!_showActiveOnly || r.Kind.HasValue))
+        .GroupBy(r => r.Def.Category)
+        .ToList();
+
+    private void OpenActiveGroups()
+    {
+        foreach (var r in _rows.Where(r => r.Kind.HasValue)) _open.Add(r.Def.Category);
     }
 
     private void ApplyPreset(string name)
@@ -362,6 +441,7 @@
             row.Cap = row.NoCap ? null : g.Cap;
             row.BaseAdjustment = g.BaseAdjustment;
         }
+        OpenActiveGroups();
     }
 
     private void ToggleFilterStatus(GearOwnershipStatus status, bool include)
@@ -411,24 +491,21 @@
         _cts = cts;
         try
         {
-            var goals = _rows.Where(r => r.Kind.HasValue).Select(r => new StatGoal(
-                r.Def.Id, r.Kind!.Value, r.NeedsValue ? r.Value : null, r.Priority,
-                r.NoCap ? double.PositiveInfinity : r.Cap, r.BaseAdjustment)).ToList();
-
-            if (goals.Count == 0)
+            var active = _rows.Where(r => r.Kind.HasValue).ToList();
+            if (BuilderGoalValidation.Check(active.Select(r => r.Def.Id), HasSpell) is { } goalError)
             {
-                _error = "Turn on at least one stat goal (or apply a preset) before building.";
+                _error = goalError;
                 return;
             }
+            var goals = active.Select(r => new StatGoal(
+                r.Def.Id, r.Kind!.Value, r.NeedsValue ? r.Value : null, r.Priority,
+                r.NoCap ? double.PositiveInfinity : r.Cap, r.BaseAdjustment)).ToList();
             if (goals.Any(g => g.Kind is StatGoalKind.AtLeast or StatGoalKind.AtMost && g.Value == null))
             {
                 _error = "Every 'At least' / 'At most' goal needs a value.";
                 return;
             }
 
-            // Validation passed and a run is starting: drop the previous result so its chips and Apply button can't
-            // be used mid-run, and show the running state (spinner, Stop) before any work: render now, then give the
-            // browser a frame to paint it. In the browser everything below runs on the page's only thread.
             _result = null;
             _resultApplied = false;
             _stoppedByUser = false;
@@ -442,19 +519,21 @@
             foreach (var slot in lockedSlots.Distinct(StringComparer.OrdinalIgnoreCase))
                 locked[slot] = PlayerState.Equipment.TryGetValue(slot, out var s) ? s.EquippedItem : null;
 
+            var buffs = OptimizerState.Buffs.Clone();
+            var setup = EngineCalculator.CreateSetup(PlayerState.MainJob, PlayerState.SubJob, buffs, BuildInputs.From(PlayerState));
+            var statBase = BuilderStatBase.Compute(EngineCalculator, setup);
             var request = new BuilderRequest(
                 PlayerState.MainJob, PlayerState.SubJob, PlayerState.MainJobLevel, PlayerState.MasterLevel,
                 goals, locked, await BuildExcludedItemNames(), TimeBudgetMs: null,
-                StormElement: FFXIGearOptimizer.Core.Gear.GearWeather.ActiveElement(OptimizerState.Buffs),
-                Availability: _resultAvailability = CharacterState.CurrentAvailability);
+                StormElement: FFXIGearOptimizer.Core.Gear.GearWeather.ActiveElement(buffs),
+                Availability: _resultAvailability = CharacterState.CurrentAvailability,
+                Spell: await SelectedSpellAsync(), Buffs: buffs,
+                StatBase: statBase.Base);
 
             var progress = new Progress<BuilderProgress>(p =>
             {
-                // Progress<T> posts asynchronously, so a report can land after the run ended.
                 if (runId != _runId || !_isRunning) return;
                 _progress = p;
-                // Only the progress line re-renders: re-rendering this panel's goal table four times a second
-                // cost about as much as the search itself in the browser.
                 _progressLine?.Show(ProgressText());
             });
 
@@ -463,10 +542,9 @@
 
             var result = await Builder.BuildAsync(request, progress, cts.Token);
 
-            _result = result;
+            _result = BuilderResultSummary.WithBaseWarnings(result, statBase.Warnings.Select(w => w.ToString()));
             _resultApplied = false;
             _stoppedByUser = cts.IsCancellationRequested && !result.ProvenOptimal;
-            // Never silently replace the user's gear with a stopped search or an all-empty set.
             if (BuilderResultApply.ShouldAutoApply(result, locked)) ApplyResult();
         }
         catch (ArgumentException ex)
@@ -488,11 +566,16 @@
         }
     }
 
+    private async Task<Spell?> SelectedSpellAsync()
+    {
+        if (string.IsNullOrEmpty(OptimizerState.SelectedSpell)) return null;
+        return (await SpellRepository.GetAllAsync())
+            .FirstOrDefault(s => string.Equals(s.Name, OptimizerState.SelectedSpell, StringComparison.OrdinalIgnoreCase));
+    }
+
     private Task OnBuildOrStop()
     {
         if (!_isRunning) return RunBuilder();
-        // A double-click's second event arrives before the button has re-rendered as "Stop";
-        // don't let it cancel the run that the first click just started.
         if (Environment.TickCount64 - _runStartedTick < 500) return Task.CompletedTask;
         _stopping = true;
         try { _cts?.Cancel(); } catch (ObjectDisposedException) { }
@@ -518,6 +601,7 @@
 
     public void Dispose()
     {
+        OptimizerState.StateChanged -= HandleOptimizerChanged;
         try { _cts?.Cancel(); } catch (ObjectDisposedException) { }
     }
 }

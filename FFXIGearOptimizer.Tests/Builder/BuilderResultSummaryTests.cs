@@ -60,6 +60,32 @@ public class BuilderResultSummaryTests
         line.Status.Should().Be("Short by 25/256 (9.8%)");
     }
 
+    [Fact]
+    public void CastTimeAndRecast_AreShownInSeconds()
+    {
+        var lines = BuilderResultSummary.Goals(Result(
+        [
+            Total(new("Cast Time", StatGoalKind.Minimize), 1.375, null),
+            Total(new("Recast", StatGoalKind.AtMost, 5), 5.6, null, met: false, gap: 0.6),
+        ], met: false));
+
+        lines[0].Value.Should().Be("1.38 s");
+        lines[1].Value.Should().Be("5.6 s");
+        lines[1].Target.Should().Be("≤ 5 s");
+        lines[1].Status.Should().Be("Short by 0.6 s");
+        BuilderResultSummary.FormatValue("MND", 12).Should().Be("12");
+    }
+
+    [Fact]
+    public void WithBaseWarnings_PutsTheBaseWarningsFirst_WithoutRepeats()
+    {
+        var result = Result([]) with { Warnings = ["Gear: one", "Shared"] };
+
+        BuilderResultSummary.WithBaseWarnings(result, ["Character stats: no build. Goal values count gear only.", "Shared"])
+            .Warnings.Should().Equal("Character stats: no build. Goal values count gear only.", "Shared", "Gear: one");
+        BuilderResultSummary.WithBaseWarnings(result, []).Should().BeSameAs(result);
+    }
+
     [Theory]
     [InlineData(14, "16 below cap", GoalLineState.BelowCap)]
     [InlineData(30, "At cap", GoalLineState.AtCap)]

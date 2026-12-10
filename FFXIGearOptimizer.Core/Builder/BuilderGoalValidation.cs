@@ -1,0 +1,27 @@
+namespace FFXIGearOptimizer.Core.Builder;
+
+public static class BuilderGoalValidation
+{
+    public const string NoGoals = "Turn on at least one stat goal (or apply a preset) before building.";
+
+    public static string? Check(IEnumerable<string> activeStatIds, bool hasSpell)
+    {
+        ArgumentNullException.ThrowIfNull(activeStatIds);
+        var ids = activeStatIds.ToList();
+        if (ids.Count == 0) return NoGoals;
+        if (hasSpell) return null;
+
+        var needSpell = ids
+            .Select(id => BuilderStatCatalog.All.FirstOrDefault(s => string.Equals(s.Id, id, StringComparison.OrdinalIgnoreCase)))
+            .Where(s => s?.Derived?.NeedsSpell == true)
+            .Select(s => s!.DisplayName)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        return needSpell.Count switch
+        {
+            0 => null,
+            1 => $"{needSpell[0]} needs a spell selected in the Command Center.",
+            _ => $"{string.Join(", ", needSpell[..^1])} and {needSpell[^1]} need a spell selected in the Command Center.",
+        };
+    }
+}
