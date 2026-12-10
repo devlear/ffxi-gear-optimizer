@@ -91,18 +91,19 @@ public class GoalHillClimbTests
     public async Task Stop_ReturnsTheBestSetSoFar()
     {
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);
-        var yields = 0;
-        var service = Service(Gear(), cooperative: true, yieldAsync: () =>
+        var progress = new Recorder(p =>
         {
-            if (++yields == 3) cts.Cancel();
-            return Task.CompletedTask;
+            if (p.BestTotals?.Single(t => t.StatId == "Physical Reduction").Raw > 0) cts.Cancel();
         });
+        var service = Service(Gear(), cooperative: true);
 
-        var result = await service.OptimizeGoalsAsync(Request(TankGoals(50)), ct: cts.Token);
+        var result = await service.OptimizeGoalsAsync(Request(TankGoals(50)), progress, cts.Token);
 
         result.Stopped.Should().BeTrue();
-        result.BestSet.Should().NotBeEmpty();
-        result.Totals.Should().HaveCount(2);
+        result.BestSet["head"].Should().BeSameAs(TankHat);
+        result.BestSet["body"].Should().BeNull("the search stopped before it reached the body slot");
+        result.Totals.Single(t => t.StatId == "Physical Reduction").Raw.Should().Be(10);
+        progress.Reports.Should().HaveCount(5, "main, sub, ranged and ammo, then the head slot that improved");
         BuilderResultSummary.Outcome(result, false).Should().Be("Best found (stopped)");
     }
 
@@ -171,12 +172,16 @@ public class GoalHillClimbTests
         progress.Reports[^1].HasFeasible.Should().BeTrue();
     }
 
-    private sealed class Recorder : IProgress<BuilderProgress>
+    private sealed class Recorder(Action<BuilderProgress>? onReport = null) : IProgress<BuilderProgress>
     {
         private readonly List<BuilderProgress> _reports = [];
 
         public List<BuilderProgress> Reports { get { lock (_reports) return [.. _reports]; } }
 
-        public void Report(BuilderProgress value) { lock (_reports) _reports.Add(value); }
+        public void Report(BuilderProgress value)
+        {
+            lock (_reports) _reports.Add(value);
+            onReport?.Invoke(value);
+        }
     }
 }
