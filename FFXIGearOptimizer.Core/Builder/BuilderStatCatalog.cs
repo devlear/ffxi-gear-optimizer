@@ -17,7 +17,7 @@ public enum StatAggregation
 public sealed record BuilderStatDefinition(string Id, string DisplayName, string Category,
     IReadOnlyList<string> SourceKeys, double Sign, double? DefaultCap, int? Denominator = null,
     IReadOnlyList<double>? SourceWeights = null, StatAggregation Aggregation = StatAggregation.Sum,
-    [property: JsonIgnore] DerivedStat? Derived = null);
+    [property: JsonIgnore] DerivedStat? Derived = null, bool EngineGoal = false);
 
 /// <summary>
 /// A goal computed from several gear keys. Value must be monotone in every component: more of
