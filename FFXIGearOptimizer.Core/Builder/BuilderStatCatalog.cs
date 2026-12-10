@@ -62,6 +62,9 @@ public static partial class BuilderStatCatalog
     private static BuilderStatDefinition PetStat(string name)
         => new($"Pet {name}", $"Pet {name}", Pet, new[] { $"Pet {name}", $"Pet:{name}" }, 1, null);
 
+    private static BuilderStatDefinition PetReduction(string name)
+        => new($"Pet {name}", $"Pet {name} (reduction)", Pet, new[] { $"Pet {name}", $"Pet:{name}" }, -1, null);
+
     private static IEnumerable<BuilderStatDefinition> PetStats(params string[] names) => names.Select(PetStat);
 
     private static BuilderStatDefinition Reduction(string key)
