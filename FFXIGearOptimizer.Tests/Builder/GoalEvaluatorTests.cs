@@ -133,6 +133,21 @@ public class GoalEvaluatorTests
     }
 
     [Fact]
+    public void BaseVector_AddsTheRunsStatBase_ToPlainGoals_OnTopOfBaseAdjustment()
+    {
+        var statBase = new Dictionary<string, double> { ["STR"] = 120, ["MND"] = 95, ["Fast Cast"] = 10 };
+        var ev = new GoalEvaluator(new[]
+        {
+            new StatGoal("STR", StatGoalKind.Maximize, BaseAdjustment: 5),
+            new StatGoal("MND", StatGoalKind.AtLeast, 100),
+            new StatGoal("Enmity", StatGoalKind.Minimize),
+        }, statBase: statBase);
+
+        ev.BaseVector().Should().Equal(125.0, 95.0, 0.0);
+        ev.Totals(ev.BaseVector())[1].Met.Should().BeFalse();
+    }
+
+    [Fact]
     public void Constructor_Validates()
     {
         var noValue = () => new GoalEvaluator(new[] { new StatGoal("MND", StatGoalKind.AtLeast) });

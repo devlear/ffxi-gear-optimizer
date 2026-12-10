@@ -4,7 +4,6 @@ using FFXIGearOptimizer.Core.Models;
 
 namespace FFXIGearOptimizer.Core.Builder;
 
-/// <summary>Reads a stat value from a <see cref="GearItem"/>: AdditionalData first, then typed properties.</summary>
 public static class GearStatReader
 {
     private const string UnquantifiedKey = "Unquantified";
@@ -22,6 +21,29 @@ public static class GearStatReader
             ["INT"] = i => i.INT,
             ["MND"] = i => i.MND,
             ["CHR"] = i => i.CHR,
+            ["Attack"] = i => i.Attack,
+            ["Accuracy"] = i => i.Accuracy,
+            ["Defense"] = i => i.Defense,
+            ["Gear Haste"] = i => i.Haste,
+            ["Dual Wield"] = i => i.DualWield,
+            ["Store TP"] = i => i.StoreTP,
+            ["DA"] = i => i.DoubleAttack,
+            ["TA"] = i => i.TripleAttack,
+            ["QA"] = i => i.QuadrupleAttack,
+            ["Crit Rate"] = i => i.CriticalHitRate,
+            ["Crit Damage"] = i => i.CriticalHitDamage,
+            ["PDL"] = i => i.PDL,
+            ["Weapon Skill Damage"] = i => i.WeaponSkillDamage,
+            ["Skillchain Bonus"] = i => i.SkillchainBonus,
+            ["Magic Damage"] = i => i.MagicDamage,
+            ["Magic Burst Damage"] = i => i.MagicBurstDamage,
+            ["Subtle Blow"] = i => i.SubtleBlow,
+            ["TP Bonus"] = i => i.TPBonus,
+            ["Enhancing Magic Skill"] = i => i.EnhancingMagicSkill,
+            ["Elemental Magic Skill"] = i => i.ElementalMagicSkill,
+            ["Dark Magic Skill"] = i => i.DarkMagicSkill,
+            ["Divine Magic Skill"] = i => i.DivineMagicSkill,
+            ["Enfeebling Magic Skill"] = i => i.EnfeeblingMagicSkill,
             ["Evasion"] = i => i.Evasion,
             ["Magic Evasion"] = i => i.MagicEvasion,
             ["Magic Defense"] = i => i.MagicDefense,
@@ -32,7 +54,6 @@ public static class GearStatReader
             ["Enhancing Magic Duration"] = i => i.EnhancingMagicDuration,
         };
 
-    /// <summary>AdditionalData lookup: exact key first, then case-insensitive.</summary>
     private static bool TryGetAdditional(GearItem item, string key, out JsonElement element)
     {
         element = default;
@@ -65,7 +86,6 @@ public static class GearStatReader
         return false;
     }
 
-    /// <summary>Value of a gear key; 0 for a null item or a missing key.</summary>
     public static double Get(GearItem? item, string key)
         => item != null && TryGetNumber(item, key, out var v) ? v : 0;
 
@@ -84,34 +104,17 @@ public static class GearStatReader
         return false;
     }
 
-    /// <summary>
-    /// Value of a gear key with the item's weather stats for <paramref name="weather"/> (a storm element, see
-    /// <see cref="GearWeather"/>) added; the same as <see cref="Get(GearItem?, string)"/> when <paramref name="weather"/> is null.
-    /// </summary>
     public static double Get(GearItem? item, string key, string? weather)
         => Get(item, key) + GearWeather.Get(item, key, weather);
 
-    /// <summary>
-    /// Value of a gear key with the item's weather stats for <paramref name="weather"/> and its slot stats for
-    /// <paramref name="slot"/> (<see cref="GearSlotStats"/>: "ear2" adds a right-ear stat) added.
-    /// </summary>
     public static double Get(GearItem? item, string key, string? weather, string? slot)
         => Get(item, key, weather) + GearSlotStats.Get(item, key, slot);
 
-    /// <summary>The item's contribution to a builder stat (sign and denominator applied).</summary>
     public static double Contribution(GearItem? item, BuilderStatDefinition stat) => Contribution(item, stat, null);
 
-    /// <summary>
-    /// The item's contribution to a builder stat (sign and denominator applied), with its weather stats for
-    /// <paramref name="weather"/> (the run's storm element; null for none) counted as its own.
-    /// </summary>
     public static double Contribution(GearItem? item, BuilderStatDefinition stat, string? weather)
         => Contribution(item, stat, weather, null);
 
-    /// <summary>
-    /// The item's contribution to a builder stat in <paramref name="slot"/> (the gear set's slot key; null for none): its
-    /// weather stats for <paramref name="weather"/> and its slot stats for that slot (<see cref="GearSlotStats"/>) count as its own.
-    /// </summary>
     public static double Contribution(GearItem? item, BuilderStatDefinition stat, string? weather, string? slot)
     {
         if (item == null) return 0;
@@ -130,7 +133,6 @@ public static class GearStatReader
         for (var k = 0; k < stat.SourceKeys.Count; k++)
             sum += Get(item, stat.SourceKeys[k], weather, slot) * (stat.SourceWeights?[k] ?? 1);
         var value = sum * stat.Sign + 0.0; // + 0.0 normalises -0
-        // A chance is never negative; keeping Max stats >= 0 makes 0 the "no item" value of a max.
         return stat.Aggregation == StatAggregation.Max ? Math.Max(0, value) : value;
     }
 

@@ -3,7 +3,7 @@ using FFXIGearOptimizer.Core.Models;
 namespace FFXIGearOptimizer.Core.Builder;
 
 /// <summary>
-/// Raw vector layout: entries [0, goals) hold each goal's BaseAdjustment plus its items' contributions (a derived
+/// Raw vector layout: entries [0, goals) hold each goal's BaseAdjustment + the run's stat base (Sum goals) + its items' contributions (a derived
 /// goal's entry only its BaseAdjustment); then, per derived goal, one entry per component holding Direction × the
 /// items' key total, so a larger entry always helps. A derived goal's value is
 /// Value(base + Direction × entry per component, base and entry summed over the component's keys) + its BaseAdjustment.
@@ -21,6 +21,7 @@ public sealed class GoalEvaluator
     private readonly int[] _componentStart;
     private readonly DerivedComponent[] _components;
     private readonly double[] _componentBase;
+    private readonly double[] _goalBase;
     private readonly DerivedContext _context;
     private readonly ThreadLocal<Dictionary<string, double>[]>? _scratch;
 
@@ -62,6 +63,7 @@ public sealed class GoalEvaluator
         for (var i = 0; i < _goals.Length; i++) _max[i] = _defs[i].Aggregation == StatAggregation.Max;
 
         var stats = statBase ?? new Dictionary<string, double>();
+        _goalBase = _goals.Select((g, i) => IsDerived(i) || _max[i] ? 0 : stats.GetValueOrDefault(g.StatId, 0)).ToArray();
         _componentBase = _components.Select(c => c.Keys.Sum(k => stats.GetValueOrDefault(k, 0))).ToArray();
         if (_components.Length > 0)
             _scratch = new ThreadLocal<Dictionary<string, double>[]>(() =>
@@ -102,17 +104,13 @@ public sealed class GoalEvaluator
     internal IEnumerable<int> ComponentEntries(int goal) =>
         IsDerived(goal) ? Enumerable.Range(_componentStart[goal], _defs[goal].Derived!.Components.Count) : [];
 
-    /// <summary>
-    /// A Max stat starts at max(0, BaseAdjustment), so it stays >= 0 and adding an item can only raise it (the
-    /// search's bounds rely on that). Component entries start at 0: the run's base comes in at evaluation.
-    /// </summary>
     public double[] BaseVector()
     {
         var v = new double[VectorLength];
         for (var i = 0; i < _goals.Length; i++)
         {
             if (BaseAdjustmentEntry(i) is int entry) v[entry] += _goals[i].BaseAdjustment;
-            else v[i] = _max[i] ? Math.Max(0, _goals[i].BaseAdjustment) : _goals[i].BaseAdjustment;
+            else v[i] = _max[i] ? Math.Max(0, _goals[i].BaseAdjustment) : _goals[i].BaseAdjustment + _goalBase[i];
         }
         return v;
     }

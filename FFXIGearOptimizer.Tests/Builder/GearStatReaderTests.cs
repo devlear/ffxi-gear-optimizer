@@ -35,6 +35,22 @@ public class GearStatReaderTests
     }
 
     [Fact]
+    public void Reader_ReadsEveryCatalogKey_ThatGearItemBindsToATypedProperty()
+    {
+        var keys = BuilderStatCatalog.All.SelectMany(s => s.SourceKeys).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var typed = typeof(GearItem).GetProperties()
+            .Where(p => p.PropertyType == typeof(int))
+            .Select(p => p.GetCustomAttributes(typeof(System.Text.Json.Serialization.JsonPropertyNameAttribute), false)
+                .Cast<System.Text.Json.Serialization.JsonPropertyNameAttribute>().FirstOrDefault()?.Name ?? p.Name)
+            .Where(keys.Contains)
+            .ToList();
+
+        typed.Should().Contain(["Gear Haste", "DA", "Store TP", "Magic Damage"]);
+        var unread = typed.Where(key => GearStatReader.Get(Item($$"""{"Name":"T","{{key}}":7}"""), key) != 7).ToList();
+        unread.Should().BeEmpty(string.Join(", ", unread));
+    }
+
+    [Fact]
     public void Reader_ResistAddsResistAllStatAndElementKeys()
     {
         var item = Item("""{"Name":"Y","Resist Silence":10,"Resist All Status":5,"Fire Resist":20,"Magic Defense":7}""");
