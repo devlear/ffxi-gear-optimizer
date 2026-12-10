@@ -33,4 +33,23 @@ public class BuilderGoalValidationTests
         BuilderGoalValidation.Check([SpellTiming.CastTimeGoal, SpellTiming.RecastGoal, "MND"], hasSpell: true).Should().BeNull();
         BuilderGoalValidation.Check(["MND", "Physical Reduction"], hasSpell: false).Should().BeNull();
     }
+
+    [Fact]
+    public void WsDamage_NeedsWeaponSkillAndTarget() =>
+        BuilderGoalValidation.Check(["WS Damage"], hasSpell: true, hasWeaponSkill: false, hasTarget: true)
+            .Should().Be("WS Damage needs a weapon skill and a target selected in the Command Center.");
+
+    [Fact]
+    public void SpellDamage_NeedsTarget() =>
+        BuilderGoalValidation.Check(["Spell Damage"], hasSpell: true, hasWeaponSkill: true, hasTarget: false)
+            .Should().Be("Spell Damage needs a spell and a target selected in the Command Center.");
+
+    [Fact]
+    public void TwoEngineGoals_AreRejected() =>
+        BuilderGoalValidation.Check(["WS Damage", "Spell Damage"], true, true, true)
+            .Should().Be("Only one of WS Damage and Spell Damage can be a goal in one run.");
+
+    [Fact]
+    public void EngineGoal_WithItsInputs_Passes() =>
+        BuilderGoalValidation.Check(["WS Damage"], hasSpell: false, hasWeaponSkill: true, hasTarget: true).Should().BeNull();
 }

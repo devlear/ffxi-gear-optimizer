@@ -1,14 +1,26 @@
+using FFXIGearOptimizer.Core.Engine;
+
 namespace FFXIGearOptimizer.Core.Builder;
 
 public static class BuilderGoalValidation
 {
     public const string NoGoals = "Turn on at least one stat goal (or apply a preset) before building.";
 
-    public static string? Check(IEnumerable<string> activeStatIds, bool hasSpell)
+    public const string TwoEngineGoals = "Only one of WS Damage and Spell Damage can be a goal in one run.";
+
+    public static string? Check(IEnumerable<string> activeStatIds, bool hasSpell, bool hasWeaponSkill = true, bool hasTarget = true)
     {
         ArgumentNullException.ThrowIfNull(activeStatIds);
         var ids = activeStatIds.ToList();
         if (ids.Count == 0) return NoGoals;
+
+        var wantsWs = ids.Contains(EngineStatNames.WsDamage, StringComparer.OrdinalIgnoreCase);
+        var wantsSpell = ids.Contains(EngineStatNames.SpellDamage, StringComparer.OrdinalIgnoreCase);
+        if (wantsWs && wantsSpell) return TwoEngineGoals;
+        if (wantsWs && !(hasWeaponSkill && hasTarget))
+            return $"{EngineStatNames.WsDamage} needs a weapon skill and a target selected in the Command Center.";
+        if (wantsSpell && !(hasSpell && hasTarget))
+            return $"{EngineStatNames.SpellDamage} needs a spell and a target selected in the Command Center.";
         if (hasSpell) return null;
 
         var needSpell = ids
