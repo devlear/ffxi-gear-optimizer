@@ -6,62 +6,39 @@ using FFXIGearOptimizer.Core.Models;
 
 namespace FFXIGearOptimizer.Core.Mechanics.Services.HillClimb;
 
-/// <summary>
-/// The hill-climb's fitness code: one candidate, one swap pair, or one set, evaluated against a run's fixed inputs.
-/// Pure evaluation with no page state, so the local search and the browser's workers run the same code. The goals' values
-/// come from <see cref="IHillClimbStatSource"/> (the engine, <see cref="EngineHillClimbStats"/>, in the app).
-/// </summary>
-public sealed class HillClimbEvaluatorCore(IHillClimbStatSource stats)
+public sealed class HillClimbEvaluatorCore(IHillClimbStatSource stats, ISetBonusService? setBonuses = null)
 {
-    /// <summary>The penalty for any unmet constraint, before its shortfall.</summary>
     internal const double ConstraintPenaltyBase = 1_000_000;
 
-    /// <summary>The added penalty per unit an unmet constraint falls short by.</summary>
     internal const double ConstraintPenaltyPerUnit = 10_000;
 
-    /// <summary>
-    /// The objective (or constraint) stat for the run's spell damage: the engine's cast of the run's spell
-    /// (<see cref="HillClimbRunContext.Spell"/>) on the run's enemy, with its buffs, storm and magic burst switch.
-    /// Skipped (with a warning) when the run has no spell or enemy.
-    /// </summary>
     public const string SpellDamage = EngineStatNames.SpellDamage;
 
-    /// <summary>The most goals read into a stack buffer; more use an array.</summary>
     private const int StackGoals = 32;
 
     private readonly IHillClimbStatSource _stats = stats ?? throw new ArgumentNullException(nameof(stats));
 
-    /// <summary>
-    /// Each run's gear-independent work, done once per run: keyed by the run's context instance, whose inputs (job, build,
-    /// buffs, debuffs, enemy, weapon skill, TP, spell, magic burst, candidates) are fixed for the run, and dropped with it.
-    /// </summary>
     private readonly ConditionalWeakTable<HillClimbRunContext, IHillClimbRunStats> _runs = new();
 
-    /// <summary>The goal reader of <paramref name="ctx"/>'s run, made on first use and kept for the run.</summary>
+    private readonly ConditionalWeakTable<HillClimbRunContext, GoalRunScorer> _scorers = new();
+
+    internal GoalRunScorer GoalScorer(HillClimbRunContext ctx) =>
+        _scorers.GetValue(ctx, c => new GoalRunScorer(c, setBonuses?.Catalog));
+
     public IHillClimbRunStats RunStats(HillClimbRunContext ctx)
     {
         ArgumentNullException.ThrowIfNull(ctx);
         return _runs.GetValue(ctx, _stats.ForRun);
     }
 
-    /// <summary>
-    /// Lets <paramref name="to"/> (the same run with other candidate lists, e.g. the narrowed ones) use <paramref name="from"/>'s
-    /// run reader, so the run's setup and item mapping are made once. Every other input of the two contexts must be the same.
-    /// </summary>
     internal void ShareRun(HillClimbRunContext from, HillClimbRunContext to)
     {
         ArgumentNullException.ThrowIfNull(to);
         _runs.AddOrUpdate(to, RunStats(from));
     }
 
-    /// <summary>The run reader made for <paramref name="ctx"/> so far, or null (tests).</summary>
     internal IHillClimbRunStats? RunStatsFor(HillClimbRunContext ctx) => _runs.TryGetValue(ctx, out var run) ? run : null;
 
-    /// <summary>
-    /// The score of <paramref name="bestSet"/> with <paramref name="item"/> in <paramref name="slot"/> (and the best
-    /// ammo/sub to go with a new ranged/main weapon), or null when the combination breaks a gear guard.
-    /// <paramref name="beforeEvaluation"/> runs before each fitness evaluation (pacing and counting).
-    /// </summary>
     public async Task<double[]?> EvaluateCandidateAsync(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> bestSet,
         string slot, GearItem? item, Func<Task>? beforeEvaluation = null)
     {
@@ -140,10 +117,6 @@ public sealed class HillClimbEvaluatorCore(IHillClimbStatSource stats)
         return await PacedScoreAsync(ctx, testSet, beforeEvaluation);
     }
 
-    /// <summary>
-    /// The score of <paramref name="bestSet"/> with <paramref name="a"/> in <paramref name="slot1"/> and
-    /// <paramref name="b"/> in <paramref name="slot2"/>, or null when the pair is invalid (skipped).
-    /// </summary>
     public async Task<double[]?> EvaluatePairAsync(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> bestSet,
         string slot1, string slot2, GearItem? a, GearItem? b, Func<Task>? beforeEvaluation = null)
     {
@@ -158,21 +131,19 @@ public sealed class HillClimbEvaluatorCore(IHillClimbStatSource stats)
         return await PacedScoreAsync(ctx, testSet, beforeEvaluation);
     }
 
-    /// <summary>The score of <paramref name="set"/>: a weighted run's one-entry <c>[fitness]</c> (see <see cref="Fitness"/>).</summary>
-    public double[] Score(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> set) => [Fitness(ctx, set)];
+    public double[] Score(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> set)
+    {
+        if (ctx.Request.Goals == null) return [Fitness(ctx, set)];
+        var scorer = GoalScorer(ctx);
+        return scorer.Score(scorer.Raw(set, RunStats(ctx)));
+    }
 
-    /// <summary>The score of <paramref name="set"/> (see <see cref="Score"/>).</summary>
     public Task<double[]> ScoreAsync(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> set) =>
         Task.FromResult(Score(ctx, set));
 
-    /// <summary>The fitness of <paramref name="set"/> (see <see cref="Fitness"/>).</summary>
     public Task<double> FitnessAsync(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> set) =>
         Task.FromResult(Fitness(ctx, set));
 
-    /// <summary>
-    /// The fitness of <paramref name="set"/>: weighted objectives minus graded penalties for unmet constraints. A goal the run
-    /// cannot read (<see cref="IHillClimbRunStats.IsSkipped"/>) adds nothing and is never unmet.
-    /// </summary>
     public double Fitness(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> set)
     {
         var run = RunStats(ctx);
@@ -228,11 +199,6 @@ public sealed class HillClimbEvaluatorCore(IHillClimbStatSource stats)
         return await ScoreAsync(ctx, set);
     }
 
-    /// <summary>
-    /// False when the pair breaks a gear guard, for either of the two changed slots: an item exclusive with the item of
-    /// any other slot (exclusive earrings or rings, two items of one reward group), or a slot-blocking item (a cloak, Onca
-    /// Suit) beside an item in a slot it blocks.
-    /// </summary>
     internal static bool IsSwapPairValid(string slot1, string slot2, IReadOnlyDictionary<string, GearItem?> testSet) =>
         !GearCompatibility.ExclusiveAt(testSet, slot1) && !GearCompatibility.ExclusiveAt(testSet, slot2)
         && !GearCompatibility.ConflictsAt(testSet, slot1) && !GearCompatibility.ConflictsAt(testSet, slot2);
