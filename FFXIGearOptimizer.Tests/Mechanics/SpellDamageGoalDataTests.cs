@@ -175,11 +175,11 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
         {
             var (_, fitness) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(
                 HillClimbWire.SerializeCandidates(runId, index, bestSet, slot, items)));
-            var expected = new List<double?>();
+            var expected = new List<double[]?>();
             foreach (var item in items) expected.Add(await core.EvaluateCandidateAsync(ctx, bestSet, slot, item));
 
-            fitness.Should().Equal(expected, $"slot {slot}");
-            fitness.Where(f => f != null).Distinct().Should().HaveCountGreaterThan(1, $"slot {slot} compares real, differing spell damage");
+            fitness.Select(s => s?[0]).Should().Equal(expected.Select(s => s?[0]), $"slot {slot}");
+            fitness.Where(f => f != null).Select(f => f![0]).Distinct().Should().HaveCountGreaterThan(1, $"slot {slot} compares real, differing spell damage");
         }
     }
 

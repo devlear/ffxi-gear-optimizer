@@ -70,7 +70,7 @@ public class WorkerPoolHillClimbEvaluatorTests
     private static string IndexFitness(string candidatesJson)
     {
         var message = HillClimbWire.DecodeCandidates(candidatesJson);
-        return HillClimbWire.SerializeResult(message.RunId, message.Items.Select(i => (double?)IndexOf(i)).ToArray());
+        return HillClimbWire.SerializeResult(message.RunId, message.Items.Select(i => new[] { (double)IndexOf(i) }).ToArray());
     }
 
     /// <summary>Waits until <paramref name="condition"/> holds: the pool sends each chunk from its own task, after a yield.</summary>
@@ -127,7 +127,7 @@ public class WorkerPoolHillClimbEvaluatorTests
 
         var results = await pool.EvaluateCandidatesAsync(runId, EmptySet, "head", Items(100), TestContext.Current.CancellationToken);
 
-        results.Should().Equal(Enumerable.Range(0, 100).Select(i => (double?)i));
+        results.Select(r => r![0]).Should().Equal(Enumerable.Range(0, 100).Select(i => (double)i));
         transport.Sends.Should().HaveCount(6, "a batch of 100 on 3 workers is split into 2 chunks per worker");
         transport.Sends.Select(s => s.Worker).Distinct().Should().BeEquivalentTo([0, 1, 2], "chunks go round-robin");
         transport.Sends.Should().AllSatisfy(s => s.Kind.Should().Be("candidates"));
@@ -177,11 +177,11 @@ public class WorkerPoolHillClimbEvaluatorTests
         late[2].Reply.SetException(new InvalidOperationException("late failure"));
         await Task.Delay(20, ct);
 
-        resultsB.Should().Equal(Enumerable.Range(0, 100).Select(i => (double?)i));
+        resultsB.Select(r => r![0]).Should().Equal(Enumerable.Range(0, 100).Select(i => (double)i));
         pool.IsReady.Should().BeTrue("a cancelled run's late replies are not failures");
         transport.Warnings.Should().BeEmpty();
         var resultsAfter = await pool.EvaluateCandidatesAsync(runB, EmptySet, "head", Items(70), ct);
-        resultsAfter.Should().Equal(Enumerable.Range(0, 70).Select(i => (double?)i));
+        resultsAfter.Select(r => r![0]).Should().Equal(Enumerable.Range(0, 70).Select(i => (double)i));
     }
 
     public static TheoryData<string> Failures() => new("throws", "errorReply", "errorResult", "otherRun", "wrongCount");
@@ -200,8 +200,8 @@ public class WorkerPoolHillClimbEvaluatorTests
                 // The JS pool rejects the promise on a { type: 'error' } reply; interop surfaces it as an exception.
                 "errorReply" => Task.FromException<string>(new Microsoft.JSInterop.JSException("The worker is not initialized; send init first.")),
                 "errorResult" => Task.FromResult(HillClimbWire.SerializeError(runId, "No run has started.")),
-                "otherRun" => Task.FromResult(HillClimbWire.SerializeResult(Guid.NewGuid(), new double?[ItemsOf(json).Length])),
-                "wrongCount" => Task.FromResult(HillClimbWire.SerializeResult(runId, [1.0])),
+                "otherRun" => Task.FromResult(HillClimbWire.SerializeResult(Guid.NewGuid(), new double[]?[ItemsOf(json).Length])),
+                "wrongCount" => Task.FromResult(HillClimbWire.SerializeResult(runId, [[1.0]])),
                 _ => throw new ArgumentOutOfRangeException(nameof(failure)),
             },
         };
@@ -302,7 +302,7 @@ public class WorkerPoolHillClimbEvaluatorTests
 
         var results = await pool.EvaluateCandidatesAsync(runId, EmptySet, "head", Items(100), ct);
 
-        results.Should().Equal(Enumerable.Range(0, 100).Select(i => (double?)i), "results are identical and in order");
+        results.Select(r => r![0]).Should().Equal(Enumerable.Range(0, 100).Select(i => (double)i), "results are identical and in order");
         var perWorker = transport.Sends.GroupBy(s => s.Worker).ToDictionary(g => g.Key, g => g.Count());
         transport.Sends.Should().HaveCount(6);
         // Worker 0 normally takes the first chunk, but on a starved thread pool workers 1 and 2 may drain all six before
@@ -462,7 +462,7 @@ public class WorkerPoolHillClimbEvaluatorTests
                 var decoded = HillClimbWire.Decode(HillClimbWire.DeserializeCandidates(json), HillClimbWire.ContextOf(start).Candidates);
                 hosts[IndexOf(decoded.Items[0])] = (decoded.Items, decoded.BestSet);
                 return Task.FromResult(HillClimbWire.SerializeResult(decoded.RunId,
-                    decoded.Items.Select(i => (double?)IndexOf(i)).ToArray()));
+                    decoded.Items.Select(i => new[] { (double)IndexOf(i) }).ToArray()));
             },
         };
         var pool = await ReadyPool(transport);
@@ -472,7 +472,7 @@ public class WorkerPoolHillClimbEvaluatorTests
 
         var results = await pool.EvaluateCandidatesAsync(runId, bestSet, "head", heads, ct);
 
-        results.Should().Equal(Enumerable.Range(0, 100).Select(i => (double?)i));
+        results.Select(r => r![0]).Should().Equal(Enumerable.Range(0, 100).Select(i => (double)i));
         transport.Sends.Should().HaveCount(6);
         var sets = transport.Sends.Select(s => s.Json[..s.Json.IndexOf("\"items\":", StringComparison.Ordinal)]).Distinct().ToList();
         sets.Should().ContainSingle("every chunk of a batch shares one written set");

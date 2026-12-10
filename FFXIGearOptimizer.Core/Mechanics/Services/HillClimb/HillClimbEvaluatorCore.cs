@@ -58,24 +58,20 @@ public sealed class HillClimbEvaluatorCore(IHillClimbStatSource stats)
     internal IHillClimbRunStats? RunStatsFor(HillClimbRunContext ctx) => _runs.TryGetValue(ctx, out var run) ? run : null;
 
     /// <summary>
-    /// The fitness of <paramref name="bestSet"/> with <paramref name="item"/> in <paramref name="slot"/> (and the best
+    /// The score of <paramref name="bestSet"/> with <paramref name="item"/> in <paramref name="slot"/> (and the best
     /// ammo/sub to go with a new ranged/main weapon), or null when the combination breaks a gear guard.
     /// <paramref name="beforeEvaluation"/> runs before each fitness evaluation (pacing and counting).
     /// </summary>
-    public async Task<double?> EvaluateCandidateAsync(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> bestSet,
+    public async Task<double[]?> EvaluateCandidateAsync(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> bestSet,
         string slot, GearItem? item, Func<Task>? beforeEvaluation = null)
     {
         var testSet = new Dictionary<string, GearItem?>(bestSet);
         testSet[slot] = item;
         bool hasDualWield = ctx.HasDualWield;
 
-        // The candidate can't join an item of another slot it is exclusive with: a rare duplicate, the JSE earring / Balder
-        // pair, or another item of its reward group in any slot (Aesir Torque in neck, Aesir Mantle in back). A new main or
-        // ranged weapon may replace the sub or ammo below, so those two slots are checked after that.
         bool replacesPartner = slot is "main" or "ranged";
         if (!replacesPartner && GearCompatibility.ExclusiveWith(testSet, slot, item)) return null;
 
-        // Ranged and Ammo compatibility heuristic
         if (slot == "ranged")
         {
             if (!GearCompatibility.IsRangedAmmoValid(item, testSet["ammo"]))
@@ -88,13 +84,13 @@ public sealed class HillClimbEvaluatorCore(IHillClimbStatSource stats)
                     {
                         var ammoCandidates = ctx.Candidates["ammo"]
                             .Where(a => a != null && a.Type == targetAmmoType && !GearCompatibility.ExclusiveWith(testSet, "ammo", a)).ToList();
-                        double maxAmmoFitness = -1e9;
+                        double[]? maxAmmoScore = null;
                         GearItem? bestAmmo = null;
 
                         foreach (var a in ammoCandidates)
                         {
-                            double f = await PacedFitnessAsync(ctx, new Dictionary<string, GearItem?>(testSet) { ["ammo"] = a }, beforeEvaluation);
-                            if (f > maxAmmoFitness) { maxAmmoFitness = f; bestAmmo = a; }
+                            var score = await PacedScoreAsync(ctx, new Dictionary<string, GearItem?>(testSet) { ["ammo"] = a }, beforeEvaluation);
+                            if (maxAmmoScore == null || HillClimbScore.IsBetter(score, maxAmmoScore)) { maxAmmoScore = score; bestAmmo = a; }
                         }
                         if (bestAmmo != null) testSet["ammo"] = bestAmmo;
                     }
@@ -106,7 +102,6 @@ public sealed class HillClimbEvaluatorCore(IHillClimbStatSource stats)
             if (!GearCompatibility.IsRangedAmmoValid(testSet["ranged"], item)) return null;
         }
 
-        // Main and Sub compatibility heuristic
         if (slot == "main")
         {
             if (!GearCompatibility.IsWeaponPairValid(item, testSet["sub"], hasDualWield))
@@ -119,13 +114,13 @@ public sealed class HillClimbEvaluatorCore(IHillClimbStatSource stats)
                     {
                         var subCandidates = ctx.Candidates["sub"]
                             .Where(s => s != null && s.Type == preferredSub && !GearCompatibility.ExclusiveWith(testSet, "sub", s)).ToList();
-                        double maxSubFitness = -1e9;
+                        double[]? maxSubScore = null;
                         GearItem? bestSub = null;
 
                         foreach (var s in subCandidates)
                         {
-                            double f = await PacedFitnessAsync(ctx, new Dictionary<string, GearItem?>(testSet) { ["sub"] = s }, beforeEvaluation);
-                            if (f > maxSubFitness) { maxSubFitness = f; bestSub = s; }
+                            var score = await PacedScoreAsync(ctx, new Dictionary<string, GearItem?>(testSet) { ["sub"] = s }, beforeEvaluation);
+                            if (maxSubScore == null || HillClimbScore.IsBetter(score, maxSubScore)) { maxSubScore = score; bestSub = s; }
                         }
                         if (bestSub != null) testSet["sub"] = bestSub;
                     }
@@ -139,19 +134,17 @@ public sealed class HillClimbEvaluatorCore(IHillClimbStatSource stats)
 
         if (!GearCompatibility.IsRangedAmmoValid(testSet["ranged"], testSet["ammo"])) return null;
         if (!GearCompatibility.IsWeaponPairValid(testSet["main"], testSet["sub"], hasDualWield)) return null;
-        // A slot-blocking item (a cloak, Onca Suit) and an item in a slot it blocks never go together. Only the
-        // moved slot is checked, so a conflict between locked items doesn't stop every other slot's moves.
         if (GearCompatibility.ConflictsAt(testSet, slot)) return null;
         if (replacesPartner && GearCompatibility.ExclusiveAt(testSet, slot)) return null;
 
-        return await PacedFitnessAsync(ctx, testSet, beforeEvaluation);
+        return await PacedScoreAsync(ctx, testSet, beforeEvaluation);
     }
 
     /// <summary>
-    /// The fitness of <paramref name="bestSet"/> with <paramref name="a"/> in <paramref name="slot1"/> and
+    /// The score of <paramref name="bestSet"/> with <paramref name="a"/> in <paramref name="slot1"/> and
     /// <paramref name="b"/> in <paramref name="slot2"/>, or null when the pair is invalid (skipped).
     /// </summary>
-    public async Task<double?> EvaluatePairAsync(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> bestSet,
+    public async Task<double[]?> EvaluatePairAsync(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> bestSet,
         string slot1, string slot2, GearItem? a, GearItem? b, Func<Task>? beforeEvaluation = null)
     {
         var testSet = new Dictionary<string, GearItem?>(bestSet)
@@ -162,8 +155,15 @@ public sealed class HillClimbEvaluatorCore(IHillClimbStatSource stats)
 
         if (!IsSwapPairValid(slot1, slot2, testSet)) return null;
 
-        return await PacedFitnessAsync(ctx, testSet, beforeEvaluation);
+        return await PacedScoreAsync(ctx, testSet, beforeEvaluation);
     }
+
+    /// <summary>The score of <paramref name="set"/>: a weighted run's one-entry <c>[fitness]</c> (see <see cref="Fitness"/>).</summary>
+    public double[] Score(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> set) => [Fitness(ctx, set)];
+
+    /// <summary>The score of <paramref name="set"/> (see <see cref="Score"/>).</summary>
+    public Task<double[]> ScoreAsync(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> set) =>
+        Task.FromResult(Score(ctx, set));
 
     /// <summary>The fitness of <paramref name="set"/> (see <see cref="Fitness"/>).</summary>
     public Task<double> FitnessAsync(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> set) =>
@@ -209,7 +209,6 @@ public sealed class HillClimbEvaluatorCore(IHillClimbStatSource stats)
 
             if (!satisfied)
             {
-                // Graded, so a set nearer the constraint scores higher and the hill-climb can climb to it.
                 double shortfall = constraint.Operator switch
                 {
                     ConstraintOperator.GreaterThanOrEqual => constraint.Value - value,
@@ -223,10 +222,10 @@ public sealed class HillClimbEvaluatorCore(IHillClimbStatSource stats)
         return fitness;
     }
 
-    private async Task<double> PacedFitnessAsync(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> set, Func<Task>? beforeEvaluation)
+    private async Task<double[]> PacedScoreAsync(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> set, Func<Task>? beforeEvaluation)
     {
         if (beforeEvaluation != null) await beforeEvaluation();
-        return await FitnessAsync(ctx, set);
+        return await ScoreAsync(ctx, set);
     }
 
     /// <summary>

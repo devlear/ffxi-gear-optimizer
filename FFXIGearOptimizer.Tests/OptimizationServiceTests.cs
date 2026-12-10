@@ -511,14 +511,14 @@ public class OptimizationServiceTests
             new OptimizerState(), new PlayerState(TestStaticData.JobData()), new TestStatSource(), new Mock<IRepository<Enemy>>().Object);
 
         var method = typeof(OptimizationService).GetMethod("TryTwoSlotSwapAsync", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-        var task = (Task<(bool Improved, double Fitness)>)method!.Invoke(privateService, new object?[]
+        var task = (Task<(bool Improved, double[] Score)>)method!.Invoke(privateService, new object?[]
         {
-            request, bestSet, candidates, "WAR", "NONE", null, 1000, null, 20.0, CancellationToken.None
+            request, bestSet, candidates, "WAR", "NONE", null, 1000, null, new[] { 20.0 }, CancellationToken.None
         })!;
         var (improved, fitness) = await task;
 
         improved.Should().BeTrue();
-        fitness.Should().Be(30);
+        fitness[0].Should().Be(30);
         bestSet["ring1"]!.Name.Should().Be("Filler Ring");
         bestSet["ring2"]!.Name.Should().Be("Gurebu-Ogurebu's Ring");
     }
@@ -561,14 +561,14 @@ public class OptimizationServiceTests
             new OptimizerState(), new PlayerState(TestStaticData.JobData()), new TestStatSource(), new Mock<IRepository<Enemy>>().Object);
 
         var method = typeof(OptimizationService).GetMethod("TryTwoSlotSwapAsync", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-        var task = (Task<(bool Improved, double Fitness)>)method!.Invoke(privateService, new object?[]
+        var task = (Task<(bool Improved, double[] Score)>)method!.Invoke(privateService, new object?[]
         {
-            request, bestSet, candidates, "WAR", "NONE", null, 1000, null, 100.0, CancellationToken.None
+            request, bestSet, candidates, "WAR", "NONE", null, 1000, null, new[] { 100.0 }, CancellationToken.None
         })!;
         var (improved, fitness) = await task;
 
         improved.Should().BeFalse();
-        fitness.Should().Be(100.0);
+        fitness[0].Should().Be(100.0);
         bestSet["ring1"]!.Name.Should().Be("Best Ring 1");
         bestSet["ring2"]!.Name.Should().Be("Best Ring 2");
     }
@@ -613,16 +613,16 @@ public class OptimizationServiceTests
             new OptimizerState(), new PlayerState(TestStaticData.JobData()), new TestStatSource(), new Mock<IRepository<Enemy>>().Object);
 
         var method = typeof(OptimizationService).GetMethod("TryTwoSlotSwapAsync", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-        var task = (Task<(bool Improved, double Fitness)>)method!.Invoke(privateService, new object?[]
+        var task = (Task<(bool Improved, double[] Score)>)method!.Invoke(privateService, new object?[]
         {
-            request, bestSet, candidates, "WAR", "NONE", null, 1000, null, 100.0, CancellationToken.None
+            request, bestSet, candidates, "WAR", "NONE", null, 1000, null, new[] { 100.0 }, CancellationToken.None
         })!;
         var (improved, fitness) = await task;
 
         // No pair evaluated because slot1's only "different" candidate is same-name as
         // the original and slot2's only genuinely different candidate is paired with it.
         improved.Should().BeFalse();
-        fitness.Should().Be(100.0);
+        fitness[0].Should().Be(100.0);
         bestSet["ring1"]!.Name.Should().Be("Best Ring 1");
         bestSet["ring2"]!.Name.Should().Be("Best Ring 2");
     }
@@ -725,14 +725,14 @@ public class OptimizationServiceTests
             new OptimizerState(), new PlayerState(TestStaticData.JobData()), new TestStatSource(), new Mock<IRepository<Enemy>>().Object);
 
         var method = typeof(OptimizationService).GetMethod("TryTwoSlotSwapAsync", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-        var task = (Task<(bool Improved, double Fitness)>)method!.Invoke(privateService, new object?[]
+        var task = (Task<(bool Improved, double[] Score)>)method!.Invoke(privateService, new object?[]
         {
-            request, bestSet, candidates, "WAR", "NONE", null, 1000, null, 0.0, CancellationToken.None
+            request, bestSet, candidates, "WAR", "NONE", null, 1000, null, new[] { 0.0 }, CancellationToken.None
         })!;
         var (improved, fitness) = await task;
 
         improved.Should().BeTrue();
-        fitness.Should().Be(60);
+        fitness[0].Should().Be(60);
         bestSet["ring1"]!.Name.Should().Be("Medada's Ring");
         bestSet["ring2"]!.Name.Should().Be("Valid Ring 2");
     }

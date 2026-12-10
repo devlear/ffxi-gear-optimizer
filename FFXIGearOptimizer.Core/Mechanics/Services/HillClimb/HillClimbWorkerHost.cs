@@ -26,7 +26,6 @@ public sealed class HillClimbWorkerHost(HillClimbEvaluatorCore core)
         return new HillClimbWorkerHost(services.GetRequiredService<HillClimbEvaluatorCore>());
     }
 
-    // The current run, replaced as one reference so a batch never sees one run's id with another's context.
     private CurrentRun? _run;
 
     /// <summary>The current run's id, or null before the first start.</summary>
@@ -42,30 +41,30 @@ public sealed class HillClimbWorkerHost(HillClimbEvaluatorCore core)
         _run = new CurrentRun(start.RunId, HillClimbWire.ContextOf(start));
     }
 
-    /// <summary>Evaluates a candidates message; the result JSON is <c>{ runId, fitness }</c> or <c>{ runId, error }</c>.</summary>
+    /// <summary>Evaluates a candidates message; the result JSON is <c>{ runId, scores }</c> or <c>{ runId, error }</c>.</summary>
     public Task<string> EvaluateCandidatesAsync(string batchJson) =>
         EvaluateAsync(batchJson, HillClimbWire.DeserializeCandidates, m => m.RunId, async (ctx, message) =>
         {
             var m = HillClimbWire.Decode(message, ctx.Candidates);
-            var fitness = new double?[m.Items.Length];
-            for (int i = 0; i < fitness.Length; i++)
-                fitness[i] = await core.EvaluateCandidateAsync(ctx, m.BestSet, m.Slot, m.Items[i]);
-            return fitness;
+            var scores = new double[]?[m.Items.Length];
+            for (int i = 0; i < scores.Length; i++)
+                scores[i] = await core.EvaluateCandidateAsync(ctx, m.BestSet, m.Slot, m.Items[i]);
+            return scores;
         });
 
-    /// <summary>Evaluates a pairs message; the result JSON is <c>{ runId, fitness }</c> or <c>{ runId, error }</c>.</summary>
+    /// <summary>Evaluates a pairs message; the result JSON is <c>{ runId, scores }</c> or <c>{ runId, error }</c>.</summary>
     public Task<string> EvaluatePairsAsync(string batchJson) =>
         EvaluateAsync(batchJson, HillClimbWire.DeserializePairs, m => m.RunId, async (ctx, message) =>
         {
             var m = HillClimbWire.Decode(message, ctx.Candidates);
-            var fitness = new double?[m.Items.Length];
-            for (int i = 0; i < fitness.Length; i++)
-                fitness[i] = await core.EvaluatePairAsync(ctx, m.BestSet, m.Slot1, m.Slot2, m.Items[i].A, m.Items[i].B);
-            return fitness;
+            var scores = new double[]?[m.Items.Length];
+            for (int i = 0; i < scores.Length; i++)
+                scores[i] = await core.EvaluatePairAsync(ctx, m.BestSet, m.Slot1, m.Slot2, m.Items[i].A, m.Items[i].B);
+            return scores;
         });
 
     private async Task<string> EvaluateAsync<TMessage>(string batchJson, Func<string, TMessage> deserialize, Func<TMessage, Guid> runIdOf,
-        Func<HillClimbRunContext, TMessage, Task<double?[]>> evaluate)
+        Func<HillClimbRunContext, TMessage, Task<double[]?[]>> evaluate)
     {
         TMessage message;
         try
@@ -78,7 +77,6 @@ public sealed class HillClimbWorkerHost(HillClimbEvaluatorCore core)
         }
 
         var runId = runIdOf(message);
-        // Read once, so a start that arrives mid-batch cannot change the context this batch uses.
         var run = _run;
         if (run == null || run.Id != runId)
             return HillClimbWire.SerializeError(runId, run == null ? "No run has started." : $"Batch is for run {runId}, current run is {run.Id}.");

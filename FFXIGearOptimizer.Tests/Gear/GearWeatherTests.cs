@@ -165,7 +165,7 @@ public class GearWeatherDataTests(WebApplicationFactory<Program> factory) : ICla
             host.Start(HillClimbWire.SerializeStart(runId, ctx));
             var batch = HillClimbWire.SerializeCandidates(runId, HillClimbItemIndex.For(ctx), empty, "hands", [tekko]);
             var (_, fitness) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(batch));
-            return (await core.EvaluateCandidateAsync(ctx, empty, "hands", tekko), fitness[0], core.RunStats(ctx).AlwaysKeep(tekko, "hands"));
+            return ((await core.EvaluateCandidateAsync(ctx, empty, "hands", tekko))?[0], fitness[0]?[0], core.RunStats(ctx).AlwaysKeep(tekko, "hands"));
         }
 
         var water = await Fitness(new BuffState { Storm = true, StormElement = "Water" });

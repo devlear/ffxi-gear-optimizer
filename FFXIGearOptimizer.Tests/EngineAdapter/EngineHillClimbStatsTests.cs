@@ -119,10 +119,10 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
             host.Start(HillClimbWire.SerializeStart(runId, ctx));
             var (_, fitness) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(
                 HillClimbWire.SerializeCandidates(runId, HillClimbItemIndex.For(ctx), set, "head", [head])));
-            fitness[0].Should().Be(await core.EvaluateCandidateAsync(ctx, set, "head", head));
+            fitness[0]![0].Should().Be((await core.EvaluateCandidateAsync(ctx, set, "head", head))![0]);
         }
-        (await core.EvaluateCandidateAsync(buffedCtx, set, "head", head))!.Value
-            .Should().BeGreaterThan((await core.EvaluateCandidateAsync(plainCtx, set, "head", head))!.Value);
+        (await core.EvaluateCandidateAsync(buffedCtx, set, "head", head))![0]
+            .Should().BeGreaterThan((await core.EvaluateCandidateAsync(plainCtx, set, "head", head))![0]);
     }
 
     /// <summary>Review Focus 4 through the service: the page's buffs (OptimizerState) change the run's score.</summary>
@@ -206,9 +206,9 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
             {
                 var (_, fitness) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(
                     HillClimbWire.SerializeCandidates(runId, HillClimbItemIndex.For(ctx), set, "head", [.. batch])));
-                var expected = new List<double?>();
+                var expected = new List<double[]?>();
                 foreach (var item in batch) expected.Add(await page.EvaluateCandidateAsync(ctx, set, "head", item));
-                fitness.Should().Equal(expected);
+                fitness.Select(s => s?[0]).Should().Equal(expected.Select(s => s?[0]));
             }
         }
 
