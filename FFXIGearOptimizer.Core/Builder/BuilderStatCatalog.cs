@@ -85,10 +85,10 @@ public static partial class BuilderStatCatalog
     private static IEnumerable<BuilderStatDefinition> Plains(string category, params string[] ids)
         => ids.Select(id => Plain(id, category, PlainCap(id)));
 
-    // Spec 01 §4.11: Subtle Blow (gear + trait + merits) 50, Subtle Blow II 50; Magic Burst Damage 40 on the gear term only.
+    // Spec 01 §4.11: Subtle Blow (gear + trait + merits) 50, Subtle Blow II 50, min(SB, 50) + min(SB II, 50) 75; Magic Burst Damage 40 on the gear term only.
     private static double? PlainCap(string id) => id switch
     {
-        "Subtle Blow" or "Subtle Blow II" => 50,
+        "Subtle Blow" or "Subtle Blow II" => SubtleBlowCap,
         "Magic Burst Damage" => 40,
         _ => null,
     };

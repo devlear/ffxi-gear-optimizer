@@ -44,6 +44,39 @@ public class DerivedGoalTests
     }
 
     [Fact]
+    public void SubtleBlowTotal_CapsEachAt50_AndTheSumAt75()
+    {
+        var evaluator = new GoalEvaluator([new StatGoal(BuilderStatCatalog.SubtleBlowTotal, StatGoalKind.Maximize)]);
+
+        var total = evaluator.Totals(RawOf(evaluator,
+            Item("Hat", "Head", new()) with { SubtleBlow = 40 },
+            Item("Coat", "Body", new()) with { SubtleBlow = 20 },
+            Item("Ring", "Ring", new() { ["Subtle Blow II"] = 10 }))).Single();
+        total.Raw.Should().Be(60);
+        total.Scored.Should().Be(60);
+
+        var over = evaluator.Totals(RawOf(evaluator,
+            Item("Hat", "Head", new()) with { SubtleBlow = 45 },
+            Item("Ring", "Ring", new() { ["Subtle Blow II"] = 35 }))).Single();
+        over.Raw.Should().Be(80);
+        over.Scored.Should().Be(75);
+    }
+
+    [Fact]
+    public void SubtleBlowTotal_CountsTheTraitBase_UnderTheFirstCap()
+    {
+        var evaluator = new GoalEvaluator([new StatGoal(BuilderStatCatalog.SubtleBlowTotal, StatGoalKind.AtLeast, 60)],
+            statBase: new Dictionary<string, double> { ["Subtle Blow"] = 27 });
+
+        var raw = RawOf(evaluator,
+            Item("Hat", "Head", new()) with { SubtleBlow = 30 },
+            Item("Ring", "Ring", new() { ["Subtle Blow II"] = 10 }));
+
+        evaluator.Totals(raw).Single().Raw.Should().Be(60);
+        evaluator.IsFeasible(raw).Should().BeTrue();
+    }
+
+    [Fact]
     public void MagicReduction_CapsDtMdt_ThenAddsMdt2()
     {
         var evaluator = new GoalEvaluator([new StatGoal("Magic Reduction", StatGoalKind.AtLeast, 50)]);

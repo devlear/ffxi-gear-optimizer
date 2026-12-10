@@ -194,7 +194,7 @@ public class BuilderStatCatalogTests
         {
             ["Cure Potency"] = 50, ["Cure Potency II"] = 30,
             ["Fast Cast"] = 80, ["SIRD"] = 256, ["Gear Haste"] = 25, ["Quick Cast%"] = 10, ["Skillchain Bonus"] = 50,
-            ["Subtle Blow"] = 50, ["Subtle Blow II"] = 50, ["Magic Burst Damage"] = 40,
+            ["Subtle Blow"] = 50, ["Subtle Blow II"] = 50, ["Subtle Blow Total"] = 75, ["Magic Burst Damage"] = 40,
         };
 
         foreach (var (id, cap) in caps)

@@ -20,7 +20,15 @@ public static partial class BuilderStatCatalog
             "Striking Crit Rate", "Store TP", "Conserve TP", "Subtle Blow", "Subtle Blow II",
             "Regain", "TP During Evasion", "FUA", "Counter", "Dual Wield", "Martial Arts",
             "Kick Attacks", "Kick Attacks DMG", "Zanshin", "Zanshin OA2")
-        .Append(new("Gear Haste", "Gear Haste", Melee, new[] { "Gear Haste" }, 1, 25));
+        .Append(new("Gear Haste", "Gear Haste", Melee, new[] { "Gear Haste" }, 1, 25))
+        .Append(DerivedEntry(SubtleBlowTotal, Melee, 1, [new("Subtle Blow", 1), new("Subtle Blow II", 1)],
+            (stats, _) => Math.Min(stats.GetValueOrDefault("Subtle Blow"), SubtleBlowCap)
+                + Math.Min(stats.GetValueOrDefault("Subtle Blow II"), SubtleBlowCap),
+            lowerIsBetter: false, baseAdjustmentKey: "Subtle Blow", cap: SubtleBlowTotalCap));
+
+    public const string SubtleBlowTotal = "Subtle Blow Total";
+    public const double SubtleBlowCap = 50;
+    public const double SubtleBlowTotalCap = 75;
 
     private static IEnumerable<BuilderStatDefinition> RangedEntries()
         => Plains(Ranged,
@@ -74,8 +82,8 @@ public static partial class BuilderStatCatalog
 
     private static BuilderStatDefinition DerivedEntry(string id, string category, double sign, DerivedComponent[] components,
         Func<IReadOnlyDictionary<string, double>, DerivedContext, double> value, bool lowerIsBetter, bool needsSpell = false,
-        string? baseAdjustmentKey = null)
-        => new(id, id, category, components.SelectMany(c => c.Keys).Distinct().ToArray(), sign, null,
+        string? baseAdjustmentKey = null, double? cap = null)
+        => new(id, id, category, components.SelectMany(c => c.Keys).Distinct().ToArray(), sign, cap,
             Derived: new DerivedStat(components, value, lowerIsBetter)
             {
                 NeedsSpell = needsSpell, BaseAdjustmentKey = baseAdjustmentKey
