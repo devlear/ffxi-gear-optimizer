@@ -440,7 +440,7 @@ public class OptimizationExclusionTests
         {
             if (goal != WsDamage) return null;
             onRead?.Invoke(context);
-            return TestStatSource.Linear("STR", set);
+            return TestStatSource.Sum("STR", set);
         });
 
     [Fact]

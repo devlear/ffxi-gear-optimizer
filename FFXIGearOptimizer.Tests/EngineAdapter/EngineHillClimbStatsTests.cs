@@ -65,19 +65,12 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
     private static BuffState HasteAndMinuet() => new() { Haste2 = true, Song1 = "Valor Minuet V" };
 
     [Fact]
-    public async Task DamageTaken_IsReadAsTheReduction_AndPdtIncludesDt()
+    public void AGoalTheEngineDoesNotRead_IsSkippedWithAWarning()
     {
-        var set = new Dictionary<string, GearItem?> { ["head"] = await ItemAsync("head", "Nyame Helm"), ["body"] = await ItemAsync("body", "Nyame Mail") };
-        var request = Request("DT", "PDT", "MDT");
-        var run = Core().RunStats(Context(request, new BuffState()));
+        var run = Core().RunStats(Context(Request("HP"), new BuffState()));
 
-        var values = Read(run, set);
-
-        var calculator = TestEngine.Calculator;
-        var player = calculator.ComputePlayer(calculator.CreateSetup("WAR", "SAM", null, BuildInputs.From(request)), set);
-        values.Should().Equal(-player.Stats![Stat.DamageTaken], -player.Stats[Stat.PhysicalDamageTaken], -player.Stats[Stat.MagicDamageTaken]);
-        values[0].Should().BeGreaterThan(0, "Nyame has DT-");
-        values[1].Should().BeGreaterThanOrEqualTo(values[0], "physical damage taken counts DT too");
+        run.IsSkipped(0).Should().BeTrue();
+        run.Warnings.Should().Contain(w => w.Subject == "Goal \"HP\"" && w.Message.Contains("WS Damage, Spell Damage and Time to TP"));
     }
 
     [Fact]
@@ -106,17 +99,7 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
         var head = await ItemAsync("head", "Nyame Helm");
         var set = AllSlots.ToDictionary(s => s, _ => (GearItem?)null);
         set["head"] = head;
-        var request = Request("Attack", nameof(Stat.MagicHaste));
         var core = Core();
-
-        var plainCtx = Context(request, new BuffState(), new Dictionary<string, IReadOnlyList<GearItem?>> { ["head"] = [null, head] });
-        var buffedCtx = plainCtx with { Buffs = HasteAndMinuet() };
-        var plain = Read(core.RunStats(plainCtx), set);
-        var buffed = Read(core.RunStats(buffedCtx), set);
-
-        core.RunStats(buffedCtx).IsSkipped(1).Should().BeFalse();
-        buffed[0].Should().BeGreaterThan(plain[0], "Valor Minuet V adds Attack");
-        buffed[1].Should().BeGreaterThan(plain[1], "Haste II adds magic haste");
 
         var wsPlain = await WsContext(new BuffState(), new Dictionary<string, IReadOnlyList<GearItem?>> { ["head"] = [null, head] });
         var wsBuffed = wsPlain with { Buffs = HasteAndMinuet() };
@@ -174,19 +157,20 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
     [Fact]
     public async Task RequestBuild_ReachesTheEngine_AndTheWorker()
     {
-        var set = new Dictionary<string, GearItem?> { ["head"] = await ItemAsync("head", "Nyame Helm") };
-        var request = Request("STR", "HP", "Attack", "Accuracy");
-        var built = request with { Build = BuildInputs.From(request) with { MasterLevel = 50 } with { JobPoints = 2100 } };
+        var ctx = await WsContext(new BuffState(), new Dictionary<string, IReadOnlyList<GearItem?>>());
+        var build = BuildInputs.From(ctx.Request) with { MasterLevel = 50, JobPoints = 2100 };
+        var built = ctx with { Request = ctx.Request with { Build = build } };
+        var set = new Dictionary<string, GearItem?> { ["main"] = ctx.Request.CurrentGear["main"], ["head"] = await ItemAsync("head", "Nyame Helm") };
         var core = Core();
 
-        var capped = Read(core.RunStats(Context(request, new BuffState())), set);
-        var master = Read(core.RunStats(Context(built, new BuffState())), set);
+        var capped = Read(core.RunStats(ctx), set);
+        var master = Read(core.RunStats(built), set);
         master.Should().NotEqual(capped, "master levels and job points change the character");
 
         var host = new HillClimbWorkerHost(core);
-        host.Start(HillClimbWire.SerializeStart(Guid.NewGuid(), Context(built, new BuffState())));
-        host.Context!.Request.Build.Should().Be(built.Build);
-        host.Start(HillClimbWire.SerializeStart(Guid.NewGuid(), Context(request, new BuffState())));
+        host.Start(HillClimbWire.SerializeStart(Guid.NewGuid(), built));
+        host.Context!.Request.Build.Should().Be(build);
+        host.Start(HillClimbWire.SerializeStart(Guid.NewGuid(), ctx));
         host.Context!.Request.Build.Should().BeNull();
     }
 

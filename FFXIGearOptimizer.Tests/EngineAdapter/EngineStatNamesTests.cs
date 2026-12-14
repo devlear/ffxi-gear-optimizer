@@ -48,13 +48,6 @@ public class EngineStatNamesTests
         EngineStatNames.Translate(name).Should().Be(new EngineStatTranslation(name, EngineStatSource.NegatedStat, stat));
 
     [Fact]
-    public void EveryStatTheHillClimbNarrowsOn_IsReachableByItsName()
-    {
-        foreach (var stat in HillClimbStatInputs.KnownStats)
-            EngineStatNames.Translate(stat.ToString()).Stat.Should().Be(stat);
-    }
-
-    [Fact]
     public void SpecialGoals_MapToTheirSources()
     {
         EngineStatNames.Translate("WS Damage").Source.Should().Be(EngineStatSource.WeaponSkillDamage);

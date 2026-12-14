@@ -36,20 +36,8 @@ internal sealed class TestStatSource(Func<HillClimbRunContext, string, IReadOnly
         return stats;
     });
 
-    public static double Linear(string goal, IReadOnlyDictionary<string, GearItem?> set, string? wsName = null)
-    {
-        if (HillClimbStatInputs.InputsFor(EngineStatNames.Translate(goal, wsName), out var inputs) != HillClimbStatInputs.GoalInputs.Listed)
-            return 0;
-        double sum = 0;
-        foreach (var item in set.Values)
-        {
-            if (item is null) continue;
-            var raw = Raw(item);
-            foreach (var (key, direction) in inputs!)
-                sum += direction == InputDirection.Higher ? raw.GetValueOrDefault(key) : -raw.GetValueOrDefault(key);
-        }
-        return sum;
-    }
+    public static double Sum(string rawStat, IReadOnlyDictionary<string, GearItem?> set) =>
+        set.Values.Sum(item => item is null ? 0 : Raw(item).GetValueOrDefault(rawStat));
 
     private sealed class Run(TestStatSource source, HillClimbRunContext context) : IHillClimbRunStats
     {
@@ -65,7 +53,7 @@ internal sealed class TestStatSource(Func<HillClimbRunContext, string, IReadOnly
         {
             Interlocked.Increment(ref source._reads);
             for (int i = 0; i < _goals.Length; i++)
-                values[i] = source.Value(context, _goals[i], set) ?? Linear(_goals[i], set, context.WsName);
+                values[i] = source.Value(context, _goals[i], set) ?? 0;
         }
 
         public IReadOnlyDictionary<string, double>? NarrowingStats(GearItem item, string slot) => source.NoNarrowingStats ? null : Raw(item);
