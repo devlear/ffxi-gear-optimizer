@@ -42,7 +42,9 @@ internal static class CandidateNarrower
     /// and compares Dual Wield, Martial Arts and Delay both ways): an item is dropped only when another is at least
     /// as good on every numeric key. That is safe because every raw key the engine's weapon skill and spell code reads (attributes,
     /// accuracy, attack, skills, multi-attacks, crits, WSD, TP Bonus, magic attack/damage/accuracy, burst and elemental bonuses,
-    /// Ninjutsu and Quick Draw keys) only raises damage, Delay must be equal, and items whose effect is conditional (item effects,
+    /// Ninjutsu and Quick Draw keys) only raises damage, and in the melee round every other raw key only raises accuracy, hit
+    /// count, haste, Store TP or Regain, so it never lengthens the time to TP (Dual Wield, Martial Arts and Delay are compared both
+    /// ways), Delay must be equal, and items whose effect is conditional (item effects,
     /// set pieces) are never dropped. An input wanted both ways is returned with both directions, so it must be equal and never
     /// decides a drop. A goal the fitness skips adds no input. Fitness adds <c>value * Weight</c>, so a zero-weight objective adds
     /// no input. Returns <c>null</c> when the run must narrow nothing: an <c>=</c> constraint, an objective with a negative (or

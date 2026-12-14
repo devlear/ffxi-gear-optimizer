@@ -208,7 +208,7 @@
                                     {
                                         var disabled = IsDisabled(row);
                                         <tr @key="row.Def.Id" style="@(row.Kind.HasValue && !disabled ? "" : "opacity:0.5")">
-                                            <td>
+                                            <td title="@(!disabled && row.Def.Id == EngineStatNames.TimeToTp ? TimeToTpDescription : null)">
                                                 @row.Def.DisplayName@(UnitSuffix(row.Def))
                                                 @if (disabled)
                                                 {
@@ -373,7 +373,8 @@
     private const string SpellHint = "Select a spell in the Command Center";
     private const string WsHint = "Select a weapon skill and a target in the Command Center";
     private const string SpellDamageHint = "Select a spell and a target in the Command Center";
-    private const string TimeToTpHint = "Seconds of melee to reach the Command Center's TP from 0, against the selected target.";
+    private const string TimeToTpHint = "Select a target in the Command Center.";
+    private const string TimeToTpDescription = "Seconds of melee to reach the Command Center's TP from 0, against the selected target.";
     private bool _ignoreWeaponSlots = true;
     private bool _ignoreRangedSlots = true;
     private string? _error;

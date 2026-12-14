@@ -156,6 +156,14 @@ public class DerivedGoalTests
     }
 
     [Fact]
+    public void TimeToTp_RejectsACap()
+    {
+        var timeToTp = () => new GoalEvaluator([new StatGoal("Time to TP", StatGoalKind.AtMost, 6, Cap: 2)]);
+
+        timeToTp.Should().Throw<ArgumentException>().WithMessage("*Time to TP has no cap*");
+    }
+
+    [Fact]
     public void CastTime_MatchesSpellTiming()
     {
         var evaluator = new GoalEvaluator([new StatGoal(SpellTiming.CastTimeGoal, StatGoalKind.Minimize)],

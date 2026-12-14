@@ -77,6 +77,9 @@ public class BuilderResultSummaryTests
     }
 
     [Fact]
+    public void TimeToTp_IsShownInSeconds() => BuilderResultSummary.FormatValue("Time to TP", 5.37).Should().Be("5.37 s");
+
+    [Fact]
     public void WithBaseWarnings_PutsTheBaseWarningsFirst_WithoutRepeats()
     {
         var result = Result([]) with { Warnings = ["Gear: one", "Shared"] };

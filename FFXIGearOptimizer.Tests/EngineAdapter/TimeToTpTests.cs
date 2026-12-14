@@ -145,6 +145,22 @@ public class TimeToTpTests
 
         Read(run, set).Should().Be(EngineHillClimbStats.NoTimeToTp);
         EngineHillClimbStats.NoTimeToTp.Should().Be(86400);
-        run.Explain(set).Should().Contain(w => w.Message.StartsWith("\"Time to TP\" has no time for this set: "));
+        run.Explain(set).Should().Contain(w => w.Subject == "Goal \"Time to TP\"" && w.Message.StartsWith("has no time for this set: "));
+    }
+
+    [Theory]
+    [InlineData("WAR", "None")]
+    [InlineData("WAR", "WAR")]
+    public void RunReader_TimeToTp_WithAFailedSetup_ScoresNoTimeToTpThroughTheScorer(string main, string sub)
+    {
+        var request = Request(main, sub, EngineStatNames.TimeToTp) with { Goals = [new("Time to TP", StatGoalKind.AtMost, 6)] };
+        var run = Run(request, 1000, ApexBat());
+        var scorer = new GoalRunScorer(Context(request, 1000, ApexBat()), null);
+
+        var raw = scorer.Raw(NaeglingSet(), run);
+
+        run.IsSkipped(0).Should().BeTrue();
+        scorer.Evaluator.Totals(raw).Single().Raw.Should().Be(86400);
+        scorer.Evaluator.IsFeasible(raw).Should().BeFalse();
     }
 }

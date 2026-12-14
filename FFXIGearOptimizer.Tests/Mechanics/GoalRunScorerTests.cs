@@ -2,6 +2,7 @@ using System.Text.Json;
 using AwesomeAssertions;
 using FFXIGearOptimizer.Core.Builder;
 using FFXIGearOptimizer.Core.Combat.Models;
+using FFXIGearOptimizer.Core.Engine;
 using FFXIGearOptimizer.Core.Gear.Model;
 using FFXIGearOptimizer.Core.Gear;
 using FFXIGearOptimizer.Core.Mechanics.Models;
@@ -56,6 +57,30 @@ public class GoalRunScorerTests
         var request = Request([new("Time to TP", StatGoalKind.Minimize)]);
 
         request.Objectives.Should().Equal(new OptimizationObjective("Time to TP", OptimizationTarget.Minimize, 1.0));
+    }
+
+    private sealed class SkippedRun : IHillClimbRunStats
+    {
+        public int GoalCount => 1;
+        public bool IsSkipped(int goal) => true;
+        public void Read(IReadOnlyDictionary<string, GearItem?> set, Span<double> values) => values.Clear();
+        public IReadOnlyList<EngineWarning> Warnings => [];
+        public IReadOnlyList<EngineWarning> Explain(IReadOnlyDictionary<string, GearItem?> set) => [];
+        public IReadOnlyDictionary<string, double>? NarrowingStats(GearItem item, string slot) => null;
+        public bool AlwaysKeep(GearItem item, string slot) => false;
+        public string? SkillOf(GearItem item, string slot) => null;
+    }
+
+    [Fact]
+    public void Raw_SkippedTimeToTpGoal_ReadsNoTimeToTp_AndFailsAtMost()
+    {
+        var request = Request([new("Time to TP", StatGoalKind.AtMost, 6)]);
+        var scorer = new GoalRunScorer(Context(request), null);
+
+        var raw = scorer.Raw(Set(), new SkippedRun());
+
+        scorer.Evaluator.Totals(raw).Single().Raw.Should().Be(EngineHillClimbStats.NoTimeToTp);
+        scorer.Evaluator.IsFeasible(raw).Should().BeFalse();
     }
 
     [Fact]

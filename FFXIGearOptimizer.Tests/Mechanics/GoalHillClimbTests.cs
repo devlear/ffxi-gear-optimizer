@@ -15,7 +15,7 @@ using Moq;
 
 namespace FFXIGearOptimizer.Tests.Mechanics;
 
-/// <summary>A Hill Climb goal run (WS Damage or Spell Damage among the Builder's goals) returns a Builder result.</summary>
+/// <summary>A Hill Climb goal run (WS Damage, Spell Damage or Time to TP among the Builder's goals) returns a Builder result.</summary>
 public class GoalHillClimbTests
 {
     private const string WsDamage = "WS Damage";

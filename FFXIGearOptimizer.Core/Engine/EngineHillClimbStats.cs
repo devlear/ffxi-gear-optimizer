@@ -166,7 +166,8 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
 
         public int GoalCount => _goals.Length;
 
-        public bool IsSkipped(int goal) => _kinds[goal] == GoalKind.Skipped;
+        public bool IsSkipped(int goal) => _kinds[goal] == GoalKind.Skipped
+            || (!_setup.Ok && _kinds[goal] is GoalKind.WeaponSkill or GoalKind.Spell or GoalKind.TimeToTp);
 
         public IReadOnlyList<EngineWarning> Warnings => _warnings;
 
@@ -248,7 +249,7 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
                 var r = _calculator.ComputeTimeToTp(_setup, _enemy!, _context.Tp, set);
                 warnings.AddRange(r.Warnings);
                 if (r.Status != CalculationStatus.Ok)
-                    warnings.Add(new("Goal", $"\"{EngineStatNames.TimeToTp}\" has no time for this set: {r.Reason}"));
+                    warnings.Add(new($"Goal \"{EngineStatNames.TimeToTp}\"", $"has no time for this set: {r.Reason}"));
             }
             return Distinct(warnings);
         }
