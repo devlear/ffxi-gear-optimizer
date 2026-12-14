@@ -14,6 +14,7 @@ using FFXIGearOptimizer.Core.Models;
 using FFXIGearOptimizer.Core.PlayerConfig;
 using FFXIGearOptimizer.Core.Repositories;
 using FFXIGearOptimizer.Core.Spells.Models;
+using FFXIGearOptimizer.Tests.Mechanics;
 using FFXIGearOptimizer.UI.Shared.Services.Workers;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
@@ -67,11 +68,13 @@ public class GearAvailabilityDataTests(WebApplicationFactory<Program> factory) :
 
     /// <summary>
     /// WHM/SCH, weapons locked: as much of <paramref name="goal"/> as possible, HP as a tiebreaker. Unfiltered, "MND" picks Nyame
-    /// gear and "Magic Accuracy" picks a Voracious Beast reward ring.
+    /// gear and "Magic Accuracy" picks a Voracious Beast reward ring. WS Damage ranks last (no weapon skill is picked, so it adds
+    /// nothing); an engine goal turns candidate narrowing on in a goal run.
     /// </summary>
     private static OptimizationRequest Whm(string goal, GearAvailability? availability) => new(
-        [new(goal, OptimizationTarget.Maximize, 10), new("HP", OptimizationTarget.Maximize, 1)], [], ["main", "sub", "ranged"],
-        "WHM", "SCH", 99, 0, 0, new Dictionary<string, GearItem?>(), SelectedSpell: "Cure IV", Availability: availability);
+        [], [], ["main", "sub", "ranged"],
+        "WHM", "SCH", 99, 0, 0, new Dictionary<string, GearItem?>(), SelectedSpell: "Cure IV", Availability: availability,
+        Goals: [new(goal, StatGoalKind.Maximize), new("HP", StatGoalKind.Maximize, Priority: 2), new("WS Damage", StatGoalKind.Maximize, Priority: 3)]);
 
     [Theory]
     [Trait("Category", "Data")]
@@ -83,14 +86,14 @@ public class GearAvailabilityDataTests(WebApplicationFactory<Program> factory) :
     {
         var ct = TestContext.Current.CancellationToken;
 
-        var unfiltered = await HillClimb(cooperative).OptimizeAsync(Whm(goal, null), ct);
+        var unfiltered = await HillClimb(cooperative).OptimizeGoalsAsync(Whm(goal, null), ct: ct);
         Disallowed(unfiltered.BestSet, Restricted).Should().NotBeEmpty("without the filter the run picks gear the filter drops");
 
-        var filtered = await HillClimb(cooperative).OptimizeAsync(Whm(goal, Restricted), ct);
+        var filtered = await HillClimb(cooperative).OptimizeGoalsAsync(Whm(goal, Restricted), ct: ct);
 
         Disallowed(filtered.BestSet, Restricted).Should().BeEmpty();
         filtered.BestSet.Values.Count(i => i != null).Should().BeGreaterThan(8);
-        filtered.FitnessScore.Should().BeLessThan(unfiltered.FitnessScore);
+        GoalRunAsserts.CompareRank(filtered, unfiltered).Should().BeNegative("the filter drops the best gear");
     }
 
     [Fact]
@@ -99,7 +102,7 @@ public class GearAvailabilityDataTests(WebApplicationFactory<Program> factory) :
     {
         var ct = TestContext.Current.CancellationToken;
         var request = Whm("MND", Restricted);
-        var local = await HillClimb(cooperative: true).OptimizeAsync(request, ct);
+        var local = await HillClimb(cooperative: true).OptimizeGoalsAsync(request, ct: ct);
 
         var core = new HillClimbEvaluatorCore(Sp.GetRequiredService<IHillClimbStatSource>());
         var transport = new HostTransport(() => new HillClimbWorkerHost(core));
@@ -107,7 +110,7 @@ public class GearAvailabilityDataTests(WebApplicationFactory<Program> factory) :
         pool.EnsureStarted();
         await pool.Started;
 
-        var result = await HillClimb(cooperative: true, pool).OptimizeAsync(request, ct);
+        var result = await HillClimb(cooperative: true, pool).OptimizeGoalsAsync(request, ct: ct);
 
         transport.Sends.Should().BeGreaterThan(0);
         transport.Warnings.Should().BeEmpty();
@@ -124,7 +127,7 @@ public class GearAvailabilityDataTests(WebApplicationFactory<Program> factory) :
                 .Should().BeEmpty();
         }
         Disallowed(result.BestSet, Restricted).Should().BeEmpty();
-        result.FitnessScore.Should().Be(local.FitnessScore);
+        result.ShouldMatch(local);
     }
 
     [Theory]
@@ -140,8 +143,8 @@ public class GearAvailabilityDataTests(WebApplicationFactory<Program> factory) :
         nyame25.Allows(nyame).Should().BeFalse();
         var seeded = Whm("MND", nyame25) with { CurrentGear = new Dictionary<string, GearItem?> { ["hands"] = nyame } };
 
-        var unlocked = await HillClimb(cooperative).OptimizeAsync(seeded, ct);
-        var locked = await HillClimb(cooperative).OptimizeAsync(seeded with { LockedSlots = ["main", "sub", "ranged", "hands"] }, ct);
+        var unlocked = await HillClimb(cooperative).OptimizeGoalsAsync(seeded, ct: ct);
+        var locked = await HillClimb(cooperative).OptimizeGoalsAsync(seeded with { LockedSlots = ["main", "sub", "ranged", "hands"] }, ct: ct);
 
         unlocked.BestSet.Values.Should().NotContain(nyame, "an unlocked seed item the character cannot have is dropped");
         Disallowed(unlocked.BestSet, nyame25).Should().BeEmpty();
@@ -168,14 +171,14 @@ public class GearAvailabilityDataTests(WebApplicationFactory<Program> factory) :
         var request = Whm("MND", Restricted) with { LockedSlots = ["main", "sub", "ranged", "ammo"] };
         var ct = TestContext.Current.CancellationToken;
 
-        var unnarrowed = await HillClimb(cooperative: false, disableNarrowing: true, gear: gear).OptimizeAsync(request, ct);
+        var unnarrowed = await HillClimb(cooperative: false, disableNarrowing: true, gear: gear).OptimizeGoalsAsync(request, ct: ct);
         var narrowedService = HillClimb(cooperative: false, gear: gear);
-        var narrowed = await narrowedService.OptimizeAsync(request, ct);
+        var narrowed = await narrowedService.OptimizeGoalsAsync(request, ct: ct);
 
         narrowedService.LastDiagnostics!.Narrowed.Should().BeTrue();
         Disallowed(unnarrowed.BestSet, Restricted).Should().BeEmpty();
         Disallowed(narrowed.BestSet, Restricted).Should().BeEmpty();
-        narrowed.FitnessScore.Should().Be(unnarrowed.FitnessScore);
+        narrowed.ShouldMatch(unnarrowed);
     }
 
     [Theory]

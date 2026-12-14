@@ -229,6 +229,24 @@ public class GoalHillClimbTests
     }
 
     [Fact]
+    public async Task StatOnlyGoals_RunWhenTheSeamAllowsThem()
+    {
+        var defending = Item("Defending Ring", "Ring", new() { ["DT"] = -10 });
+        var gear = OptimizationExclusionTests.VrRingGear();
+        gear["ring1"] = [.. gear["ring1"], defending];
+        gear["ring2"] = [.. gear["ring2"], defending];
+        var service = Service(gear);
+        service.AllowStatOnlyGoals = true;
+
+        var result = await service.OptimizeGoalsAsync(Request([new("DT", StatGoalKind.Maximize)]), ct: TestContext.Current.CancellationToken);
+
+        result.Search.Should().Be(BuilderSearch.HillClimb);
+        result.Stopped.Should().BeFalse();
+        new[] { result.BestSet["ring1"]?.Name, result.BestSet["ring2"]?.Name }.Should().Contain("Defending Ring");
+        result.Totals.Single().Raw.Should().Be(10, "one defending ring: the same item cannot be worn twice");
+    }
+
+    [Fact]
     public async Task WithoutGoals_Throws()
     {
         var run = () => Service(Gear()).OptimizeGoalsAsync(Request(null), ct: TestContext.Current.CancellationToken);

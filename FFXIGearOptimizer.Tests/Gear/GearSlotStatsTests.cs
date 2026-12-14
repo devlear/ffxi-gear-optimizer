@@ -151,13 +151,14 @@ public class GearSlotStatsDataTests(WebApplicationFactory<Program> factory) : IC
             new Mock<IRepository<Enemy>>().Object)
         {
             ForceCooperative = cooperative,
+            AllowStatOnlyGoals = true,
             YieldAsync = () => Task.CompletedTask,
         };
         var request = new OptimizationRequest(
-            [new OptimizationObjective("DA", OptimizationTarget.Maximize, 1)], [], ["main", "sub", "ranged"],
-            "WAR", "NONE", 99, 0, 0, new Dictionary<string, GearItem?>());
+            [], [], ["main", "sub", "ranged"],
+            "WAR", "NONE", 99, 0, 0, new Dictionary<string, GearItem?>(), Goals: [new("DA", StatGoalKind.Maximize)]);
 
-        var result = await service.OptimizeAsync(request, TestContext.Current.CancellationToken);
+        var result = await service.OptimizeGoalsAsync(request, ct: TestContext.Current.CancellationToken);
 
         result.BestSet["ear2"]?.Name.Should().Be("Boii Earring");
         result.BestSet["ear1"]?.Name.Should().Be("Brutal Earring");

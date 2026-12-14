@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using AwesomeAssertions;
+using FFXIGearOptimizer.Core.Builder;
 using FFXIGearOptimizer.Core.Enemies.Models;
 using FFXIGearOptimizer.Core.Gear.Services;
 using FFXIGearOptimizer.Core.Jobs.Services;
@@ -20,12 +21,12 @@ public class OptimizationServicePerformanceTests(WebApplicationFactory<Program> 
 {
     /// <summary>
     /// The request the Live Calculator's "Tanky" hill-climb preset built for WHM/THF, before the DT stat existed,
-    /// with the default switches (Ignore Main/Sub and Ignore Ranged on): HP x5, main/sub/ranged locked, no
-    /// weapon skill, empty seed.
+    /// with the default switches (Ignore Main/Sub and Ignore Ranged on): maximize HP, main/sub/ranged locked, no
+    /// weapon skill, empty seed. A goal run with a stat goal only.
     /// </summary>
     private static OptimizationRequest TankyWhmThf() => new(
-        [new OptimizationObjective("HP", OptimizationTarget.Maximize, 5)], [], ["main", "sub", "ranged"],
-        "WHM", "THF", 99, 0, 0, new Dictionary<string, GearItem?>());
+        [], [], ["main", "sub", "ranged"], "WHM", "THF", 99, 0, 0, new Dictionary<string, GearItem?>(),
+        Goals: [new("HP", StatGoalKind.Maximize)]);
 
     /// <summary>
     /// The hill-climb presets (OptimizationCommandRow.ApplyPreset) for WHM/THF with main/sub/ranged locked and,
@@ -114,6 +115,7 @@ public class OptimizationServicePerformanceTests(WebApplicationFactory<Program> 
             stats, sp.GetRequiredService<IRepository<Enemy>>())
         {
             ForceCooperative = cooperative,
+            AllowStatOnlyGoals = true,
             YieldAsync = yieldAsync ?? (() => Task.CompletedTask),
             DisableNarrowing = disableNarrowing,
         };
@@ -131,25 +133,27 @@ public class OptimizationServicePerformanceTests(WebApplicationFactory<Program> 
     {
         var ct = TestContext.Current.CancellationToken;
         // Warm-up: the first run loads the gear files.
-        await Create(cooperative: false, disableNarrowing: true).Service.OptimizeAsync(TankyWhmThf(), ct);
+        await Create(cooperative: false, disableNarrowing: true).Service.OptimizeGoalsAsync(TankyWhmThf(), ct: ct);
 
-        var (parallel, parallelMapper) = Create(cooperative: false, disableNarrowing: true);
+        var (parallel, _) = Create(cooperative: false, disableNarrowing: true);
         var clock = Stopwatch.StartNew();
-        var parallelResult = await parallel.OptimizeAsync(TankyWhmThf(), ct);
+        var parallelResult = await parallel.OptimizeGoalsAsync(TankyWhmThf(), ct: ct);
         var parallelMs = clock.ElapsedMilliseconds;
 
         int yields = 0;
-        var (sequential, sequentialMapper) = Create(cooperative: true, () => { yields++; return Task.CompletedTask; }, disableNarrowing: true);
+        var (sequential, _) = Create(cooperative: true, () => { yields++; return Task.CompletedTask; }, disableNarrowing: true);
         clock.Restart();
-        var sequentialResult = await sequential.OptimizeAsync(TankyWhmThf(), ct);
+        var sequentialResult = await sequential.OptimizeGoalsAsync(TankyWhmThf(), ct: ct);
         var sequentialMs = clock.ElapsedMilliseconds;
 
-        output.WriteLine($"parallel:   {parallelMs} ms, {parallelMapper.Count} fitness evaluations, fitness {parallelResult.FitnessScore}");
-        output.WriteLine($"sequential: {sequentialMs} ms, {sequentialMapper.Count} fitness evaluations, fitness {sequentialResult.FitnessScore}");
+        var parallelEvaluations = parallel.LastDiagnostics!.Evaluations;
+        var sequentialEvaluations = sequential.LastDiagnostics!.Evaluations;
+        output.WriteLine($"parallel:   {parallelMs} ms, {parallelEvaluations} evaluations, HP {parallelResult.Totals.Single().Raw}");
+        output.WriteLine($"sequential: {sequentialMs} ms, {sequentialEvaluations} evaluations, HP {sequentialResult.Totals.Single().Raw}");
         output.WriteLine($"cooperative yields: {yields}");
-        output.WriteLine($"sequential per evaluation: {(double)sequentialMs / sequentialMapper.Count:0.###} ms");
+        output.WriteLine($"sequential per evaluation: {(double)sequentialMs / sequentialEvaluations:0.###} ms");
 
-        sequentialResult.FitnessScore.Should().Be(parallelResult.FitnessScore);
+        sequentialResult.ShouldMatch(parallelResult);
     }
 
     /// <summary>The app's stat source, counting the sets it reads (one per fitness evaluation).</summary>

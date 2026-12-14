@@ -1,4 +1,5 @@
 using AwesomeAssertions;
+using FFXIGearOptimizer.Core.Builder;
 using FFXIGearOptimizer.Core.Combat.Models;
 using FFXIGearOptimizer.Core.Engine;
 using FFXIGearOptimizer.Core.Enemies.Models;
@@ -76,11 +77,17 @@ public class HillClimbRunCacheTests(WebApplicationFactory<Program> factory) : IC
     private async Task<HillClimbRunContext> WsContext(string mainJob, string subJob, string ws, int tp, string enemyName, BuffState buffs, DebuffState debuffs)
     {
         var toad = (await factory.Services.GetRequiredService<IRepository<Enemy>>().GetAllAsync()).First(e => e.Name == enemyName);
-        var request = new OptimizationRequest(
-            [new("STR", OptimizationTarget.Maximize, 5), new("WS Damage", OptimizationTarget.Maximize, 10), new("Weapon Skill Damage", OptimizationTarget.Maximize, 5)],
-            [new("Accuracy", ConstraintOperator.GreaterThanOrEqual, 1200), new("DT", ConstraintOperator.GreaterThanOrEqual, 20)],
-            [], mainJob, subJob, 99, 0, 0, new Dictionary<string, GearItem?>(),
-            SelectedWeaponSkill: ws, SelectedTpLevel: tp, SelectedEnemyId: toad.Id.ToString());
+        var request = GoalRunScorer.PrepareRequest(new OptimizationRequest(
+            [], [], [], mainJob, subJob, 99, 0, 0, new Dictionary<string, GearItem?>(),
+            SelectedWeaponSkill: ws, SelectedTpLevel: tp, SelectedEnemyId: toad.Id.ToString(),
+            Goals:
+            [
+                new("Accuracy", StatGoalKind.AtLeast, 1200),
+                new("DT", StatGoalKind.AtLeast, 20),
+                new("WS Damage", StatGoalKind.Maximize),
+                new("STR", StatGoalKind.Maximize, Priority: 2),
+                new("Weapon Skill Damage", StatGoalKind.Maximize, Priority: 3),
+            ]));
         return new HillClimbRunContext(request, buffs, debuffs, mainJob, subJob, ws, tp, new EnemyDto(toad), HasDualWield: true,
             new Dictionary<string, IReadOnlyList<GearItem?>>());
     }
@@ -133,7 +140,7 @@ public class HillClimbRunCacheTests(WebApplicationFactory<Program> factory) : IC
                 var values = Read(run, set);
                 var expected = CalculatorValues(ctx, set);
                 values.Select(BitConverter.DoubleToInt64Bits).Should().Equal(expected.Select(BitConverter.DoubleToInt64Bits), job);
-                if (values[1] > 0) damaging++;
+                if (values[0] > 0) damaging++;
             }
             damaging.Should().BeGreaterThan(0, $"some {job} sets can use the weapon skill");
         }
@@ -162,19 +169,19 @@ public class HillClimbRunCacheTests(WebApplicationFactory<Program> factory) : IC
             // Interleaved on one evaluator, as overlapping runs would be; each checked against a fresh evaluator.
             foreach (var ctx in others.Prepend(first))
             {
-                double expected = Core().Fitness(ctx, set);
-                double actual = shared.Fitness(ctx, set);
-                BitConverter.DoubleToInt64Bits(actual).Should().Be(BitConverter.DoubleToInt64Bits(expected));
+                var expected = Core().Score(ctx, set);
+                var actual = shared.Score(ctx, set);
+                actual.Select(BitConverter.DoubleToInt64Bits).Should().Equal(expected.Select(BitConverter.DoubleToInt64Bits));
             }
         }
 
         others.Prepend(first).Select(shared.RunStatsFor).Should().OnlyHaveUniqueItems().And.NotContainNulls();
         shared.RunStats(first).Should().BeSameAs(shared.RunStats(first));
-        // A changed input does change the fitness, so a stale run would have been caught above.
+        // A changed input does change the score, so a stale run would have been caught above.
         var firstRun = Core().RunStats(first);
-        var withWeapon = sets.First(s => Read(firstRun, s)[1] > 0);
+        var withWeapon = sets.First(s => Read(firstRun, s)[0] > 0);
         for (int i = 0; i < others.Length; i++)
-            Core().Fitness(others[i], withWeapon).Should().NotBe(Core().Fitness(first, withWeapon), $"change {i}");
+            Core().Score(others[i], withWeapon).Should().NotEqual(Core().Score(first, withWeapon), $"change {i}");
     }
 
     [Fact]
@@ -192,12 +199,12 @@ public class HillClimbRunCacheTests(WebApplicationFactory<Program> factory) : IC
         mapped.Should().Be(gear.Sum(kv => kv.Value.Distinct(ReferenceEqualityComparer.Instance).Count()),
             "each candidate of each slot is mapped once, when the run starts");
 
-        foreach (var set in RandomSets(gear, 200, seed: 4)) core.Fitness(ctx, set);
+        foreach (var set in RandomSets(gear, 200, seed: 4)) core.Score(ctx, set);
         run.LookupCount.Should().Be(mapped, "no evaluation maps an item again");
 
         // Items outside the lists (a worker decodes a new copy in every batch) are mapped once per name, then reused.
         foreach (var copy in Enumerable.Range(0, 5).Select(_ => gear["head"][0] with { }))
-            core.Fitness(ctx, new Dictionary<string, GearItem?> { ["head"] = copy });
+            core.Score(ctx, new Dictionary<string, GearItem?> { ["head"] = copy });
         run.LookupCount.Should().Be(mapped + 1);
     }
 }

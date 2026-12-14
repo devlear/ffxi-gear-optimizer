@@ -94,11 +94,11 @@ public class RewardGroupExclusivityTests
         // STR is the sum of the set's items (the goal reader is the search's seam; the engine is not under test here).
         var stats = new TestStatSource((_, goal, set) => goal == "STR" ? set.Values.Where(v => v != null).Sum(v => v!.STR) : null);
         return new OptimizationService(gear.Object, traits.Object,
-            new OptimizerState(), new PlayerState(TestStaticData.JobData()), stats, new Mock<IRepository<Enemy>>().Object);
+            new OptimizerState(), new PlayerState(TestStaticData.JobData()), stats, new Mock<IRepository<Enemy>>().Object) { AllowStatOnlyGoals = true };
     }
 
     private static OptimizationRequest StrRequest(Dictionary<string, GearItem?> seed, params string[] locked) =>
-        new([new("STR", OptimizationTarget.Maximize)], [], [.. locked], "WAR", "NONE", 99, 0, 0, seed);
+        new([], [], [.. locked], "WAR", "NONE", 99, 0, 0, seed, Goals: [new("STR", StatGoalKind.Maximize)]);
 
     private static GearItem Neck(string name, int str) => new() { Name = name, Jobs = ["All"], Type = "Neck", STR = str };
     private static GearItem Back(string name, int str) => new() { Name = name, Jobs = ["All"], Type = "Back", STR = str };
@@ -113,12 +113,12 @@ public class RewardGroupExclusivityTests
             ["back"] = [Back("Plain Mantle", 10), Back("Aesir Mantle", 20)]
         });
 
-        var result = await service.OptimizeAsync(StrRequest([]));
+        var result = await service.OptimizeGoalsAsync(StrRequest([]));
 
         OneItemPerGroup(result.BestSet).Should().BeTrue();
         result.BestSet["neck"]!.Name.Should().Be("Aesir Torque");
         result.BestSet["back"]!.Name.Should().Be("Plain Mantle");
-        result.FitnessScore.Should().Be(40);
+        result.Totals.Single().Raw.Should().Be(40);
     }
 
     [Fact]
@@ -133,16 +133,16 @@ public class RewardGroupExclusivityTests
         });
 
         // Neither slot locked: the seed's conflict is resolved and the search finds the best valid set.
-        var free = await service.OptimizeAsync(StrRequest(new() { ["neck"] = torque, ["back"] = mantle }));
+        var free = await service.OptimizeGoalsAsync(StrRequest(new() { ["neck"] = torque, ["back"] = mantle }));
         OneItemPerGroup(free.BestSet).Should().BeTrue();
-        free.FitnessScore.Should().Be(40);
+        free.Totals.Single().Raw.Should().Be(40);
 
         // The back is locked: it keeps Aesir Mantle, so the neck can't hold Aesir Torque.
-        var locked = await service.OptimizeAsync(StrRequest(new() { ["neck"] = torque, ["back"] = mantle }, "back"));
+        var locked = await service.OptimizeGoalsAsync(StrRequest(new() { ["neck"] = torque, ["back"] = mantle }, "back"));
         OneItemPerGroup(locked.BestSet).Should().BeTrue();
         locked.BestSet["back"]!.Name.Should().Be("Aesir Mantle");
         locked.BestSet["neck"]!.Name.Should().Be("Plain Torque");
-        locked.FitnessScore.Should().Be(25);
+        locked.Totals.Single().Raw.Should().Be(25);
     }
 
     [Fact]
@@ -156,7 +156,7 @@ public class RewardGroupExclusivityTests
             ["back"] = [Back("Plain Mantle", 10), mantle]
         });
 
-        var result = await service.OptimizeAsync(StrRequest(new() { ["neck"] = torque, ["back"] = mantle }, "neck"));
+        var result = await service.OptimizeGoalsAsync(StrRequest(new() { ["neck"] = torque, ["back"] = mantle }, "neck"));
 
         OneItemPerGroup(result.BestSet).Should().BeTrue();
         result.BestSet["neck"]!.Name.Should().Be("Aesir Torque");

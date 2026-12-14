@@ -81,6 +81,8 @@ public class OptimizationService : IOptimizationService
     /// <summary>Test switch: run <see cref="OptimizeAsync"/> on the cooperative path, as in the browser.</summary>
     internal bool ForceCooperative { get; init; }
 
+    internal bool AllowStatOnlyGoals { get; set; }
+
     /// <summary>Test seam: how the cooperative path hands control back to the host (default <c>Task.Delay(1)</c>).</summary>
     internal Func<Task> YieldAsync { get; init; } = () => Task.Delay(1);
 
@@ -204,7 +206,7 @@ public class OptimizationService : IOptimizationService
         if (request.Goals == null) throw new ArgumentException(NoEngineGoal, nameof(request));
         var goals = new GoalEvaluator(request.Goals, null, new DerivedContext(await FindSpellAsync(request.SelectedSpell), buffs.Buffs),
             request.StatBase);
-        if (goals.EngineGoals.Count == 0) throw new ArgumentException(NoEngineGoal, nameof(request));
+        if (goals.EngineGoals.Count == 0 && !AllowStatOnlyGoals) throw new ArgumentException(NoEngineGoal, nameof(request));
 
         Interlocked.Exchange(ref _evaluations, 0);
         if (string.IsNullOrEmpty(request.MainJob))

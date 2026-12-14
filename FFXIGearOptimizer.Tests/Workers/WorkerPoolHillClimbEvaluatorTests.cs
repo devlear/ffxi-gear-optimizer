@@ -360,16 +360,15 @@ public class WorkerPoolHillClimbEvaluatorTests
     {
         var ct = TestContext.Current.CancellationToken;
         var fixture = HillClimbBatchTests.CaseFixture("HpMax");
-        var cooperative = await fixture.Service(cooperative: true).OptimizeAsync(fixture.Request, ct);
+        var cooperative = await fixture.Service(cooperative: true).OptimizeGoalsAsync(fixture.Request, ct: ct);
 
         var transport = new HostTransport(() => new HillClimbWorkerHost(fixture.Core()), hangWorker: 2);
         var pool = await ReadyPool(transport, minRemoteBatch: 1, chunkTimeout: TimeSpan.FromMilliseconds(100));
-        var result = await fixture.Service(cooperative: true, pool, minRemoteBatch: 1).OptimizeAsync(fixture.Request, ct);
+        var result = await fixture.Service(cooperative: true, pool, minRemoteBatch: 1).OptimizeGoalsAsync(fixture.Request, ct: ct);
 
         pool.IsReady.Should().BeFalse();
         transport.Warnings.Should().ContainSingle();
-        result.FitnessScore.Should().Be(cooperative.FitnessScore);
-        HillClimbBatchTests.Names(result).Should().BeEquivalentTo(HillClimbBatchTests.Names(cooperative));
+        result.ShouldMatch(cooperative);
     }
 
     /// <summary>
@@ -422,11 +421,11 @@ public class WorkerPoolHillClimbEvaluatorTests
     {
         var ct = TestContext.Current.CancellationToken;
         var fixture = HillClimbBatchTests.CaseFixture(caseName);
-        var cooperative = await fixture.Service(cooperative: true).OptimizeAsync(fixture.Request, ct);
+        var cooperative = await fixture.Service(cooperative: true).OptimizeGoalsAsync(fixture.Request, ct: ct);
 
         var transport = new HostTransport(() => new HillClimbWorkerHost(fixture.Core()));
         var pool = await ReadyPool(transport, minRemoteBatch: 1);
-        var result = await fixture.Service(cooperative: true, pool, minRemoteBatch: 1).OptimizeAsync(fixture.Request, ct);
+        var result = await fixture.Service(cooperative: true, pool, minRemoteBatch: 1).OptimizeGoalsAsync(fixture.Request, ct: ct);
 
         transport.Sends.Should().BeGreaterThan(0);
         transport.Warnings.Should().BeEmpty();
@@ -434,9 +433,8 @@ public class WorkerPoolHillClimbEvaluatorTests
         // Every item in every batch (candidates, pair members and the current set) is in its slot's list: indices only.
         transport.Batches.Should().AllSatisfy(json => json.Should().NotContain("\"Name\""));
         transport.Batches.Should().Contain(json => json.Contains("\"pairs\":[["), "the run reaches a pair batch");
-        result.FitnessScore.Should().Be(cooperative.FitnessScore);
-        HillClimbBatchTests.Names(result).Should().BeEquivalentTo(HillClimbBatchTests.Names(cooperative));
-        result.Status.Should().Be(cooperative.Status);
+        result.ShouldMatch(cooperative);
+        result.Stopped.Should().Be(cooperative.Stopped);
         HillClimbBatchTests.ExpectCaseResult(caseName, cooperative);
     }
 

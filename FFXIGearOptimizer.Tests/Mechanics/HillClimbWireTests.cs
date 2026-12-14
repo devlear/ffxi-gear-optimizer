@@ -1,6 +1,7 @@
 using System.Reflection;
 using System.Text.Json;
 using AwesomeAssertions;
+using FFXIGearOptimizer.Core.Builder;
 using FFXIGearOptimizer.Core.Combat.Models;
 using FFXIGearOptimizer.Core.Enemies.Models;
 using FFXIGearOptimizer.Core.Gear.Services;
@@ -62,11 +63,16 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
         augmented.Should().NotBeEmpty();
         var heads = (await gear.GetEquipmentBySlot("head")).Take(8).ToList();
 
-        var request = new OptimizationRequest(
-            [new("STR", OptimizationTarget.Maximize, 5), new("WS Damage", OptimizationTarget.Maximize, 10), new("Weapon Skill Damage", OptimizationTarget.Maximize, 5)],
-            [new("Accuracy", ConstraintOperator.GreaterThanOrEqual, 1100)],
-            ["ranged"], "RDM", "NIN", 99, 0, 0, new Dictionary<string, GearItem?> { ["main"] = wscSword },
-            SelectedWeaponSkill: "Savage Blade", SelectedTpLevel: 1500, SelectedEnemyId: toad.Id.ToString(), ExcludedItemNames: ["Excluded Thing"]);
+        var request = GoalRunScorer.PrepareRequest(new OptimizationRequest(
+            [], [], ["ranged"], "RDM", "NIN", 99, 0, 0, new Dictionary<string, GearItem?> { ["main"] = wscSword },
+            SelectedWeaponSkill: "Savage Blade", SelectedTpLevel: 1500, SelectedEnemyId: toad.Id.ToString(), ExcludedItemNames: ["Excluded Thing"],
+            Goals:
+            [
+                new("Accuracy", StatGoalKind.AtLeast, 1100),
+                new("WS Damage", StatGoalKind.Maximize),
+                new("STR", StatGoalKind.Maximize, Priority: 2),
+                new("Weapon Skill Damage", StatGoalKind.Maximize, Priority: 3),
+            ]));
         var ctx = new HillClimbRunContext(request, FilledBuffs(), FilledDebuffs(), "RDM", "NIN", "Savage Blade", 1500, new EnemyDto(toad),
             HasDualWield: true,
             new Dictionary<string, IReadOnlyList<GearItem?>>
@@ -102,8 +108,8 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
             foreach (var item in items) expected.Add(await core.EvaluateCandidateAsync(ctx, bestSet, slot, item));
 
             resultRunId.Should().Be(runId);
-            fitness.Select(s => s?[0]).Should().Equal(expected.Select(s => s?[0]), $"slot {slot}");
-            fitness.Where(f => f != null).Select(f => f![0]).Distinct().Should().HaveCountGreaterThan(1, $"slot {slot} compares real, differing fitness values");
+            GoalRunAsserts.Scores(fitness).Should().Equal(GoalRunAsserts.Scores(expected), $"slot {slot}");
+            GoalRunAsserts.Scores(fitness.Where(f => f != null)).Distinct().Should().HaveCountGreaterThan(1, $"slot {slot} compares real, differing scores");
         }
 
         // The extension data itself survives (the WSC list and the augmented item's extra keys).
@@ -119,8 +125,8 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
     {
         var availability = new GearAvailability(new Dictionary<string, string> { ["dawn"] = "Rajas Ring", ["adoulin-neck"] = "Adoulin's Refuge +1" },
             OdysseyRank: 25, NyameRank: null, SuggestRewards: false);
-        var request = new OptimizationRequest([new("HP", OptimizationTarget.Maximize)], [], [], "WHM", "SCH", 99, 0, 0,
-            new Dictionary<string, GearItem?>(), Availability: availability);
+        var request = new OptimizationRequest([], [], [], "WHM", "SCH", 99, 0, 0,
+            new Dictionary<string, GearItem?>(), Availability: availability, Goals: [new("HP", StatGoalKind.Maximize)]);
         var ctx = new HillClimbRunContext(request, new BuffState(), new DebuffState(), "WHM", "SCH", null, 1000, null, false,
             new Dictionary<string, IReadOnlyList<GearItem?>>());
 
@@ -153,11 +159,18 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
             ["Magic Accuracy Skill"] = JsonSerializer.SerializeToElement(-7.5),
             ["Sword Skill"] = JsonSerializer.SerializeToElement(269),
         };
-        var request = new OptimizationRequest(
-            [new("HP", OptimizationTarget.Maximize, 5), new("DT", OptimizationTarget.Minimize, 2.5)],
-            [new("DT", ConstraintOperator.GreaterThanOrEqual, 30), new("STR", ConstraintOperator.LessThanOrEqual, 400), new("HP", ConstraintOperator.Equal, 2000)],
-            ["main", "sub"], "WAR", "SAM", 99, 20, 2100, new Dictionary<string, GearItem?> { ["main"] = item, ["sub"] = null },
-            SelectedWeaponSkill: "Upheaval", SelectedTpLevel: 2250, SelectedEnemyId: "42", ExcludedItemNames: ["A", "B"]);
+        var request = GoalRunScorer.PrepareRequest(new OptimizationRequest(
+            [], [], ["main", "sub"], "WAR", "SAM", 99, 20, 2100, new Dictionary<string, GearItem?> { ["main"] = item, ["sub"] = null },
+            SelectedWeaponSkill: "Upheaval", SelectedTpLevel: 2250, SelectedEnemyId: "42", ExcludedItemNames: ["A", "B"],
+            Goals:
+            [
+                new("WS Damage", StatGoalKind.Maximize),
+                new("HP", StatGoalKind.Maximize, Priority: 2),
+                new("DT", StatGoalKind.Minimize, Priority: 3, Cap: 40),
+                new("DT", StatGoalKind.AtLeast, 30),
+                new("STR", StatGoalKind.AtMost, 400, BaseAdjustment: 12),
+                new("HP", StatGoalKind.AtLeast, 2000, Cap: double.PositiveInfinity),
+            ]));
         var ctx = new HillClimbRunContext(request, FilledBuffs(), FilledDebuffs(), "WAR", "SAM", "Upheaval", 2250,
             Filled(new EnemyDto()), HasDualWield: true,
             new Dictionary<string, IReadOnlyList<GearItem?>> { ["head"] = [null, item], ["ring1"] = [item] });
@@ -175,8 +188,9 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
         Json(received.Request).Should().Be(Json(ctx.Request));
         Json(received.Candidates["head"][1]).Should().Be(Json(item));
         received.Candidates["head"][0].Should().BeNull();
-        received.Request.Objectives.Should().Equal(request.Objectives);
-        received.Request.Constraints.Should().Equal(request.Constraints);
+        received.Request.Goals.Should().Equal(request.Goals!);
+        received.Request.Objectives.Should().Equal(request.Objectives).And.ContainSingle().Which.Stat.Should().Be("WS Damage");
+        received.Request.Constraints.Should().BeEmpty();
         received.Request.LockedSlots.Should().Equal(request.LockedSlots);
         received.Request.ExcludedItemNames.Should().Equal(request.ExcludedItemNames!);
         received.Request.CurrentGear.Should().ContainKey("sub").WhoseValue.Should().BeNull();
@@ -195,7 +209,7 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
         var early = await host.EvaluateCandidatesAsync(HillClimbWire.SerializeCandidates(Guid.NewGuid(), HillClimbItemIndex.Empty, bestSet, "head", [item]));
         FluentActions.Invoking(() => HillClimbWire.DeserializeResult(early)).Should().Throw<InvalidOperationException>();
 
-        var ctx = new HillClimbRunContext(OptimizationExclusionTests.NarrowingRequest([new("HP", OptimizationTarget.Maximize)]),
+        var ctx = new HillClimbRunContext(GoalRunScorer.PrepareRequest(OptimizationExclusionTests.NarrowingRequest(OptimizationExclusionTests.HpGoals)),
             new BuffState(), new DebuffState(), "WAR", "NONE", null, 1000, null, false, new Dictionary<string, IReadOnlyList<GearItem?>>());
         host.Start(HillClimbWire.SerializeStart(Guid.NewGuid(), ctx));
 
@@ -218,12 +232,12 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
         var gear = OptimizationExclusionTests.MixedStatGear();
         foreach (var (slot, items) in OptimizationExclusionTests.VrRingGear())
             gear[slot] = [.. gear.GetValueOrDefault(slot, []), .. items];
-        var request = OptimizationExclusionTests.NarrowingRequest(
-            [new("HP", OptimizationTarget.Maximize, 5), new("DT", OptimizationTarget.Maximize, 10), new("STR", OptimizationTarget.Maximize)],
-            [new("DT", ConstraintOperator.GreaterThanOrEqual, 20)]);
+        var request = GoalRunScorer.PrepareRequest(OptimizationExclusionTests.NarrowingRequest(
+            [new("DT", StatGoalKind.AtLeast, 20), new("DT", StatGoalKind.Maximize), new("HP", StatGoalKind.Maximize, Priority: 2),
+                new("STR", StatGoalKind.Maximize, Priority: 3), OptimizationExclusionTests.EngineTieBreak(4)]));
         var ctx = new HillClimbRunContext(request, new BuffState(), new DebuffState(), "WAR", "NONE", null, 1000, null, false,
             gear.ToDictionary(kv => kv.Key, kv => (IReadOnlyList<GearItem?>)[null, .. kv.Value]));
-        var core = new HillClimbEvaluatorCore(new TestStatSource());
+        var core = new HillClimbEvaluatorCore(OptimizationExclusionTests.StrAsWsDamage());
 
         var bestSet = EmptySet();
         foreach (var slot in new[] { "head", "body", "ear1", "ear2", "ring1", "ring2" }) bestSet[slot] = gear[slot][1];
@@ -252,7 +266,7 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
             foreach (var (a, b) in pairs) expected.Add(await core.EvaluatePairAsync(ctx, bestSet, slot1, slot2, a, b));
 
             resultRunId.Should().Be(runId);
-            fitness.Select(s => s?[0]).Should().Equal(expected.Select(s => s?[0]), $"pair {slot1}/{slot2}");
+            GoalRunAsserts.Scores(fitness).Should().Equal(GoalRunAsserts.Scores(expected), $"pair {slot1}/{slot2}");
             if (slot1 == "ring1") expected.Should().Contain((double[]?)null, "the VR ring pair is skipped");
         }
     }
@@ -289,7 +303,7 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
             var expected = new List<double[]?>();
             foreach (var item in items) expected.Add(await core.EvaluateCandidateAsync(ctx, bestSet, slot, item));
             resultRunId.Should().Be(runId);
-            fitness.Select(s => s?[0]).Should().Equal(expected.Select(s => s?[0]), $"slot {slot}");
+            GoalRunAsserts.Scores(fitness).Should().Equal(GoalRunAsserts.Scores(expected), $"slot {slot}");
         }
     }
 
@@ -325,8 +339,9 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
         var (_, fitness) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(candidatesJson));
         var expected = new List<double[]?>();
         foreach (var item in heads) expected.Add(await core.EvaluateCandidateAsync(ctx, bestSet, "head", item));
-        fitness.Select(s => s?[0]).Should().Equal(expected.Select(s => s?[0]));
-        fitness[^1]![0].Should().Be(expected.Max(s => s![0]), "the outsider hat is the best head");
+        GoalRunAsserts.Scores(fitness).Should().Equal(GoalRunAsserts.Scores(expected));
+        var outsider = fitness[^1]!;
+        expected.Should().OnlyContain(s => !HillClimbScore.IsBetter(s!, outsider), "the outsider hat is the best head");
 
         // A pair member from outside its slot's list, and an empty pair.
         List<(GearItem? A, GearItem? B)> pairs = [(outsiderBody, null), (ctx.Candidates["body"][1], outsiderHead), (null, null)];
@@ -334,7 +349,7 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
         var (_, pairFitness) = HillClimbWire.DeserializeResult(await host.EvaluatePairsAsync(pairsJson));
         var expectedPairs = new List<double[]?>();
         foreach (var (a, b) in pairs) expectedPairs.Add(await core.EvaluatePairAsync(ctx, bestSet, "body", "head", a, b));
-        pairFitness.Select(s => s?[0]).Should().Equal(expectedPairs.Select(s => s?[0]));
+        GoalRunAsserts.Scores(pairFitness).Should().Equal(GoalRunAsserts.Scores(expectedPairs));
         using var doc = JsonDocument.Parse(pairsJson);
         var wirePairs = doc.RootElement.GetProperty("pairs");
         wirePairs[0][0].ValueKind.Should().Be(JsonValueKind.Object);
@@ -404,7 +419,7 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
 
     /// <summary>A context over a batch fixture's gear, every slot's list with the empty choice first.</summary>
     private static HillClimbRunContext FixtureContext(HillClimbBatchTests.Fixture fixture) =>
-        new(fixture.Request, new BuffState(), new DebuffState(), "WAR", "NONE", fixture.Request.SelectedWeaponSkill,
+        new(GoalRunScorer.PrepareRequest(fixture.Request), new BuffState(), new DebuffState(), "WAR", "NONE", fixture.Request.SelectedWeaponSkill,
             fixture.Request.SelectedTpLevel,
             fixture.Request.SelectedEnemyId == null ? null : new EnemyDto(new Enemy { Name = "Test Enemy", Level = 135, Defense = 1200 }),
             false, fixture.Gear.ToDictionary(kv => kv.Key, kv => (IReadOnlyList<GearItem?>)[null, .. kv.Value]));

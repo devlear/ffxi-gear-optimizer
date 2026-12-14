@@ -1,4 +1,5 @@
 using AwesomeAssertions;
+using FFXIGearOptimizer.Core.Builder;
 using FFXIGearOptimizer.Core.Combat.Models;
 using FFXIGearOptimizer.Core.Data.StaticData;
 using FFXIGearOptimizer.Core.Engine;
@@ -125,11 +126,13 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
             .Should().BeGreaterThan((await core.EvaluateCandidateAsync(plainCtx, set, "head", head))![0]);
     }
 
-    /// <summary>Review Focus 4 through the service: the page's buffs (OptimizerState) change the run's score.</summary>
+    /// <summary>Review Focus 4 through the service: the page's buffs (OptimizerState) change a goal run's weapon skill damage.</summary>
     [Fact]
-    public async Task OptimizeAsync_ScoresWithThePagesBuffs()
+    public async Task OptimizeGoals_ScoresWithThePagesBuffs()
     {
         var head = await ItemAsync("head", "Nyame Helm");
+        var naegling = await ItemAsync("main", "Naegling");
+        var toad = (await factory.Services.GetRequiredService<IRepository<Enemy>>().GetAllAsync()).First(e => e.Name == "Apex Knight Lugcrawler");
         var gear = new Mock<IGearService>();
         gear.Setup(m => m.GetEquipmentBySlot(It.IsAny<string>()))
             .ReturnsAsync((string slot) => slot == "head" ? [head] : new List<GearItem>());
@@ -143,16 +146,19 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
             }
             return new OptimizationService(gear.Object, factory.Services.GetRequiredService<ITraitService>(), state,
                 factory.Services.GetRequiredService<PlayerState>(), factory.Services.GetRequiredService<IHillClimbStatSource>(),
-                new Mock<IRepository<Enemy>>().Object) { YieldAsync = () => Task.CompletedTask };
+                factory.Services.GetRequiredService<IRepository<Enemy>>()) { YieldAsync = () => Task.CompletedTask };
         }
-        var request = Request("Attack");
+        var request = new OptimizationRequest([], [], ["main", "sub", "ranged"], "WAR", "SAM", 99, 0, 0,
+            new Dictionary<string, GearItem?> { ["main"] = naegling },
+            SelectedWeaponSkill: "Savage Blade", SelectedTpLevel: 1500, SelectedEnemyId: toad.Id.ToString(),
+            Goals: [new("WS Damage", StatGoalKind.Maximize)]);
         var ct = TestContext.Current.CancellationToken;
 
-        var plain = await Service(false).OptimizeAsync(request, ct);
-        var buffed = await Service(true).OptimizeAsync(request, ct);
+        var plain = await Service(false).OptimizeGoalsAsync(request, ct: ct);
+        var buffed = await Service(true).OptimizeGoalsAsync(request, ct: ct);
 
         plain.BestSet["head"]!.Name.Should().Be("Nyame Helm");
-        buffed.FitnessScore.Should().BeGreaterThan(plain.FitnessScore);
+        buffed.Totals.Single().Raw.Should().BeGreaterThan(plain.Totals.Single().Raw);
     }
 
     [Fact]
