@@ -101,16 +101,8 @@
             prop.SetValue(OptimizerState.Buffs, newVal);
 
             if (newVal)
-            {
-                if (property == nameof(OptimizerState.Buffs.Hasso)) OptimizerState.Buffs.Seigan = false;
-                if (property == nameof(OptimizerState.Buffs.Seigan)) OptimizerState.Buffs.Hasso = false;
-                if (property == nameof(OptimizerState.Buffs.Innin)) OptimizerState.Buffs.Yonin = false;
-                if (property == nameof(OptimizerState.Buffs.Yonin)) OptimizerState.Buffs.Innin = false;
-                if (property == nameof(OptimizerState.Buffs.Berserk)) OptimizerState.Buffs.Defender = false;
-                if (property == nameof(OptimizerState.Buffs.Defender)) OptimizerState.Buffs.Berserk = false;
-                if (property == nameof(OptimizerState.Buffs.SaberDance)) OptimizerState.Buffs.FanDance = false;
-                if (property == nameof(OptimizerState.Buffs.FanDance)) OptimizerState.Buffs.SaberDance = false;
-            }
+                foreach (var other in BuffRegistry.ClearedBy(property))
+                    typeof(BuffState).GetProperty(other)?.SetValue(OptimizerState.Buffs, false);
 
             UpdateActiveList();
             OptimizerState.NotifyChanged();

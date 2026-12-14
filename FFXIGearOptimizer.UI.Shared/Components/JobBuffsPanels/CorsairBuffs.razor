@@ -1,5 +1,6 @@
 @using FFXIGearOptimizer.Core.PlayerConfig
 @using FFXIGearOptimizer.Core.Combat.Models
+@using FFXIGearOptimizer.Core.Engine
 @inject OptimizerState OptimizerState
 
 <div class="buff-card">
@@ -11,29 +12,33 @@
         <MudNumericField Value="@Member.GetValue("RollPlus", 8)" ValueChanged="@((int v) => SetValue("RollPlus", v))" Label="Rolls Plus" Variant="Variant.Text" Margin="Margin.Dense" Min="0" Max="10" />
         <div class="d-flex flex-column gap-2">
             <div class="d-flex align-center gap-2">
-                <MudSelect T="string" Label="Roll 1" Value="@Member.GetValue("Roll1", "None")" ValueChanged="@((string v) => SetValue("Roll1", v))" Dense="true" Margin="Margin.Dense" Style="flex: 2;">
-                    <MudSelectItem Value='"None"'>None</MudSelectItem>
-                    <MudSelectItem Value='"Chaos Roll"'>Chaos Roll</MudSelectItem>
-                    <MudSelectItem Value='"Samurai Roll"'>Samurai Roll</MudSelectItem>
-                    <MudSelectItem Value='"Hunter Roll"'>Hunter's Roll</MudSelectItem>
-                    <MudSelectItem Value='"Fighter Roll"'>Fighter's Roll</MudSelectItem>
-                    <MudSelectItem Value='"Rogue Roll"'>Rogue's Roll</MudSelectItem>
-                    <MudSelectItem Value='"Courageous Roll"'>Courageous Roll</MudSelectItem>
-                </MudSelect>
-                <MudNumericField Value="@Member.GetValue("Roll1Value", 11)" ValueChanged="@((int v) => SetValue("Roll1Value", v))" Label="#" Variant="Variant.Text" Margin="Margin.Dense" Min="1" Max="11" Style="flex: 1;" />
+                <div style="flex: 1 1 auto; min-width: 0;">
+                    <MudSelect T="string" Label="Roll 1" Value="@Member.GetValue("Roll1", "None")" ValueChanged="@((string v) => SetValue("Roll1", v))" Dense="true" Margin="Margin.Dense" RelativeWidth="DropdownWidth.Adaptive">
+                        <MudSelectItem Value='"None"'>None</MudSelectItem>
+                        @foreach (var roll in PartyBuffCatalog.Rolls)
+                        {
+                            <MudSelectItem Value="@roll">@roll</MudSelectItem>
+                        }
+                    </MudSelect>
+                </div>
+                <div style="flex: 0 0 3.5rem;">
+                    <MudNumericField Value="@Member.GetValue("Roll1Value", 11)" ValueChanged="@((int v) => SetValue("Roll1Value", v))" Label="#" Variant="Variant.Text" Margin="Margin.Dense" Min="1" Max="11" />
+                </div>
             </div>
             <MudCheckBox Value="@Member.GetValue("CrookedCards", false)" ValueChanged="@((bool v) => SetValue("CrookedCards", v))" Label="↑ Crooked" Color="Color.Primary" Dense="true" T="bool" />
             <div class="d-flex align-center gap-2">
-                <MudSelect T="string" Label="Roll 2" Value="@Member.GetValue("Roll2", "None")" ValueChanged="@((string v) => SetValue("Roll2", v))" Dense="true" Margin="Margin.Dense" Style="flex: 2;">
-                    <MudSelectItem Value='"None"'>None</MudSelectItem>
-                    <MudSelectItem Value='"Chaos Roll"'>Chaos Roll</MudSelectItem>
-                    <MudSelectItem Value='"Samurai Roll"'>Samurai Roll</MudSelectItem>
-                    <MudSelectItem Value='"Hunter Roll"'>Hunter's Roll</MudSelectItem>
-                    <MudSelectItem Value='"Fighter Roll"'>Fighter's Roll</MudSelectItem>
-                    <MudSelectItem Value='"Rogue Roll"'>Rogue's Roll</MudSelectItem>
-                    <MudSelectItem Value='"Courageous Roll"'>Courageous Roll</MudSelectItem>
-                </MudSelect>
-                <MudNumericField Value="@Member.GetValue("Roll2Value", 11)" ValueChanged="@((int v) => SetValue("Roll2Value", v))" Label="#" Variant="Variant.Text" Margin="Margin.Dense" Min="1" Max="11" Style="flex: 1;" />
+                <div style="flex: 1 1 auto; min-width: 0;">
+                    <MudSelect T="string" Label="Roll 2" Value="@Member.GetValue("Roll2", "None")" ValueChanged="@((string v) => SetValue("Roll2", v))" Dense="true" Margin="Margin.Dense" RelativeWidth="DropdownWidth.Adaptive">
+                        <MudSelectItem Value='"None"'>None</MudSelectItem>
+                        @foreach (var roll in PartyBuffCatalog.Rolls)
+                        {
+                            <MudSelectItem Value="@roll">@roll</MudSelectItem>
+                        }
+                    </MudSelect>
+                </div>
+                <div style="flex: 0 0 3.5rem;">
+                    <MudNumericField Value="@Member.GetValue("Roll2Value", 11)" ValueChanged="@((int v) => SetValue("Roll2Value", v))" Label="#" Variant="Variant.Text" Margin="Margin.Dense" Min="1" Max="11" />
+                </div>
             </div>
         </div>
     </div>

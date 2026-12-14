@@ -19,6 +19,26 @@ public class OptimizerStateTests
         Assert.All(state.ActivePartyMembers, m => Assert.Equal("BRD", m.MainJob));
     }
 
+    [Theory]
+    [InlineData("WAR", "Warcry", "BloodRage")]
+    [InlineData("WAR", "BloodRage", "Warcry")]
+    [InlineData("WHM", "BoostDex", "BoostStr")]
+    public void SharedSlot_TurningOneOn_TurnsTheOtherOffAcrossTheParty(string job, string turnedOn, string cleared)
+    {
+        var state = new OptimizerState();
+        state.AddPartyMember(job);
+        state.AddPartyMember(job);
+        var first = state.ActivePartyMembers[0].Id;
+        var second = state.ActivePartyMembers[1].Id;
+        state.SetPartyMemberSelection(first, cleared, true);
+
+        state.SetPartyMemberSelection(second, turnedOn, true);
+
+        Assert.True((bool)typeof(BuffState).GetProperty(turnedOn)!.GetValue(state.Buffs)!);
+        Assert.False((bool)typeof(BuffState).GetProperty(cleared)!.GetValue(state.Buffs)!);
+        Assert.False(state.ActivePartyMembers[0].GetValue(cleared, false));
+    }
+
     [Fact]
     public void UpdateConsolidatedBuffs_ShouldMergeBooleans()
     {

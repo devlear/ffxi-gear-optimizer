@@ -39,7 +39,20 @@ public static class BuffRegistry
         return provider.GetAvailableBuffs(isMain, level).ToList();
     }
 
-    // All PropertyName values across every job — used to scope UpdateConsolidatedBuffs
+    public static IReadOnlyList<IReadOnlyList<string>> SharedSlots { get; } =
+    [
+        ["Warcry", "BloodRage"],
+        ["Berserk", "Defender"],
+        ["Hasso", "Seigan"],
+        ["Innin", "Yonin"],
+        ["SaberDance", "FanDance"],
+        ["BoostStr", "BoostDex", "BoostVit", "BoostAgi", "BoostInt", "BoostMnd", "BoostChr"],
+    ];
+
+    public static IEnumerable<string> ClearedBy(string propertyName) =>
+        SharedSlots.Where(g => g.Contains(propertyName, StringComparer.OrdinalIgnoreCase))
+            .SelectMany(g => g).Where(p => !string.Equals(p, propertyName, StringComparison.OrdinalIgnoreCase));
+
     public static readonly IReadOnlyCollection<string> AllPropertyNames =
         new HashSet<string>(
             BuffProviders.Values.SelectMany(p => p.GetAvailableBuffs(true, 99).Select(b => b.PropertyName)),

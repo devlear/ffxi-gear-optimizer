@@ -7,15 +7,6 @@ namespace FFXIGearOptimizer.Core.Engine;
 
 public sealed partial class EngineMapping
 {
-    /// <summary>
-    /// The player's buffs (<see cref="BuffState"/>, as the party panels consolidate them) as a <see cref="BuffSelection"/> for
-    /// <paramref name="build"/>. Songs, rolls, Geomancy (player-side spells), Haste/Haste II, Boost-STR, a storm, food and job
-    /// abilities are carried over; Geomancy debuffs (Frailty, Torpor, Malaise, Languor) go to <see cref="MapDebuffs"/>; Klimaform,
-    /// Ebullience, Futae and the storm's weather are spell/WS conditions, Sneak Attack and Trick Attack are weapon skill options
-    /// (all wired, and checked against the player's jobs, by <see cref="EngineCalculator"/>), and Celerity, Alacrity and the Arts are casting-time
-    /// inputs the app reads itself, so none of those are warnings. Every other pick with no engine input is a warning.
-    /// The result always resolves (the engine's <c>BuffResolver</c> does not throw on it).
-    /// </summary>
     public BuffMapping MapBuffs(BuffState? buffs, CharacterBuild build)
     {
         ArgumentNullException.ThrowIfNull(build);
@@ -36,7 +27,7 @@ public sealed partial class EngineMapping
         WarnUnsupported(buffs, warnings);
 
         var haste = buffs.Haste2 ? HasteSpell.HasteII : buffs.Haste ? HasteSpell.Haste : HasteSpell.None;
-        var boost = buffs.BoostStr ? new StatBoost(BaseStat.STR) : null;
+        var boost = BoostOf(buffs);
 
         bool empty = songs.Count == 0 && rolls.Count == 0 && geomancy.Count == 0 && abilities.Count == 0
                      && haste == HasteSpell.None && boost is null && storm is null && food is null;
@@ -48,19 +39,15 @@ public sealed partial class EngineMapping
         return new(selection, warnings);
     }
 
-    /// <summary>The element of the player's Storm / Storm II, or null when no storm is on or no element is chosen (for spell and WS conditions).</summary>
     public static Element? StormElement(BuffState? buffs) =>
         buffs is { } b && (b.Storm || b.Storm2) ? ToElement(b.StormElement) : null;
 
-    /// <summary>An element as the app names it ("Fire" … "Dark"; the app's storms say "Thunder" for Lightning), or null.</summary>
     public static Element? ToElement(string? name)
     {
         if (IsNone(name)) return null;
         if (Key(name).Equals("Thunder", StringComparison.OrdinalIgnoreCase)) return Element.Lightning;
         return TryEnum<Element>(name, out var e) ? e : null;
     }
-
-    // ------------------------------------------------------------------------------------------------ songs
 
     private List<SongBuff> MapSongs(BuffState b, List<EngineWarning> warnings)
     {
@@ -73,12 +60,10 @@ public sealed partial class EngineMapping
                 warnings.Add(new($"Song: {name}", "has no engine equivalent; it is not applied."));
                 continue;
             }
-            // Song+ is the bard's instrument and gear total; each song takes at most its own maximum (buffs.json songPlusMax).
             if (b.SongPlus > 0 && !Host.HasSongPlusMax(id))
                 warnings.Add(new($"Song: {name}", "has no Song+ maximum in the engine data; Song+ is not applied to it."));
             int bonus = Math.Clamp(b.SongPlus, 0, Host.SongPlusMax(id));
             var enhancer = b.SoulVoice ? SongEnhancer.SoulVoice
-                // Marcato enhances one song: the first one listed.
                 : b.Marcato && songs.Count == 0 ? SongEnhancer.Marcato
                 : SongEnhancer.None;
             songs.Add(new SongBuff(id, SongBonus: bonus, Enhancer: enhancer));
@@ -86,18 +71,14 @@ public sealed partial class EngineMapping
         return songs;
     }
 
-    /// <summary>A song as the app names it: the engine's name ("Valor Minuet V", "Blade Madrigal"), or the party panel's short names.</summary>
     internal static SongId? ParseSong(string? name)
     {
         if (TryEnum<SongId>(name, out var id)) return id;
         string key = Key(name);
-        // The bard panel says "Minuet V" for Valor Minuet V, and "Madrigal" for the stronger madrigal, Blade Madrigal.
         if (key.StartsWith("Minuet", StringComparison.OrdinalIgnoreCase) && TryEnum("Valor" + key, out id)) return id;
         if (key.Equals("Madrigal", StringComparison.OrdinalIgnoreCase)) return SongId.BladeMadrigal;
         return null;
     }
-
-    // ------------------------------------------------------------------------------------------------ rolls
 
     private static List<RollBuff> MapRolls(BuffState b, List<EngineWarning> warnings)
     {
@@ -112,13 +93,11 @@ public sealed partial class EngineMapping
             }
             rolls.Add(new RollBuff(id, Math.Clamp(number, 1, 11),
                 RollBonus: Math.Clamp(b.RollPlus, 0, 8),
-                // Crooked Cards enhances the next roll: the first one listed.
                 CrookedCards: b.CrookedCards && rolls.Count == 0));
         }
         return rolls;
     }
 
-    /// <summary>A roll as the app names it: "Chaos Roll", "Hunter's Roll", the party panel's "Hunter Roll", or the bare "Chaos".</summary>
     internal static RollId? ParseRoll(string? name)
     {
         if (TryEnum<RollId>(name, out var id)) return id;
@@ -128,9 +107,6 @@ public sealed partial class EngineMapping
         return TryEnum(key[..^4] + "sRoll", out id) ? id : null;
     }
 
-    // ------------------------------------------------------------------------------------------------ geomancy
-
-    /// <summary>The Geomancy spells that lower the target (spec 03); <see cref="MapDebuffs"/> maps them.</summary>
     internal static readonly string[] GeomancyDebuffs = ["Frailty", "Torpor", "Malaise", "Languor"];
 
     private static List<GeoBuff> MapGeomancy(BuffState b, List<EngineWarning> warnings)
@@ -147,7 +123,6 @@ public sealed partial class EngineMapping
                 warnings.Add(new($"{source}: {name}", "is not a player-side Geomancy effect the engine has; it is not applied."));
                 continue;
             }
-            // Entrust takes no enhancer; Blaze of Glory works only on a luopan (Geo-); Bolster on both.
             var enhancer = source switch
             {
                 GeoSource.EntrustedIndi => GeoEnhancer.None,
@@ -160,7 +135,6 @@ public sealed partial class EngineMapping
         return geo;
     }
 
-    /// <summary>"Indi-Fury" / "Geo-Fury" / "Fury" → "Fury".</summary>
     internal static string GeomancySpellName(string name)
     {
         string n = name.Trim();
@@ -168,8 +142,6 @@ public sealed partial class EngineMapping
             if (n.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) return n[prefix.Length..];
         return n;
     }
-
-    // ------------------------------------------------------------------------------------------------ storm
 
     private static StormBuff? MapStorm(BuffState b, CharacterBuild build, List<EngineWarning> warnings)
     {
@@ -179,17 +151,22 @@ public sealed partial class EngineMapping
             warnings.Add(new(b.Storm2 ? "Storm II" : "Storm", "has no element chosen; no storm is applied."));
             return null;
         }
-        // Storms give a stat only with the Scholar's Stormsurge merits (spec 02 §2.5). The app assumes them (5/5) when the player
-        // is a Scholar, and none for a storm from someone else.
         if (build.MainJob != EngineJob.Sch)
             warnings.Add(new(b.Storm2 ? "Storm II" : "Storm",
                 "adds its stat only with the caster's Stormsurge merits, assumed only for a Scholar player; weather effects still apply."));
         return new StormBuff(element, StormsurgeMerits: build.MainJob == EngineJob.Sch ? 5 : 0);
     }
 
-    // ------------------------------------------------------------------------------------------------ job abilities
+    private static readonly (Func<BuffState, bool> IsOn, BaseStat Stat)[] Boosts =
+    [
+        (b => b.BoostStr, BaseStat.STR), (b => b.BoostDex, BaseStat.DEX), (b => b.BoostVit, BaseStat.VIT), (b => b.BoostAgi, BaseStat.AGI),
+        (b => b.BoostInt, BaseStat.INT), (b => b.BoostMnd, BaseStat.MND), (b => b.BoostChr, BaseStat.CHR),
+    ];
 
-    /// <summary>The <see cref="BuffState"/> job abilities the engine computes, with the job that has them.</summary>
+    private static StatBoost? BoostOf(BuffState b) => Boosts.Where(x => x.IsOn(b)).Select(x => new StatBoost(x.Stat)).FirstOrDefault();
+
+    private static readonly HashSet<JobAbility> PartyAbilities = [JobAbility.Warcry, JobAbility.BloodRage];
+
     private static readonly (string Name, Func<BuffState, bool> IsOn, JobAbility Ability, EngineJob Job)[] Abilities =
     [
         ("Berserk", b => b.Berserk, JobAbility.Berserk, EngineJob.War),
@@ -215,26 +192,23 @@ public sealed partial class EngineMapping
 
     private List<JobAbilityBuff> MapJobAbilities(BuffState b, CharacterBuild build, List<EngineWarning> warnings)
     {
-        // BuffState ORs every party member's toggles together, so an ability can be on that the player's own jobs do not have
-        // (a party WAR's Mighty Strikes on a DRK/WAR). Only abilities the player's main job (level 99) or sub job (at its level)
-        // can use are applied as the player's own; the rest are warnings.
         var list = new List<JobAbilityBuff>();
         foreach (var (name, isOn, ability, job) in Abilities)
         {
             if (!isOn(b)) continue;
             if (job == build.MainJob && Host.CanUseJobAbility(ability, 99, isMainJob: true))
-                list.Add(new JobAbilityBuff(ability)); // level 99 with the capped job points and merits
+                list.Add(new JobAbilityBuff(ability));
             else if (job == build.SubJob && Host.CanUseJobAbility(ability, build.SubJobLevel, isMainJob: false)
                      && ability is not (JobAbility.Innin or JobAbility.Yonin or JobAbility.Composure))
-                // Job points and merits belong to the main job only.
                 list.Add(new JobAbilityBuff(ability, Level: build.SubJobLevel, JobPointLevels: 0, MeritLevels: 0));
+            else if (PartyAbilities.Contains(ability))
+                list.Add(new JobAbilityBuff(ability));
             else if (job == build.SubJob)
                 warnings.Add(new(name, $"is not available to a /{job.Abbreviation()} at level {build.SubJobLevel} (main job only, or a higher level); it is not applied."));
             else
                 warnings.Add(new(name, $"is a {job.Abbreviation()} ability and the player is not {job.Abbreviation()}; it is not applied."));
         }
 
-        // The engine rejects abilities that overwrite each other; the first one is kept.
         DropConflict(list, JobAbility.Berserk, JobAbility.Defender, "Berserk", "Defender", warnings);
         DropConflict(list, JobAbility.Warcry, JobAbility.BloodRage, "Warcry", "Blood Rage", warnings);
         return list;
@@ -247,12 +221,6 @@ public sealed partial class EngineMapping
             warnings.Add(new(dropName, $"and {keepName} overwrite each other; only {keepName} is applied."));
     }
 
-    // ------------------------------------------------------------------------------------------------ not in the engine
-
-    /// <summary>
-    /// <see cref="BuffState"/> toggles the engine has no input for. Each one that is on becomes a warning, so the user sees that
-    /// the result does not include it.
-    /// </summary>
     internal static readonly (string Name, Func<BuffState, bool> IsOn)[] Unsupported =
     [
         ("Protect IV", b => b.ProtectIV), ("Protect V", b => b.ProtectV), ("Shell IV", b => b.ShellIV), ("Shell V", b => b.ShellV),
@@ -275,12 +243,6 @@ public sealed partial class EngineMapping
             if (isOn(b)) warnings.Add(new(name, "is not computed by the engine; results do not include it."));
     }
 
-    /// <summary>
-    /// Every <see cref="BuffState"/> property and how the adapter treats it, so a new UI buff cannot be forgotten (a test checks
-    /// that this covers every property). Values: "mapped" (to <see cref="BuffSelection"/>), "debuff" (to
-    /// <see cref="DebuffSelection"/> via <see cref="MapDebuffs"/>), "condition" (spell/WS conditions, wired with the calculators),
-    /// "app" (read by app code, e.g. casting time), "unused" (a potency input the engine replaces with its own data), "warned".
-    /// </summary>
     internal static readonly IReadOnlyDictionary<string, string> BuffPropertyCoverage = BuildCoverage();
 
     private static Dictionary<string, string> BuildCoverage()
@@ -289,6 +251,8 @@ public sealed partial class EngineMapping
         foreach (var p in new[]
                  {
                      nameof(BuffState.Haste), nameof(BuffState.Haste2), nameof(BuffState.BoostStr),
+                     nameof(BuffState.BoostDex), nameof(BuffState.BoostVit), nameof(BuffState.BoostAgi), nameof(BuffState.BoostInt),
+                     nameof(BuffState.BoostMnd), nameof(BuffState.BoostChr),
                      nameof(BuffState.Storm), nameof(BuffState.Storm2), nameof(BuffState.StormElement),
                      nameof(BuffState.SongPlus), nameof(BuffState.Song1), nameof(BuffState.Song2), nameof(BuffState.Song3),
                      nameof(BuffState.Song4), nameof(BuffState.Song5), nameof(BuffState.SoulVoice), nameof(BuffState.Marcato),
@@ -304,7 +268,6 @@ public sealed partial class EngineMapping
                      nameof(BuffState.Sharpshot),
                  })
             c[p] = "mapped";
-        // Spell conditions (Klimaform, Ebullience, Futae) and weapon skill options (Sneak Attack, Trick Attack): EngineCalculator.
         foreach (var p in new[]
                  {
                      nameof(BuffState.Klimaform), nameof(BuffState.Ebullience), nameof(BuffState.Futae),
