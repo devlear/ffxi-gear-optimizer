@@ -29,7 +29,8 @@ public sealed record BuilderRequest(string MainJob, string SubJob, int MainJobLe
     public const int MaxTimeBudgetMs = 60_000;
 }
 
-public sealed record BuilderProgress(long NodesVisited, long ElapsedMs, IReadOnlyList<StatTotal>? BestTotals, bool HasFeasible);
+public sealed record BuilderProgress(long NodesVisited, long ElapsedMs, IReadOnlyList<StatTotal>? BestTotals, bool HasFeasible,
+    IReadOnlyDictionary<string, string>? BestSet = null);
 
 /// <summary>How a result was searched: the Builder's exact search, or the Hill Climb (runs with an engine goal).</summary>
 public enum BuilderSearch { Exact, HillClimb }

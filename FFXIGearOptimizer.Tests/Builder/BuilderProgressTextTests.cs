@@ -29,4 +29,20 @@ public class BuilderProgressTextTests
         var text = BuilderProgressText.Format(new BuilderProgress(10, 500, [Total("acc", 5, 4)], false), id => id);
         text.Should().EndWith("best: acc 4/5 (requirements not met)");
     }
+
+    [Fact]
+    public void BestSet_NullOrEmpty_ReturnsNoLines()
+    {
+        BuilderProgressText.BestSet(new BuilderProgress(1, 1, null, false)).Should().BeEmpty();
+        BuilderProgressText.BestSet(new BuilderProgress(1, 1, null, false, new Dictionary<string, string>())).Should().BeEmpty();
+    }
+
+    [Fact]
+    public void BestSet_FollowsSlotOrder()
+    {
+        var set = new Dictionary<string, string> { ["feet"] = "A", ["main"] = "B", ["head"] = "C" };
+
+        BuilderProgressText.BestSet(new BuilderProgress(1, 1, null, false, set))
+            .Should().Equal(("main", "B"), ("head", "C"), ("feet", "A"));
+    }
 }

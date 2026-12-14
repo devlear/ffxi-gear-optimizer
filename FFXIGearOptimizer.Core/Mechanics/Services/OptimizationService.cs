@@ -252,9 +252,10 @@ public class OptimizationService : IOptimizationService
     {
         var context = search.Run!.Context;
         var scorer = _evaluator.GoalScorer(context);
-        var raw = scorer.Raw(search.BestSet, _evaluator.RunStats(context));
+        var set = search.BestSet;
+        var raw = scorer.Raw(set, _evaluator.RunStats(context));
         return new BuilderProgress(Interlocked.Read(ref _evaluations), clock.ElapsedMilliseconds, scorer.Evaluator.Totals(raw),
-            scorer.Evaluator.IsFeasible(raw));
+            scorer.Evaluator.IsFeasible(raw), BuilderProgressText.SetNames(set));
     }
 
     /// <summary>

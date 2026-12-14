@@ -217,6 +217,48 @@ public class GearBuilderProgressTests
         last.BestTotals!.Select(t => (t.StatId, t.Raw)).Should().Equal(result.Totals.Select(t => (t.StatId, t.Raw)));
     }
 
+    private static Dictionary<string, string> Named(BuilderResult r) =>
+        r.BestSet.Where(kv => kv.Value != null).ToDictionary(kv => kv.Key, kv => kv.Value!.Name);
+
+    [Fact]
+    public async Task ExactSearch_Progress_CarriesBestSet()
+    {
+        var progress = new Recorder();
+
+        var result = await Service(SmallFixture())
+            .BuildAsync(Request(SmallGoals) with { TimeBudgetMs = null }, progress, TestContext.Current.CancellationToken);
+
+        var reports = progress.Snapshot();
+        reports.Should().NotBeEmpty();
+        reports[^1].Report.BestSet.Should().NotBeNullOrEmpty().And.BeEquivalentTo(Named(result));
+    }
+
+    [Fact]
+    public async Task ExactSearch_LiveProgress_CarriesBestSet()
+    {
+        var progress = new Recorder();
+
+        await Service(SlowFixture()).BuildAsync(Request(SlowGoals) with { TimeBudgetMs = 1_500 }, progress,
+            TestContext.Current.CancellationToken);
+
+        var reports = progress.Snapshot().Select(r => r.Report).ToList();
+        reports.Should().NotBeEmpty();
+        reports.Where(r => r.BestTotals != null).Should().OnlyContain(r => r.BestSet != null);
+        reports.SelectMany(r => r.BestSet?.Keys ?? []).Should().OnlyContain(k => BuilderResultSummary.SlotOrder.Contains(k));
+    }
+
+    [Fact]
+    public async Task GearBuilderService_Progress_CarriesBestSet()
+    {
+        var locked = new Dictionary<string, GearItem?> { ["head"] = Item("Locked Hat", "Head", meva: 1) };
+        var progress = new Recorder();
+
+        var result = await Service(SmallFixture())
+            .BuildAsync(Request(SmallGoals, locked) with { TimeBudgetMs = null }, progress, new CancellationToken(true));
+
+        progress.Snapshot()[^1].Report.BestSet.Should().NotBeNullOrEmpty().And.BeEquivalentTo(Named(result));
+    }
+
     [Fact]
     public async Task Progress_IsThrottled()
     {
