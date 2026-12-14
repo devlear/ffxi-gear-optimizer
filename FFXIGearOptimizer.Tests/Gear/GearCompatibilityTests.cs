@@ -184,7 +184,7 @@ public class GearCompatibilityTests
     [Fact]
     public void BlockedSlots_NamesTheSlotsAnItemBlocks()
     {
-        GearCompatibility.BlockedSlots(Item("Onca Suit", "Body")).Should().BeEquivalentTo(["legs"]);
+        GearCompatibility.BlockedSlots(Item("Onca Suit", "Body")).Should().BeEquivalentTo(["hands", "legs", "feet"]);
         GearCompatibility.BlockedSlots(Item("respite cloak", "Body")).Should().BeEquivalentTo(["head"]);
         GearCompatibility.BlockedSlots(Item("Ebers Bliaut +3", "Body")).Should().BeEmpty();
         GearCompatibility.BlockedSlots(null).Should().BeEmpty();

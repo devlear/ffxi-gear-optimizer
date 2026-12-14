@@ -99,7 +99,6 @@ public class GearService : IGearService
         var items = await GetEquipmentBySlotInternal(slot);
         var normalizedSlot = slot.ToLowerInvariant();
 
-        // Apply ammo filtering based on ranged weapon
         if (normalizedSlot == "ammo" && playerState != null)
         {
             var ranged = playerState.Equipment.GetValueOrDefault("ranged")?.EquippedItem;
@@ -113,30 +112,22 @@ public class GearService : IGearService
                 else if (rangedType == "Crossbow")
                     items = items.Where(i => i.Type == "Bolt" || i.Type == "Ammo" || i.Type == "None");
                 else if (rangedType == "Throwing")
-                    items = Enumerable.Empty<GearItem>(); // Throwing weapons like boomerangs block the ammo slot
+                    items = Enumerable.Empty<GearItem>();
             }
         }
         
-        // Apply main/sub restrictions
         if (playerState != null)
         {
             if (normalizedSlot == "main")
             {
-                // Grips and Shields and generic Ammo items can NEVER be in main
                 items = items.Where(i => i.Type != "Grip" && i.Type != "Shield" && i.Type != "Ammo"
                     && GearCompatibility.CanEquipIn(i, "main"));
             }
             else if (normalizedSlot == "sub")
             {
-                // Same rules as the optimizers (GearCompatibility classifies sub weapons by SkillType,
-                // since weapons.json leaves "Type" unset for most weapons).
                 var main = playerState.Equipment.GetValueOrDefault("main")?.EquippedItem;
-                bool hasDualWield = false;
-                if (main != null && GearCompatibility.Is1H(main))
-                {
-                    var traits = await _traitService.GetActiveTraitsAsync(playerState.MainJob, playerState.Level);
-                    hasDualWield = traits.Any(t => t.Name == "Dual Wield");
-                }
+                bool hasDualWield = main != null && GearCompatibility.Is1H(main)
+                    && await _traitService.HasDualWieldAsync(playerState.MainJob, playerState.Level, playerState.SubJob, playerState.SubJobLevel);
                 items = items.Where(i => GearCompatibility.IsWeaponPairValid(main, i, hasDualWield));
             }
         }

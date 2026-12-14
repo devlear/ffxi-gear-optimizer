@@ -77,18 +77,18 @@ public class HillClimbBatchTests
             OptimizationExclusionTests.NarrowingRequest(OptimizationExclusionTests.StrGoalsWithEngine)),
         "WsDamage" => WsDamageFixture(),
         "WeaponFollowUps" => WeaponFollowUpsFixture(),
-        "OncaSuitSeededLegs" => OncaSuitFixture(),
+        "BehemothSuitSeededLegs" => BehemothSuitFixture(),
         "CloakAndHoseSeeded" => CloakAndHoseFixture(),
         _ => throw new ArgumentOutOfRangeException(nameof(name)),
     };
 
     public static TheoryData<string> Cases() => new("HpMax", "DtMaxWithFloor", "StrAttackMix", "VrRingStr", "WsDamage", "WeaponFollowUps",
-        "OncaSuitSeededLegs", "CloakAndHoseSeeded");
+        "BehemothSuitSeededLegs", "CloakAndHoseSeeded");
 
-    private static Fixture OncaSuitFixture()
+    private static Fixture BehemothSuitFixture()
     {
         var gear = OptimizationExclusionTests.MixedStatGear();
-        gear["body"] = [.. gear["body"], new GearItem { Name = "Onca Suit", Jobs = ["All"], Type = "Equipment", HP = 1000 }];
+        gear["body"] = [.. gear["body"], new GearItem { Name = "Behemoth Suit", Jobs = ["All"], Type = "Equipment", HP = 1000 }];
         var request = OptimizationExclusionTests.NarrowingRequest(OptimizationExclusionTests.HpGoals) with
         {
             CurrentGear = new Dictionary<string, GearItem?> { ["body"] = gear["body"][0], ["legs"] = gear["legs"][0] },
@@ -143,9 +143,9 @@ public class HillClimbBatchTests
     {
         GearCompatibility.Conflicts(result.BestSet).Should().BeFalse("the hill-climb never returns a blocked slot with an item in it");
         var names = GoalRunAsserts.Names(result);
-        if (caseName == "OncaSuitSeededLegs")
+        if (caseName == "BehemothSuitSeededLegs")
         {
-            names["body"].Should().Be("Onca Suit");
+            names["body"].Should().Be("Behemoth Suit");
             names["legs"].Should().BeNull();
             return;
         }

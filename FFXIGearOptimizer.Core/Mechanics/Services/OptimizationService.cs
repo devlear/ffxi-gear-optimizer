@@ -206,9 +206,7 @@ public class OptimizationService : IOptimizationService
         search.BestSet = bestSet;
 
         int subJobLevel = 49 + request.MasterLevel / 5;
-        var mainTraits = await _traitService.GetActiveTraitsAsync(mainJob, request.MainJobLevel + request.MasterLevel);
-        var subTraits  = await _traitService.GetActiveTraitsAsync(subJob, subJobLevel);
-        bool hasDualWield = mainTraits.Any(t => t.Name == "Dual Wield") || subTraits.Any(t => t.Name == "Dual Wield");
+        bool hasDualWield = await _traitService.HasDualWieldAsync(mainJob, request.MainJobLevel + request.MasterLevel, subJob, subJobLevel);
 
         if (request.Availability is { } availability)
         {

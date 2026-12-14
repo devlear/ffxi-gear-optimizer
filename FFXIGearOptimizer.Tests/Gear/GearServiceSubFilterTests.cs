@@ -12,10 +12,6 @@ using Xunit;
 
 namespace FFXIGearOptimizer.Tests.Gear;
 
-/// <summary>
-/// The sub-slot dropdown filter must classify sub weapons by SkillType: weapons.json leaves "Type"
-/// unset for most weapons (e.g. Reikikon, Pandit's Staff).
-/// </summary>
 [Collection("PlayerState")]
 public class GearServiceSubFilterTests
 {
@@ -33,11 +29,12 @@ public class GearServiceSubFilterTests
         return mock.Object;
     }
 
-    private static GearService CreateService(bool dualWield)
+    private static GearService CreateService(bool dualWield, string? onlyJob = null)
     {
         var traits = new Mock<ITraitService>();
         traits.Setup(t => t.GetActiveTraitsAsync(It.IsAny<string>(), It.IsAny<int>()))
-            .ReturnsAsync(dualWield ? [new JobTrait { Name = "Dual Wield", Level = 1, Value = 1 }] : Array.Empty<JobTrait>());
+            .ReturnsAsync((string job, int _) => dualWield && (onlyJob == null || string.Equals(job, onlyJob, StringComparison.OrdinalIgnoreCase))
+                ? [new JobTrait { Name = "Dual Wield", Level = 1, Value = 1 }] : Array.Empty<JobTrait>());
 
         return new GearService(
             Repo(TypedSword, UntypedClub, UntypedStaff, UntypedH2H),
@@ -46,12 +43,22 @@ public class GearServiceSubFilterTests
             Repo<Legs>(), Repo<Feet>(), traits.Object);
     }
 
-    private static async Task<IReadOnlyList<string>> SubNames(bool dualWield, GearItem? main)
+    private static async Task<IReadOnlyList<string>> SubNames(bool dualWield, GearItem? main, string? dualWieldJob = null,
+        string mainJob = "WAR", string subJob = "NIN")
     {
         var state = new PlayerState(TestStaticData.JobData());
+        state.SetMainJob(mainJob);
+        state.SetSubJob(subJob);
         state.Equipment["main"].EquippedItem = main;
-        var items = await CreateService(dualWield).GetEquipmentBySlot("sub", "All", state);
+        var items = await CreateService(dualWield, dualWieldJob).GetEquipmentBySlot("sub", "All", state);
         return items.Select(i => i.Name).ToList();
+    }
+
+    [Fact]
+    public async Task OneHandMain_DualWieldFromTheSubJob_OffersOneHandWeapons()
+    {
+        var names = await SubNames(dualWield: true, main: TypedSword, dualWieldJob: "DNC", mainJob: "RDM", subJob: "DNC");
+        names.Should().BeEquivalentTo(["Genmei Shield", "Naegling", "Gada"]);
     }
 
     [Fact]

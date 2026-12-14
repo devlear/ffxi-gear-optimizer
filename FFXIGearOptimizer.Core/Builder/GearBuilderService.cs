@@ -103,9 +103,8 @@ public sealed class GearBuilderService : IGearBuilderService
             ct.ThrowIfCancellationRequested();
 
             var subJobLevel = 49 + request.MasterLevel / 5;
-            var mainTraits = await _traitService.GetActiveTraitsAsync(mainJob, request.MainJobLevel + request.MasterLevel).WaitAsync(ct);
-            var subTraits = await _traitService.GetActiveTraitsAsync(request.SubJob ?? string.Empty, subJobLevel).WaitAsync(ct);
-            hasDualWield = mainTraits.Any(t => t.Name == "Dual Wield") || subTraits.Any(t => t.Name == "Dual Wield");
+            hasDualWield = await _traitService.HasDualWieldAsync(mainJob, request.MainJobLevel + request.MasterLevel, request.SubJob, subJobLevel)
+                .WaitAsync(ct);
 
             var excluded = request.ExcludedItemNames is { Count: > 0 }
                 ? new HashSet<string>(request.ExcludedItemNames, StringComparer.OrdinalIgnoreCase)
