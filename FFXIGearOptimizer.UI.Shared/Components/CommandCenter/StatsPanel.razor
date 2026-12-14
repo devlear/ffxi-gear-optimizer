@@ -62,6 +62,13 @@
                 @Line(statName, GetStatValue(statName))
             }
         }
+        @foreach (var rowName in DamageEstimates.PickRows(OptimizerState.SelectedWeaponSkill, OptimizerState.SelectedSpell, SelectedSpell is { Type: not SpellType.Other }))
+        {
+            if (!OptimizerState.EnabledOptimizationStats.Contains(rowName))
+            {
+                @Line(rowName, GetStatValue(rowName))
+            }
+        }
     </div>
 
     <div class="cc-chips">
@@ -70,6 +77,8 @@
     </div>
 
     <EngineWarningList Warnings="State.EngineWarnings" Title="The stats leave out:" Class="mt-2" />
+    <EngineWarningList Warnings="Estimates.Ws?.Warnings" Title="WS damage leaves out:" Class="mt-2" />
+    <EngineWarningList Warnings="Estimates.Spell?.Warnings" Title="Spell damage leaves out:" Class="mt-2" />
 </section>
 
 <style>
