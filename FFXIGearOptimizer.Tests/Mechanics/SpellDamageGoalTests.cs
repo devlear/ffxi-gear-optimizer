@@ -46,7 +46,7 @@ public class SpellDamageGoalTests
     private static GearItem MageHat => new() { Name = "Mage Hat", Jobs = AllJobs, Type = "Equipment", INT = 30, MagicAttack = 40, MagicAccuracy = 30 };
     private static GearItem WarriorHelm => new() { Name = "Warrior Helm", Jobs = AllJobs, Type = "Equipment", STR = 40, Attack = 40, Accuracy = 40 };
 
-    private static TestStatSource NukeStats() => new((_, goal, set) => goal == HillClimbEvaluatorCore.SpellDamage
+    private static TestStatSource NukeStats() => new((_, goal, set) => goal == EngineStatNames.SpellDamage
         ? 1000 + set.Values.Where(i => i != null).Sum(i => i!.INT * 3 + i.MagicAttack * 5 + i.MagicAccuracy)
         : null);
 
@@ -152,7 +152,7 @@ public class SpellDamageGoalTests
     [Fact]
     public void Narrowing_SpellDamage_ComparesEveryStat_HigherIsBetter()
     {
-        var inputs = CandidateNarrower.InputsFor(NukeRequest([new(HillClimbEvaluatorCore.SpellDamage, OptimizationTarget.Maximize)]));
+        var inputs = CandidateNarrower.InputsFor(NukeRequest([new(EngineStatNames.SpellDamage, OptimizationTarget.Maximize)]));
 
         inputs.Should().Equal(new NarrowingInput(NarrowingInput.AllStats, InputDirection.Higher));
     }
@@ -164,7 +164,7 @@ public class SpellDamageGoalTests
         var mabBelt = new GearItem { Name = "MAB Belt", Jobs = AllJobs, Type = "Equipment", INT = 10, MagicAttack = 20 };
         var obi = new GearItem { Name = "Hachirin-no-Obi", Jobs = AllJobs, Type = "Equipment" };
         var dominated = new GearItem { Name = "Weak Belt", Jobs = AllJobs, Type = "Equipment", INT = 5, MagicAttack = 5 };
-        var inputs = CandidateNarrower.InputsFor(NukeRequest([new(HillClimbEvaluatorCore.SpellDamage, OptimizationTarget.Maximize)]))!;
+        var inputs = CandidateNarrower.InputsFor(NukeRequest([new(EngineStatNames.SpellDamage, OptimizationTarget.Maximize)]))!;
 
         var kept = CandidateNarrower.Narrow("waist", [plain, mabBelt, obi, dominated, null!], inputs, TestStatSource.Raw, seedItem: null,
             alwaysKeep: i => i.Name == "Hachirin-no-Obi");
@@ -193,7 +193,7 @@ public class SpellDamageGoalEngineTests
     private static HillClimbEvaluatorCore Core() => new(new EngineHillClimbStats(TestEngine.Calculator));
 
     private static HillClimbRunContext NukeContext(BuffState buffs, bool burst, List<OptimizationObjective>? objectives = null) =>
-        new(SpellDamageGoalTests.NukeRequest(objectives ?? [new(HillClimbEvaluatorCore.SpellDamage, OptimizationTarget.Maximize)], burst),
+        new(SpellDamageGoalTests.NukeRequest(objectives ?? [new(EngineStatNames.SpellDamage, OptimizationTarget.Maximize)], burst),
             buffs, new DebuffState(), "BLM", "RDM", null, 1000, new EnemyDto(SpellDamageGoalTests.TestEnemy()), false,
             new Dictionary<string, IReadOnlyList<GearItem?>>(), SpellDamageGoalTests.StoneVi(), burst);
 
@@ -300,6 +300,6 @@ public class SpellDamageGoalEngineTests
         };
         var run = new HillClimbEvaluatorCore(stats).RunStats(ctx);
         run.IsSkipped(0).Should().BeTrue();
-        run.Warnings.Should().Contain(w => w.Subject == $"Goal \"{HillClimbEvaluatorCore.SpellDamage}\"" && w.Message.Contains("Not A Spell QA"));
+        run.Warnings.Should().Contain(w => w.Subject == $"Goal \"{EngineStatNames.SpellDamage}\"" && w.Message.Contains("Not A Spell QA"));
     }
 }

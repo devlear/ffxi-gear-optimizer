@@ -63,7 +63,7 @@ public class OptimizationService : IOptimizationService
 
     internal bool ForceCooperative { get; init; }
 
-    internal bool AllowStatOnlyGoals { get; set; }
+    internal bool AllowStatOnlyGoals { get; init; }
 
     internal Func<Task> YieldAsync { get; init; } = () => Task.Delay(1);
 
@@ -262,10 +262,9 @@ public class OptimizationService : IOptimizationService
         await CountEvaluation();
         double[] bestScore = await _evaluator.ScoreAsync(context, bestSet);
 
-        IReadOnlyList<int> unreadGoals = [];
-        var inputs = DisableNarrowing ? null : CandidateNarrower.InputsFor(request, out unreadGoals);
+        var inputs = DisableNarrowing ? null : CandidateNarrower.InputsFor(request);
         bool narrowed = inputs != null
-            && await NarrowCandidatesAsync(candidates, inputs, unreadGoals, bestSet, runStats, pacer,
+            && await NarrowCandidatesAsync(candidates, inputs, bestSet, runStats, pacer,
                 _evaluator.GoalScorer(context));
 
         Func<Task> beforeEvaluation = pacer == null
@@ -436,31 +435,11 @@ public class OptimizationService : IOptimizationService
     }
 
     private static async Task<bool> NarrowCandidatesAsync(Dictionary<string, List<GearItem>> candidates, IReadOnlyList<NarrowingInput> inputs,
-        IReadOnlyList<int> unreadGoals, Dictionary<string, GearItem?> bestSet, IHillClimbRunStats runStats, CooperativePacer? pacer,
+        Dictionary<string, GearItem?> bestSet, IHillClimbRunStats runStats, CooperativePacer? pacer,
         GoalRunScorer goalScorer)
     {
         var goalDirections = Enumerable.Range(0, goalScorer.Evaluator.VectorLength).Select(goalScorer.Evaluator.LowerIsBetter).ToArray();
         bool IsSetPiece(GearItem item) => goalScorer.Evaluator.SetBonuses?.CountsOf([item]).Any(c => c > 0) == true;
-        var emptySet = new Dictionary<string, GearItem?>();
-        double[]? emptyValues = null;
-        var seedValues = new Dictionary<string, double[]>();
-        double[] Read(Dictionary<string, GearItem?> set)
-        {
-            var values = new double[runStats.GoalCount];
-            runStats.Read(set, values);
-            return values;
-        }
-        bool Differ(double[] a, double[] b) => unreadGoals.Any(goal => a[goal] != b[goal]);
-        bool ChangesAnUnreadGoal(GearItem item, string slot)
-        {
-            if (unreadGoals.Count == 0) return false;
-            emptyValues ??= Read(emptySet);
-            if (Differ(Read(new Dictionary<string, GearItem?> { [slot] = item }), emptyValues)) return true;
-            var withoutSlot = new Dictionary<string, GearItem?>(bestSet) { [slot] = null };
-            if (!seedValues.TryGetValue(slot, out var seedWithout)) seedValues[slot] = seedWithout = Read(withoutSlot);
-            withoutSlot[slot] = item;
-            return Differ(Read(withoutSlot), seedWithout);
-        }
 
         bool narrowed = false;
         foreach (var slot in candidates.Keys.ToList())
@@ -473,7 +452,7 @@ public class OptimizationService : IOptimizationService
             if (itemStats.Values.Any(stats => stats == null)) continue;
             var goals = new GoalDominance(goalDirections, item => goalScorer.ItemVector(slot, item));
             candidates[slot] = CandidateNarrower.Narrow(slot, candidates[slot], inputs, item => itemStats[item]!, bestSet[slot],
-                item => runStats.AlwaysKeep(item, slot) || ChangesAnUnreadGoal(item, slot) || IsSetPiece(item),
+                item => runStats.AlwaysKeep(item, slot) || IsSetPiece(item),
                 item => runStats.SkillOf(item, slot), goals);
             narrowed = true;
         }

@@ -134,7 +134,7 @@ public class GearWeatherDataTests(WebApplicationFactory<Program> factory) : ICla
 
     [Fact]
     [Trait("Category", "Data")]
-    public async Task HillClimb_Worker_SeesTheSameWeatherFitness_AsTheCore()
+    public async Task HillClimb_Worker_SeesTheSameWeatherScore_AsTheCore()
     {
         var tekko = (await factory.Services.GetRequiredService<IGearService>().GetEquipmentBySlot("hands"))
             .Single(i => i.Name == "Shigure Tekko +1");
@@ -145,7 +145,7 @@ public class GearWeatherDataTests(WebApplicationFactory<Program> factory) : ICla
         var empty = new[] { "main", "sub", "ranged", "ammo", "head", "neck", "ear1", "ear2", "body", "hands", "ring1", "ring2", "back", "waist", "legs", "feet" }
             .ToDictionary(s => s, _ => (GearItem?)null);
 
-        async Task<(double? Core, double? Worker, bool Kept)> Fitness(BuffState buffs)
+        async Task<(double? Core, double? Worker, bool Kept)> Score(BuffState buffs)
         {
             var ctx = new HillClimbRunContext(request, buffs, new DebuffState(), "NIN", "WAR", null, 1000, null, false,
                 new Dictionary<string, IReadOnlyList<GearItem?>> { ["hands"] = [null, tekko] });
@@ -153,12 +153,12 @@ public class GearWeatherDataTests(WebApplicationFactory<Program> factory) : ICla
             var host = new HillClimbWorkerHost(core);
             host.Start(HillClimbWire.SerializeStart(runId, ctx));
             var batch = HillClimbWire.SerializeCandidates(runId, HillClimbItemIndex.For(ctx), empty, "hands", [tekko]);
-            var (_, fitness) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(batch));
-            return ((await core.EvaluateCandidateAsync(ctx, empty, "hands", tekko))?.Sum(), fitness[0]?.Sum(), core.RunStats(ctx).AlwaysKeep(tekko, "hands"));
+            var (_, scores) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(batch));
+            return ((await core.EvaluateCandidateAsync(ctx, empty, "hands", tekko))?.Sum(), scores[0]?.Sum(), core.RunStats(ctx).AlwaysKeep(tekko, "hands"));
         }
 
-        var water = await Fitness(new BuffState { Storm = true, StormElement = "Water" });
-        var fire = await Fitness(new BuffState { Storm = true, StormElement = "Fire" });
+        var water = await Score(new BuffState { Storm = true, StormElement = "Water" });
+        var fire = await Score(new BuffState { Storm = true, StormElement = "Fire" });
 
         water.Worker.Should().Be(water.Core);
         fire.Worker.Should().Be(fire.Core);

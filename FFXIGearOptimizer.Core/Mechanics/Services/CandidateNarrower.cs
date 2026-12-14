@@ -24,25 +24,16 @@ internal static class CandidateNarrower
 
     public static IReadOnlyList<NarrowingInput>? InputsFor(OptimizationRequest request)
     {
-        var inputs = InputsFor(request, out var unread);
-        return unread.Count == 0 ? inputs : null;
-    }
-
-    public static IReadOnlyList<NarrowingInput>? InputsFor(OptimizationRequest request, out IReadOnlyList<int> unreadGoals)
-    {
-        unreadGoals = [];
-
         var inputs = new List<NarrowingInput>();
-        var unread = new List<int>();
-        for (var index = 0; index < request.Objectives.Count; index++)
+        var anyUnread = false;
+        foreach (var (stat, target) in request.Objectives)
         {
-            var (stat, target) = request.Objectives[index];
             var higherWanted = target == OptimizationTarget.Maximize;
             var goal = EngineStatNames.Translate(stat, request.SelectedWeaponSkill);
             switch (HillClimbStatInputs.InputsFor(goal, out var table))
             {
                 case HillClimbStatInputs.GoalInputs.Unknown:
-                    unread.Add(index);
+                    anyUnread = true;
                     continue;
                 case HillClimbStatInputs.GoalInputs.None:
                     continue;
@@ -54,7 +45,7 @@ internal static class CandidateNarrower
                 inputs.Add(new(rawStat, higherWanted ? whenHigher : Flip(whenHigher)));
         }
 
-        unreadGoals = unread;
+        if (anyUnread) return null;
         var distinct = inputs.Distinct().ToList();
         return distinct.Count == 0 ? null : distinct;
     }

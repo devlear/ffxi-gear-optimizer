@@ -35,7 +35,8 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
     private async Task<Spell> SpellNamed(string name) =>
         (await Sp.GetRequiredService<IRepository<Spell>>().GetAllAsync()).First(s => s.Name == name);
 
-    private OptimizationService Service(OptimizerState state, bool disableNarrowing = false, Dictionary<string, List<GearItem>>? gear = null)
+    private OptimizationService Service(OptimizerState state, bool disableNarrowing = false, Dictionary<string, List<GearItem>>? gear = null,
+        bool allowStatOnlyGoals = false)
     {
         IGearService gearService = Sp.GetRequiredService<IGearService>();
         if (gear != null)
@@ -49,6 +50,7 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
             state, Sp.GetRequiredService<PlayerState>(), Sp.GetRequiredService<IHillClimbStatSource>(), Sp.GetRequiredService<IRepository<Enemy>>(),
             spellRepository: Sp.GetRequiredService<IRepository<Spell>>())
         {
+            AllowStatOnlyGoals = allowStatOnlyGoals,
             DisableNarrowing = disableNarrowing,
         };
     }
@@ -136,7 +138,7 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
 
     [Fact]
     [Trait("Category", "Data")]
-    public async Task NukeRun_WorkerFitness_MatchesLocalFitness()
+    public async Task NukeRun_WorkerScores_MatchLocalScores()
     {
         var core = new HillClimbEvaluatorCore(Sp.GetRequiredService<IHillClimbStatSource>());
         var gear = Sp.GetRequiredService<IGearService>();
@@ -163,13 +165,13 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
 
         foreach (var (slot, items) in candidates)
         {
-            var (_, fitness) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(
+            var (_, scores) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(
                 HillClimbWire.SerializeCandidates(runId, index, bestSet, slot, items)));
             var expected = new List<double[]?>();
             foreach (var item in items) expected.Add(await core.EvaluateCandidateAsync(ctx, bestSet, slot, item));
 
-            GoalRunAsserts.Scores(fitness).Should().Equal(GoalRunAsserts.Scores(expected), $"slot {slot}");
-            GoalRunAsserts.Scores(fitness.Where(f => f != null)).Distinct().Should().HaveCountGreaterThan(1, $"slot {slot} compares real, differing spell damage");
+            GoalRunAsserts.Scores(scores).Should().Equal(GoalRunAsserts.Scores(expected), $"slot {slot}");
+            GoalRunAsserts.Scores(scores.Where(f => f != null)).Distinct().Should().HaveCountGreaterThan(1, $"slot {slot} compares real, differing spell damage");
         }
     }
 
@@ -177,7 +179,7 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
     public void WireFormat_RoundTrip_SpellAndBurst()
     {
         var spell = new Spell { Id = 3, Name = "Doton: San", Type = SpellType.Ninjutsu, Element = "Earth", Tier = "San", MpCost = 0, Jobs = ["nin"] };
-        var request = new OptimizationRequest([new(HillClimbEvaluatorCore.SpellDamage, OptimizationTarget.Maximize)], [], "NIN", "WAR", 99, 0, 0,
+        var request = new OptimizationRequest([new(EngineStatNames.SpellDamage, OptimizationTarget.Maximize)], [], "NIN", "WAR", 99, 0, 0,
             new Dictionary<string, GearItem?>(), SelectedEnemyId: "4", SelectedSpell: "Doton: San", MagicBurst: true);
         var ctx = new HillClimbRunContext(request, new BuffState(), new DebuffState(), "NIN", "WAR", null, 1000, new EnemyDto { Name = "E" },
             false, new Dictionary<string, IReadOnlyList<GearItem?>>(), spell, MagicBurst: true);
@@ -281,8 +283,7 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
         var state = new OptimizerState();
         var spell = await SpellNamed(spellName);
         var request = CastingRequest(job, sub, spellName, [new(goal, StatGoalKind.Minimize)], state.Buffs);
-        var service = Service(state);
-        service.AllowStatOnlyGoals = true;
+        var service = Service(state, allowStatOnlyGoals: true);
 
         var result = await service.OptimizeGoalsAsync(request, ct: TestContext.Current.CancellationToken);
 

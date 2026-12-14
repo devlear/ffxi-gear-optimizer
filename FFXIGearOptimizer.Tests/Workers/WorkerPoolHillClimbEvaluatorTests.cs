@@ -32,7 +32,7 @@ public class WorkerPoolHillClimbEvaluatorTests
         public async Task<string> SendAsync(int worker, string kind, string json, CancellationToken ct)
         {
             Sends.Enqueue((worker, kind, json));
-            var reply = OnSend != null ? OnSend(worker, kind, json, ct) : Task.FromResult(IndexFitness(json));
+            var reply = OnSend != null ? OnSend(worker, kind, json, ct) : Task.FromResult(IndexScores(json));
             await Task.Yield();
             return await reply;
         }
@@ -51,7 +51,7 @@ public class WorkerPoolHillClimbEvaluatorTests
 
     private static GearItem?[] ItemsOf(string candidatesJson) => HillClimbWire.DecodeCandidates(candidatesJson).Items;
 
-    private static string IndexFitness(string candidatesJson)
+    private static string IndexScores(string candidatesJson)
     {
         var message = HillClimbWire.DecodeCandidates(candidatesJson);
         return HillClimbWire.SerializeResult(message.RunId, message.Items.Select(i => new[] { (double)IndexOf(i) }).ToArray());
@@ -98,7 +98,7 @@ public class WorkerPoolHillClimbEvaluatorTests
                 var first = IndexOf(ItemsOf(json)[0]);
                 await Task.Delay(5 + (100 - first) / 4, ct);
                 completions.Enqueue(first);
-                return IndexFitness(json);
+                return IndexScores(json);
             },
         };
         var pool = await ReadyPool(transport);
@@ -126,7 +126,7 @@ public class WorkerPoolHillClimbEvaluatorTests
         {
             OnSend = (_, _, json, _) =>
             {
-                if (!holdReplies) return Task.FromResult(IndexFitness(json));
+                if (!holdReplies) return Task.FromResult(IndexScores(json));
                 var reply = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
                 held.Enqueue((reply, json));
                 return reply.Task;
@@ -151,7 +151,7 @@ public class WorkerPoolHillClimbEvaluatorTests
         var resultsB = await pool.EvaluateCandidatesAsync(runB, EmptySet, "head", Items(100), ct);
         var late = held.ToArray();
         late[0].Reply.SetResult(HillClimbWire.SerializeError(runA, $"Batch is for run {runA}, current run is {runB}."));
-        late[1].Reply.SetResult(IndexFitness(late[1].Json));
+        late[1].Reply.SetResult(IndexScores(late[1].Json));
         late[2].Reply.SetException(new InvalidOperationException("late failure"));
         await Task.Delay(20, ct);
 
@@ -172,7 +172,7 @@ public class WorkerPoolHillClimbEvaluatorTests
         var runId = Guid.NewGuid();
         var transport = new FakeTransport(workers: 3)
         {
-            OnSend = (worker, _, json, _) => worker != 1 ? Task.FromResult(IndexFitness(json)) : failure switch
+            OnSend = (worker, _, json, _) => worker != 1 ? Task.FromResult(IndexScores(json)) : failure switch
             {
                 "throws" => Task.FromException<string>(new InvalidOperationException("worker 1 crashed")),
                 "errorReply" => Task.FromException<string>(new Microsoft.JSInterop.JSException("The worker is not initialized; send init first.")),
@@ -229,7 +229,7 @@ public class WorkerPoolHillClimbEvaluatorTests
     {
         public Task<int> StartAsync(string baseUrl) { onStart(); return Task.FromResult(2); }
         public Task BroadcastStartAsync(byte[] utf8Json) => Task.CompletedTask;
-        public Task<string> SendAsync(int worker, string kind, string json, CancellationToken ct) => Task.FromResult(IndexFitness(json));
+        public Task<string> SendAsync(int worker, string kind, string json, CancellationToken ct) => Task.FromResult(IndexScores(json));
         public Task WarnAsync(string message) => Task.CompletedTask;
     }
 
@@ -268,7 +268,7 @@ public class WorkerPoolHillClimbEvaluatorTests
             OnSend = async (worker, _, json, token) =>
             {
                 if (worker == 0) await Task.Delay(300, token);
-                return IndexFitness(json);
+                return IndexScores(json);
             },
         };
         var pool = await ReadyPool(transport);
@@ -298,7 +298,7 @@ public class WorkerPoolHillClimbEvaluatorTests
         {
             OnSend = (worker, _, json, _) =>
             {
-                if (worker != 1) return Task.FromResult(IndexFitness(json));
+                if (worker != 1) return Task.FromResult(IndexScores(json));
                 hungJson = json;
                 return hung.Task;
             },
@@ -317,7 +317,7 @@ public class WorkerPoolHillClimbEvaluatorTests
         transport.Warnings.Should().ContainSingle().Which.Should().Contain("no reply within 0.15 s");
 
         var sends = transport.Sends.Count;
-        hung.SetResult(IndexFitness(hungJson!));
+        hung.SetResult(IndexScores(hungJson!));
         await Task.Delay(20, ct);
         transport.Warnings.Should().ContainSingle();
         pool.IsReady.Should().BeFalse();

@@ -1,6 +1,5 @@
 using FFXIGearOptimizer.Core.Engine;
 using FFXIGearOptimizer.Core.Mechanics.Models;
-using FFXIGearOptimizer.Core.Mechanics.Services.HillClimb;
 using FFXIGearOptimizer.Core.Spells;
 
 namespace FFXIGearOptimizer.UI.Shared.Services;

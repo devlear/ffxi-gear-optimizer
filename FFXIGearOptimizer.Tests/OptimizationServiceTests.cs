@@ -475,7 +475,7 @@ public class OptimizationExclusionTests
 
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
-            optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
+            optimizerState, playerState, StrAsWsDamage(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
 
         var request = new OptimizationRequest(
             new List<OptimizationObjective>(),
@@ -483,10 +483,9 @@ public class OptimizationExclusionTests
             "WAR", "NONE", 99, 0, 0,
             new Dictionary<string, GearItem?>(),
             ExcludedItemNames: new List<string> { "Nyame Helm" },
-            Goals: StrGoals
+            Goals: StrGoalsWithEngine
         );
 
-        service.AllowStatOnlyGoals = true;
         var result = await service.OptimizeGoalsAsync(request);
 
         result.BestSet["head"].Should().NotBeNull();
@@ -520,17 +519,16 @@ public class OptimizationExclusionTests
 
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
-            optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
+            optimizerState, playerState, StrAsWsDamage(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
 
         var request = new OptimizationRequest(
             new List<OptimizationObjective>(),
             new List<string>(),
             "WAR", "NONE", 99, 0, 0,
             new Dictionary<string, GearItem?>(),
-            Goals: StrGoals
+            Goals: StrGoalsWithEngine
         );
 
-        service.AllowStatOnlyGoals = true;
         var result = await service.OptimizeGoalsAsync(request);
 
         result.Should().NotBeNull();
@@ -562,17 +560,16 @@ public class OptimizationExclusionTests
 
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
-            optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
+            optimizerState, playerState, StrAsWsDamage(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
 
         var request = new OptimizationRequest(
             new List<OptimizationObjective>(),
             new List<string>(),
             "WAR", "NONE", 99, 0, 0,
             new Dictionary<string, GearItem?>(),
-            Goals: StrGoals
+            Goals: StrGoalsWithEngine
         );
 
-        service.AllowStatOnlyGoals = true;
         var result = await service.OptimizeGoalsAsync(request);
 
         var ear1 = result.BestSet.GetValueOrDefault("ear1");
@@ -606,7 +603,7 @@ public class OptimizationExclusionTests
 
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
-            optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
+            optimizerState, playerState, StrAsWsDamage(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
 
         var request = new OptimizationRequest(
             new List<OptimizationObjective>(),
@@ -614,10 +611,9 @@ public class OptimizationExclusionTests
             "WAR", "NONE", 99, 0, 0,
             new Dictionary<string, GearItem?>(),
             SelectedWeaponSkill: "Blade: Metsu",
-            Goals: StrGoals
+            Goals: StrGoalsWithEngine
         );
 
-        service.AllowStatOnlyGoals = true;
         var result = await service.OptimizeGoalsAsync(request);
 
         result.BestSet["main"].Should().NotBeNull();
@@ -646,7 +642,7 @@ public class OptimizationExclusionTests
 
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
-            optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
+            optimizerState, playerState, StrAsWsDamage(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
 
         var request = new OptimizationRequest(
             new List<OptimizationObjective>(),
@@ -654,10 +650,9 @@ public class OptimizationExclusionTests
             "WAR", "NONE", 99, 0, 0,
             new Dictionary<string, GearItem?>(),
             SelectedWeaponSkill: "Savage Blade",
-            Goals: StrGoals
+            Goals: StrGoalsWithEngine
         );
 
-        service.AllowStatOnlyGoals = true;
         var result = await service.OptimizeGoalsAsync(request);
 
         result.BestSet["main"].Should().NotBeNull();
@@ -686,7 +681,7 @@ public class OptimizationExclusionTests
 
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
-            optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
+            optimizerState, playerState, StrAsWsDamage(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
 
         var request = new OptimizationRequest(
             new List<OptimizationObjective>(),
@@ -694,10 +689,9 @@ public class OptimizationExclusionTests
             "WAR", "NONE", 99, 0, 0,
             new Dictionary<string, GearItem?>(),
             SelectedWeaponSkill: "Sidewinder",
-            Goals: StrGoals
+            Goals: StrGoalsWithEngine
         );
 
-        service.AllowStatOnlyGoals = true;
         var result = await service.OptimizeGoalsAsync(request);
 
         result.BestSet["ranged"].Should().NotBeNull();
@@ -728,17 +722,16 @@ public class OptimizationExclusionTests
 
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
-            optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
+            optimizerState, playerState, StrAsWsDamage(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
 
         var request = new OptimizationRequest(
             new List<OptimizationObjective>(),
             new List<string>(),
             "WAR", "NONE", 99, 0, 0,
             new Dictionary<string, GearItem?>(),
-            Goals: StrGoals
+            Goals: StrGoalsWithEngine
         );
 
-        service.AllowStatOnlyGoals = true;
         var result = await service.OptimizeGoalsAsync(request);
 
         bool bothEquipped = result.BestSet.GetValueOrDefault("body")?.Name == "Cohort Cloak +1"
@@ -764,7 +757,7 @@ public class OptimizationExclusionTests
 
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
-            optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
+            optimizerState, playerState, StrAsWsDamage(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
 
         var seededGear = new Dictionary<string, GearItem?>
         {
@@ -777,16 +770,15 @@ public class OptimizationExclusionTests
             new List<string>(),
             "WAR", "NONE", 99, 0, 0,
             seededGear,
-            Goals: StrGoals
+            Goals: StrGoalsWithEngine
         );
 
-        service.AllowStatOnlyGoals = true;
         var result = await service.OptimizeGoalsAsync(request);
 
         result.BestSet["body"].Should().NotBeNull();
         result.BestSet["body"]!.Name.Should().Be("Cohort Cloak +1");
         result.BestSet["head"].Should().BeNull();
-        result.Totals.Single().Raw.Should().Be(10);
+        result.Totals.Single(t => t.StatId == "STR").Raw.Should().Be(10);
     }
 
     [Fact]
@@ -806,7 +798,7 @@ public class OptimizationExclusionTests
 
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
-            optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
+            optimizerState, playerState, StrAsWsDamage(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
 
         var seededGear = new Dictionary<string, GearItem?>
         {
@@ -819,10 +811,9 @@ public class OptimizationExclusionTests
             "WAR", "NONE", 99, 0, 0,
             seededGear,
             SelectedWeaponSkill: "Blade: Metsu",
-            Goals: StrGoals
+            Goals: StrGoalsWithEngine
         );
 
-        service.AllowStatOnlyGoals = true;
         var result = await service.OptimizeGoalsAsync(request);
 
         result.BestSet["main"].Should().NotBeNull();
@@ -855,22 +846,21 @@ public class OptimizationExclusionTests
 
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
-            optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
+            optimizerState, playerState, StrAsWsDamage(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
 
         var request = new OptimizationRequest(
             new List<OptimizationObjective>(),
             new List<string>(),
             "WAR", "NONE", 99, 0, 0,
             new Dictionary<string, GearItem?>(),
-            Goals: StrGoals
+            Goals: StrGoalsWithEngine
         );
 
-        service.AllowStatOnlyGoals = true;
         var result = await service.OptimizeGoalsAsync(request);
 
         result.BestSet["ring1"]!.Name.Should().Be("Filler Ring");
         result.BestSet["ring2"]!.Name.Should().Be("Gurebu-Ogurebu's Ring");
-        result.Totals.Single().Raw.Should().Be(30);
+        result.Totals.Single(t => t.StatId == "STR").Raw.Should().Be(30);
     }
 
     private static Dictionary<string, List<GearItem>> CooperativeFixtureGear()

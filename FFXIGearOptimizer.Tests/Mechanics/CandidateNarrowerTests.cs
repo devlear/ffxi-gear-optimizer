@@ -287,17 +287,14 @@ public class CandidateNarrowerTests
     }
 
     [Fact]
-    public void InputsFor_StatOutsideTheTable_IsReportedByGoalIndex_AndTheOtherGoalsStillNarrow()
+    public void InputsFor_StatOutsideTheTable_NarrowsNothing()
     {
         var request = Request([new("HP", OptimizationTarget.Maximize), new("JA Haste", OptimizationTarget.Maximize),
-            new("STR", OptimizationTarget.Maximize), new("JA Haste", OptimizationTarget.Maximize)]);
+            new("STR", OptimizationTarget.Maximize)]);
 
-        var inputs = CandidateNarrower.InputsFor(request, out var unread);
-
-        unread.Should().Equal(1, 3);
-        inputs.Should().BeEquivalentTo([new NarrowingInput("HP", InputDirection.Higher), new NarrowingInput("HP%", InputDirection.Higher),
-            new NarrowingInput("STR", InputDirection.Higher)]);
-        CandidateNarrower.InputsFor(Request([new("JA Haste", OptimizationTarget.Maximize)]), out _).Should().BeNull("no goal gives an input");
+        CandidateNarrower.InputsFor(request).Should().BeNull();
+        CandidateNarrower.InputsFor(Request([new("JA Haste", OptimizationTarget.Maximize)])).Should().BeNull();
+        CandidateNarrower.InputsFor(Request([new("HP", OptimizationTarget.Maximize), new("STR", OptimizationTarget.Maximize)])).Should().NotBeNullOrEmpty();
     }
 
     [Theory]
@@ -306,12 +303,11 @@ public class CandidateNarrowerTests
     [InlineData("FUA"), InlineData("Accuracy2"), InlineData("Attack2"), InlineData("BDT")]
     public void InputsFor_TheGoalsTheOldNarrowingRead_AreInTheTable(string goal)
     {
-        CandidateNarrower.InputsFor(Request([new(goal, OptimizationTarget.Maximize)]), out var unread).Should().NotBeNullOrEmpty();
-        unread.Should().BeEmpty();
+        CandidateNarrower.InputsFor(Request([new(goal, OptimizationTarget.Maximize)])).Should().NotBeNullOrEmpty();
     }
 
     [Fact]
-    public void InputsFor_UnknownStat_IsSkippedByTheFitness_SoAddsNoInput()
+    public void InputsFor_UnknownStat_AddsNoInput()
     {
         CandidateNarrower.InputsFor(Request([new("Some Unknown Stat", OptimizationTarget.Minimize)])).Should().BeNull();
         CandidateNarrower.InputsFor(Request([new("Some Unknown Stat", OptimizationTarget.Maximize), new("HP", OptimizationTarget.Maximize)]))

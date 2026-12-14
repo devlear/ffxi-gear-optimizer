@@ -11,6 +11,6 @@ public class HillClimbScoreTests
         HillClimbScore.IsBetter([0, 5, 0], [0, 4, 99]).Should().BeTrue();
     [Fact] public void Equal_IsNotBetter() =>
         HillClimbScore.IsBetter([0, 5], [0, 5]).Should().BeFalse();
-    [Fact] public void OneEntry_IsTheOldFitness() =>
+    [Fact] public void OneEntry_ComparesByValue() =>
         HillClimbScore.IsBetter([10.5], [10.4]).Should().BeTrue();
 }

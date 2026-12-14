@@ -41,7 +41,7 @@ public class GoalHillClimbTests
 
     private static OptimizationService Service(Dictionary<string, List<GearItem>> gear, bool cooperative = false, Func<Task>? yieldAsync = null,
         Action<IReadOnlyDictionary<string, GearItem?>>? onRead = null, int batchSize = OptimizationService.DefaultCooperativeBatchSize,
-        Func<IReadOnlyDictionary<string, GearItem?>, double>? timeToTp = null)
+        Func<IReadOnlyDictionary<string, GearItem?>, double>? timeToTp = null, bool allowStatOnlyGoals = false, bool disableNarrowing = false)
     {
         var gearService = new Mock<IGearService>();
         gearService.Setup(m => m.GetEquipmentBySlot(It.IsAny<string>()))
@@ -57,6 +57,8 @@ public class GoalHillClimbTests
                 return Damage(set);
             }), new Mock<IRepository<Enemy>>().Object)
         {
+            AllowStatOnlyGoals = allowStatOnlyGoals,
+            DisableNarrowing = disableNarrowing,
             ForceCooperative = cooperative,
             YieldAsync = yieldAsync ?? (() => Task.CompletedTask),
             CooperativeBatchSize = batchSize,
@@ -234,8 +236,7 @@ public class GoalHillClimbTests
         var gear = OptimizationExclusionTests.VrRingGear();
         gear["ring1"] = [.. gear["ring1"], defending];
         gear["ring2"] = [.. gear["ring2"], defending];
-        var service = Service(gear);
-        service.AllowStatOnlyGoals = true;
+        var service = Service(gear, allowStatOnlyGoals: true);
 
         var result = await service.OptimizeGoalsAsync(Request([new("DT", StatGoalKind.Maximize)]), ct: TestContext.Current.CancellationToken);
 
@@ -285,6 +286,34 @@ public class GoalHillClimbTests
         var named = result.BestSet.Where(kv => kv.Value != null).ToDictionary(kv => kv.Key, kv => kv.Value!.Name);
         progress.Reports[^1].BestSet.Should().NotBeNullOrEmpty().And.BeEquivalentTo(named);
         progress.Reports.SelectMany(p => p.BestSet?.Keys ?? []).Should().OnlyContain(k => BuilderResultSummary.SlotOrder.Contains(k));
+    }
+
+    [Fact]
+    public async Task TwoSlotSwap_TreatsASameNameDifferentInstanceAsTheSeedItem()
+    {
+        var seedTwin = Item("Twin Ring", "Ring", damage: 100);
+        var copyTwin = Item("Twin Ring", "Ring", damage: 100);
+        var third = Item("Third Ring", "Ring", damage: 10);
+        var anchor = Item("Anchor Ring", "Ring", damage: 100);
+        var other = Item("Other Ring", "Ring", damage: 10);
+        var gear = new Dictionary<string, List<GearItem>> { ["ring1"] = [seedTwin, copyTwin, third], ["ring2"] = [anchor, other] };
+        var pairedWithOther = new List<GearItem?>();
+        var service = Service(gear, disableNarrowing: true, onRead: set =>
+        {
+            if (set.GetValueOrDefault("ring2") == other) lock (pairedWithOther) pairedWithOther.Add(set.GetValueOrDefault("ring1"));
+        });
+        var request = Request([new(WsDamage, StatGoalKind.Maximize)]) with
+        {
+            CurrentGear = new Dictionary<string, GearItem?> { ["ring1"] = seedTwin, ["ring2"] = anchor },
+        };
+
+        var result = await service.OptimizeGoalsAsync(request, ct: TestContext.Current.CancellationToken);
+
+        result.Stopped.Should().BeFalse();
+        result.BestSet["ring1"].Should().BeSameAs(seedTwin);
+        result.BestSet["ring2"].Should().BeSameAs(anchor);
+        pairedWithOther.Should().Contain(third, "the pair search ran and tried the other ring1 candidate");
+        pairedWithOther.Should().NotContain(copyTwin, "a same-name item is the seed item, not a change");
     }
 
     private sealed class Recorder(Action<BuilderProgress>? onReport = null) : IProgress<BuilderProgress>

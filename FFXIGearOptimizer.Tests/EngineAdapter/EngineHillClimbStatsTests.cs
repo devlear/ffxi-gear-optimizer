@@ -129,10 +129,10 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
             host.Start(HillClimbWire.SerializeStart(runId, ctx));
             host.Context!.Buffs.Haste2.Should().Be(ctx.Buffs.Haste2);
             host.Context.Buffs.Song1.Should().Be(ctx.Buffs.Song1);
-            var (_, fitness) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(
+            var (_, scores) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(
                 HillClimbWire.SerializeCandidates(runId, HillClimbItemIndex.For(ctx), wsSet, "head", [head])));
-            fitness[0]!.Should().Equal((await core.EvaluateCandidateAsync(ctx, wsSet, "head", head))!);
-            workerScores.Add(fitness[0]!);
+            scores[0]!.Should().Equal((await core.EvaluateCandidateAsync(ctx, wsSet, "head", head))!);
+            workerScores.Add(scores[0]!);
         }
         HillClimbScore.IsBetter(workerScores[1], workerScores[0]).Should().BeTrue("Valor Minuet V adds Attack, so the buffed WS Damage is higher in the worker");
     }
@@ -209,7 +209,7 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
         var heads = (await factory.Services.GetRequiredService<IGearService>().GetEquipmentBySlot("head")).Take(30).ToList();
         var page = Core();
         var set = AllSlots.ToDictionary(s => s, _ => (GearItem?)null);
-        set["main"] = (await ItemAsync("main", "Naegling"));
+        set["main"] = await ItemAsync("main", "Naegling");
         foreach (var buffs in new[] { new BuffState(), HasteAndMinuet() })
         {
             var ctx = await WsContext(buffs, new Dictionary<string, IReadOnlyList<GearItem?>> { ["head"] = [null, .. heads] });
@@ -217,12 +217,12 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
             host.Start(HillClimbWire.SerializeStart(runId, ctx));
             foreach (var batch in heads.Chunk(10))
             {
-                var (_, fitness) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(
+                var (_, scores) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(
                     HillClimbWire.SerializeCandidates(runId, HillClimbItemIndex.For(ctx), set, "head", [.. batch])));
                 var expected = new List<double[]?>();
                 foreach (var item in batch) expected.Add(await page.EvaluateCandidateAsync(ctx, set, "head", item));
-                fitness.Should().HaveCount(expected.Count);
-                for (var i = 0; i < expected.Count; i++) fitness[i].Should().Equal(expected[i]);
+                scores.Should().HaveCount(expected.Count);
+                for (var i = 0; i < expected.Count; i++) scores[i].Should().Equal(expected[i]);
             }
         }
 

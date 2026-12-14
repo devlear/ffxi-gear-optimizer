@@ -14,7 +14,7 @@ public class EngineStatNamesTests
     public static TheoryData<string> GoalNames => new(
         "STR", "DEX", "VIT", "AGI", "INT", "MND", "CHR", "HP", "MP",
         "Gear Haste", "Evasion", "Attack", "Accuracy", "STP", "DT", "PDT", "MDT",
-        "WS Damage", HillClimbEvaluatorCore.SpellDamage, SpellTiming.CastTimeGoal, SpellTiming.RecastGoal,
+        "WS Damage", EngineStatNames.SpellDamage, SpellTiming.CastTimeGoal, SpellTiming.RecastGoal,
         "Fast Cast", "Quick Cast%", "Conserve MP", "SIRD", "Enhancing Duration", "Weapon Skill Damage", "PDL", "Crit Rate",
         "Divine Magic Skill", "Healing Magic Skill", "Enhancing Magic Skill", "Enfeebling Magic Skill", "Elemental Magic Skill",
         "Dark Magic Skill", "Summoning Magic Skill", "Blue Magic Skill");
@@ -60,7 +60,7 @@ public class EngineStatNamesTests
         EngineStatNames.Translate("WS Damage").Source.Should().Be(EngineStatSource.WeaponSkillDamage);
         EngineStatNames.Translate("Damage").Source.Should().Be(EngineStatSource.WeaponSkillDamage);
         EngineStatNames.Translate("Savage Blade", weaponSkillName: "Savage Blade").Source.Should().Be(EngineStatSource.WeaponSkillDamage);
-        EngineStatNames.Translate(HillClimbEvaluatorCore.SpellDamage).Source.Should().Be(EngineStatSource.SpellDamage);
+        EngineStatNames.Translate(EngineStatNames.SpellDamage).Source.Should().Be(EngineStatSource.SpellDamage);
         EngineStatNames.Translate(SpellTiming.CastTimeGoal).Source.Should().Be(EngineStatSource.CastTime);
         EngineStatNames.Translate(SpellTiming.RecastGoal).Source.Should().Be(EngineStatSource.Recast);
         EngineStatNames.Translate("Quick Cast").Should().Be(new EngineStatTranslation("Quick Cast", EngineStatSource.GearTotal, GearKey: "Quick Cast%"));

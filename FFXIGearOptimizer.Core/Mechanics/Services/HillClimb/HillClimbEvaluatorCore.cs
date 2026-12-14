@@ -8,8 +8,6 @@ namespace FFXIGearOptimizer.Core.Mechanics.Services.HillClimb;
 
 public sealed class HillClimbEvaluatorCore(IHillClimbStatSource stats, ISetBonusService? setBonuses = null)
 {
-    public const string SpellDamage = EngineStatNames.SpellDamage;
-
     private readonly IHillClimbStatSource _stats = stats ?? throw new ArgumentNullException(nameof(stats));
 
     private readonly ConditionalWeakTable<HillClimbRunContext, IHillClimbRunStats> _runs = new();

@@ -42,7 +42,7 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
 
     [Fact]
     [Trait("Category", "Data")]
-    public async Task WireFormat_RoundTrip_PreservesAdditionalData_AndFitness()
+    public async Task WireFormat_RoundTrip_PreservesAdditionalData_AndScores()
     {
         var sp = factory.Services;
         var gear = sp.GetRequiredService<IGearService>();
@@ -98,14 +98,14 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
             var batchJson = HillClimbWire.SerializeCandidates(runId, index, bestSet, slot, items);
             ItemRefs(batchJson).Should().Equal(items.Select((item, i) => item == null ? "null" : $"{i}"), $"slot {slot} sends indices");
             var resultJson = await host.EvaluateCandidatesAsync(batchJson);
-            var (resultRunId, fitness) = HillClimbWire.DeserializeResult(resultJson);
+            var (resultRunId, scores) = HillClimbWire.DeserializeResult(resultJson);
 
             var expected = new List<double[]?>();
             foreach (var item in items) expected.Add(await core.EvaluateCandidateAsync(ctx, bestSet, slot, item));
 
             resultRunId.Should().Be(runId);
-            GoalRunAsserts.Scores(fitness).Should().Equal(GoalRunAsserts.Scores(expected), $"slot {slot}");
-            GoalRunAsserts.Scores(fitness.Where(f => f != null)).Distinct().Should().HaveCountGreaterThan(1, $"slot {slot} compares real, differing scores");
+            GoalRunAsserts.Scores(scores).Should().Equal(GoalRunAsserts.Scores(expected), $"slot {slot}");
+            GoalRunAsserts.Scores(scores.Where(f => f != null)).Distinct().Should().HaveCountGreaterThan(1, $"slot {slot} compares real, differing scores");
         }
 
         var roundTripped = JsonSerializer.Deserialize<GearItem>(JsonSerializer.Serialize(wscSword, HillClimbWire.Options), HillClimbWire.Options)!;
@@ -253,13 +253,13 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
             decoded.Items.Select(p => (Json(p.A), Json(p.B))).Should().Equal(pairs.Select(p => (RoundTripJson(p.A), RoundTripJson(p.B))));
             decoded.BestSet.Select(kv => (kv.Key, Json(kv.Value))).Should().Equal(bestSet.Select(kv => (kv.Key, RoundTripJson(kv.Value))));
 
-            var (resultRunId, fitness) = HillClimbWire.DeserializeResult(await host.EvaluatePairsAsync(batchJson));
+            var (resultRunId, scores) = HillClimbWire.DeserializeResult(await host.EvaluatePairsAsync(batchJson));
 
             var expected = new List<double[]?>();
             foreach (var (a, b) in pairs) expected.Add(await core.EvaluatePairAsync(ctx, bestSet, slot1, slot2, a, b));
 
             resultRunId.Should().Be(runId);
-            GoalRunAsserts.Scores(fitness).Should().Equal(GoalRunAsserts.Scores(expected), $"pair {slot1}/{slot2}");
+            GoalRunAsserts.Scores(scores).Should().Equal(GoalRunAsserts.Scores(expected), $"pair {slot1}/{slot2}");
             if (slot1 == "ring1") expected.Should().Contain((double[]?)null, "the VR ring pair is skipped");
         }
     }
@@ -292,11 +292,11 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
             decoded.Items.Select(Json).Should().Equal(items.Select(RoundTripJson), $"slot {slot} decodes to the same items' data");
             decoded.BestSet.Select(kv => (kv.Key, Json(kv.Value))).Should().Equal(bestSet.Select(kv => (kv.Key, RoundTripJson(kv.Value))));
 
-            var (resultRunId, fitness) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(batchJson));
+            var (resultRunId, scores) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(batchJson));
             var expected = new List<double[]?>();
             foreach (var item in items) expected.Add(await core.EvaluateCandidateAsync(ctx, bestSet, slot, item));
             resultRunId.Should().Be(runId);
-            GoalRunAsserts.Scores(fitness).Should().Equal(GoalRunAsserts.Scores(expected), $"slot {slot}");
+            GoalRunAsserts.Scores(scores).Should().Equal(GoalRunAsserts.Scores(expected), $"slot {slot}");
         }
     }
 
@@ -328,19 +328,19 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
         candidatesJson.Should().Contain("Outsider Hat").And.Contain("Outsider Coat").And.Contain(copiedRing.Name);
         ItemRefs(candidatesJson)[..^1].Should().Equal(ctx.Candidates["head"].Select((item, i) => item == null ? "null" : $"{i}"));
         ItemRefs(candidatesJson)[^1].Should().StartWith("{");
-        var (_, fitness) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(candidatesJson));
+        var (_, scores) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(candidatesJson));
         var expected = new List<double[]?>();
         foreach (var item in heads) expected.Add(await core.EvaluateCandidateAsync(ctx, bestSet, "head", item));
-        GoalRunAsserts.Scores(fitness).Should().Equal(GoalRunAsserts.Scores(expected));
-        var outsider = fitness[^1]!;
+        GoalRunAsserts.Scores(scores).Should().Equal(GoalRunAsserts.Scores(expected));
+        var outsider = scores[^1]!;
         expected.Should().OnlyContain(s => !HillClimbScore.IsBetter(s!, outsider), "the outsider hat is the best head");
 
         List<(GearItem? A, GearItem? B)> pairs = [(outsiderBody, null), (ctx.Candidates["body"][1], outsiderHead), (null, null)];
         var pairsJson = HillClimbWire.SerializePairs(runId, index, bestSet, "body", "head", pairs);
-        var (_, pairFitness) = HillClimbWire.DeserializeResult(await host.EvaluatePairsAsync(pairsJson));
+        var (_, pairScores) = HillClimbWire.DeserializeResult(await host.EvaluatePairsAsync(pairsJson));
         var expectedPairs = new List<double[]?>();
         foreach (var (a, b) in pairs) expectedPairs.Add(await core.EvaluatePairAsync(ctx, bestSet, "body", "head", a, b));
-        GoalRunAsserts.Scores(pairFitness).Should().Equal(GoalRunAsserts.Scores(expectedPairs));
+        GoalRunAsserts.Scores(pairScores).Should().Equal(GoalRunAsserts.Scores(expectedPairs));
         using var doc = JsonDocument.Parse(pairsJson);
         var wirePairs = doc.RootElement.GetProperty("pairs");
         wirePairs[0][0].ValueKind.Should().Be(JsonValueKind.Object);
@@ -385,9 +385,9 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
             .Should().Contain("current run");
 
         var emptySet = "{" + string.Join(",", AllSlots.Select(slot => $"\"{slot}\":null")) + "}";
-        var (_, fitness) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(
+        var (_, scores) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(
             $$"""{"runId":"{{runId}}","bestSet":{{emptySet}},"slot":"head","items":[0,{{headCount - 1}}]}"""));
-        fitness.Should().HaveCount(2);
+        scores.Should().HaveCount(2);
     }
 
     [Fact]
