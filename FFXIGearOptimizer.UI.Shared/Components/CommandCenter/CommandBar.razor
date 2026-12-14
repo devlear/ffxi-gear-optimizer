@@ -96,6 +96,10 @@
         <button type="button" class="cc-btn" @onclick="OpenDebuffs">Debuffs (@CommandCenterSummary.ActiveDebuffs(OptimizerState.Debuffs))</button>
     </div>
 
+    <div class="cc-bar-group cc-picks">
+        <RunPicks />
+    </div>
+
     @if (CharacterState.ActiveCharacter is { MissionsReviewed: false } unreviewed)
     {
         <div class="cc-bar-note" role="note">

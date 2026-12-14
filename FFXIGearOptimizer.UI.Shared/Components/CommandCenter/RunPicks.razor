@@ -1,0 +1,245 @@
+@using System.ComponentModel
+@using FFXIGearOptimizer.Core.Engine
+@using FFXIGearOptimizer.Core.Mechanics.Interfaces
+@using FFXIGearOptimizer.Core.Mechanics.Models
+@using FFXIGearOptimizer.Core.PlayerConfig
+@using FFXIGearOptimizer.Core.Repositories
+@using FFXIGearOptimizer.Core.Spells
+@using FFXIGearOptimizer.Core.Spells.Models
+@using FFXIGearOptimizer.Core.WeaponSkills.Interfaces
+@using FFXIGearOptimizer.Core.WeaponSkills.Models
+@using FFXIGearOptimizer.Core.WeaponSkills.Services
+@using FFXIGearOptimizer.UI.Shared.Services
+@implements IDisposable
+@inject PlayerState PlayerState
+@inject OptimizerState OptimizerState
+@inject ICalculatorService CalculatorService
+@inject DamageEstimates Estimates
+@inject IWeaponSkillService WeaponSkillService
+@inject WeaponSkillAccess WeaponSkillAccess
+@inject IRepository<Spell> SpellRepository
+@inject FFXIGearOptimizer.UI.Shared.Services.Workers.IHillClimbWorkerWarmup Warmup
+
+<label class="cc-inline-label" for="cc-weapon-skill">Weapon skill</label>
+<select id="cc-weapon-skill" class="cc-select cc-ws-select" title="@WsTitle" value="@(OptimizerState.SelectedWeaponSkill ?? "")" @onchange="OnWeaponSkillChanged">
+    <option value="">-- None --</option>
+    @foreach (var ws in _availableWs)
+    {
+        <option value="@ws">@ws</option>
+    }
+</select>
+<label class="cc-num" title="TP for the weapon skill (1000 to 3000)">
+    <span>TP</span>
+    <input type="number" min="1000" max="3000" step="1000" value="@OptimizerState.SelectedTpLevel" @onchange="OnTpChanged" />
+</label>
+<label class="cc-inline-label" for="cc-spell">Spell</label>
+<select id="cc-spell" class="cc-select cc-spell-select" value="@(OptimizerState.SelectedSpell ?? "")" @onchange="OnSpellChanged">
+    <option value="">-- None --</option>
+    @foreach (var spell in _availableSpells)
+    {
+        <option value="@spell.Name">@spell.Name</option>
+    }
+</select>
+<label class="cc-check">
+    <input type="checkbox" checked="@OptimizerState.MagicBurst" @onchange="OnMagicBurstChanged" />
+    <span>Magic burst</span>
+</label>
+
+<style>
+    .cc-ws-select, .cc-spell-select { max-width: 200px; }
+    .cc-check { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: #5a6576; cursor: pointer; }
+    .cc-check input { width: 16px; height: 16px; }
+
+    @@media (max-width: 700px) {
+        .cc-picks { flex-wrap: wrap; }
+        .cc-picks .cc-ws-select, .cc-picks .cc-spell-select { max-width: none; flex: 1 1 auto; min-width: 0; }
+        .cc-picks .cc-check { height: 44px; }
+        .cc-picks .cc-check input { width: 22px; height: 22px; }
+    }
+</style>
+
+@code {
+    private List<string> _availableWs = new();
+    private List<Spell> _allSpells = new();
+    private List<Spell> _availableSpells = new();
+    private WeaponSkill? _wsDetails;
+
+    private string? WsTitle =>
+        _wsDetails != null && _wsDetails.Name == OptimizerState.SelectedWeaponSkill
+            ? string.Join(", ", _wsDetails.WscModifiers.Select(m => $"{m.Value * 100}% {m.Key}"))
+            : null;
+
+    protected override async Task OnInitializedAsync()
+    {
+        PlayerState.PropertyChanged += HandlePlayerStateChanged;
+        PlayerState.SelectedEquipmentChanged += HandleSelectedEquipmentChanged;
+        _allSpells = (await SpellRepository.GetAllAsync()).ToList();
+        OptimizerState.StateChanged += HandleOptimizerStateChanged;
+        await RefreshAsync();
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender) Warmup.EnsureStarted();
+    }
+
+    private async Task RefreshAsync()
+    {
+        if (_wsListStale)
+        {
+            _wsListStale = false;
+            _availableWs = RunPicksLogic.AvailableWeaponSkills(
+                WeaponSkillAccess,
+                PlayerState.Equipment.GetValueOrDefault("main")?.EquippedItem,
+                PlayerState.Equipment.GetValueOrDefault("ranged")?.EquippedItem,
+                PlayerState.MainJob).ToList();
+        }
+        _availableSpells = SpellCatalog.CastableBy(_allSpells, PlayerState.MainJob, PlayerState.SubJob).ToList();
+
+        var keptWs = RunPicksLogic.KeepIfAvailable(OptimizerState.SelectedWeaponSkill, _availableWs);
+        var keptSpell = _availableSpells.Any(s => string.Equals(s.Name, OptimizerState.SelectedSpell, StringComparison.OrdinalIgnoreCase))
+            ? OptimizerState.SelectedSpell
+            : null;
+        var changed = !string.IsNullOrEmpty(OptimizerState.SelectedWeaponSkill) && keptWs == null
+                      || !string.IsNullOrEmpty(OptimizerState.SelectedSpell) && keptSpell == null;
+        if (changed)
+        {
+            OptimizerState.SelectedWeaponSkill = keptWs;
+            OptimizerState.SelectedSpell = keptSpell;
+        }
+
+        _wsDetails = !string.IsNullOrEmpty(OptimizerState.SelectedWeaponSkill)
+            ? await WeaponSkillService.GetWeaponSkillAsync(OptimizerState.SelectedWeaponSkill)
+            : null;
+        await CalculateWsAsync();
+        await CalculateSpellAsync();
+    }
+
+    private async Task CalculateWsAsync()
+    {
+        WsCalculationResult? result = null;
+        if (!string.IsNullOrEmpty(OptimizerState.SelectedWeaponSkill) && OptimizerState.SelectedEnemy != null)
+        {
+            try
+            {
+                var request = new WsCalculationRequest(
+                    PlayerState.MainJob, PlayerState.SubJob,
+                    PlayerState.Equipment.Where(kvp => kvp.Value.EquippedItem != null).ToDictionary(k => k.Key, v => v.Value.EquippedItem!),
+                    OptimizerState.SelectedEnemy, OptimizerState.SelectedWeaponSkill, OptimizerState.SelectedTpLevel,
+                    OptimizerState.Buffs, OptimizerState.Debuffs, BuildInputs.From(PlayerState));
+                result = await CalculatorService.CalculateWsAsync(request);
+            }
+            catch { result = null; }
+        }
+        Estimates.SetWs(result);
+    }
+
+    private async Task CalculateSpellAsync()
+    {
+        SpellCalculationResult? result = null;
+        var spell = _allSpells.FirstOrDefault(s => string.Equals(s.Name, OptimizerState.SelectedSpell, StringComparison.OrdinalIgnoreCase));
+        if (spell != null && OptimizerState.SelectedEnemy != null)
+        {
+            try
+            {
+                var request = new SpellCalculationRequest(
+                    PlayerState.MainJob, PlayerState.SubJob,
+                    PlayerState.Equipment.Where(kvp => kvp.Value.EquippedItem != null).ToDictionary(k => k.Key, v => v.Value.EquippedItem!),
+                    OptimizerState.SelectedEnemy, spell, OptimizerState.MagicBurst,
+                    OptimizerState.Buffs, OptimizerState.Debuffs, BuildInputs.From(PlayerState));
+                result = await CalculatorService.CalculateSpellAsync(request);
+            }
+            catch { result = null; }
+        }
+        Estimates.SetSpell(result);
+    }
+
+    private void OnWeaponSkillChanged(ChangeEventArgs e)
+    {
+        var value = e.Value?.ToString();
+        OptimizerState.SelectedWeaponSkill = string.IsNullOrEmpty(value) ? null : value;
+    }
+
+    private void OnTpChanged(ChangeEventArgs e)
+    {
+        if (!int.TryParse(e.Value?.ToString(), out var tp)) tp = OptimizerState.SelectedTpLevel;
+        OptimizerState.SelectedTpLevel = Math.Clamp(tp, 1000, 3000);
+        StateHasChanged();
+    }
+
+    private void OnSpellChanged(ChangeEventArgs e)
+    {
+        var value = e.Value?.ToString();
+        OptimizerState.SelectedSpell = string.IsNullOrEmpty(value) ? null : value;
+    }
+
+    private void OnMagicBurstChanged(ChangeEventArgs e) => OptimizerState.MagicBurst = e.Value is true;
+
+    private bool _refreshing;
+    private bool _dirty;
+    private bool _refreshQueued;
+    private bool _wsListStale = true;
+
+    private async void HandlePlayerStateChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(PlayerState.MainJob) or nameof(PlayerState.SubJob))
+        {
+            _wsListStale = true;
+            await RefreshAndRender();
+        }
+    }
+
+    private async void HandleSelectedEquipmentChanged(string slot, FFXIGearOptimizer.Core.Models.GearItem? item)
+    {
+        if (slot is "main" or "ranged") _wsListStale = true;
+        if (_refreshQueued) return;
+        _refreshQueued = true;
+        await Task.Yield();
+        _refreshQueued = false;
+        await RefreshAndRender();
+    }
+
+    private async void HandleOptimizerStateChanged() => await RefreshAndRender();
+
+    private async Task RefreshAndRender()
+    {
+        if (_refreshing)
+        {
+            _dirty = true;
+            return;
+        }
+        _refreshing = true;
+        try
+        {
+            do
+            {
+                _dirty = false;
+                try
+                {
+                    await RefreshAsync();
+                }
+                catch
+                {
+                    Estimates.SetWs(null);
+                    Estimates.SetSpell(null);
+                }
+            }
+            while (_dirty);
+            await InvokeAsync(StateHasChanged);
+        }
+        catch
+        {
+        }
+        finally
+        {
+            _refreshing = false;
+        }
+    }
+
+    public void Dispose()
+    {
+        PlayerState.PropertyChanged -= HandlePlayerStateChanged;
+        PlayerState.SelectedEquipmentChanged -= HandleSelectedEquipmentChanged;
+        OptimizerState.StateChanged -= HandleOptimizerStateChanged;
+    }
+}

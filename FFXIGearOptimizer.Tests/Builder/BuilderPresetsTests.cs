@@ -22,7 +22,7 @@ public class BuilderPresetsTests
     [Fact]
     public void Presets_MatchSpec()
     {
-        BuilderPresets.All.Keys.Should().BeEquivalentTo(["WHM Cure", "WHM Idle", "WHM Enhancing", "Tanky", "WS Damage", "Nuke", "TP"]);
+        BuilderPresets.All.Keys.Should().Equal("Tanky", "TP", "WS Damage", "Nuke", "WHM Cure", "WHM Idle", "WHM Enhancing");
 
         BuilderPresets.All["WHM Cure"].Select(Shape).Should().Equal(
             Shape(new StatGoal("Cure Potency", StatGoalKind.AtLeast, 50)),
@@ -70,4 +70,11 @@ public class BuilderPresetsTests
     public void TpPreset_MinimizesTimeToTpAtPriority1() =>
         BuilderPresets.All["TP"].Select(Shape).Should().Equal(
             Shape(new StatGoal("Time to TP", StatGoalKind.Minimize, Priority: 1)));
+
+    [Fact]
+    public void OnlyNuke_TurnsOnMagicBurst()
+    {
+        BuilderPresets.TurnsOnMagicBurst("Nuke").Should().BeTrue();
+        BuilderPresets.All.Keys.Where(k => k != "Nuke").Should().OnlyContain(k => !BuilderPresets.TurnsOnMagicBurst(k));
+    }
 }

@@ -49,44 +49,40 @@ internal sealed class BranchAndBoundSearch
     private readonly SearchLimits _limits;
     private readonly Stopwatch _clock = Stopwatch.StartNew();
 
-    private readonly Choice[][] _pools;      // search order
-    private readonly int _n;                 // vector length
-    private readonly int _m;                 // objective length
+    private readonly Choice[][] _pools;
+    private readonly int _n;
+    private readonly int _m;
     private readonly bool[] _optimisticUsesMax;
-    private readonly bool[] _isMax;          // [i]: a Max stat (StatAggregation.Max): the largest value counts, not the sum
-    private readonly double[][] _suffixMax;  // [p][i]: Σ over pools p..end of the max candidate value (Max stat: the max of them)
+    private readonly bool[] _isMax;
+    private readonly double[][] _suffixMax;
     private readonly double[][] _suffixMin;
-    private readonly int[] _suffixMaxEmpty;  // [p]: Σ over pools p..end of the most empty slots of a choice
-    private readonly int[] _suffixMinUnq;    // [p]: number of pools p..end whose choices are all unquantified
-    private readonly Choice?[] _maxEmptyChoice;       // [p]: the pool's unique max-empty choice, or null
-    private readonly string[][] _suffixNames;         // [p]: names of the distinct items in pools p..end, ordinal
-    private readonly bool[] _suffixUniqueMaxEmpty;    // [p]: pools p..end all have a unique max-empty choice
+    private readonly int[] _suffixMaxEmpty;
+    private readonly int[] _suffixMinUnq;
+    private readonly Choice?[] _maxEmptyChoice;
+    private readonly string[][] _suffixNames;
+    private readonly bool[] _suffixUniqueMaxEmpty;
 
-    // Covering bound for ties (see MinEmptySlotsLost). Rows: one per objective term, then one per requirement.
-    private readonly int[] _requirementGoal;          // goal index of requirement row m + j
-    private readonly bool[] _unboundedTerm;           // [t]: term t holds a derived goal, so its row bounds nothing
-    private readonly double[][] _freeGain;            // [p][row]: Σ over "free" pools p..end of their best gain
-    private readonly double[][][] _paidPrefix;        // [p][row][k]: sum of the k largest gains of "paid" pools p..end
+    private readonly int[] _requirementGoal;
+    private readonly bool[] _unboundedTerm;
+    private readonly double[][] _freeGain;
+    private readonly double[][][] _paidPrefix;
     private readonly double[] _base;
 
-    // Set bonuses (GoalEvaluator.SetBonuses): a set's bonus depends on its piece count over the whole set, so it is
-    // added at the leaves. _setReach[p][s]: the most pieces of set s pools p..end can still add.
-    // _setGain[s][c][row]: a covering row's gain from set s's bonus at c pieces.
     private readonly BuilderSetBonuses? _sets;
     private readonly int[][] _setReach = [];
     private readonly double[][][] _setGain = [];
 
     private volatile bool _stop;
     private bool _phaseA;
-    private Bound? _shared;                  // read with Volatile.Read, written under _sharedLock
+    private Bound? _shared;
     private readonly object _sharedLock = new();
     private long _nodes, _cuts;
 
-    private static readonly long ReportIntervalTicks = Stopwatch.Frequency / 4; // 250 ms
+    private static readonly long ReportIntervalTicks = Stopwatch.Frequency / 4;
     private readonly IProgress<BuilderProgress>? _progress;
     private long _liveNodes;
-    private long _lastReportTicks;           // _clock ticks when the last report returned
-    private int _reporting;                  // 1 while a worker is reporting
+    private long _lastReportTicks;
+    private int _reporting;
 
     public BranchAndBoundSearch(IReadOnlyList<Pool> pools, GoalEvaluator evaluator, TimeSpan budget,
         CancellationToken ct, SearchLimits? limits = null, IProgress<BuilderProgress>? progress = null)
@@ -106,7 +102,6 @@ internal sealed class BranchAndBoundSearch
         _optimisticUsesMax = Enumerable.Range(0, _n).Select(i => !evaluator.LowerIsBetter(i)).ToArray();
         _isMax = Enumerable.Range(0, _n).Select(evaluator.IsMax).ToArray();
 
-        // Priority-1 goals: the Maximize/Minimize goals with the smallest priority.
         var objectiveGoals = goals.Select((g, i) => (g, i))
             .Where(x => x.g.Kind is StatGoalKind.Maximize or StatGoalKind.Minimize).ToList();
         (int Index, double Sign)[] top = objectiveGoals.Count == 0 ? [] : objectiveGoals
@@ -187,12 +182,8 @@ internal sealed class BranchAndBoundSearch
             }
         }
 
-        // Rows for the covering bound: each objective term's contribution, then each requirement's
-        // contribution in its "good" direction (AtLeast: +v, AtMost: -v).
         var priorities = goals.Where(x => x.Kind is StatGoalKind.Maximize or StatGoalKind.Minimize)
             .Select(x => x.Priority).Distinct().Order().ToArray();
-        // A derived goal's value is not 1-Lipschitz in its entries, so it has no covering row: a term holding one
-        // is unbounded (it never forces a lost slot) and a derived requirement adds no row. Weaker tie cuts only.
         _unboundedTerm = new bool[_m];
         for (var i = 0; i < g; i++)
             if (evaluator.IsDerived(i) && (goals[i].Kind is StatGoalKind.Maximize or StatGoalKind.Minimize))
@@ -225,8 +216,6 @@ internal sealed class BranchAndBoundSearch
 
         if (_sets != null)
         {
-            // A set bonus needs no slot of its own (its pieces are paid for by their pools), so the covering bound
-            // counts the most a set can still give as free gain, scored like a choice's vector.
             _setGain = new double[_sets.Count][][];
             for (var s = 0; s < _sets.Count; s++)
             {
@@ -255,8 +244,6 @@ internal sealed class BranchAndBoundSearch
                     var maxEmpty = _pools[q].Max(c => c.Empty);
                     var best = Math.Max(0, _pools[q].Max(c => Gain(c, row)));
                     var freeBest = _pools[q].Where(c => c.Empty == maxEmpty).Max(c => Gain(c, row));
-                    // A pool whose max-empty choice already gains is "free" (counted at its best gain, no cost);
-                    // otherwise any gain needs a choice with fewer empty slots: at least one slot lost.
                     if (freeBest > 0) _freeGain[start][row] += best;
                     else if (best > 0) paid.Add(best);
                 }
@@ -342,14 +329,12 @@ internal sealed class BranchAndBoundSearch
     {
         if (_budget <= TimeSpan.Zero || _ct.IsCancellationRequested) _stop = true;
 
-        // An invalid seed (locked items that conflict) is neither a bound nor a candidate: it is returned
-        // only when the search finds no set at all.
         var (seed, seedValid) = Greedy();
         var candidates = new List<Best?> { seedValid ? seed : null };
         Best? feasible = null;
 
         _phaseA = true;
-        _shared = seedValid && seed.Shortfall == 0 ? new Bound(0, seed.Objective, seed.Raw) : null;
+        _shared = seedValid && seed.Shortfall == 0 ? new Bound(0, seed.Objective, seed.Raw, seed.Set) : null;
         _lastReportTicks = _clock.ElapsedTicks;
         if (!_stop)
         {
@@ -362,14 +347,15 @@ internal sealed class BranchAndBoundSearch
         if (feasible == null && !_stop)
         {
             _phaseA = false;
-            _shared = seedValid ? new Bound(seed.Shortfall, seed.Objective, seed.Raw) : null;
+            _shared = seedValid ? new Bound(seed.Shortfall, seed.Objective, seed.Raw, seed.Set) : null;
             candidates.Add((await RunPhaseAsync(runTasks)).Best);
         }
 
         var result = feasible ?? candidates.OfType<Best>().DefaultIfEmpty(seed).Aggregate((a, b) => b.BetterThan(a) ? b : a);
         var built = BuildResult(result, provenOptimal: !_stop);
 
-        _progress?.Report(new BuilderProgress(built.Stats.NodesVisited, built.Stats.ElapsedMs, built.Totals, built.RequirementsMet));
+        _progress?.Report(new BuilderProgress(built.Stats.NodesVisited, built.Stats.ElapsedMs, built.Totals, built.RequirementsMet,
+            BuilderProgressText.SetNames(built.BestSet)));
         return built;
     }
 
@@ -525,7 +511,7 @@ internal sealed class BranchAndBoundSearch
             lock (_sharedLock) best = _shared;
             var totals = best == null ? null : _evaluator.Totals(best.Raw);
             _progress!.Report(new BuilderProgress(Interlocked.Read(ref _liveNodes), _clock.ElapsedMilliseconds, totals,
-                best != null && _phaseA));
+                best != null && _phaseA, best == null ? null : SetNames(best.Set)));
             Interlocked.Exchange(ref _lastReportTicks, _clock.ElapsedTicks);
         }
         finally
@@ -534,7 +520,19 @@ internal sealed class BranchAndBoundSearch
         }
     }
 
-    private void Publish(double shortfall, double[] objective, double[] raw)
+    private static Dictionary<string, string> SetNames(Choice?[] set)
+    {
+        var names = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var choice in set)
+        {
+            if (choice == null) continue;
+            foreach (var (slot, item) in choice.Candidate.Items)
+                if (item != null) names[slot] = item.Name;
+        }
+        return names;
+    }
+
+    private void Publish(double shortfall, double[] objective, double[] raw, Choice?[] set)
     {
         var current = Volatile.Read(ref _shared);
         if (current != null && !current.IsBeatenBy(shortfall, objective)) return;
@@ -542,7 +540,7 @@ internal sealed class BranchAndBoundSearch
         {
             current = _shared;
             if (current == null || current.IsBeatenBy(shortfall, objective))
-                Volatile.Write(ref _shared, new Bound(shortfall, (double[])objective.Clone(), raw));
+                Volatile.Write(ref _shared, new Bound(shortfall, (double[])objective.Clone(), raw, set));
         }
     }
 
@@ -554,8 +552,8 @@ internal sealed class BranchAndBoundSearch
         private readonly double[] _optimistic;
         private readonly double[] _objective;
         private readonly double[] _partialObjective;
-        private readonly int[][] _counts;   // [depth][set]: set pieces chosen so far
-        private readonly double[] _leafRaw; // a leaf's raw totals with its set bonuses
+        private readonly int[][] _counts;
+        private readonly double[] _leafRaw;
         private readonly double[] _setBuffer;
         private Best? _local;
         private Best? _fallback;
@@ -712,7 +710,7 @@ internal sealed class BranchAndBoundSearch
             for (var q = 0; q < p; q++) chosen.AddRange(_chosen[q].Names);
             var rest = bestNames.Length - chosen.Count;
             var pool = _s._suffixNames[p];
-            if (rest < 0 || rest > pool.Length) return false; // can't tie on item count: leave it to the leaves
+            if (rest < 0 || rest > pool.Length) return false;
             chosen.Sort(StringComparer.Ordinal);
 
             int a = 0, b = 0;
@@ -763,7 +761,6 @@ internal sealed class BranchAndBoundSearch
                 var c = GoalEvaluator.CompareSpans(_objective, _local.Objective);
                 if (c < 0 || (c == 0 && CannotWinTie(p, partial, empty, unq, _local))) return true;
             }
-            // Shared best: strictly worse only, so other tasks' timing never removes a best-key set.
             if (shared != null && lowerBound >= shared.Shortfall - Eps
                 && GoalEvaluator.CompareSpans(_objective, shared.Objective) < 0) return true;
             return false;
@@ -776,8 +773,6 @@ internal sealed class BranchAndBoundSearch
 
             if (_s._phaseA && !_s._evaluator.IsFeasible(raw))
             {
-                // Not an answer in phase A, but the least-shortfall leaf reached so far is the answer
-                // if the search stops before any feasible set is found.
                 if (Improves(_fallback, raw, shortfall, empty, unq, out var better)) _fallback = better;
                 Cuts++;
                 return;
@@ -786,7 +781,7 @@ internal sealed class BranchAndBoundSearch
             if (Improves(_local, raw, shortfall, empty, unq, out var best))
             {
                 _local = best;
-                _s.Publish(shortfall, best!.Objective, best.Raw); // best.Raw is a private snapshot, never mutated
+                _s.Publish(shortfall, best!.Objective, best.Raw, best.Set);
             }
         }
 
@@ -823,7 +818,7 @@ internal sealed class BranchAndBoundSearch
         var chosen = new Choice[_pools.Length];
         var raw = (double[])_base.Clone();
         int forcedBlocked = 0, forcedOccupied = 0;
-        var forcedGroups = new ulong[_pools.Length]; // [p]: the reward groups every choice of pool p uses (a locked item's)
+        var forcedGroups = new ulong[_pools.Length];
         ulong allForcedGroups = 0;
         for (var p = 0; p < _pools.Length; p++)
             if (_pools[p].Length > 0)
@@ -840,7 +835,6 @@ internal sealed class BranchAndBoundSearch
         var counts = new int[_sets?.Count ?? 0];
         for (var p = 0; p < _pools.Length; p++)
         {
-            // Every other pool keeps clear of a pool's forced groups; the pool itself may use them.
             var reserved = groups | (allForcedGroups & ~forcedGroups[p]);
             var c = _pools[p].FirstOrDefault(x => !x.ConflictsWith(blocked, occupied, reserved));
             if (c == null)
@@ -948,7 +942,7 @@ internal sealed class BranchAndBoundSearch
         public string SlotKey { get; }
     }
 
-    private sealed record Bound(double Shortfall, double[] Objective, double[] Raw)
+    private sealed record Bound(double Shortfall, double[] Objective, double[] Raw, Choice?[] Set)
     {
         public bool IsBeatenBy(double shortfall, double[] objective) =>
             Best.CompareKeys(shortfall, objective, Shortfall, Objective) > 0;

@@ -1,3 +1,4 @@
+using FFXIGearOptimizer.Core.Engine;
 using FFXIGearOptimizer.Core.Mechanics.Models;
 using FFXIGearOptimizer.Core.Mechanics.Services.HillClimb;
 using FFXIGearOptimizer.Core.Spells;
@@ -34,6 +35,19 @@ public sealed class DamageEstimates
             || string.Equals(goal, SpellTiming.RecastGoal, StringComparison.OrdinalIgnoreCase))
             return !string.IsNullOrEmpty(spell);
         return true;
+    }
+
+    public static IReadOnlyList<string> PickRows(string? weaponSkill, string? spell, bool spellDealsDamage)
+    {
+        var rows = new List<string>();
+        if (!string.IsNullOrEmpty(weaponSkill)) rows.Add(WsDamageGoal);
+        if (!string.IsNullOrEmpty(spell))
+        {
+            if (spellDealsDamage) rows.Add(EngineStatNames.SpellDamage);
+            rows.Add(SpellTiming.CastTimeGoal);
+            rows.Add(SpellTiming.RecastGoal);
+        }
+        return rows;
     }
 
     public static string Describe(CalculationStatus? status, double damage, bool hasEnemy)

@@ -284,6 +284,18 @@ public class GoalHillClimbTests
         progress.Reports[^1].HasFeasible.Should().BeTrue();
     }
 
+    [Fact]
+    public async Task OptimizeGoalsAsync_Progress_CarriesBestSet()
+    {
+        var progress = new Recorder();
+
+        var result = await Service(Gear()).OptimizeGoalsAsync(Request(TankGoals(50)), progress, TestContext.Current.CancellationToken);
+
+        var named = result.BestSet.Where(kv => kv.Value != null).ToDictionary(kv => kv.Key, kv => kv.Value!.Name);
+        progress.Reports[^1].BestSet.Should().NotBeNullOrEmpty().And.BeEquivalentTo(named);
+        progress.Reports.SelectMany(p => p.BestSet?.Keys ?? []).Should().OnlyContain(k => BuilderResultSummary.SlotOrder.Contains(k));
+    }
+
     private sealed class Recorder(Action<BuilderProgress>? onReport = null) : IProgress<BuilderProgress>
     {
         private readonly List<BuilderProgress> _reports = [];

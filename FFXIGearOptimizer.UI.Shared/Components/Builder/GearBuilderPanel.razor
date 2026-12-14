@@ -36,22 +36,32 @@
             <div class="cc-run-pin">
                 <MudButton Variant="Variant.Filled" Color="@(_isRunning ? Color.Error : Color.Primary)" OnClick="OnBuildOrStop" Disabled="@(_stopping || _stats.Count == 0)">
                     @if (_isRunning) { <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="me-2" /> }
-                    @(_stopping ? "Stopping…" : _isRunning ? "Stop" : "Build")
+                    @(_stopping ? "Stopping…" : _isRunning ? "Stop" : "Optimize")
                 </MudButton>
             </div>
         </div>
     </div>
 
+    @{
+        var engineLine = EngineGoalLine.Describe(_rows.Where(x => x.Kind.HasValue).Select(x => x.Def.Id),
+            OptimizerState.SelectedWeaponSkill, OptimizerState.SelectedTpLevel, OptimizerState.SelectedSpell,
+            OptimizerState.MagicBurst, OptimizerState.SelectedEnemy?.Name);
+    }
+    @if (engineLine != null)
+    {
+        <div class="cc-engine-line mb-3" role="status">@engineLine</div>
+    }
+
     @if (_isRunning)
     {
-        <BuilderProgressLine @ref="_progressLine" />
+        <BuilderProgressLine @ref="_progressLine" SlotLabel="SlotLabel" />
     }
 
     @if (_result != null)
     {
         var r = _result;
         var changes = BuilderResultSummary.ChangedSlots(_equippedBefore, r, _keptSlots);
-        <section class="cc-bres mb-3" aria-label="Build result">
+        <section class="cc-bres mb-3" aria-label="Optimize result">
             <div class="cc-bres-head">
                 <h3 class="cc-bres-title">Result</h3>
                 <span class="cc-bres-chip @(BuilderResultSummary.Outcome(r, _stoppedByUser) == "Best found (stopped)" ? "warn" : "ok")">@BuilderResultSummary.Outcome(r, _stoppedByUser)</span>
@@ -297,6 +307,7 @@
     .cc-bres-new { color: #143f8c; font-weight: 600; overflow-wrap: anywhere; }
     .cc-bres-reward { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; color: #5b3a8c; background: #f2ecfb; border: 1px solid #d4c4ee; white-space: nowrap; }
     .cc-bres-more summary { cursor: pointer; font-size: 13px; color: #143f8c; }
+    .cc-engine-line { font-size: 13px; color: #5a6576; }
     @@media (max-width: 700px) {
         .cc-bres { padding: 12px; }
         .cc-bres-meta { margin-left: 0; width: 100%; }
@@ -471,6 +482,7 @@
             row.BaseAdjustment = g.BaseAdjustment;
         }
         OpenActiveGroups();
+        if (BuilderPresets.TurnsOnMagicBurst(name)) OptimizerState.MagicBurst = true;
     }
 
     private void ToggleFilterStatus(GearOwnershipStatus status, bool include)
@@ -568,7 +580,7 @@
             {
                 if (runId != _runId || !_isRunning) return;
                 _progress = p;
-                _progressLine?.Show(ProgressText());
+                _progressLine?.Show(ProgressText(), BuilderProgressText.BestSet(p));
             });
 
             _equippedBefore = PlayerState.Equipment.ToDictionary(kvp => kvp.Key, kvp => kvp.Value.EquippedItem, StringComparer.OrdinalIgnoreCase);
@@ -598,7 +610,7 @@
         }
         catch (Exception ex)
         {
-            _error = $"Build failed: {ex.Message}";
+            _error = $"Optimize failed: {ex.Message}";
         }
         finally
         {

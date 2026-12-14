@@ -12,13 +12,11 @@
         <MudButton Variant="Variant.Outlined" Size="Size.Small" OnClick="ResetBuffs" Color="Color.Error">Reset Party</MudButton>
     </div>
 
-    @* Select Party Members *@
     <div class="mb-3">
         <MudText Typo="Typo.caption" Class="fw-bold text-uppercase color-muted mb-2 d-block">Add Party Members</MudText>
         <JobIconGrid />
     </div>
 
-    @* Player + Party Member Cards *@
     <div class="party-cards">
         <JobBuffs />
         @foreach (var member in OptimizerState.ActivePartyMembers)
@@ -35,7 +33,14 @@
         }
     </div>
 
-    @* Storm element: gear weather stats ("Rainy weather: Accuracy+30") count under a storm of their element. *@
+    <div class="mt-3">
+        <MudText Typo="Typo.caption" Class="fw-bold text-uppercase color-muted mb-2 d-block">Casting</MudText>
+        <MudSwitch T="bool" Value="OptimizerState.Buffs.Celerity" ValueChanged="@(v => SetCasting(b => b.Celerity = v))" Label="Celerity (white magic cast time)" Color="Color.Primary" Dense="true" />
+        <MudSwitch T="bool" Value="OptimizerState.Buffs.Alacrity" ValueChanged="@(v => SetCasting(b => b.Alacrity = v))" Label="Alacrity (black magic cast time)" Color="Color.Primary" Dense="true" />
+        <MudSwitch T="bool" Value="OptimizerState.Buffs.LightArts" ValueChanged="@(v => SetCasting(b => b.LightArts = v))" Label="Light Arts (Arts gear; Grimoire gear for white magic)" Color="Color.Primary" Dense="true" />
+        <MudSwitch T="bool" Value="OptimizerState.Buffs.DarkArts" ValueChanged="@(v => SetCasting(b => b.DarkArts = v))" Label="Dark Arts (Arts gear; Grimoire gear for black magic)" Color="Color.Primary" Dense="true" />
+    </div>
+
     @if (OptimizerState.Buffs.Storm || OptimizerState.Buffs.Storm2)
     {
         <div class="storm-element-row mt-2 d-flex align-items-center gap-2">
@@ -91,6 +96,12 @@
     }
 
     private void NotifyChanged() => OptimizerState.NotifyChanged();
+
+    private void SetCasting(Action<BuffState> set)
+    {
+        set(OptimizerState.Buffs);
+        NotifyChanged();
+    }
 
     private void OnStormElementChanged(ChangeEventArgs e)
     {

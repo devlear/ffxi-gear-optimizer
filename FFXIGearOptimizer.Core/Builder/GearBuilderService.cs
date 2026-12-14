@@ -204,7 +204,8 @@ public sealed class GearBuilderService : IGearBuilderService
 
     private static BuilderResult ReportFinal(BuilderResult result, IProgress<BuilderProgress>? progress)
     {
-        progress?.Report(new BuilderProgress(result.Stats.NodesVisited, result.Stats.ElapsedMs, result.Totals, result.RequirementsMet));
+        progress?.Report(new BuilderProgress(result.Stats.NodesVisited, result.Stats.ElapsedMs, result.Totals, result.RequirementsMet,
+            BuilderProgressText.SetNames(result.BestSet)));
         return result;
     }
 

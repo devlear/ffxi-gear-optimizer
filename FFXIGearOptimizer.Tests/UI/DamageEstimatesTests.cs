@@ -22,6 +22,36 @@ public class DamageEstimatesTests
     }
 
     [Fact]
+    public void Rows_NoPicks_ShowsNothing()
+    {
+        DamageEstimates.PickRows(null, null, false).Should().BeEmpty();
+    }
+
+    [Fact]
+    public void Rows_WeaponSkill_ShowsWsDamage()
+    {
+        DamageEstimates.PickRows("Savage Blade", null, false).Should().Equal("WS Damage");
+    }
+
+    [Fact]
+    public void Rows_DamagingSpell_ShowsDamageAndTiming()
+    {
+        DamageEstimates.PickRows(null, "Fire V", true).Should().Equal("Spell Damage", "Cast Time", "Recast");
+    }
+
+    [Fact]
+    public void Rows_NonDamagingSpell_ShowsTimingOnly()
+    {
+        DamageEstimates.PickRows(null, "Cure IV", false).Should().Equal("Cast Time", "Recast");
+    }
+
+    [Fact]
+    public void Rows_Both()
+    {
+        DamageEstimates.PickRows("Savage Blade", "Fire V", true).Should().Equal("WS Damage", "Spell Damage", "Cast Time", "Recast");
+    }
+
+    [Fact]
     public void Describe_ShowsTheFigureWhenComputed()
     {
         var ok = new WsCalculationResult(18119.4, []);
