@@ -10,7 +10,6 @@ using FFXIGearOptimizer.Tests.Mechanics;
 
 namespace FFXIGearOptimizer.Tests.Workers;
 
-/// <summary>A worker scores a goal run's batch exactly as the page's core does.</summary>
 public class GoalRunWorkerParityTests
 {
     private static readonly string[] AllSlots =
@@ -49,7 +48,7 @@ public class GoalRunWorkerParityTests
             Item("Glass Hat", "Head", new() { ["STR"] = 30, ["Dmg"] = 300 }),
         };
         var coat = Item("Pair Coat", "Body", new() { ["PDT"] = -20 });
-        var request = GoalRunScorer.PrepareRequest(new OptimizationRequest([], [], [], "WAR", "NIN", 99, 0, 0,
+        var request = GoalRunScorer.PrepareRequest(new OptimizationRequest([], [], "WAR", "NIN", 99, 0, 0,
             new Dictionary<string, GearItem?>(),
             Goals:
             [

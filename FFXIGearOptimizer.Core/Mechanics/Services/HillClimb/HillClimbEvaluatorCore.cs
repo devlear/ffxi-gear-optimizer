@@ -8,13 +8,7 @@ namespace FFXIGearOptimizer.Core.Mechanics.Services.HillClimb;
 
 public sealed class HillClimbEvaluatorCore(IHillClimbStatSource stats, ISetBonusService? setBonuses = null)
 {
-    internal const double ConstraintPenaltyBase = 1_000_000;
-
-    internal const double ConstraintPenaltyPerUnit = 10_000;
-
     public const string SpellDamage = EngineStatNames.SpellDamage;
-
-    private const int StackGoals = 32;
 
     private readonly IHillClimbStatSource _stats = stats ?? throw new ArgumentNullException(nameof(stats));
 
@@ -133,65 +127,13 @@ public sealed class HillClimbEvaluatorCore(IHillClimbStatSource stats, ISetBonus
 
     public double[] Score(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> set)
     {
-        if (ctx.Request.Goals == null) return [Fitness(ctx, set)];
+        if (ctx.Request.Goals == null) throw new ArgumentException("The run has no goals.", nameof(ctx));
         var scorer = GoalScorer(ctx);
         return scorer.Score(scorer.Raw(set, RunStats(ctx)));
     }
 
     public Task<double[]> ScoreAsync(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> set) =>
         Task.FromResult(Score(ctx, set));
-
-    public Task<double> FitnessAsync(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> set) =>
-        Task.FromResult(Fitness(ctx, set));
-
-    public double Fitness(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> set)
-    {
-        var run = RunStats(ctx);
-        var request = ctx.Request;
-        int count = run.GoalCount;
-        Span<double> values = count <= StackGoals ? stackalloc double[StackGoals] : new double[count];
-        values = values[..count];
-        run.Read(set, values);
-
-        double fitness = 0;
-        int goal = 0;
-        foreach (var objective in request.Objectives)
-        {
-            int i = goal++;
-            if (run.IsSkipped(i)) continue;
-            if (objective.Target == OptimizationTarget.Maximize)
-                fitness += values[i] * objective.Weight;
-            else
-                fitness -= values[i] * objective.Weight;
-        }
-
-        foreach (var constraint in request.Constraints)
-        {
-            int i = goal++;
-            if (run.IsSkipped(i)) continue;
-            double value = values[i];
-            bool satisfied = constraint.Operator switch
-            {
-                ConstraintOperator.GreaterThanOrEqual => value >= constraint.Value,
-                ConstraintOperator.LessThanOrEqual => value <= constraint.Value,
-                ConstraintOperator.Equal => Math.Abs(value - constraint.Value) < 0.001,
-                _ => true
-            };
-
-            if (!satisfied)
-            {
-                double shortfall = constraint.Operator switch
-                {
-                    ConstraintOperator.GreaterThanOrEqual => constraint.Value - value,
-                    ConstraintOperator.LessThanOrEqual => value - constraint.Value,
-                    _ => Math.Abs(value - constraint.Value)
-                };
-                fitness -= ConstraintPenaltyBase + ConstraintPenaltyPerUnit * shortfall;
-            }
-        }
-
-        return fitness;
-    }
 
     private async Task<double[]> PacedScoreAsync(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> set, Func<Task>? beforeEvaluation)
     {

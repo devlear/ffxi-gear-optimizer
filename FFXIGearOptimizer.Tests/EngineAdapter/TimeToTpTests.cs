@@ -10,7 +10,6 @@ using FFXIGearOptimizer.Engine.Melee;
 
 namespace FFXIGearOptimizer.Tests.EngineAdapter;
 
-/// <summary>Time to TP: the melee round's seconds to the run's TP against the selected target, publicly and in the hill climb.</summary>
 [Trait("Category", "Data")]
 public class TimeToTpTests
 {
@@ -43,7 +42,7 @@ public class TimeToTpTests
         ("hands", "Nyame Gauntlets"), ("legs", "Nyame Flanchard"), ("feet", "Nyame Sollerets"));
 
     private static OptimizationRequest Request(string main, string sub, params string[] goals) => new(
-        [.. goals.Select(g => new OptimizationObjective(g, OptimizationTarget.Minimize))], [], ["main", "sub", "ranged"],
+        [.. goals.Select(g => new OptimizationObjective(g, OptimizationTarget.Minimize))], ["main", "sub", "ranged"],
         main, sub, 99, 0, 0, new Dictionary<string, GearItem?>());
 
     private static HillClimbRunContext Context(OptimizationRequest request, int tp, EnemyDto? enemy) =>

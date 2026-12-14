@@ -590,7 +590,7 @@
             if (engineGoal)
             {
                 var goalRequest = OptimizationRequestFactory.Create(
-                    PlayerState, OptimizerState, CharacterState, [], [], lockedSlots.Distinct(StringComparer.OrdinalIgnoreCase).ToList(),
+                    PlayerState, OptimizerState, CharacterState, lockedSlots.Distinct(StringComparer.OrdinalIgnoreCase).ToList(),
                     excluded, goals, statBase.Base);
                 result = await OptimizationService.OptimizeGoalsAsync(goalRequest, progress, cts.Token);
             }

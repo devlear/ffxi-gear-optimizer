@@ -67,12 +67,11 @@ public class HillClimbRunCacheTests(WebApplicationFactory<Program> factory) : IC
         return buffs;
     }
 
-
     private async Task<HillClimbRunContext> WsContext(string mainJob, string subJob, string ws, int tp, string enemyName, BuffState buffs, DebuffState debuffs)
     {
         var toad = (await factory.Services.GetRequiredService<IRepository<Enemy>>().GetAllAsync()).First(e => e.Name == enemyName);
         var request = GoalRunScorer.PrepareRequest(new OptimizationRequest(
-            [], [], [], mainJob, subJob, 99, 0, 0, new Dictionary<string, GearItem?>(),
+            [], [], mainJob, subJob, 99, 0, 0, new Dictionary<string, GearItem?>(),
             SelectedWeaponSkill: ws, SelectedTpLevel: tp, SelectedEnemyId: toad.Id.ToString(),
             Goals:
             [
@@ -95,7 +94,7 @@ public class HillClimbRunCacheTests(WebApplicationFactory<Program> factory) : IC
         var enemy = EngineCalculator.CreateEnemy(ctx.Enemy!, ctx.Debuffs, ctx.Buffs);
         var player = calculator.ComputePlayer(setup, set);
         var ws = calculator.ComputeWs(setup, enemy, ctx.WsName!, ctx.Tp, set);
-        return ctx.Request.Objectives.Select(o => o.Stat).Concat(ctx.Request.Constraints.Select(c => c.Stat))
+        return ctx.Request.Objectives.Select(o => o.Stat)
             .Select(name => EngineStatNames.Translate(name, ctx.WsName))
             .Select(goal => goal.Source == EngineStatSource.WeaponSkillDamage
                 ? (ws.Status == CalculationStatus.Ok ? ws.Damage : 0)

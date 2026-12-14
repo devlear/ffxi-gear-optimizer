@@ -36,8 +36,9 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
     private HillClimbEvaluatorCore Core() => new(factory.Services.GetRequiredService<IHillClimbStatSource>());
 
     private static OptimizationRequest Request(params string[] goals) => new(
-        [.. goals.Select(g => new OptimizationObjective(g, OptimizationTarget.Maximize))], [], ["main", "sub", "ranged"],
-        "WAR", "SAM", 99, 0, 0, new Dictionary<string, GearItem?>());
+        [.. goals.Select(g => new OptimizationObjective(g, OptimizationTarget.Maximize))], ["main", "sub", "ranged"],
+        "WAR", "SAM", 99, 0, 0, new Dictionary<string, GearItem?>(),
+        Goals: [.. goals.Select((g, i) => new StatGoal(g, StatGoalKind.Maximize, Priority: i + 1))]);
 
     private static HillClimbRunContext Context(OptimizationRequest request, BuffState buffs, IReadOnlyDictionary<string, IReadOnlyList<GearItem?>>? candidates = null) =>
         new(request, buffs, new DebuffState(), request.MainJob, request.SubJob, null, 1000, null, false,
@@ -106,17 +107,19 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
         buffed[0].Should().BeGreaterThan(plain[0], "Valor Minuet V adds Attack");
         buffed[1].Should().BeGreaterThan(plain[1], "Haste II adds magic haste");
 
+        var plainScored = plainCtx with { Request = Request("Attack") };
+        var buffedScored = plainScored with { Buffs = HasteAndMinuet() };
         var host = new HillClimbWorkerHost(Core());
-        foreach (var ctx in new[] { plainCtx, buffedCtx })
+        foreach (var ctx in new[] { plainScored, buffedScored })
         {
             var runId = Guid.NewGuid();
             host.Start(HillClimbWire.SerializeStart(runId, ctx));
+            host.Context!.Buffs.Haste2.Should().Be(ctx.Buffs.Haste2);
+            host.Context.Buffs.Song1.Should().Be(ctx.Buffs.Song1);
             var (_, fitness) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(
                 HillClimbWire.SerializeCandidates(runId, HillClimbItemIndex.For(ctx), set, "head", [head])));
-            fitness[0]![0].Should().Be((await core.EvaluateCandidateAsync(ctx, set, "head", head))![0]);
+            fitness[0]!.Should().Equal((await core.EvaluateCandidateAsync(ctx, set, "head", head))!);
         }
-        (await core.EvaluateCandidateAsync(buffedCtx, set, "head", head))![0]
-            .Should().BeGreaterThan((await core.EvaluateCandidateAsync(plainCtx, set, "head", head))![0]);
     }
 
     [Fact]
@@ -140,7 +143,7 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
                 factory.Services.GetRequiredService<PlayerState>(), factory.Services.GetRequiredService<IHillClimbStatSource>(),
                 factory.Services.GetRequiredService<IRepository<Enemy>>()) { YieldAsync = () => Task.CompletedTask };
         }
-        var request = new OptimizationRequest([], [], ["main", "sub", "ranged"], "WAR", "SAM", 99, 0, 0,
+        var request = new OptimizationRequest([], ["main", "sub", "ranged"], "WAR", "SAM", 99, 0, 0,
             new Dictionary<string, GearItem?> { ["main"] = naegling },
             SelectedWeaponSkill: "Savage Blade", SelectedTpLevel: 1500, SelectedEnemyId: toad.Id.ToString(),
             Goals: [new("WS Damage", StatGoalKind.Maximize)]);
@@ -202,7 +205,7 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
                     HillClimbWire.SerializeCandidates(runId, HillClimbItemIndex.For(ctx), set, "head", [.. batch])));
                 var expected = new List<double[]?>();
                 foreach (var item in batch) expected.Add(await page.EvaluateCandidateAsync(ctx, set, "head", item));
-                fitness.Select(s => s?[0]).Should().Equal(expected.Select(s => s?[0]));
+                fitness.Select(s => s?.Sum()).Should().Equal(expected.Select(s => s?.Sum()));
             }
         }
 

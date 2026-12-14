@@ -60,7 +60,7 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
         var heads = (await gear.GetEquipmentBySlot("head")).Take(8).ToList();
 
         var request = GoalRunScorer.PrepareRequest(new OptimizationRequest(
-            [], [], ["ranged"], "RDM", "NIN", 99, 0, 0, new Dictionary<string, GearItem?> { ["main"] = wscSword },
+            [], ["ranged"], "RDM", "NIN", 99, 0, 0, new Dictionary<string, GearItem?> { ["main"] = wscSword },
             SelectedWeaponSkill: "Savage Blade", SelectedTpLevel: 1500, SelectedEnemyId: toad.Id.ToString(), ExcludedItemNames: ["Excluded Thing"],
             Goals:
             [
@@ -120,7 +120,7 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
     {
         var availability = new GearAvailability(new Dictionary<string, string> { ["dawn"] = "Rajas Ring", ["adoulin-neck"] = "Adoulin's Refuge +1" },
             OdysseyRank: 25, NyameRank: null, SuggestRewards: false);
-        var request = new OptimizationRequest([], [], [], "WHM", "SCH", 99, 0, 0,
+        var request = new OptimizationRequest([], [], "WHM", "SCH", 99, 0, 0,
             new Dictionary<string, GearItem?>(), Availability: availability, Goals: [new("HP", StatGoalKind.Maximize)]);
         var ctx = new HillClimbRunContext(request, new BuffState(), new DebuffState(), "WHM", "SCH", null, 1000, null, false,
             new Dictionary<string, IReadOnlyList<GearItem?>>());
@@ -155,7 +155,7 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
             ["Sword Skill"] = JsonSerializer.SerializeToElement(269),
         };
         var request = GoalRunScorer.PrepareRequest(new OptimizationRequest(
-            [], [], ["main", "sub"], "WAR", "SAM", 99, 20, 2100, new Dictionary<string, GearItem?> { ["main"] = item, ["sub"] = null },
+            [], ["main", "sub"], "WAR", "SAM", 99, 20, 2100, new Dictionary<string, GearItem?> { ["main"] = item, ["sub"] = null },
             SelectedWeaponSkill: "Upheaval", SelectedTpLevel: 2250, SelectedEnemyId: "42", ExcludedItemNames: ["A", "B"],
             Goals:
             [
@@ -185,7 +185,6 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
         received.Candidates["head"][0].Should().BeNull();
         received.Request.Goals.Should().Equal(request.Goals!);
         received.Request.Objectives.Should().Equal(request.Objectives).And.ContainSingle().Which.Stat.Should().Be("WS Damage");
-        received.Request.Constraints.Should().BeEmpty();
         received.Request.LockedSlots.Should().Equal(request.LockedSlots);
         received.Request.ExcludedItemNames.Should().Equal(request.ExcludedItemNames!);
         received.Request.CurrentGear.Should().ContainKey("sub").WhoseValue.Should().BeNull();
@@ -403,7 +402,6 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
         sliced.Should().Be(HillClimbWire.SerializeStart(runId, ctx));
         pauses.Should().Be(ctx.Candidates.Values.Sum(list => list.Count), "a zero slice pauses before every item");
     }
-
 
     private static HillClimbRunContext FixtureContext(HillClimbBatchTests.Fixture fixture) =>
         new(GoalRunScorer.PrepareRequest(fixture.Request), new BuffState(), new DebuffState(), "WAR", "NONE", fixture.Request.SelectedWeaponSkill,

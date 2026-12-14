@@ -20,90 +20,6 @@ namespace FFXIGearOptimizer.Tests;
 
 public class OptimizationServiceTests
 {
-    [Fact]
-    public async Task CalculateFitness_RespectsConstraints_ByApplyingPenalty()
-    {
-        var gearServiceMock = new Mock<IGearService>();
-        var optimizerState = new OptimizerState();
-        var playerState = new PlayerState(TestStaticData.JobData());
-        var enemyRepoMock = new Mock<IRepository<Enemy>>();
-
-        var traitServiceMock = new Mock<ITraitService>();
-        traitServiceMock.Setup(m => m.GetActiveTraitsAsync(It.IsAny<string>(), It.IsAny<int>()))
-            .ReturnsAsync(Enumerable.Empty<JobTrait>());
-
-        var service = new OptimizationService(
-            gearServiceMock.Object,
-            traitServiceMock.Object,
-            optimizerState,
-            playerState,
-            new TestStatSource((_, goal, _) => goal == "DT" ? 10 : null),
-            enemyRepoMock.Object
-        );
-
-        var request = new OptimizationRequest(
-            new List<OptimizationObjective>(),
-            new List<OptimizationConstraint> { new OptimizationConstraint("DT", ConstraintOperator.GreaterThanOrEqual, 50) },
-            new List<string>(),
-            "war",
-            "none",
-            99,
-            0,
-            0,
-            new Dictionary<string, GearItem?>()
-        );
-
-        var method = typeof(OptimizationService).GetMethod("CalculateFitnessAsync", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-        if (method == null) throw new Exception("CalculateFitnessAsync method not found");
-
-        var fitnessTask = (Task<double>)method!.Invoke(service, new object?[] { request, new Dictionary<string, GearItem?>(), "WAR", "NONE", null, 1000, null, NoBuffs() })!;
-        var fitness = await fitnessTask;
-
-        fitness.Should().BeLessThan(-500000);
-    }
-
-    [Fact]
-    public async Task CalculateFitness_ReturnsPositiveValue_WhenObjectivesMet()
-    {
-        var gearServiceMock = new Mock<IGearService>();
-        var optimizerState = new OptimizerState();
-        var playerState = new PlayerState(TestStaticData.JobData());
-        var enemyRepoMock = new Mock<IRepository<Enemy>>();
-
-        var traitServiceMock = new Mock<ITraitService>();
-        traitServiceMock.Setup(m => m.GetActiveTraitsAsync(It.IsAny<string>(), It.IsAny<int>()))
-            .ReturnsAsync(Enumerable.Empty<JobTrait>());
-
-        var service = new OptimizationService(
-            gearServiceMock.Object,
-            traitServiceMock.Object,
-            optimizerState,
-            playerState,
-            new TestStatSource((_, goal, _) => goal == "STR" ? 100 : null),
-            enemyRepoMock.Object
-        );
-
-        var request = new OptimizationRequest(
-            new List<OptimizationObjective> { new OptimizationObjective("STR", OptimizationTarget.Maximize, 1.0) },
-            new List<OptimizationConstraint>(),
-            new List<string>(),
-            "WAR",
-            "NONE",
-            99,
-            0,
-            0,
-            new Dictionary<string, GearItem?>()
-        );
-
-        var method = typeof(OptimizationService).GetMethod("CalculateFitnessAsync", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-        if (method == null) throw new Exception("CalculateFitnessAsync method not found");
-
-        var fitnessTask = (Task<double>)method!.Invoke(service, new object?[] { request, new Dictionary<string, GearItem?>(), "WAR", "NONE", null, 1000, null, NoBuffs() })!;
-        var fitness = await fitnessTask;
-
-        fitness.Should().Be(100);
-    }
-
     [Theory]
     [InlineData("Apate Ring", "Apate Ring", true)]
     [InlineData("Apate Ring", "Ginsen", false)]
@@ -498,7 +414,6 @@ public class OptimizationServiceTests
         result.Should().BeTrue();
     }
 
-
 }
 
 public class OptimizationExclusionTests
@@ -558,14 +473,12 @@ public class OptimizationExclusionTests
         gearServiceMock.Setup(m => m.GetEquipmentBySlot(It.Is<string>(s => s != "head")))
             .ReturnsAsync(new List<GearItem>());
 
-
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
             optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
 
         var request = new OptimizationRequest(
             new List<OptimizationObjective>(),
-            new List<OptimizationConstraint>(),
             new List<string>(),
             "WAR", "NONE", 99, 0, 0,
             new Dictionary<string, GearItem?>(),
@@ -605,14 +518,12 @@ public class OptimizationExclusionTests
         gearServiceMock.Setup(m => m.GetEquipmentBySlot(It.Is<string>(s => s != "head")))
             .ReturnsAsync(new List<GearItem>());
 
-
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
             optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
 
         var request = new OptimizationRequest(
             new List<OptimizationObjective>(),
-            new List<OptimizationConstraint>(),
             new List<string>(),
             "WAR", "NONE", 99, 0, 0,
             new Dictionary<string, GearItem?>(),
@@ -649,14 +560,12 @@ public class OptimizationExclusionTests
         gearServiceMock.Setup(m => m.GetEquipmentBySlot(It.Is<string>(s => s != "ear1" && s != "ear2")))
             .ReturnsAsync(new List<GearItem>());
 
-
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
             optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
 
         var request = new OptimizationRequest(
             new List<OptimizationObjective>(),
-            new List<OptimizationConstraint>(),
             new List<string>(),
             "WAR", "NONE", 99, 0, 0,
             new Dictionary<string, GearItem?>(),
@@ -695,14 +604,12 @@ public class OptimizationExclusionTests
         gearServiceMock.Setup(m => m.GetEquipmentBySlot(It.Is<string>(s => s != "main")))
             .ReturnsAsync(new List<GearItem>());
 
-
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
             optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
 
         var request = new OptimizationRequest(
             new List<OptimizationObjective>(),
-            new List<OptimizationConstraint>(),
             new List<string>(),
             "WAR", "NONE", 99, 0, 0,
             new Dictionary<string, GearItem?>(),
@@ -737,14 +644,12 @@ public class OptimizationExclusionTests
         gearServiceMock.Setup(m => m.GetEquipmentBySlot(It.Is<string>(s => s != "main")))
             .ReturnsAsync(new List<GearItem>());
 
-
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
             optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
 
         var request = new OptimizationRequest(
             new List<OptimizationObjective>(),
-            new List<OptimizationConstraint>(),
             new List<string>(),
             "WAR", "NONE", 99, 0, 0,
             new Dictionary<string, GearItem?>(),
@@ -779,14 +684,12 @@ public class OptimizationExclusionTests
         gearServiceMock.Setup(m => m.GetEquipmentBySlot(It.Is<string>(s => s != "ranged")))
             .ReturnsAsync(new List<GearItem>());
 
-
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
             optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
 
         var request = new OptimizationRequest(
             new List<OptimizationObjective>(),
-            new List<OptimizationConstraint>(),
             new List<string>(),
             "WAR", "NONE", 99, 0, 0,
             new Dictionary<string, GearItem?>(),
@@ -823,14 +726,12 @@ public class OptimizationExclusionTests
         gearServiceMock.Setup(m => m.GetEquipmentBySlot(It.Is<string>(s => s != "body" && s != "head")))
             .ReturnsAsync(new List<GearItem>());
 
-
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
             optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
 
         var request = new OptimizationRequest(
             new List<OptimizationObjective>(),
-            new List<OptimizationConstraint>(),
             new List<string>(),
             "WAR", "NONE", 99, 0, 0,
             new Dictionary<string, GearItem?>(),
@@ -861,7 +762,6 @@ public class OptimizationExclusionTests
         gearServiceMock.Setup(m => m.GetEquipmentBySlot(It.IsAny<string>()))
             .ReturnsAsync(new List<GearItem>());
 
-
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
             optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
@@ -874,7 +774,6 @@ public class OptimizationExclusionTests
 
         var request = new OptimizationRequest(
             new List<OptimizationObjective>(),
-            new List<OptimizationConstraint>(),
             new List<string>(),
             "WAR", "NONE", 99, 0, 0,
             seededGear,
@@ -905,7 +804,6 @@ public class OptimizationExclusionTests
         gearServiceMock.Setup(m => m.GetEquipmentBySlot(It.IsAny<string>()))
             .ReturnsAsync(new List<GearItem>());
 
-
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
             optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
@@ -917,7 +815,6 @@ public class OptimizationExclusionTests
 
         var request = new OptimizationRequest(
             new List<OptimizationObjective>(),
-            new List<OptimizationConstraint>(),
             new List<string> { "main" },
             "WAR", "NONE", 99, 0, 0,
             seededGear,
@@ -956,14 +853,12 @@ public class OptimizationExclusionTests
         gearServiceMock.Setup(m => m.GetEquipmentBySlot(It.Is<string>(s => s != "ring1" && s != "ring2")))
             .ReturnsAsync(new List<GearItem>());
 
-
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
             optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
 
         var request = new OptimizationRequest(
             new List<OptimizationObjective>(),
-            new List<OptimizationConstraint>(),
             new List<string>(),
             "WAR", "NONE", 99, 0, 0,
             new Dictionary<string, GearItem?>(),
@@ -977,7 +872,6 @@ public class OptimizationExclusionTests
         result.BestSet["ring2"]!.Name.Should().Be("Gurebu-Ogurebu's Ring");
         result.Totals.Single().Raw.Should().Be(30);
     }
-
 
     private static Dictionary<string, List<GearItem>> CooperativeFixtureGear()
     {
@@ -1139,7 +1033,6 @@ public class OptimizationExclusionTests
         });
     }
 
-
     private static OptimizationService CreateRingFixture(params GearItem[] rings)
     {
         var gearServiceMock = new Mock<IGearService>();
@@ -1165,7 +1058,6 @@ public class OptimizationExclusionTests
 
         var request = new OptimizationRequest(
             new List<OptimizationObjective>(),
-            new List<OptimizationConstraint>(),
             new List<string>(),
             "WAR", "NONE", 99, 0, 0,
             new Dictionary<string, GearItem?>(),
@@ -1176,52 +1068,6 @@ public class OptimizationExclusionTests
         new[] { result.BestSet["ring1"]?.Name, result.BestSet["ring2"]?.Name }.Should().Contain("Defending Ring");
         result.Totals.Single().Raw.Should().Be(10);
     }
-
-    [Fact]
-    public async Task Optimize_DtFloor_SatisfiedByReduction()
-    {
-        var defending = new GearItem { Name = "Defending Ring", Jobs = new List<string> { "All" }, Type = "Ring", DT = -10 };
-        var hpRing = new GearItem { Name = "HP Ring", Jobs = new List<string> { "All" }, Type = "Ring", HP = 100 };
-        var service = CreateRingFixture(defending, hpRing);
-
-        var request = new OptimizationRequest(
-            new List<OptimizationObjective> { new("HP", OptimizationTarget.Maximize, 1) },
-            new List<OptimizationConstraint> { new("DT", ConstraintOperator.GreaterThanOrEqual, 10) },
-            new List<string>(),
-            "WAR", "NONE", 99, 0, 0,
-            new Dictionary<string, GearItem?>());
-
-        var result = await service.OptimizeAsync(request, TestContext.Current.CancellationToken);
-
-        new[] { result.BestSet["ring1"]?.Name, result.BestSet["ring2"]?.Name }.Should().Contain("Defending Ring");
-        result.FitnessScore.Should().BeGreaterThan(-1000000);
-    }
-
-    [Fact]
-    public async Task Fitness_UnmetFloor_PenaltyShrinksAsShortfallShrinks()
-    {
-        var dt10 = new GearItem { Name = "DT10 Ring", Jobs = new List<string> { "All" }, Type = "Ring", DT = -10 };
-        var dt20 = new GearItem { Name = "DT20 Ring", Jobs = new List<string> { "All" }, Type = "Ring", DT = -20 };
-        async Task<double> FitnessWith(GearItem ring)
-        {
-            var request = new OptimizationRequest(
-                new List<OptimizationObjective> { new("HP", OptimizationTarget.Maximize, 1) },
-                new List<OptimizationConstraint> { new("DT", ConstraintOperator.GreaterThanOrEqual, 30) },
-                new List<string> { "main", "sub", "ranged", "ammo", "head", "neck", "ear1", "ear2", "body", "hands", "ring1", "ring2", "back", "waist", "legs", "feet" },
-                "WAR", "NONE", 99, 0, 0,
-                new Dictionary<string, GearItem?> { ["ring1"] = ring });
-            var result = await CreateRingFixture(dt10, dt20).OptimizeAsync(request, TestContext.Current.CancellationToken);
-            return result.FitnessScore;
-        }
-
-        double fitness10 = await FitnessWith(dt10);
-        double fitness20 = await FitnessWith(dt20);
-
-        // Penalty: 1,000,000 plus 10,000 per unit short of 30.
-        fitness10.Should().Be(-1_200_000);
-        fitness20.Should().Be(-1_100_000);
-    }
-
 
     private static List<string> AllJobs => new() { "All" };
 
@@ -1289,11 +1135,7 @@ public class OptimizationExclusionTests
     }
 
     internal static OptimizationRequest NarrowingRequest(List<StatGoal> goals) => new(
-        [], [], ["main", "sub", "ranged"], "WAR", "NONE", 99, 0, 0, new Dictionary<string, GearItem?>(), Goals: goals);
-
-    private static OptimizationRequest WeightedNarrowingRequest(
-        List<OptimizationObjective> objectives, List<OptimizationConstraint>? constraints = null) => new(
-        objectives, constraints ?? [], ["main", "sub", "ranged"], "WAR", "NONE", 99, 0, 0, new Dictionary<string, GearItem?>());
+        [], ["main", "sub", "ranged"], "WAR", "NONE", 99, 0, 0, new Dictionary<string, GearItem?>(), Goals: goals);
 
     private static (Dictionary<string, List<GearItem>> Gear, OptimizationRequest Request) NarrowingCase(string name) => name switch
     {
@@ -1314,16 +1156,6 @@ public class OptimizationExclusionTests
             foreach (var cooperative in new[] { false, true })
                 data.Add(name, cooperative);
         return data;
-    }
-
-    private static async Task<(OptimizationResult Unnarrowed, OptimizationResult Narrowed, OptimizationService NarrowedService)> RunWeightedUnnarrowedAndNarrowed(
-        Dictionary<string, List<GearItem>> gear, OptimizationRequest request, bool cooperative)
-    {
-        var ct = TestContext.Current.CancellationToken;
-        var unnarrowed = await CreateNarrowingFixture(gear, disableNarrowing: true, cooperative).OptimizeAsync(request, ct);
-        var narrowedService = CreateNarrowingFixture(gear, disableNarrowing: false, cooperative);
-        var narrowed = await narrowedService.OptimizeAsync(request, ct);
-        return (unnarrowed, narrowed, narrowedService);
     }
 
     private static async Task<(BuilderResult Unnarrowed, BuilderResult Narrowed, OptimizationService NarrowedService)> RunUnnarrowedAndNarrowed(
@@ -1351,32 +1183,6 @@ public class OptimizationExclusionTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public async Task Optimize_StatOutsideTheTable_KeepsItsItems_AndStillNarrowsTheRest(bool cooperative)
-    {
-        var hats = new List<GearItem>
-        {
-            new() { Name = "Big Hat", Jobs = AllJobs, Type = "Head", HP = 100 },
-            new() { Name = "Haste Hat", Jobs = AllJobs, Type = "Head", HP = 10 },
-            new() { Name = "Small Hat", Jobs = AllJobs, Type = "Head", HP = 5 },
-        };
-        var stats = new TestStatSource((_, goal, set) => goal == "JA Haste" ? set.Values.Count(i => i?.Name == "Haste Hat") * 5 : null);
-        var gear = new Dictionary<string, List<GearItem>> { ["head"] = hats };
-        var request = WeightedNarrowingRequest([new("HP", OptimizationTarget.Maximize)], [new("JA Haste", ConstraintOperator.GreaterThanOrEqual, 5)]);
-        var ct = TestContext.Current.CancellationToken;
-
-        var unnarrowed = await CreateNarrowingFixture(gear, disableNarrowing: true, cooperative, stats: stats).OptimizeAsync(request, ct);
-        var service = CreateNarrowingFixture(gear, disableNarrowing: false, cooperative, stats: stats);
-        var narrowed = await service.OptimizeAsync(request, ct);
-
-        service.LastDiagnostics!.Narrowed.Should().BeTrue();
-        service.LastDiagnostics.CandidatesAfter["head"].Should().Be(3, "Big Hat, Haste Hat and the empty choice; Small Hat is beaten");
-        narrowed.BestSet["head"]!.Name.Should().Be("Haste Hat");
-        narrowed.FitnessScore.Should().Be(unnarrowed.FitnessScore);
-    }
-
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
     public async Task OptimizeGoals_BuildsTheRunsStatsOnce(bool cooperative)
     {
         var stats = StrAsWsDamage();
@@ -1385,19 +1191,6 @@ public class OptimizationExclusionTests
         await service.OptimizeGoalsAsync(NarrowingRequest(HpGoals), ct: TestContext.Current.CancellationToken);
 
         stats.Runs.Should().Be(1, "the seed, narrowing and every parallel batch share one run");
-    }
-
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public async Task Optimize_UnreachableConstraint_MatchesUnnarrowed(bool cooperative)
-    {
-        var request = WeightedNarrowingRequest(
-            [new("STR", OptimizationTarget.Maximize)], [new("HP", ConstraintOperator.GreaterThanOrEqual, 100000)]);
-
-        var (unnarrowed, narrowed, _) = await RunWeightedUnnarrowedAndNarrowed(MixedStatGear(), request, cooperative);
-
-        narrowed.FitnessScore.Should().BeGreaterThanOrEqualTo(unnarrowed.FitnessScore - 1e-9);
     }
 
     [Fact]
@@ -1442,105 +1235,6 @@ public class OptimizationExclusionTests
         await service.OptimizeGoalsAsync(NarrowingRequest(HpGoals), ct: TestContext.Current.CancellationToken);
 
         service.LastDiagnostics!.Narrowed.Should().BeFalse();
-    }
-
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public async Task Optimize_PdtFloorCountsPdtAndDt(bool cooperative)
-    {
-        // PDT reduction is -(PDT + DT).
-        GearItem Item(string name, int pdt = 0, int mdt = 0, int dt = 0, int hp = 0) =>
-            new() { Name = name, Jobs = AllJobs, Type = "Ring", PDT = pdt, MDT = mdt, DT = dt, HP = hp };
-        var gear = new Dictionary<string, List<GearItem>>
-        {
-            ["ring1"] = [Item("PDT Ring", pdt: -15), Item("MDT Ring A", mdt: -20), Item("HP Ring A", hp: 30)],
-            ["ring2"] = [Item("DT Ring", dt: -10), Item("MDT Ring B", mdt: -20), Item("HP Ring B", hp: 25)],
-        };
-        var request = WeightedNarrowingRequest(
-            [new("HP", OptimizationTarget.Maximize, 1)],
-            [new("PDT", ConstraintOperator.GreaterThanOrEqual, 25)]);
-
-        var (unnarrowed, narrowed, _) = await RunWeightedUnnarrowedAndNarrowed(gear, request, cooperative);
-
-        new[] { narrowed.BestSet["ring1"]?.Name, narrowed.BestSet["ring2"]?.Name }.Should().Equal("PDT Ring", "DT Ring");
-        narrowed.FitnessScore.Should().Be(unnarrowed.FitnessScore);
-        TestStatSource.Linear("PDT", narrowed.BestSet).Should().Be(25);
-        TestStatSource.Linear("MDT", narrowed.BestSet).Should().Be(10);
-    }
-
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public async Task Optimize_TankyDtFloorReachable(bool cooperative)
-    {
-        GearItem Item(string name, string type, int dt = 0, int hp = 0) =>
-            new() { Name = name, Jobs = AllJobs, Type = type, DT = dt, HP = hp };
-        var gear = new Dictionary<string, List<GearItem>>
-        {
-            ["ring1"] = [Item("Defending Ring", "Ring", dt: -10), Item("HP Ring A", "Ring", hp: 15)],
-            ["ring2"] = [Item("Gelatinous Ring", "Ring", dt: -7), Item("HP Ring B", "Ring", hp: 12)],
-            ["ear1"] = [Item("DT Earring A", "Earring", dt: -4), Item("HP Earring A", "Earring", hp: 6)],
-            ["ear2"] = [Item("DT Earring B", "Earring", dt: -3), Item("HP Earring B", "Earring", hp: 5)],
-            ["body"] = [Item("DT Body", "Equipment", dt: -6), Item("HP Body", "Equipment", hp: 10)],
-        };
-        var request = WeightedNarrowingRequest(
-            [new("HP", OptimizationTarget.Maximize, 5), new("DT", OptimizationTarget.Maximize, 10)],
-            [new("DT", ConstraintOperator.GreaterThanOrEqual, 30)]);
-
-        var (unnarrowed, narrowed, _) = await RunWeightedUnnarrowedAndNarrowed(gear, request, cooperative);
-
-        TestStatSource.Linear("DT", narrowed.BestSet).Should().BeGreaterThanOrEqualTo(30);
-        narrowed.FitnessScore.Should().Be(unnarrowed.FitnessScore);
-        new[] { "ring1", "ring2", "ear1", "ear2", "body" }.Select(slot => narrowed.BestSet[slot]?.Name).Should().Equal(
-            "Defending Ring", "Gelatinous Ring", "DT Earring A", "DT Earring B", "DT Body");
-    }
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public async Task Optimize_FloorReachedWhenHpWinsEachSlot(bool cooperative)
-    {
-        // 5 x HP > 10 x DT reduction in every slot.
-        GearItem Item(string name, string type, int dt = 0, int hp = 0) =>
-            new() { Name = name, Jobs = AllJobs, Type = type, DT = dt, HP = hp };
-        var gear = new Dictionary<string, List<GearItem>>
-        {
-            ["ring1"] = [Item("Defending Ring", "Ring", dt: -10), Item("HP Ring A", "Ring", hp: 25)],
-            ["ring2"] = [Item("Gelatinous Ring", "Ring", dt: -7), Item("HP Ring B", "Ring", hp: 15)],
-            ["ear1"] = [Item("DT Earring A", "Earring", dt: -4), Item("HP Earring A", "Earring", hp: 9)],
-            ["ear2"] = [Item("DT Earring B", "Earring", dt: -3), Item("HP Earring B", "Earring", hp: 7)],
-            ["body"] = [Item("DT Body", "Equipment", dt: -6), Item("HP Body", "Equipment", hp: 13)],
-        };
-        var request = WeightedNarrowingRequest(
-            [new("HP", OptimizationTarget.Maximize, 5), new("DT", OptimizationTarget.Maximize, 10)],
-            [new("DT", ConstraintOperator.GreaterThanOrEqual, 30)]);
-
-        var (unnarrowed, narrowed, _) = await RunWeightedUnnarrowedAndNarrowed(gear, request, cooperative);
-
-        TestStatSource.Linear("DT", narrowed.BestSet).Should().BeGreaterThanOrEqualTo(30);
-        narrowed.FitnessScore.Should().Be(unnarrowed.FitnessScore);
-    }
-
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public async Task Optimize_NegativeWeight_MatchesUnnarrowed(bool cooperative)
-    {
-        var gear = new Dictionary<string, List<GearItem>>
-        {
-            ["body"] =
-            [
-                new() { Name = "High HP Body", Jobs = AllJobs, Type = "Equipment", DT = -5, HP = 50 },
-                new() { Name = "Low HP Body", Jobs = AllJobs, Type = "Equipment", DT = -5, HP = 10 },
-            ],
-        };
-        var request = WeightedNarrowingRequest(
-            [new("HP", OptimizationTarget.Maximize, -1)], [new("DT", ConstraintOperator.GreaterThanOrEqual, 5)]);
-
-        var (unnarrowed, narrowed, _) = await RunWeightedUnnarrowedAndNarrowed(gear, request, cooperative);
-
-        narrowed.FitnessScore.Should().Be(unnarrowed.FitnessScore);
-        narrowed.BestSet["body"]?.Name.Should().Be("Low HP Body");
     }
 
     [Fact]

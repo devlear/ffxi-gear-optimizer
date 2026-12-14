@@ -67,7 +67,7 @@ public class NarrowingDataTests(WebApplicationFactory<Program> factory) : IClass
 
     private static OptimizationRequest Request(string job, string sub, List<StatGoal> goals,
         string? spell = null, List<string>? locked = null) => new(
-        [], [], locked ?? ["main", "sub", "ranged"], job, sub, 99, 0, 0, new Dictionary<string, GearItem?>(),
+        [], locked ?? ["main", "sub", "ranged"], job, sub, 99, 0, 0, new Dictionary<string, GearItem?>(),
         SelectedSpell: spell,
         Goals: goals.Any(g => g.StatId == "WS Damage") ? goals : [.. goals, new("WS Damage", StatGoalKind.Maximize, Priority: 1 + goals.Max(g => g.Priority))]);
 

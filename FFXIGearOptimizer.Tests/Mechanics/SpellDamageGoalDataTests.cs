@@ -62,7 +62,7 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
     }
 
     private async Task<OptimizationRequest> StoneViBurst(List<StatGoal> goals, List<string>? locked = null) => new(
-        [], [], locked ?? ["main", "sub", "ranged"], "BLM", "RDM", 99, 0, 0, new Dictionary<string, GearItem?>(), Goals: goals,
+        [], locked ?? ["main", "sub", "ranged"], "BLM", "RDM", 99, 0, 0, new Dictionary<string, GearItem?>(), Goals: goals,
         SelectedEnemyId: (await Enemy("Apex Knight Lugcrawler")).Id.ToString(), SelectedSpell: "Stone VI", MagicBurst: true);
 
     private async Task<double> DirectCast(Dictionary<string, GearItem?> set, BuffState buffs, OptimizationRequest request)
@@ -177,7 +177,7 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
     public void WireFormat_RoundTrip_SpellAndBurst()
     {
         var spell = new Spell { Id = 3, Name = "Doton: San", Type = SpellType.Ninjutsu, Element = "Earth", Tier = "San", MpCost = 0, Jobs = ["nin"] };
-        var request = new OptimizationRequest([new(HillClimbEvaluatorCore.SpellDamage, OptimizationTarget.Maximize)], [], [], "NIN", "WAR", 99, 0, 0,
+        var request = new OptimizationRequest([new(HillClimbEvaluatorCore.SpellDamage, OptimizationTarget.Maximize)], [], "NIN", "WAR", 99, 0, 0,
             new Dictionary<string, GearItem?>(), SelectedEnemyId: "4", SelectedSpell: "Doton: San", MagicBurst: true);
         var ctx = new HillClimbRunContext(request, new BuffState(), new DebuffState(), "NIN", "WAR", null, 1000, new EnemyDto { Name = "E" },
             false, new Dictionary<string, IReadOnlyList<GearItem?>>(), spell, MagicBurst: true);
@@ -206,7 +206,7 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
         var toad = await Enemy("Apex Knight Lugcrawler");
         var state = new OptimizerState();
         var request = new OptimizationRequest(
-            [], [], ["main", "sub", "ranged"], "RDM", "DRK", 99, 0, 0,
+            [], ["main", "sub", "ranged"], "RDM", "DRK", 99, 0, 0,
             new Dictionary<string, GearItem?> { ["main"] = naegling },
             SelectedWeaponSkill: "Sanguine Blade", SelectedTpLevel: 2000, SelectedEnemyId: toad.Id.ToString(),
             Goals: [new("WS Damage", StatGoalKind.Maximize)]);
@@ -249,10 +249,9 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
         result.Damage.Should().Be(direct.Damage).And.BeGreaterThan(calm.Damage, "Sandstorm II is weather of the spell's element");
     }
 
-
     private OptimizationRequest CastingRequest(string job, string sub, string spell, List<StatGoal> goals, BuffState buffs, List<string>? locked = null)
     {
-        var request = new OptimizationRequest([], [], locked ?? ["main", "sub", "ranged"], job, sub, 99, 0, 0,
+        var request = new OptimizationRequest([], locked ?? ["main", "sub", "ranged"], job, sub, 99, 0, 0,
             new Dictionary<string, GearItem?>(), SelectedSpell: spell, Goals: goals);
         var engine = Sp.GetRequiredService<EngineCalculator>();
         return request with

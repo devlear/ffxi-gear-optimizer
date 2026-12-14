@@ -164,7 +164,6 @@ public class HillClimbBatchTests
         names["ammo"].Should().Be("Test Arrow");
     }
 
-
     private sealed class ScrambledEvaluator(HillClimbEvaluatorCore core, int seed = 7) : IHillClimbEvaluator
     {
         private readonly Random _random = new(seed);
@@ -263,7 +262,6 @@ public class HillClimbBatchTests
             throw new InvalidOperationException("unreachable");
         }
     }
-
 
     [Theory]
     [MemberData(nameof(Cases))]

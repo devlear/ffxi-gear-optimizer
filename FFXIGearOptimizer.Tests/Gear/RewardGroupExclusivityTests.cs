@@ -28,7 +28,6 @@ public class RewardGroupExclusivityTests
         set.Values.OfType<GearItem>().Select(i => MissionCatalog.GroupOf(i.Name)?.Id).OfType<string>()
             .GroupBy(id => id).All(g => g.Count() == 1);
 
-
     [Fact]
     public void AesirTorqueAndAesirMantle_AreExclusive()
     {
@@ -72,7 +71,6 @@ public class RewardGroupExclusivityTests
             new GearItem { Name = "Balder Earring +1", Type = "Earring" }).Should().BeTrue();
     }
 
-
     private static OptimizationService HillClimbService(Dictionary<string, List<GearItem>> bySlot)
     {
         var gear = new Mock<IGearService>();
@@ -87,7 +85,7 @@ public class RewardGroupExclusivityTests
     }
 
     private static OptimizationRequest StrRequest(Dictionary<string, GearItem?> seed, params string[] locked) =>
-        new([], [], [.. locked], "WAR", "NONE", 99, 0, 0, seed, Goals: [new("STR", StatGoalKind.Maximize)]);
+        new([], [.. locked], "WAR", "NONE", 99, 0, 0, seed, Goals: [new("STR", StatGoalKind.Maximize)]);
 
     private static GearItem Neck(string name, int str) => new() { Name = name, Jobs = ["All"], Type = "Neck", STR = str };
     private static GearItem Back(string name, int str) => new() { Name = name, Jobs = ["All"], Type = "Back", STR = str };
@@ -148,7 +146,6 @@ public class RewardGroupExclusivityTests
         result.BestSet["neck"]!.Name.Should().Be("Aesir Torque");
         result.BestSet["back"]!.Name.Should().Be("Plain Mantle");
     }
-
 
     private static IReadOnlyList<Pool> Pools(Dictionary<string, List<GearItem>> items, GoalEvaluator evaluator,
         bool prune = true, Dictionary<string, GearItem?>? locked = null) =>

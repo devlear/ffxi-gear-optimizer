@@ -14,26 +14,11 @@ public enum OptimizationTarget
 
 public record OptimizationObjective(
     string Stat,
-    OptimizationTarget Target,
-    double Weight = 1.0
-);
-
-public enum ConstraintOperator
-{
-    GreaterThanOrEqual,
-    LessThanOrEqual,
-    Equal
-}
-
-public record OptimizationConstraint(
-    string Stat,
-    ConstraintOperator Operator,
-    double Value
+    OptimizationTarget Target
 );
 
 public record OptimizationRequest(
     List<OptimizationObjective> Objectives,
-    List<OptimizationConstraint> Constraints,
     List<string> LockedSlots,
     string MainJob,
     string SubJob,
@@ -52,15 +37,3 @@ public record OptimizationRequest(
     List<StatGoal>? Goals = null,
     IReadOnlyDictionary<string, double>? StatBase = null
 );
-
-public record OptimizationResult(
-    Dictionary<string, GearItem?> BestSet,
-    double FitnessScore,
-    string Status
-)
-{
-    public List<string> OptimizationLog { get; init; } = new();
-    public Dictionary<string, GearItem?> BestGear => BestSet;
-
-    public IReadOnlyList<EngineWarning> Warnings { get; init; } = [];
-}

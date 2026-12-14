@@ -148,7 +148,7 @@ public class GearSlotStatsDataTests(WebApplicationFactory<Program> factory) : IC
             YieldAsync = () => Task.CompletedTask,
         };
         var request = new OptimizationRequest(
-            [], [], ["main", "sub", "ranged"],
+            [], ["main", "sub", "ranged"],
             "WAR", "NONE", 99, 0, 0, new Dictionary<string, GearItem?>(), Goals: [new("DA", StatGoalKind.Maximize)]);
 
         var result = await service.OptimizeGoalsAsync(request, ct: TestContext.Current.CancellationToken);

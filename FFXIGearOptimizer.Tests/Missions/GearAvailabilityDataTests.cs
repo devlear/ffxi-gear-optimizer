@@ -61,7 +61,7 @@ public class GearAvailabilityDataTests(WebApplicationFactory<Program> factory) :
     }
 
     private static OptimizationRequest Whm(string goal, GearAvailability? availability) => new(
-        [], [], ["main", "sub", "ranged"],
+        [], ["main", "sub", "ranged"],
         "WHM", "SCH", 99, 0, 0, new Dictionary<string, GearItem?>(), SelectedSpell: "Cure IV", Availability: availability,
         Goals: [new(goal, StatGoalKind.Maximize), new("HP", StatGoalKind.Maximize, Priority: 2), new("WS Damage", StatGoalKind.Maximize, Priority: 3)]);
 

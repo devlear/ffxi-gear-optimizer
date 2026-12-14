@@ -12,7 +12,6 @@ public class CandidateNarrowerTests
 
     private static GearItem Item(string name, string type, int hp = 0) => new() { Name = name, Type = type, HP = hp };
 
-    /// <summary>Raw stats read from a per-name table; items not in it fall back to their HP.</summary>
     private static Func<GearItem, IReadOnlyDictionary<string, double>> Stats(
         Dictionary<string, Dictionary<string, double>>? byName = null) =>
         item => byName != null && byName.TryGetValue(item.Name, out var stats)
@@ -21,9 +20,8 @@ public class CandidateNarrowerTests
 
     private static List<string?> Names(IEnumerable<GearItem?> items) => items.Select(i => i?.Name).ToList();
 
-    private static OptimizationRequest Request(
-        List<OptimizationObjective> objectives, List<OptimizationConstraint>? constraints = null) =>
-        new(objectives, constraints ?? [], [], "WHM", "THF", 99, 0, 0, []);
+    private static OptimizationRequest Request(List<OptimizationObjective> objectives) =>
+        new(objectives, [], "WHM", "THF", 99, 0, 0, []);
 
     [Fact]
     public void Narrow_DominatedRing_DroppedOnlyWithTwoNamedDominators()
@@ -47,7 +45,6 @@ public class CandidateNarrowerTests
     [Fact]
     public void Narrow_NoWantedInputs_ReturnsCopy()
     {
-        // Smite never takes part in dominance, so this run wants no input at all.
         var items = new List<GearItem> { Item("A", "Body", 50), Item("B", "Body", 30) };
 
         var kept = CandidateNarrower.Narrow("body", items, [new("Smite", InputDirection.Higher)], Stats(), null);
@@ -59,7 +56,6 @@ public class CandidateNarrowerTests
     [Fact]
     public void Narrow_PairedSlot_SameNameDominatorsCountOnce()
     {
-        // Two augment variants of one ring share a Name, so they count as a single dominator.
         var a1 = new GearItem { Name = "A", Name2 = "A (path A)", Type = "Ring", HP = 50 };
         var a2 = new GearItem { Name = "A", Name2 = "A (path B)", Type = "Ring", HP = 45 };
         var c = Item("C", "Ring", 30);
@@ -98,7 +94,6 @@ public class CandidateNarrowerTests
             .Should().Equal("A", "B");
     }
 
-    // The stat source names the items narrowing must keep (item effects, set pieces): IHillClimbRunStats.AlwaysKeep.
     private static bool KeepAdhemar(GearItem i) => i.Name == "Adhemar Wrist. +1";
 
     [Fact]
@@ -126,7 +121,6 @@ public class CandidateNarrowerTests
     [Fact]
     public void Narrow_ExclusivityItemKept_AndNotADominator()
     {
-        // VR rings: exclusivity-group items are always kept and never count as dominators.
         var vr1 = Item("Medada's Ring", "Ring", 10);
         var vr2 = Item("Gurebu-Ogurebu's Ring", "Ring", 100);
         var vr3 = Item("Cornelia's Ring", "Ring", 90);
@@ -192,7 +186,6 @@ public class CandidateNarrowerTests
         });
 
         Names(CandidateNarrower.Narrow("hands", [a, smite], HpHigher, stats, null)).Should().Equal("A", "Smiter");
-        // The Smite item is not a dominator either: it would beat a weaker item on the "*" stats.
         Names(CandidateNarrower.Narrow("hands", [smite, Item("Weak", "Hands", 1)], [new("*", InputDirection.Higher)], stats, null))
             .Should().Equal("Smiter", "Weak");
     }
@@ -240,7 +233,6 @@ public class CandidateNarrowerTests
         GearItem Sword(string name) => new() { Name = name, Type = "Weapon", SkillType = "Sword" };
         NarrowingInput[] all = [new("*", InputDirection.Higher)];
 
-        // "Fast" beats both on DMG and STR, but only "Weak" shares its Delay.
         Names(CandidateNarrower.Narrow("main", [Sword("Fast"), Sword("Slow"), Sword("Weak")], all, stats, null))
             .Should().Equal("Fast", "Slow");
     }
@@ -248,7 +240,6 @@ public class CandidateNarrowerTests
     [Fact]
     public void Narrow_InputWantedBothWays_MustBeEqual()
     {
-        // HP wanted higher and lower: an item with more HP cannot beat one with less, or the reverse.
         NarrowingInput[] both = [new("HP", InputDirection.Higher), new("HP", InputDirection.Lower)];
 
         Names(CandidateNarrower.Narrow("body", [Item("A", "Body", 50), Item("B", "Body", 30)], both, Stats(), null))
@@ -256,24 +247,14 @@ public class CandidateNarrowerTests
     }
 
     [Fact]
-    public void InputsFor_EqualsConstraint_ReturnsNull()
+    public void InputsFor_NoObjectives_ReturnsNull()
     {
-        var request = Request([new("HP", OptimizationTarget.Maximize)], [new("STR", ConstraintOperator.Equal, 10)]);
-
-        CandidateNarrower.InputsFor(request).Should().BeNull();
-    }
-
-    [Fact]
-    public void InputsFor_NoObjectivesOrConstraints_ReturnsNull()
-    {
-        // With no inputs every vector would tie, so the run narrows nothing.
         CandidateNarrower.InputsFor(Request([])).Should().BeNull();
     }
 
     [Fact]
     public void InputsFor_MapsRequestNamesToStatNames()
     {
-        // "Attack" maps to the stat "Attack1", whose inputs include STR and Attack.
         var inputs = CandidateNarrower.InputsFor(Request([new("Attack", OptimizationTarget.Maximize)]));
 
         inputs.Should().Contain(new NarrowingInput("STR", InputDirection.Higher));
@@ -283,11 +264,8 @@ public class CandidateNarrowerTests
     [Fact]
     public void InputsFor_ConflictingDirections_RequiresEquality()
     {
-        // HP wanted higher (objective) and lower (<= constraint). The input no longer has one wanted direction:
-        // it is kept both ways, so dominance requires equal HP and no item is dropped because of HP.
         var request = Request(
-            [new("HP", OptimizationTarget.Maximize), new("STR", OptimizationTarget.Maximize)],
-            [new("HP", ConstraintOperator.LessThanOrEqual, 1000)]);
+            [new("HP", OptimizationTarget.Maximize), new("STR", OptimizationTarget.Maximize), new("HP", OptimizationTarget.Minimize)]);
 
         var inputs = CandidateNarrower.InputsFor(request);
 
@@ -302,25 +280,6 @@ public class CandidateNarrowerTests
     }
 
     [Fact]
-    public void InputsFor_NegativeWeight_ReturnsNull()
-    {
-        // Fitness is value * Weight: a Maximize objective with a negative weight really wants the stat lower.
-        var request = Request([new("HP", OptimizationTarget.Maximize, -1), new("STR", OptimizationTarget.Maximize)]);
-
-        CandidateNarrower.InputsFor(request).Should().BeNull();
-    }
-
-    [Fact]
-    public void InputsFor_ZeroWeight_IgnoresObjective()
-    {
-        // A zero-weight objective does not change fitness, so it adds no input.
-        var request = Request([new("HP", OptimizationTarget.Maximize, 0), new("STR", OptimizationTarget.Maximize)]);
-
-        CandidateNarrower.InputsFor(request).Should().Equal(new NarrowingInput("STR", InputDirection.Higher));
-        CandidateNarrower.InputsFor(Request([new("HP", OptimizationTarget.Maximize, 0)])).Should().BeNull();
-    }
-
-    [Fact]
     public void InputsFor_DtMaximize_WantsLowerRawDt()
     {
         CandidateNarrower.InputsFor(Request([new("DT", OptimizationTarget.Maximize)]))
@@ -330,8 +289,8 @@ public class CandidateNarrowerTests
     [Fact]
     public void InputsFor_StatOutsideTheTable_IsReportedByGoalIndex_AndTheOtherGoalsStillNarrow()
     {
-        var request = Request([new("HP", OptimizationTarget.Maximize), new("JA Haste", OptimizationTarget.Maximize)],
-            [new("STR", ConstraintOperator.GreaterThanOrEqual, 10), new("JA Haste", ConstraintOperator.GreaterThanOrEqual, 5)]);
+        var request = Request([new("HP", OptimizationTarget.Maximize), new("JA Haste", OptimizationTarget.Maximize),
+            new("STR", OptimizationTarget.Maximize), new("JA Haste", OptimizationTarget.Maximize)]);
 
         var inputs = CandidateNarrower.InputsFor(request, out var unread);
 

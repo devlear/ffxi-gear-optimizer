@@ -64,7 +64,7 @@ public class GoalHillClimbTests
     }
 
     private static OptimizationRequest Request(List<StatGoal>? goals) => new(
-        [], [], [], "WAR", "NIN", 99, 0, 0, new Dictionary<string, GearItem?>(), Goals: goals);
+        [], [], "WAR", "NIN", 99, 0, 0, new Dictionary<string, GearItem?>(), Goals: goals);
 
     private static List<StatGoal> TankGoals(double reduction) =>
         [new("Physical Reduction", StatGoalKind.AtLeast, reduction), new(WsDamage, StatGoalKind.Maximize)];
@@ -261,32 +261,6 @@ public class GoalHillClimbTests
 
         await run.Should().ThrowAsync<ArgumentException>().WithMessage("*maximized*");
     }
-
-    [Fact]
-    public async Task OldWeightedRuns_AreUnchanged()
-    {
-        var gear = new Dictionary<string, List<GearItem>>
-        {
-            ["body"] = [new() { Name = "Strong Body", Type = "Equipment", Jobs = ["All"], STR = 30, DEX = 1 },
-                new() { Name = "Quick Body", Type = "Equipment", Jobs = ["All"], STR = 10, DEX = 25 }],
-            ["head"] = [new() { Name = "Strong Hat", Type = "Equipment", Jobs = ["All"], STR = 12 },
-                new() { Name = "Quick Hat", Type = "Equipment", Jobs = ["All"], STR = 2, DEX = 15 }],
-            ["ring1"] = [new() { Name = "Ring A", Type = "Equipment", Jobs = ["All"], STR = 5, DEX = 5 }],
-        };
-        var request = new OptimizationRequest(
-            [new("STR", OptimizationTarget.Maximize, 2), new("DEX", OptimizationTarget.Maximize, 1)],
-            [new("DEX", ConstraintOperator.GreaterThanOrEqual, 30)], [], "WAR", "NIN", 99, 0, 0, new Dictionary<string, GearItem?>());
-
-        var result = await Service(gear).OptimizeAsync(request, TestContext.Current.CancellationToken);
-
-        result.BestSet.Where(kv => kv.Value != null).ToDictionary(kv => kv.Key, kv => kv.Value!.Name).Should().BeEquivalentTo(
-            new Dictionary<string, string> { ["body"] = "Quick Body", ["head"] = "Strong Hat", ["ring1"] = "Ring A" });
-        result.FitnessScore.Should().Be(PinnedFitness);
-        result.Status.Should().Be(PinnedStatus);
-    }
-
-    private const double PinnedFitness = 84;
-    private const string PinnedStatus = "No further improvement found";
 
     [Fact]
     public async Task ReportsProgress()

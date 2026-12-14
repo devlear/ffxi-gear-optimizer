@@ -75,11 +75,11 @@ public class SpellDamageGoalTests
     }
 
     internal static OptimizationRequest NukeRequest(List<OptimizationObjective> objectives, bool burst = true) => new(
-        objectives, [], ["main", "sub", "ranged"], "BLM", "RDM", 99, 0, 0, new Dictionary<string, GearItem?>(),
+        objectives, ["main", "sub", "ranged"], "BLM", "RDM", 99, 0, 0, new Dictionary<string, GearItem?>(),
         SelectedEnemyId: "7", SelectedSpell: "Stone VI", MagicBurst: burst);
 
     internal static OptimizationRequest NukeGoalRequest(List<StatGoal> goals, bool burst = true) => new(
-        [], [], ["main", "sub", "ranged"], "BLM", "RDM", 99, 0, 0, new Dictionary<string, GearItem?>(),
+        [], ["main", "sub", "ranged"], "BLM", "RDM", 99, 0, 0, new Dictionary<string, GearItem?>(),
         SelectedEnemyId: "7", SelectedSpell: "Stone VI", MagicBurst: burst, Goals: goals);
 
     [Theory]
@@ -149,7 +149,6 @@ public class SpellDamageGoalTests
         GearWeather.StormSpell(null).Should().Be("None");
     }
 
-
     [Fact]
     public void Narrowing_SpellDamage_ComparesEveryStat_HigherIsBetter()
     {
@@ -172,7 +171,6 @@ public class SpellDamageGoalTests
 
         kept.Select(i => i?.Name).Should().Equal("Plain Belt", "MAB Belt", "Hachirin-no-Obi", null);
     }
-
 
     [Fact]
     public void CastableSpells_AreTheMainOrSubJobsSpells_InListOrder()

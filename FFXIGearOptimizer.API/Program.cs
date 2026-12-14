@@ -61,7 +61,6 @@ app.MapEnemiesEndpoints();
 app.MapEquipmentEndpoints();
 app.MapCalculatorEndpoints();
 app.MapWeaponSkillsEndpoints();
-app.MapOptimizationEndpoints();
 app.MapBuilderEndpoints();
 app.MapDataFilesEndpoints();
 app.MapGearSwapEndpoints();

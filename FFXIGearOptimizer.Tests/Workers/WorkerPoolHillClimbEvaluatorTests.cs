@@ -70,7 +70,7 @@ public class WorkerPoolHillClimbEvaluatorTests
     private static readonly IReadOnlyDictionary<string, GearItem?> EmptySet = new Dictionary<string, GearItem?>();
 
     private static HillClimbRunContext Context() => new(
-        new OptimizationRequest([], [], [], "WAR", "NONE", 99, 0, 0, new Dictionary<string, GearItem?>()),
+        new OptimizationRequest([], [], "WAR", "NONE", 99, 0, 0, new Dictionary<string, GearItem?>()),
         new BuffState(), new DebuffState(), "WAR", "NONE", null, 1000, null, false,
         new Dictionary<string, IReadOnlyList<GearItem?>>());
 
@@ -86,7 +86,6 @@ public class WorkerPoolHillClimbEvaluatorTests
         await pool.Started;
         return pool;
     }
-
 
     [Fact]
     public async Task PoolEvaluator_OutOfOrderChunks_ReassembledInOrder()
