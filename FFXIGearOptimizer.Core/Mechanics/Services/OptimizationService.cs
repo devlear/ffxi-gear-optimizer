@@ -339,10 +339,9 @@ public class OptimizationService : IOptimizationService
 
         IReadOnlyList<int> unreadGoals = [];
         var inputs = DisableNarrowing ? null : CandidateNarrower.InputsFor(request, out unreadGoals);
-        var unnarrowed = search.GoalRun && inputs != null ? new Dictionary<string, List<GearItem>>(candidates) : null;
         bool narrowed = inputs != null
-            && await NarrowCandidatesAsync(candidates, inputs, unreadGoals, bestSet, runStats, pacer);
-        if (narrowed && unnarrowed != null) KeepGoalUndominated(candidates, unnarrowed, context, bestSet, runStats);
+            && await NarrowCandidatesAsync(candidates, inputs, unreadGoals, bestSet, runStats, pacer,
+                search.GoalRun ? _evaluator.GoalScorer(context) : null);
 
         Func<Task> beforeEvaluation = pacer == null
             ? CountEvaluation
@@ -387,11 +386,10 @@ public class OptimizationService : IOptimizationService
                 {
                     if (slot == "ranged")
                     {
-                        var oldAmmo = bestSet["ammo"];
-                        bestSet["ranged"] = bestItemInSlot;
-                        if (!GearCompatibility.IsRangedAmmoValid(bestItemInSlot, oldAmmo))
+                        var trial = new Dictionary<string, GearItem?>(bestSet) { ["ranged"] = bestItemInSlot };
+                        if (!GearCompatibility.IsRangedAmmoValid(bestItemInSlot, trial["ammo"]))
                         {
-                            bestSet["ammo"] = null;
+                            trial["ammo"] = null;
                             string? targetAmmoType = HillClimbEvaluatorCore.GetRequiredAmmoType(bestItemInSlot);
                             if (targetAmmoType != null)
                             {
@@ -401,20 +399,21 @@ public class OptimizationService : IOptimizationService
 
                                 foreach (var a in ammoCandidates)
                                 {
-                                    var f = await PacedScoreAsync(run, new Dictionary<string, GearItem?>(bestSet) { ["ammo"] = a });
+                                    var f = await PacedScoreAsync(run, new Dictionary<string, GearItem?>(trial) { ["ammo"] = a });
                                     if (maxAmmoScore == null || HillClimbScore.IsBetter(f, maxAmmoScore)) { maxAmmoScore = f; bestAmmo = a; }
                                 }
-                                bestSet["ammo"] = bestAmmo;
+                                trial["ammo"] = bestAmmo;
                             }
                         }
+                        bestSet["ranged"] = trial["ranged"];
+                        bestSet["ammo"] = trial["ammo"];
                     }
                     else if (slot == "main")
                     {
-                        var oldSub = bestSet["sub"];
-                        bestSet["main"] = bestItemInSlot;
-                        if (!GearCompatibility.IsWeaponPairValid(bestItemInSlot, oldSub, hasDualWield))
+                        var trial = new Dictionary<string, GearItem?>(bestSet) { ["main"] = bestItemInSlot };
+                        if (!GearCompatibility.IsWeaponPairValid(bestItemInSlot, trial["sub"], hasDualWield))
                         {
-                            bestSet["sub"] = null;
+                            trial["sub"] = null;
                             string? preferredSub = HillClimbEvaluatorCore.GetPreferredSubType(bestItemInSlot, hasDualWield);
                             if (preferredSub != null)
                             {
@@ -424,12 +423,14 @@ public class OptimizationService : IOptimizationService
 
                                 foreach (var s in subCandidates)
                                 {
-                                    var f = await PacedScoreAsync(run, new Dictionary<string, GearItem?>(bestSet) { ["sub"] = s });
+                                    var f = await PacedScoreAsync(run, new Dictionary<string, GearItem?>(trial) { ["sub"] = s });
                                     if (maxSubScore == null || HillClimbScore.IsBetter(f, maxSubScore)) { maxSubScore = f; bestSub = s; }
                                 }
-                                bestSet["sub"] = bestSub;
+                                trial["sub"] = bestSub;
                             }
                         }
+                        bestSet["main"] = trial["main"];
+                        bestSet["sub"] = trial["sub"];
                     }
                     else
                     {
@@ -455,35 +456,6 @@ public class OptimizationService : IOptimizationService
         search.Improved = improved;
         LastDiagnostics = new OptimizationDiagnostics(candidatesBefore,
             candidates.ToDictionary(kv => kv.Key, kv => kv.Value.Count), Interlocked.Read(ref _evaluations), narrowed);
-    }
-
-    /// <summary>
-    /// For a goal run, puts back the items narrowing dropped that no other item in their slot beats on the run's goal vector
-    /// (<see cref="GoalRunScorer.ItemVector"/>, compared as <see cref="CandidatePools.Dominates"/> does, with
-    /// <see cref="CandidateNarrower.Narrow"/>'s ties, paired and typed slots and protected items), and the pieces of a set with a bonus.
-    /// An item is kept when the run says to keep it, when narrowing on the engine goal's inputs kept it, or when no item dominates it.
-    /// </summary>
-    private void KeepGoalUndominated(Dictionary<string, List<GearItem>> candidates, Dictionary<string, List<GearItem>> unnarrowed,
-        HillClimbRunContext context, Dictionary<string, GearItem?> bestSet, IHillClimbRunStats runStats)
-    {
-        var scorer = _evaluator.GoalScorer(context);
-        var goals = scorer.Evaluator;
-        var entries = Enumerable.Range(0, goals.VectorLength).Select(i => i.ToString(System.Globalization.CultureInfo.InvariantCulture)).ToArray();
-        var inputs = entries
-            .Select((entry, i) => new NarrowingInput(entry, goals.LowerIsBetter(i) ? InputDirection.Lower : InputDirection.Higher))
-            .ToList();
-        bool IsSetPiece(GearItem item) => goals.SetBonuses?.CountsOf([item]).Any(c => c > 0) == true;
-
-        foreach (var (slot, all) in unnarrowed)
-        {
-            if (candidates[slot].Count == all.Count) continue;
-            var kept = new HashSet<GearItem>(candidates[slot].Where(i => i != null), ReferenceEqualityComparer.Instance);
-            var undominated = CandidateNarrower.Narrow(slot, all, inputs,
-                item => entries.Zip(scorer.ItemVector(slot, item)).ToDictionary(e => e.First, e => e.Second),
-                bestSet[slot], item => runStats.AlwaysKeep(item, slot) || IsSetPiece(item), item => runStats.SkillOf(item, slot));
-            kept.UnionWith(undominated.Where(i => i != null));
-            candidates[slot] = all.Where(i => i == null || kept.Contains(i)).ToList();
-        }
     }
 
     /// <summary>The spell named <paramref name="name"/> (case-insensitive), or null when none is named or found.</summary>
@@ -555,10 +527,16 @@ public class OptimizationService : IOptimizationService
     /// the engine's item), read once per item for the run; items whose effect is not a sum of their stats are kept
     /// (<see cref="IHillClimbRunStats.AlwaysKeep"/>). Returns whether any slot was narrowed: a slot with fewer than two items
     /// has nothing to compare. On the cooperative path it yields before each slot, so the page stays responsive.
+    /// A goal run (<paramref name="goalScorer"/>) also compares the run's goal vector (<see cref="GoalRunScorer.ItemVector"/>) in the
+    /// same pass, so an item is dropped only when one other item beats it on both, and it keeps the pieces of a set with a bonus.
     /// </summary>
     private static async Task<bool> NarrowCandidatesAsync(Dictionary<string, List<GearItem>> candidates, IReadOnlyList<NarrowingInput> inputs,
-        IReadOnlyList<int> unreadGoals, Dictionary<string, GearItem?> bestSet, IHillClimbRunStats runStats, CooperativePacer? pacer)
+        IReadOnlyList<int> unreadGoals, Dictionary<string, GearItem?> bestSet, IHillClimbRunStats runStats, CooperativePacer? pacer,
+        GoalRunScorer? goalScorer = null)
     {
+        var goalDirections = goalScorer == null ? null
+            : Enumerable.Range(0, goalScorer.Evaluator.VectorLength).Select(goalScorer.Evaluator.LowerIsBetter).ToArray();
+        bool IsSetPiece(GearItem item) => goalScorer?.Evaluator.SetBonuses?.CountsOf([item]).Any(c => c > 0) == true;
         var emptySet = new Dictionary<string, GearItem?>();
         double[]? emptyValues = null;
         var seedValues = new Dictionary<string, double[]>();
@@ -589,8 +567,10 @@ public class OptimizationService : IOptimizationService
             foreach (var item in candidates[slot])
                 if (item != null) itemStats.TryAdd(item, runStats.NarrowingStats(item, slot));
             if (itemStats.Values.Any(stats => stats == null)) continue;
+            var goals = goalScorer == null ? null : new GoalDominance(goalDirections!, item => goalScorer.ItemVector(slot, item));
             candidates[slot] = CandidateNarrower.Narrow(slot, candidates[slot], inputs, item => itemStats[item]!, bestSet[slot],
-                item => runStats.AlwaysKeep(item, slot) || ChangesAnUnreadGoal(item, slot), item => runStats.SkillOf(item, slot));
+                item => runStats.AlwaysKeep(item, slot) || ChangesAnUnreadGoal(item, slot) || IsSetPiece(item),
+                item => runStats.SkillOf(item, slot), goals);
             narrowed = true;
         }
         return narrowed;

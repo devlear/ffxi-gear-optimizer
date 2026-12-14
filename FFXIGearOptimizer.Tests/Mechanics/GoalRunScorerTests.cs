@@ -7,6 +7,7 @@ using FFXIGearOptimizer.Core.Gear;
 using FFXIGearOptimizer.Core.Mechanics.Models;
 using FFXIGearOptimizer.Core.Mechanics.Services.HillClimb;
 using FFXIGearOptimizer.Core.Models;
+using FFXIGearOptimizer.Tests.Builder;
 
 namespace FFXIGearOptimizer.Tests.Mechanics;
 
@@ -56,6 +57,17 @@ public class GoalRunScorerTests
         request.Objectives.Should().Equal(new OptimizationObjective("WS Damage", OptimizationTarget.Maximize, 1.0));
         request.Constraints.Should().BeEmpty();
         request.Goals.Should().BeEquivalentTo(Goals());
+    }
+
+    [Fact]
+    public void PrepareRequest_ForSpellDamage_DropsTheWeaponSkill()
+    {
+        var request = new OptimizationRequest([], [], [], "BLM", "RDM", 99, 0, 0, new Dictionary<string, GearItem?>(),
+            SelectedWeaponSkill: "Savage Blade", Goals: [new("Spell Damage", StatGoalKind.Maximize)]);
+
+        GoalRunScorer.PrepareRequest(request).SelectedWeaponSkill.Should().BeNull();
+        GoalRunScorer.PrepareRequest(request with { Goals = [new("WS Damage", StatGoalKind.Maximize)] })
+            .SelectedWeaponSkill.Should().Be("Savage Blade");
     }
 
     [Fact]
@@ -112,5 +124,52 @@ public class GoalRunScorerTests
 
         scores.Should().OnlyContain(s => s.SequenceEqual(scores[0]));
         scores[0].Should().Equal(0, 12_345, 108);
+    }
+
+    [Fact]
+    public void ItemVector_ReusesTheVector_OfAnOffListItemArrivingAsANewCopy()
+    {
+        var listed = Item("Listed Hat", "Head", new() { ["STR"] = 3 });
+        var listedTwin = Item("Listed Hat", "Head", new() { ["STR"] = 9 });
+        var ctx = Context(Request()) with
+        {
+            Candidates = new Dictionary<string, IReadOnlyList<GearItem?>> { ["head"] = [listed, listedTwin, null] },
+        };
+        var scorer = Core(_ => 0).GoalScorer(ctx);
+
+        var first = scorer.ItemVector("body", Item("Locked Coat", "Body", new() { ["STR"] = 5 }));
+        var second = scorer.ItemVector("body", Item("Locked Coat", "Body", new() { ["STR"] = 5 }));
+
+        second.Should().BeSameAs(first);
+        scorer.ItemVector("head", listed).Should().NotEqual(scorer.ItemVector("head", listedTwin));
+    }
+
+    [Fact]
+    public async Task Raw_GivesTheBuilderExactResultsTotals_WithASetBonus()
+    {
+        var catalog = SetBonusCatalog.Parse("""
+            [ { "Id": "Pair", "Text": "", "Jobs": ["whm", "war"], "Items": ["Pair Hat", "Pair Coat"], "Tiers": { "2": {"DT": -10} } } ]
+            """);
+        var gear = new Dictionary<string, List<GearItem>>
+        {
+            ["head"] = [GearBuilderSearchTests.Item("Pair Hat", "Head", pdt: -20, mnd: 5),
+                GearBuilderSearchTests.Item("Solo Hat", "Head", pdt: -10, mnd: 20)],
+            ["body"] = [GearBuilderSearchTests.Item("Pair Coat", "Body", pdt: -20, mnd: 3)],
+        };
+        List<StatGoal> goals = [new("Physical Reduction", StatGoalKind.AtLeast, 50), new("MND", StatGoalKind.Maximize, Priority: 2)];
+        var statBase = new Dictionary<string, double> { ["MND"] = 50 };
+        var builder = GearBuilderSearchTests.Service(gear).WithSetBonuses(new FixedSets(catalog));
+
+        var result = await builder.BuildAsync(GearBuilderSearchTests.Request(goals) with { StatBase = statBase },
+            ct: TestContext.Current.CancellationToken);
+
+        result.ProvenOptimal.Should().BeTrue();
+        result.BestSet["head"]!.Name.Should().Be("Pair Hat");
+        var core = Core(_ => 0, new FixedSets(catalog));
+        var ctx = Context(Request(goals, statBase));
+        var scorer = core.GoalScorer(ctx);
+        var totals = scorer.Evaluator.Totals(scorer.Raw(result.BestSet, core.RunStats(ctx)));
+        totals.Should().BeEquivalentTo(result.Totals);
+        totals.Single(t => t.StatId == "Physical Reduction").Raw.Should().Be(50);
     }
 }

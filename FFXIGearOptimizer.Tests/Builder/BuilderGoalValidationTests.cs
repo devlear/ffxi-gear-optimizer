@@ -1,6 +1,7 @@
 using AwesomeAssertions;
 using FFXIGearOptimizer.Core.Builder;
 using FFXIGearOptimizer.Core.Spells;
+using FFXIGearOptimizer.Core.Spells.Models;
 
 namespace FFXIGearOptimizer.Tests.Builder;
 
@@ -52,4 +53,21 @@ public class BuilderGoalValidationTests
     [Fact]
     public void EngineGoal_WithItsInputs_Passes() =>
         BuilderGoalValidation.Check(["WS Damage"], hasSpell: false, hasWeaponSkill: true, hasTarget: true).Should().BeNull();
+
+    [Fact]
+    public void SpellDamage_WithASpellThatDealsNoDamage_IsRejectedAsNoSpell() =>
+        BuilderGoalValidation.Check(["Spell Damage"], hasSpell: true, hasWeaponSkill: true, hasTarget: true, spellDealsDamage: false)
+            .Should().Be("Spell Damage needs a spell and a target selected in the Command Center.");
+
+    [Fact]
+    public void SpellGoals_WithASpellThatDealsNoDamage_StillPass() =>
+        BuilderGoalValidation.Check([SpellTiming.CastTimeGoal], hasSpell: true, spellDealsDamage: false).Should().BeNull();
+
+    [Fact]
+    public void DealsDamage_OnlyForSpellsTheEngineCasts()
+    {
+        BuilderGoalValidation.DealsDamage(new Spell { Name = "Fire", Type = SpellType.ElementalMagic }).Should().BeTrue();
+        BuilderGoalValidation.DealsDamage(new Spell { Name = "Cure", Type = SpellType.Other }).Should().BeFalse();
+        BuilderGoalValidation.DealsDamage(null).Should().BeFalse();
+    }
 }

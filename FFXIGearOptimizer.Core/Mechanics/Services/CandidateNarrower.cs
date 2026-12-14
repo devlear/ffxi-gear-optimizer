@@ -16,10 +16,14 @@ internal sealed record NarrowingInput(string RawStat, InputDirection Want)
     public const string AllStats = "*";
 }
 
+/// <summary>A goal run's goal vector per item (<see cref="LowerIsBetter"/> gives each entry's direction), for <see cref="CandidateNarrower.Narrow"/>.</summary>
+internal sealed record GoalDominance(IReadOnlyList<bool> LowerIsBetter, Func<GearItem, IReadOnlyList<double>> Vector);
+
 /// <summary>
 /// Drops hill-climb candidates that another item in the same slot beats on every input the run reads, so the
 /// search never sees an item that cannot make a better set.
 /// </summary>
+
 internal static class CandidateNarrower
 {
     // Smite is a trait the engine takes from the job, not gear; an item that names it is kept and it never takes part in dominance.
@@ -98,18 +102,22 @@ internal static class CandidateNarrower
     /// the seed's item, exclusivity-group items, head blockers, slot-stat items, Smite items, WSC items and the items
     /// <paramref name="alwaysKeep"/> names (conditional item effects, and pieces of a gear set with a bonus: the bonus depends on
     /// the other slots, so no per-item comparison sees it); none of these counts as a dominator.
+    /// With <paramref name="goals"/> (a goal run's per-item goal vector and the direction of each entry), a dominator must also be
+    /// at least as good on every goal entry: one item has to beat another on the inputs and the goals at once.
     /// </summary>
     public static List<GearItem> Narrow(string slot, List<GearItem> items, IReadOnlyList<NarrowingInput> inputs,
         Func<GearItem, IReadOnlyDictionary<string, double>> rawStats, GearItem? seedItem, Func<GearItem, bool>? alwaysKeep = null,
-        Func<GearItem, string?>? skillOf = null)
+        Func<GearItem, string?>? skillOf = null, GoalDominance? goals = null)
     {
         var stats = items.Select(i => i == null ? null : rawStats(i)).ToArray();
         var wants = ExpandInputs(inputs, stats);
         if (wants.Count == 0) return [.. items];
 
         var keys = wants.Keys.ToArray();
-        var vectors = stats.Select(s => s == null ? null : keys.Select(k => s.GetValueOrDefault(k)).ToArray()).ToArray();
-        var directions = keys.Select(k => wants[k]).ToArray();
+        var vectors = items.Select((item, i) => item == null ? null
+            : keys.Select(k => stats[i]!.GetValueOrDefault(k)).Concat(goals?.Vector(item) ?? []).ToArray()).ToArray();
+        var directions = keys.Select(k => wants[k])
+            .Concat(goals?.LowerIsBetter.Select(lower => lower ? Want.Lower : Want.Higher) ?? []).ToArray();
 
         var protectedItem = items.Select((item, i) =>
             item == null || IsProtected(item, stats[i]!, seedItem) || alwaysKeep?.Invoke(item) == true).ToArray();

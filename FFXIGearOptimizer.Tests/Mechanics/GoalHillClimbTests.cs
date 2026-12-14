@@ -19,9 +19,10 @@ public class GoalHillClimbTests
 {
     private const string WsDamage = "WS Damage";
 
-    private static GearItem Item(string name, string type, Dictionary<string, double>? stats = null, double damage = 0) => new()
+    private static GearItem Item(string name, string type, Dictionary<string, double>? stats = null, double damage = 0,
+        string skillType = "") => new()
     {
-        Name = name, Type = type, Jobs = ["All"],
+        Name = name, Type = type, SkillType = skillType, Jobs = ["All"],
         AdditionalData = (stats ?? new()).Append(new("Dmg", damage))
             .ToDictionary(kv => kv.Key, kv => JsonSerializer.SerializeToElement(kv.Value)),
     };
@@ -34,7 +35,8 @@ public class GoalHillClimbTests
     private static readonly GearItem TankHat = Item("Tank Hat", "Head", new() { ["PDT2"] = -10 }, damage: 100);
     private static readonly GearItem GlassHat = Item("Glass Hat", "Head", damage: 5_000);
 
-    private static OptimizationService Service(Dictionary<string, List<GearItem>> gear, bool cooperative = false, Func<Task>? yieldAsync = null)
+    private static OptimizationService Service(Dictionary<string, List<GearItem>> gear, bool cooperative = false, Func<Task>? yieldAsync = null,
+        Action<IReadOnlyDictionary<string, GearItem?>>? onRead = null, int batchSize = OptimizationService.DefaultCooperativeBatchSize)
     {
         var gearService = new Mock<IGearService>();
         gearService.Setup(m => m.GetEquipmentBySlot(It.IsAny<string>()))
@@ -42,10 +44,16 @@ public class GoalHillClimbTests
         var traits = new Mock<ITraitService>();
         traits.Setup(m => m.GetActiveTraitsAsync(It.IsAny<string>(), It.IsAny<int>())).ReturnsAsync(Enumerable.Empty<JobTrait>());
         return new OptimizationService(gearService.Object, traits.Object, new OptimizerState(), new PlayerState(TestStaticData.JobData()),
-            new TestStatSource((_, goal, set) => goal == WsDamage ? Damage(set) : null), new Mock<IRepository<Enemy>>().Object)
+            new TestStatSource((_, goal, set) =>
+            {
+                if (goal != WsDamage) return null;
+                onRead?.Invoke(set);
+                return Damage(set);
+            }), new Mock<IRepository<Enemy>>().Object)
         {
             ForceCooperative = cooperative,
             YieldAsync = yieldAsync ?? (() => Task.CompletedTask),
+            CooperativeBatchSize = batchSize,
         };
     }
 
@@ -105,6 +113,63 @@ public class GoalHillClimbTests
         result.Totals.Single(t => t.StatId == "Physical Reduction").Raw.Should().Be(10);
         progress.Reports.Should().HaveCount(5, "main, sub, ranged and ammo, then the head slot that improved");
         BuilderResultSummary.Outcome(result, false).Should().Be("Best found (stopped)");
+    }
+
+    [Fact]
+    public async Task Narrowing_KeepsAnItemNoSingleItemBeatsOnBothTheEngineInputsAndTheGoals()
+    {
+        var hybrid = Item("Hybrid Body", "Body", new() { ["PDT"] = -30 }, damage: 12_000);
+        var glass = Item("Glass Body", "Body", damage: 20_000);
+        var tank = Item("Tank Body", "Body", new() { ["PDT"] = -40 }, damage: 10_000);
+        var guardHat = Item("Guard Hat", "Head", new() { ["PDT"] = -20 }, damage: 100);
+        var gear = new Dictionary<string, List<GearItem>>
+        {
+            ["body"] = [hybrid, glass, tank],
+            ["head"] = [GlassHat, guardHat],
+        };
+
+        var result = await Service(gear).OptimizeGoalsAsync(Request(TankGoals(50)), ct: TestContext.Current.CancellationToken);
+
+        result.Stats.PoolSizeAfter["body"].Should().Be(4, "no body is beaten on the engine's inputs and the goals by one item");
+        result.BestSet["body"].Should().BeSameAs(hybrid);
+        result.BestSet["head"].Should().BeSameAs(guardHat);
+        result.RequirementsMet.Should().BeTrue();
+        result.Totals.Single(t => t.StatId == WsDamage).Raw.Should().Be(12_100);
+    }
+
+    [Fact]
+    public async Task CooperativeStop_DuringTheSubFollowUp_ReturnsTheLastAcceptedSet()
+    {
+        var greatSword = Item("Great Sword", "Weapon", damage: 1_000, skillType: "Great Sword");
+        var grip = Item("Grip", "Grip");
+        var sword = Item("Sword", "Weapon", damage: 5_000, skillType: "Sword");
+        var shieldA = Item("Shield A", "Shield", damage: 10);
+        var shieldB = Item("Shield B", "Shield", new() { ["VIT"] = 3 }, damage: 5);
+        var gear = new Dictionary<string, List<GearItem>>
+        {
+            ["main"] = [greatSword, sword],
+            ["sub"] = [grip, shieldA, shieldB],
+        };
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);
+        var swordWithShield = 0;
+        var service = Service(gear, cooperative: true, batchSize: 1, onRead: set =>
+        {
+            if (ReferenceEquals(set.GetValueOrDefault("main"), sword) && set.GetValueOrDefault("sub")?.Type == "Shield"
+                && ++swordWithShield == 4)
+                cts.Cancel();
+        });
+        var request = Request([new(WsDamage, StatGoalKind.Maximize)]) with
+        {
+            CurrentGear = new Dictionary<string, GearItem?> { ["main"] = greatSword, ["sub"] = grip },
+        };
+
+        var result = await service.OptimizeGoalsAsync(request, ct: cts.Token);
+
+        swordWithShield.Should().Be(4, "the stop came while the search picked a shield for the new main");
+        result.Stopped.Should().BeTrue();
+        result.BestSet["main"].Should().BeSameAs(greatSword);
+        result.BestSet["sub"].Should().BeSameAs(grip);
+        result.Totals.Single(t => t.StatId == WsDamage).Raw.Should().Be(1_000);
     }
 
     [Fact]

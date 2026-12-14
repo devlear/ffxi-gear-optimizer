@@ -1,4 +1,5 @@
 using FFXIGearOptimizer.Core.Engine;
+using FFXIGearOptimizer.Core.Spells.Models;
 
 namespace FFXIGearOptimizer.Core.Builder;
 
@@ -8,7 +9,10 @@ public static class BuilderGoalValidation
 
     public const string TwoEngineGoals = "Only one of WS Damage and Spell Damage can be a goal in one run.";
 
-    public static string? Check(IEnumerable<string> activeStatIds, bool hasSpell, bool hasWeaponSkill = true, bool hasTarget = true)
+    public static bool DealsDamage(Spell? spell) => spell is { Type: not SpellType.Other };
+
+    public static string? Check(IEnumerable<string> activeStatIds, bool hasSpell, bool hasWeaponSkill = true, bool hasTarget = true,
+        bool spellDealsDamage = true)
     {
         ArgumentNullException.ThrowIfNull(activeStatIds);
         var ids = activeStatIds.ToList();
@@ -19,7 +23,7 @@ public static class BuilderGoalValidation
         if (wantsWs && wantsSpell) return TwoEngineGoals;
         if (wantsWs && !(hasWeaponSkill && hasTarget))
             return $"{EngineStatNames.WsDamage} needs a weapon skill and a target selected in the Command Center.";
-        if (wantsSpell && !(hasSpell && hasTarget))
+        if (wantsSpell && !(hasSpell && spellDealsDamage && hasTarget))
             return $"{EngineStatNames.SpellDamage} needs a spell and a target selected in the Command Center.";
         if (hasSpell) return null;
 

@@ -421,7 +421,7 @@
 
     private static string NotAppliedNote(BuilderResult r) =>
         r.Stopped ? "This set was not applied: the search was stopped."
-        : r.ProvenOptimal ? "This set was not applied: it leaves every open slot empty."
+        : r.ProvenOptimal || r.Search == BuilderSearch.HillClimb ? "This set was not applied: it leaves every open slot empty."
         : "This set was not applied: the search stopped before proving it optimal.";
 
     private bool IsOpen(string group) => _showActiveOnly || !string.IsNullOrWhiteSpace(_filter) || _open.Contains(group);
@@ -517,7 +517,9 @@
         try
         {
             var active = _rows.Where(r => r.Kind.HasValue).ToList();
-            if (BuilderGoalValidation.Check(active.Select(r => r.Def.Id), HasSpell, HasWeaponSkill, HasTarget) is { } goalError)
+            var spell = await SelectedSpellAsync();
+            if (BuilderGoalValidation.Check(active.Select(r => r.Def.Id), HasSpell, HasWeaponSkill, HasTarget,
+                    BuilderGoalValidation.DealsDamage(spell)) is { } goalError)
             {
                 _error = goalError;
                 return;
@@ -555,7 +557,7 @@
                 goals, locked, excluded, TimeBudgetMs: null,
                 StormElement: FFXIGearOptimizer.Core.Gear.GearWeather.ActiveElement(buffs),
                 Availability: availability,
-                Spell: await SelectedSpellAsync(), Buffs: buffs,
+                Spell: spell, Buffs: buffs,
                 StatBase: statBase.Base);
 
             var progress = new Progress<BuilderProgress>(p =>
