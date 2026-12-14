@@ -49,10 +49,15 @@ public sealed class GoalEvaluator
 
             if (def.EngineGoal)
             {
-                if (g.Kind is StatGoalKind.Minimize or StatGoalKind.AtMost)
+                var lowerKind = g.Kind is StatGoalKind.Minimize or StatGoalKind.AtMost;
+                if (def.EngineGoalLowerIsBetter && !lowerKind)
+                    throw new ArgumentException($"{def.Id} can only be minimized or capped with At most.", nameof(goals));
+                if (!def.EngineGoalLowerIsBetter && lowerKind)
                     throw new ArgumentException($"{def.Id} can only be maximized or required with At least.", nameof(goals));
+                if (def.EngineGoalLowerIsBetter && g.Cap is { } engineCap && !double.IsPositiveInfinity(engineCap))
+                    throw new ArgumentException($"{def.Id} has no cap.", nameof(goals));
                 if (engineGoals.Count > 0)
-                    throw new ArgumentException("Only one of WS Damage and Spell Damage can be a goal in one run.", nameof(goals));
+                    throw new ArgumentException(BuilderGoalValidation.TwoEngineGoals, nameof(goals));
                 engineGoals.Add(i);
             }
 

@@ -7,7 +7,7 @@ public static class BuilderGoalValidation
 {
     public const string NoGoals = "Turn on at least one stat goal (or apply a preset) before building.";
 
-    public const string TwoEngineGoals = "Only one of WS Damage and Spell Damage can be a goal in one run.";
+    public const string TwoEngineGoals = "Only one of WS Damage, Spell Damage and Time to TP can be a goal in one run.";
 
     public static bool DealsDamage(Spell? spell) => spell is { Type: not SpellType.Other };
 
@@ -20,7 +20,10 @@ public static class BuilderGoalValidation
 
         var wantsWs = ids.Contains(EngineStatNames.WsDamage, StringComparer.OrdinalIgnoreCase);
         var wantsSpell = ids.Contains(EngineStatNames.SpellDamage, StringComparer.OrdinalIgnoreCase);
-        if (wantsWs && wantsSpell) return TwoEngineGoals;
+        var wantsTime = ids.Contains(EngineStatNames.TimeToTp, StringComparer.OrdinalIgnoreCase);
+        if ((wantsWs ? 1 : 0) + (wantsSpell ? 1 : 0) + (wantsTime ? 1 : 0) > 1) return TwoEngineGoals;
+        if (wantsTime && !hasTarget)
+            return $"{EngineStatNames.TimeToTp} needs a target selected in the Command Center.";
         if (wantsWs && !(hasWeaponSkill && hasTarget))
             return $"{EngineStatNames.WsDamage} needs a weapon skill and a target selected in the Command Center.";
         if (wantsSpell && !(hasSpell && spellDealsDamage && hasTarget))

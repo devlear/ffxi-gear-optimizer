@@ -208,7 +208,7 @@
                                     {
                                         var disabled = IsDisabled(row);
                                         <tr @key="row.Def.Id" style="@(row.Kind.HasValue && !disabled ? "" : "opacity:0.5")">
-                                            <td>
+                                            <td title="@(!disabled && row.Def.Id == EngineStatNames.TimeToTp ? TimeToTpDescription : null)">
                                                 @row.Def.DisplayName@(UnitSuffix(row.Def))
                                                 @if (disabled)
                                                 {
@@ -341,10 +341,10 @@
         public double BaseAdjustment { get; set; }
         public bool NeedsValue => Kind is StatGoalKind.AtLeast or StatGoalKind.AtMost;
         public bool NeedsSpell => Def.Derived?.NeedsSpell == true;
-        public bool HasCap => Def.Derived?.LowerIsBetter != true;
+        public bool HasCap => Def.Derived?.LowerIsBetter != true && !Def.EngineGoalLowerIsBetter;
 
         public bool Allows(StatGoalKind kind) => Def.EngineGoal
-            ? kind is StatGoalKind.Maximize or StatGoalKind.AtLeast
+            ? (kind is StatGoalKind.Minimize or StatGoalKind.AtMost) == Def.EngineGoalLowerIsBetter
             : Def.Derived is not { } d || (kind is StatGoalKind.Minimize or StatGoalKind.AtMost) == d.LowerIsBetter;
 
         public void Reset()
@@ -373,6 +373,8 @@
     private const string SpellHint = "Select a spell in the Command Center";
     private const string WsHint = "Select a weapon skill and a target in the Command Center";
     private const string SpellDamageHint = "Select a spell and a target in the Command Center";
+    private const string TimeToTpHint = "Select a target in the Command Center.";
+    private const string TimeToTpDescription = "Seconds of melee to reach the Command Center's TP from 0, against the selected target.";
     private bool _ignoreWeaponSlots = true;
     private bool _ignoreRangedSlots = true;
     private string? _error;
@@ -409,6 +411,7 @@
     {
         EngineStatNames.WsDamage => !(HasWeaponSkill && HasTarget),
         EngineStatNames.SpellDamage => !(HasSpell && HasTarget),
+        EngineStatNames.TimeToTp => !HasTarget,
         _ => row.NeedsSpell && !HasSpell,
     };
 
@@ -416,6 +419,7 @@
     {
         EngineStatNames.WsDamage => WsHint,
         EngineStatNames.SpellDamage => SpellDamageHint,
+        EngineStatNames.TimeToTp => TimeToTpHint,
         _ => SpellHint,
     };
 

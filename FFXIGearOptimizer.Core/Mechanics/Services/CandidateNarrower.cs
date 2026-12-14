@@ -26,22 +26,25 @@ internal sealed record GoalDominance(IReadOnlyList<bool> LowerIsBetter, Func<Gea
 
 internal static class CandidateNarrower
 {
-    // Smite is a trait the engine takes from the job, not gear; an item that names it is kept and it never takes part in dominance.
+    /// <summary>Smite is a trait the engine takes from the job, not gear; an item that names it is kept and it never takes part in dominance.</summary>
     private const string Smite = "Smite";
     private const string Delay = "Delay";
 
     private static readonly HashSet<string> PairedSlots = new(StringComparer.OrdinalIgnoreCase) { "ear1", "ear2", "ring1", "ring2" };
 
-    // Weapon type changes Attack, Accuracy, Fencer and dual wield, so these slots compare same-type items only.
+    /// <summary>Weapon type changes Attack, Accuracy, Fencer and dual wield, so these slots compare same-type items only.</summary>
     private static readonly HashSet<string> TypedSlots = new(StringComparer.OrdinalIgnoreCase) { "main", "sub", "ranged", "ammo" };
 
     /// <summary>
     /// The run's inputs: Maximize and <c>&gt;=</c> use the table's direction, Minimize and <c>&lt;=</c> flip it. Each goal is
     /// translated as the fitness reads it (<see cref="EngineStatNames.Translate"/>, with the request's weapon skill).
-    /// "WS Damage" and "Spell Damage" add <see cref="NarrowingInput.AllStats"/>: an item is dropped only when another is at least
+    /// "WS Damage", "Spell Damage" and "Time to TP" add <see cref="NarrowingInput.AllStats"/> (Time to TP falls as stats rise,
+    /// and compares Dual Wield, Martial Arts and Delay both ways): an item is dropped only when another is at least
     /// as good on every numeric key. That is safe because every raw key the engine's weapon skill and spell code reads (attributes,
     /// accuracy, attack, skills, multi-attacks, crits, WSD, TP Bonus, magic attack/damage/accuracy, burst and elemental bonuses,
-    /// Ninjutsu and Quick Draw keys) only raises damage, Delay must be equal, and items whose effect is conditional (item effects,
+    /// Ninjutsu and Quick Draw keys) only raises damage, and in the melee round every other raw key only raises accuracy, hit
+    /// count, haste, Store TP or Regain, so it never lengthens the time to TP (Dual Wield, Martial Arts and Delay are compared both
+    /// ways), Delay must be equal, and items whose effect is conditional (item effects,
     /// set pieces) are never dropped. An input wanted both ways is returned with both directions, so it must be equal and never
     /// decides a drop. A goal the fitness skips adds no input. Fitness adds <c>value * Weight</c>, so a zero-weight objective adds
     /// no input. Returns <c>null</c> when the run must narrow nothing: an <c>=</c> constraint, an objective with a negative (or
@@ -63,7 +66,6 @@ internal static class CandidateNarrower
     {
         unreadGoals = [];
         if (request.Constraints.Any(c => c.Operator == ConstraintOperator.Equal)) return null;
-        // A negative weight reverses the objective's direction; narrowing does not model that.
         if (request.Objectives.Any(o => !(o.Weight >= 0))) return null;
 
         var uses = request.Objectives.Select((o, i) => (Index: i, o.Stat, Higher: o.Target == OptimizationTarget.Maximize, Used: o.Weight != 0))
@@ -83,7 +85,7 @@ internal static class CandidateNarrower
                     continue;
                 case HillClimbStatInputs.GoalInputs.None:
                     continue;
-                case HillClimbStatInputs.GoalInputs.AllStats:
+                case HillClimbStatInputs.GoalInputs.AllStats when table is null:
                     inputs.Add(new(NarrowingInput.AllStats, higherWanted ? InputDirection.Higher : InputDirection.Lower));
                     continue;
             }
@@ -148,7 +150,10 @@ internal static class CandidateNarrower
 
     private enum Want { Higher, Lower, Equal }
 
-    /// <summary>Raw stat -> wanted direction for this slot, with "*" expanded to the slot's numeric stats.</summary>
+    /// <summary>
+    /// Raw stat -> wanted direction for this slot, with "*" expanded to the slot's numeric stats. Delay's effect on WS damage and
+    /// TP is not proven monotone, so "*" requires it to be equal.
+    /// </summary>
     private static Dictionary<string, Want> ExpandInputs(IReadOnlyList<NarrowingInput> inputs, IReadOnlyDictionary<string, double>?[] stats)
     {
         var slotStats = stats.Where(s => s != null).SelectMany(s => s!.Keys).Where(k => k != Smite).Distinct().ToList();
@@ -165,7 +170,6 @@ internal static class CandidateNarrower
             if (input.RawStat == NarrowingInput.AllStats)
                 foreach (var stat in slotStats)
                 {
-                    // Delay's effect on WS damage and TP is not proven monotone, so "*" requires it to be equal.
                     if (stat == Delay) wants[stat] = Want.Equal;
                     else Add(stat, input.Want);
                 }
@@ -175,16 +179,19 @@ internal static class CandidateNarrower
         return wants;
     }
 
+    /// <summary>
+    /// Items never dropped and never counted as dominators: the seed's item, exclusivity-group items, head blockers, Smite items,
+    /// WSC items, and items with slot stats ("Right ear: ..."), which are not in the base stats compared here and differ by ear.
+    /// </summary>
     internal static bool IsProtected(GearItem item, IReadOnlyDictionary<string, double> stats, GearItem? seedItem) =>
         (seedItem != null && string.Equals(item.Name, seedItem.Name, StringComparison.Ordinal))
         || GearCompatibility.HasExclusivityGroup(item)
         || GearCompatibility.BlocksAnySlot(item)
-        // Slot stats ("Right ear: ...") are not in the base stats compared here, and differ by ear.
         || GearSlotStats.Has(item)
         || stats.GetValueOrDefault(Smite) != 0
         || HasWsc(item);
 
-    // The WSC list is not numeric (it arrives in AdditionalData as a JSON array), so dominance cannot see it.
+    /// <summary>The WSC list is not numeric (it arrives in AdditionalData as a JSON array), so dominance cannot see it.</summary>
     private static bool HasWsc(GearItem item) =>
         item.AdditionalData != null
         && item.AdditionalData.TryGetValue("WSC", out var wsc)

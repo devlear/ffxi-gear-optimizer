@@ -48,7 +48,21 @@ public class BuilderGoalValidationTests
     [Fact]
     public void TwoEngineGoals_AreRejected() =>
         BuilderGoalValidation.Check(["WS Damage", "Spell Damage"], true, true, true)
-            .Should().Be("Only one of WS Damage and Spell Damage can be a goal in one run.");
+            .Should().Be("Only one of WS Damage, Spell Damage and Time to TP can be a goal in one run.");
+
+    [Fact]
+    public void TwoEngineGoals_TimeToTpAndSpellDamage_IsRejected() =>
+        BuilderGoalValidation.Check(["Time to TP", "Spell Damage"], true, true, true)
+            .Should().Be("Only one of WS Damage, Spell Damage and Time to TP can be a goal in one run.");
+
+    [Fact]
+    public void TimeToTp_WithoutATarget_IsRejected() =>
+        BuilderGoalValidation.Check(["Time to TP"], hasSpell: true, hasWeaponSkill: true, hasTarget: false)
+            .Should().Be("Time to TP needs a target selected in the Command Center.");
+
+    [Fact]
+    public void TimeToTp_WithATarget_NeedsNoWeaponSkillOrSpell() =>
+        BuilderGoalValidation.Check(["Time to TP"], hasSpell: false, hasWeaponSkill: false, hasTarget: true).Should().BeNull();
 
     [Fact]
     public void EngineGoal_WithItsInputs_Passes() =>

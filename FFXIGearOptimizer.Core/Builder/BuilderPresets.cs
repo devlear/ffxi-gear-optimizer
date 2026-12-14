@@ -40,6 +40,10 @@ public static class BuilderPresets
             {
                 new("Spell Damage", StatGoalKind.Maximize, Priority: 1),
             },
+            ["TP"] = new List<StatGoal>
+            {
+                new("Time to TP", StatGoalKind.Minimize, Priority: 1),
+            },
             ["Tanky"] = new List<StatGoal>
             {
                 new("Physical Reduction", StatGoalKind.AtLeast, 50),

@@ -31,6 +31,17 @@ public record TpCalculationResult(
 }
 
 /// <summary>
+/// The expected seconds of melee auto-attacks from 0 TP to a target TP against the selected enemy (engine spec 06). When
+/// <see cref="Status"/> is not Ok <see cref="Seconds"/> has no meaning and <see cref="Reason"/> says why.
+/// </summary>
+public sealed record TimeToTpResult(double Seconds)
+{
+    public CalculationStatus Status { get; init; } = CalculationStatus.Ok;
+    public string? Reason { get; init; }
+    public IReadOnlyList<EngineWarning> Warnings { get; init; } = [];
+}
+
+/// <summary>
 /// Why a calculation has (or has no) result. Every status but <see cref="Ok"/> comes with a reason to show instead of a 0:
 /// the engine's own statuses (weapon skill and spell), or <see cref="InvalidInput"/> for app inputs the engine cannot take
 /// (an unknown job, a bad enemy, TP outside 1000–3000).

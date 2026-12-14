@@ -116,7 +116,7 @@ public class OptimizationService : IOptimizationService
         return Task.Run(() => OptimizeCoreAsync(request, buffs, pacer: null, ct));
     }
 
-    internal const string NoEngineGoal = "Runs without WS Damage or Spell Damage use the Builder.";
+    internal const string NoEngineGoal = "Runs without WS Damage, Spell Damage or Time to TP use the Builder.";
 
     public Task<BuilderResult> OptimizeGoalsAsync(OptimizationRequest request, IProgress<BuilderProgress>? progress = null,
         CancellationToken ct = default)

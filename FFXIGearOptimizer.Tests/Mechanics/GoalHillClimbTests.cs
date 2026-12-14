@@ -2,6 +2,7 @@ using System.Text.Json;
 using AwesomeAssertions;
 using FFXIGearOptimizer.Core.Builder;
 using FFXIGearOptimizer.Core.Enemies.Models;
+using FFXIGearOptimizer.Core.Engine;
 using FFXIGearOptimizer.Core.Gear.Services;
 using FFXIGearOptimizer.Core.Jobs.Models;
 using FFXIGearOptimizer.Core.Jobs.Services;
@@ -14,10 +15,11 @@ using Moq;
 
 namespace FFXIGearOptimizer.Tests.Mechanics;
 
-/// <summary>A Hill Climb goal run (WS Damage or Spell Damage among the Builder's goals) returns a Builder result.</summary>
+/// <summary>A Hill Climb goal run (WS Damage, Spell Damage or Time to TP among the Builder's goals) returns a Builder result.</summary>
 public class GoalHillClimbTests
 {
     private const string WsDamage = "WS Damage";
+    private const string TimeToTp = "Time to TP";
 
     private static GearItem Item(string name, string type, Dictionary<string, double>? stats = null, double damage = 0,
         string skillType = "") => new()
@@ -30,13 +32,17 @@ public class GoalHillClimbTests
     private static double Damage(IReadOnlyDictionary<string, GearItem?> set) =>
         set.Values.Sum(i => i?.AdditionalData is { } d && d.TryGetValue("Dmg", out var v) ? v.GetDouble() : 0);
 
+    private static double Speed(IReadOnlyDictionary<string, GearItem?> set) =>
+        set.Values.Sum(i => i?.AdditionalData is { } d && d.TryGetValue("Speed", out var v) ? v.GetDouble() : 0);
+
     private static readonly GearItem GlassBody = Item("Glass Body", "Body", damage: 20_000);
     private static readonly GearItem TankBody = Item("Tank Body", "Body", new() { ["PDT"] = -50 }, damage: 10_000);
     private static readonly GearItem TankHat = Item("Tank Hat", "Head", new() { ["PDT2"] = -10 }, damage: 100);
     private static readonly GearItem GlassHat = Item("Glass Hat", "Head", damage: 5_000);
 
     private static OptimizationService Service(Dictionary<string, List<GearItem>> gear, bool cooperative = false, Func<Task>? yieldAsync = null,
-        Action<IReadOnlyDictionary<string, GearItem?>>? onRead = null, int batchSize = OptimizationService.DefaultCooperativeBatchSize)
+        Action<IReadOnlyDictionary<string, GearItem?>>? onRead = null, int batchSize = OptimizationService.DefaultCooperativeBatchSize,
+        Func<IReadOnlyDictionary<string, GearItem?>, double>? timeToTp = null)
     {
         var gearService = new Mock<IGearService>();
         gearService.Setup(m => m.GetEquipmentBySlot(It.IsAny<string>()))
@@ -46,6 +52,7 @@ public class GoalHillClimbTests
         return new OptimizationService(gearService.Object, traits.Object, new OptimizerState(), new PlayerState(TestStaticData.JobData()),
             new TestStatSource((_, goal, set) =>
             {
+                if (goal == TimeToTp) return timeToTp?.Invoke(set) ?? 10 - Speed(set);
                 if (goal != WsDamage) return null;
                 onRead?.Invoke(set);
                 return Damage(set);
@@ -170,6 +177,46 @@ public class GoalHillClimbTests
         result.BestSet["main"].Should().BeSameAs(greatSword);
         result.BestSet["sub"].Should().BeSameAs(grip);
         result.Totals.Single(t => t.StatId == WsDamage).Raw.Should().Be(1_000);
+    }
+
+    [Fact]
+    public async Task TimeToTp_Minimize_PicksTheFasterItem()
+    {
+        var fast = Item("Fast Hat", "Head", new() { ["Speed"] = 3 });
+        var slow = Item("Slow Hat", "Head", new() { ["Speed"] = 1 });
+
+        var result = await Service(new() { ["head"] = [slow, fast] })
+            .OptimizeGoalsAsync(Request([new(TimeToTp, StatGoalKind.Minimize)]), ct: TestContext.Current.CancellationToken);
+
+        result.BestSet["head"].Should().BeSameAs(fast);
+        result.Search.Should().Be(BuilderSearch.HillClimb);
+        result.Totals.Single(t => t.StatId == TimeToTp).Raw.Should().Be(7);
+    }
+
+    [Fact]
+    public async Task TimeToTp_AtMostRequirement_ComesBeforeThePriorityGoal()
+    {
+        var quick = Item("Quick Body", "Body", new() { ["Speed"] = 5 });
+        var tank = Item("Tank Body", "Body", new() { ["PDT"] = -50, ["Speed"] = 3 });
+        List<StatGoal> goals = [new(TimeToTp, StatGoalKind.AtMost, 6), new("Physical Reduction", StatGoalKind.Maximize)];
+
+        var result = await Service(new() { ["body"] = [tank, quick] })
+            .OptimizeGoalsAsync(Request(goals), ct: TestContext.Current.CancellationToken);
+
+        result.BestSet["body"].Should().BeSameAs(quick, "it reaches 5 s; the tankier body takes 7 s");
+        result.RequirementsMet.Should().BeTrue();
+        result.Totals.Single(t => t.StatId == "Physical Reduction").Raw.Should().Be(0);
+    }
+
+    [Fact]
+    public async Task TimeToTp_NoTimeSet_NeverMeetsAnAtMostRequirement()
+    {
+        var result = await Service(Gear(), timeToTp: _ => EngineHillClimbStats.NoTimeToTp)
+            .OptimizeGoalsAsync(Request([new(TimeToTp, StatGoalKind.AtMost, 6)]), ct: TestContext.Current.CancellationToken);
+
+        result.RequirementsMet.Should().BeFalse();
+        result.Warnings.Should().Contain($"No set found that meets: {TimeToTp}");
+        result.Totals.Single(t => t.StatId == TimeToTp).Raw.Should().Be(EngineHillClimbStats.NoTimeToTp);
     }
 
     [Fact]

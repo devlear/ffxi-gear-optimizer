@@ -21,7 +21,8 @@ namespace FFXIGearOptimizer.Core.Engine;
 /// once. Per gear set it computes only what the goals read: the stat sheet (shared by stat goals, the spell and its timing) and
 /// the weapon skill. The figures are <see cref="EngineCalculator"/>'s own (<see cref="EngineCalculator.StatsCore"/>,
 /// <see cref="EngineCalculator.WsCore"/>, <see cref="EngineCalculator.SpellCore"/>), so the calculator and the hill climb agree.
-/// A goal the engine cannot read is skipped with a warning, never read as 0. Register as a singleton.
+/// A goal the engine cannot read is skipped with a warning, never read as 0. Only the user's own set's unknown items are reported:
+/// a candidate the catalog lacks simply never helps (and is never chosen over an empty slot for its stats). Register as a singleton.
 /// </summary>
 public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusService? setBonuses = null) : IHillClimbStatSource
 {
@@ -36,7 +37,10 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
     /// <summary>The <see cref="BuildInputs"/> a run computes with: the request's own, or its levels and job points with capped merits.</summary>
     public static BuildInputs BuildOf(OptimizationRequest request) => request.Build ?? BuildInputs.From(request);
 
-    private enum GoalKind { Skipped, Stat, GearTotal, WeaponSkill, Spell, CastTime, Recast }
+    /// <summary>The seconds a set with no Time to TP scores: one day, finite so a requirement's shortfall stays finite.</summary>
+    public const double NoTimeToTp = 86400;
+
+    private enum GoalKind { Skipped, Stat, GearTotal, WeaponSkill, Spell, CastTime, Recast, TimeToTp }
 
     internal sealed class Run : IHillClimbRunStats
     {
@@ -55,10 +59,13 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
         private readonly bool _needStats;
         private readonly List<EngineWarning> _warnings = [];
 
-        // Each slot's candidates, mapped once when the run starts (read-only after, so safe to read in parallel), then any
-        // other item the run meets by the name the catalog is searched with (a worker decodes a new copy of an off-list item
-        // in every batch; the catalog's answer depends on the name and slot only).
+        /// <summary>Each slot's candidates, mapped once when the run starts (read-only after, so safe to read in parallel).</summary>
         private readonly Dictionary<GearItem, Item?>[] _premapped;
+
+        /// <summary>
+        /// Any other item the run meets, by the name the catalog is searched with (a worker decodes a new copy of an off-list item
+        /// in every batch; the catalog's answer depends on the name and slot only).
+        /// </summary>
         private readonly ConcurrentDictionary<string, Item?>[] _late;
 
         public Run(EngineCalculator calculator, SetBonusCatalog setBonuses, HillClimbRunContext context)
@@ -80,14 +87,16 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
 
             bool wantsWs = _goals.Any(g => g.Source == EngineStatSource.WeaponSkillDamage);
             bool wantsSpell = _goals.Any(g => g.Source == EngineStatSource.SpellDamage);
+            bool wantsTp = _goals.Any(g => g.Source == EngineStatSource.TimeToTp);
             string? enemyProblem = null;
-            if ((wantsWs || wantsSpell) && context.Enemy is { } enemy)
+            if ((wantsWs || wantsSpell || wantsTp) && context.Enemy is { } enemy)
             {
                 _enemy = EngineCalculator.CreateEnemy(enemy, context.Debuffs, context.Buffs);
                 _warnings.AddRange(_enemy.Warnings);
                 if (!_enemy.Ok) enemyProblem = _enemy.Error;
             }
             else enemyProblem = "No enemy is selected.";
+            string? tpRangeProblem = context.Tp is < 1000 or > 3000 ? $"TP {context.Tp} is outside 1000–3000." : null;
 
             string? wsProblem = null;
             if (wantsWs)
@@ -95,7 +104,7 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
                 if (string.IsNullOrWhiteSpace(context.WsName)) wsProblem = "No weapon skill is selected.";
                 else if (calculator.FindWeaponSkill(context.WsName) is not { } ws)
                     wsProblem = EngineCalculator.MissingWeaponSkillReason(context.WsName);
-                else if (context.Tp is < 1000 or > 3000) wsProblem = $"TP {context.Tp} is outside 1000–3000.";
+                else if (tpRangeProblem is not null) wsProblem = tpRangeProblem;
                 else _ws = ws;
                 wsProblem ??= enemyProblem;
                 if (_setup.Ok && wsProblem is null) _warnings.AddRange(EngineCalculator.WsOptionWarnings(_setup));
@@ -110,6 +119,8 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
                 spellProblem = _spell is null ? EngineCalculator.MissingSpellReason(appSpell.Name) : enemyProblem;
             }
 
+            string? tpProblem = tpRangeProblem ?? enemyProblem;
+
             for (int i = 0; i < _goals.Length; i++)
             {
                 var goal = _goals[i];
@@ -121,12 +132,13 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
                     EngineStatSource.SpellDamage => _spell is not null && spellProblem is null ? (GoalKind.Spell, null) : (GoalKind.Skipped, spellProblem),
                     EngineStatSource.CastTime => timingProblem is null ? (GoalKind.CastTime, (string?)null) : (GoalKind.Skipped, timingProblem),
                     EngineStatSource.Recast => timingProblem is null ? (GoalKind.Recast, (string?)null) : (GoalKind.Skipped, timingProblem),
+                    EngineStatSource.TimeToTp => tpProblem is null ? (GoalKind.TimeToTp, (string?)null) : (GoalKind.Skipped, tpProblem),
                     _ => (GoalKind.Skipped, goal.Reason),
                 };
                 if (_kinds[i] == GoalKind.Skipped)
                     _warnings.Add(new($"Goal \"{goal.Name}\"", $"is skipped: {problem ?? "it cannot be computed."}"));
             }
-            _needStats = _kinds.Any(k => k is GoalKind.Stat or GoalKind.Spell or GoalKind.CastTime or GoalKind.Recast);
+            _needStats = _kinds.Any(k => k is GoalKind.Stat or GoalKind.Spell or GoalKind.CastTime or GoalKind.Recast or GoalKind.TimeToTp);
 
             _premapped = new Dictionary<GearItem, Item?>[SlotCount];
             _late = new ConcurrentDictionary<string, Item?>[SlotCount];
@@ -144,8 +156,6 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
             }
             foreach (var (key, list) in context.Candidates)
                 foreach (var item in list) Premap(key, item);
-            // Only the user's own set is reported: a candidate the catalog lacks simply never helps (and is never chosen over
-            // an empty slot for its stats).
             var unknown = new SortedSet<string>(StringComparer.Ordinal);
             foreach (var (key, item) in request.CurrentGear)
                 if (item is not null && EngineMapping.ToSlot(key) is not null && Premap(key, item) is null) unknown.Add($"{Shown(item)} ({key})");
@@ -156,7 +166,8 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
 
         public int GoalCount => _goals.Length;
 
-        public bool IsSkipped(int goal) => _kinds[goal] == GoalKind.Skipped;
+        public bool IsSkipped(int goal) => _kinds[goal] == GoalKind.Skipped
+            || (!_setup.Ok && _kinds[goal] is GoalKind.WeaponSkill or GoalKind.Spell or GoalKind.TimeToTp);
 
         public IReadOnlyList<EngineWarning> Warnings => _warnings;
 
@@ -170,7 +181,7 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
             ItemEffectTotals totals = ItemEffectTotals.None;
             if (_needStats) stats = _calculator.StatsCore(_setup, gear, out totals, out _);
             Dictionary<string, double>? timing = null;
-            double? ws = null, spell = null;
+            double? ws = null, spell = null, timeToTp = null;
 
             for (int i = 0; i < _goals.Length; i++)
             {
@@ -191,6 +202,11 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
                             stats, totals, null, null));
                         values[i] = spell.Value;
                         break;
+                    case GoalKind.TimeToTp:
+                        timeToTp ??= stats is null ? NoTimeToTp : Seconds(EngineCalculator.TimeToTpCore(_setup, _enemy!.Stats!, _context.Tp,
+                            gear, stats, totals));
+                        values[i] = timeToTp.Value;
+                        break;
                     case GoalKind.CastTime:
                         timing ??= EngineCalculator.TimingStats(stats, gear, set);
                         values[i] = SpellTiming.CastTime(timing, _context.Spell!, _context.Buffs);
@@ -205,6 +221,10 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
 
         /// <summary>A set with no figure (the weapon cannot use the weapon skill, the engine's data is incomplete) scores 0.</summary>
         private static double Figure(EngineOutcome outcome) => outcome.Status == CalculationStatus.Ok ? outcome.Damage : 0;
+
+        /// <summary>A set with no time (no TP gained, no melee weapon, an engine error) scores <see cref="NoTimeToTp"/>, never 0.</summary>
+        private static double Seconds(TimeToTpOutcome outcome) =>
+            outcome.Status == CalculationStatus.Ok && double.IsFinite(outcome.Seconds) ? outcome.Seconds : NoTimeToTp;
 
         public IReadOnlyList<EngineWarning> Explain(IReadOnlyDictionary<string, GearItem?> set)
         {
@@ -224,21 +244,30 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
                 warnings.AddRange(r.Warnings);
                 if (r.Status != CalculationStatus.Ok) warnings.Add(new(_context.Spell!.Name, $"has no damage figure for this set: {r.Reason}"));
             }
+            if (_kinds.Contains(GoalKind.TimeToTp))
+            {
+                var r = _calculator.ComputeTimeToTp(_setup, _enemy!, _context.Tp, set);
+                warnings.AddRange(r.Warnings);
+                if (r.Status != CalculationStatus.Ok)
+                    warnings.Add(new($"Goal \"{EngineStatNames.TimeToTp}\"", $"has no time for this set: {r.Reason}"));
+            }
             return Distinct(warnings);
         }
 
         private static IReadOnlyList<EngineWarning> Distinct(List<EngineWarning> warnings) => warnings.Distinct().ToList();
 
+        /// <summary>
+        /// The item's numeric raw keys and the nested ability stats the timing goals read ("Grimoire: Spellcasting Time%",
+        /// SpellTiming) as their own keys. An item the engine does not know counts as an empty slot: no stats.
+        /// </summary>
         public IReadOnlyDictionary<string, double>? NarrowingStats(GearItem item, string slot)
         {
             ArgumentNullException.ThrowIfNull(item);
             if (EngineMapping.ToSlot(slot) is not { } s) return null;
             var stats = new Dictionary<string, double>(StringComparer.Ordinal);
-            // An item the engine does not know counts as an empty slot: no stats.
             if (ItemFor(item, s) is not { } engineItem) return stats;
             foreach (var (key, value) in engineItem.Raw)
                 if (value.ValueKind == JsonValueKind.Number) stats[key] = value.GetDouble();
-            // The nested ability stats the timing goals read ("Grimoire: Spellcasting Time%", SpellTiming), as their own keys.
             foreach (var (key, value) in GearAbilityStats.KeyedStats(item)) stats[key] = value;
             return stats;
         }
@@ -253,13 +282,15 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
 
         private readonly ConcurrentDictionary<Item, string> _ammoKinds = new(ReferenceEqualityComparer.Instance);
 
+        /// <summary>
+        /// The item's weapon skill. Ammo the engine throws on its own (a shuriken) and ammo that needs a ranged weapon (an arrow)
+        /// carry the same keys; which one it is ("Thrown" or "Ammo") shows in the engine's ranged stats with the item alone.
+        /// </summary>
         public string? SkillOf(GearItem item, string slot)
         {
             ArgumentNullException.ThrowIfNull(item);
             if (EngineMapping.ToSlot(slot) is not { } s || ItemFor(item, s) is not { } engineItem) return item.SkillType;
             if (engineItem.WeaponSkill is { } skill) return skill.ToString();
-            // Ammo the engine throws on its own (a shuriken) and ammo that needs a ranged weapon (an arrow) carry the same keys;
-            // which one it is shows in the engine's ranged stats with the item alone.
             if (s == GearSlot.Ammo && _setup.Ok)
                 return _ammoKinds.GetOrAdd(engineItem, ammo =>
                 {
