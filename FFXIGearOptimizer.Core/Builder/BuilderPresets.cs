@@ -7,6 +7,24 @@ public static class BuilderPresets
     public static IReadOnlyDictionary<string, IReadOnlyList<StatGoal>> All { get; } =
         new Dictionary<string, IReadOnlyList<StatGoal>>
         {
+            ["Tanky"] = new List<StatGoal>
+            {
+                new("Physical Reduction", StatGoalKind.AtLeast, 50),
+                new("Magic Reduction", StatGoalKind.AtLeast, 50),
+                new("HP", StatGoalKind.Maximize, Priority: 1),
+            },
+            ["TP"] = new List<StatGoal>
+            {
+                new("Time to TP", StatGoalKind.Minimize, Priority: 1),
+            },
+            ["WS Damage"] = new List<StatGoal>
+            {
+                new("WS Damage", StatGoalKind.Maximize, Priority: 1),
+            },
+            ["Nuke"] = new List<StatGoal>
+            {
+                new("Spell Damage", StatGoalKind.Maximize, Priority: 1),
+            },
             ["WHM Cure"] = new List<StatGoal>
             {
                 new("Cure Potency", StatGoalKind.AtLeast, 50),
@@ -32,23 +50,7 @@ public static class BuilderPresets
                 new("Regen Potency", StatGoalKind.Maximize, Priority: 2),
                 new("Regen Duration", StatGoalKind.Maximize, Priority: 3),
             },
-            ["WS Damage"] = new List<StatGoal>
-            {
-                new("WS Damage", StatGoalKind.Maximize, Priority: 1),
-            },
-            ["Nuke"] = new List<StatGoal>
-            {
-                new("Spell Damage", StatGoalKind.Maximize, Priority: 1),
-            },
-            ["TP"] = new List<StatGoal>
-            {
-                new("Time to TP", StatGoalKind.Minimize, Priority: 1),
-            },
-            ["Tanky"] = new List<StatGoal>
-            {
-                new("Physical Reduction", StatGoalKind.AtLeast, 50),
-                new("Magic Reduction", StatGoalKind.AtLeast, 50),
-                new("HP", StatGoalKind.Maximize, Priority: 1),
-            },
         };
+
+    public static bool TurnsOnMagicBurst(string presetName) => presetName == "Nuke";
 }
