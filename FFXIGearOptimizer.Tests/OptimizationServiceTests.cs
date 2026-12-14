@@ -274,7 +274,7 @@ public class OptimizationServiceTests
         OptimizationService.SwapPairsFor(plain).Should().Equal(("ear1", "ear2"), ("ring1", "ring2"), ("body", "head"));
 
         var withBlockers = OptimizationExclusionTests.MixedStatGear();
-        withBlockers["body"].Add(new GearItem { Name = "Onca Suit", Type = "Body" });
+        withBlockers["body"].Add(new GearItem { Name = "Behemoth Suit", Type = "Body" });
         withBlockers["body"].Add(new GearItem { Name = "Lugra Cloak", Type = "Body" });
         withBlockers["legs"].Add(new GearItem { Name = "Esthete's Hose", Type = "Legs" });
         OptimizationService.SwapPairsFor(withBlockers).Should().Equal(

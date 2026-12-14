@@ -68,7 +68,6 @@ public class GearBuilderSearchTests
 
         var result = await Run(Service(items),Request(goals));
 
-        // The MEVA-max set (H2, B2, G2, L2) only has 10 PDT; the best set meeting PR >= 50 is H2+B1+G1+L1.
         result.RequirementsMet.Should().BeTrue();
         result.ProvenOptimal.Should().BeTrue();
         result.Totals.Single(t => t.StatId == "Physical Reduction").Raw.Should().Be(50);
@@ -142,12 +141,11 @@ public class GearBuilderSearchTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public async Task Build_OncaSuitBest_LeavesLegsEmpty_AndProvesOptimal(bool cooperative)
+    public async Task Build_BehemothSuitBest_LeavesLegsEmpty_AndProvesOptimal(bool cooperative)
     {
-        // Onca Suit (blocks legs) 200 beats Robe 10 + the best legs 120.
         var items = new Dictionary<string, List<GearItem>>
         {
-            ["body"] = [Item("Onca Suit", "Body", meva: 200), Item("Robe", "Body", meva: 10)],
+            ["body"] = [Item("Behemoth Suit", "Body", meva: 200), Item("Robe", "Body", meva: 10)],
             ["legs"] = [Item("Ebers Pantaloons +3", "Legs", meva: 120), Item("Slacks", "Legs", meva: 40)],
             ["feet"] = [Item("Boots", "Feet", meva: 30)],
         };
@@ -156,7 +154,7 @@ public class GearBuilderSearchTests
 
         var result = await Run(service, Request(goals));
 
-        NameIn(result, "body").Should().Be("Onca Suit");
+        NameIn(result, "body").Should().Be("Behemoth Suit");
         result.BestSet.GetValueOrDefault("legs").Should().BeNull();
         NameIn(result, "feet").Should().Be("Boots");
         result.ProvenOptimal.Should().BeTrue();
@@ -167,12 +165,11 @@ public class GearBuilderSearchTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public async Task Build_NeverReturnsOncaSuitWithLegs(bool cooperative)
+    public async Task Build_NeverReturnsBehemothSuitWithLegs(bool cooperative)
     {
-        // Onca Suit is the best body on its own, but Robe + Ebers Pantaloons +3 is better than Onca Suit alone.
         var items = new Dictionary<string, List<GearItem>>
         {
-            ["body"] = [Item("Onca Suit", "Body", meva: 100), Item("Robe", "Body", meva: 10)],
+            ["body"] = [Item("Behemoth Suit", "Body", meva: 100), Item("Robe", "Body", meva: 10)],
             ["legs"] = [Item("Ebers Pantaloons +3", "Legs", meva: 120)],
         };
         var goals = new List<StatGoal> { new("Magic Evasion", StatGoalKind.Maximize) };
@@ -187,12 +184,12 @@ public class GearBuilderSearchTests
     }
 
     [Fact]
-    public async Task Build_LegsLocked_NeverPicksOncaSuit()
+    public async Task Build_LegsLocked_NeverPicksBehemothSuit()
     {
         var pants = Item("Ebers Pantaloons +3", "Legs", meva: 5);
         var items = new Dictionary<string, List<GearItem>>
         {
-            ["body"] = [Item("Onca Suit", "Body", meva: 500), Item("Robe", "Body", meva: 10)],
+            ["body"] = [Item("Behemoth Suit", "Body", meva: 500), Item("Robe", "Body", meva: 10)],
             ["legs"] = [pants],
         };
         var goals = new List<StatGoal> { new("Magic Evasion", StatGoalKind.Maximize) };
@@ -278,7 +275,6 @@ public class GearBuilderSearchTests
 
         var result = await Run(Service(items),Request(goals, budgetMs: 0));
 
-        // A stopped search (ProvenOptimal = false) is covered by Search_StoppedInPhaseA_* via the node limit.
         result.BestSet.Should().NotBeNull();
         result.Totals.Should().HaveCount(1);
     }
@@ -300,9 +296,6 @@ public class GearBuilderSearchTests
     [Fact]
     public async Task Build_SlowSetup_DoesNotEatTheSearchBudget()
     {
-        // Loading gear takes longer than the whole budget (as a cold load under a busy test run can).
-        // The search budget starts after setup, so the search still runs instead of returning the greedy
-        // seed. The priority-1 stat (Cure Potency) is 0 on every item, so the greedy seed is the empty set.
         var items = new Dictionary<string, List<GearItem>>
         {
             ["head"] = [Item("Hat", "Head", pdt: -10)],
@@ -326,7 +319,6 @@ public class GearBuilderSearchTests
             new("Physical Reduction", StatGoalKind.AtLeast, 20)
         };
 
-        // 14 slot loads x 40 ms = 560 ms of setup against a 100 ms budget.
         var result = await Run(service, Request(goals, budgetMs: 100));
 
         result.ProvenOptimal.Should().BeTrue();
@@ -337,9 +329,6 @@ public class GearBuilderSearchTests
     [Fact]
     public void Search_StoppedInPhaseA_ReturnsLeastShortfallLeafReached()
     {
-        // HP >= 50 and MP >= 50, then maximize MND. The greedy seed (MndHat + MndLegs) has shortfall 2.
-        // In search order the first leaves are MndHat + {MndLegs, -, HpLegs, MpLegs, PartLegs}; the last
-        // (HP 45, MP 45) has shortfall 0.2. The only feasible set (HpHat + MpLegs) comes much later.
         var items = new Dictionary<string, IReadOnlyList<GearItem>>
         {
             ["head"] = [Item("MndHat", "Head", mnd: 20), Item("HpHat", "Head", extra: new() { ["HP"] = 50 })],
@@ -364,7 +353,6 @@ public class GearBuilderSearchTests
         full.RequirementsMet.Should().BeTrue("a feasible set exists");
 
         var stopped = GearBuilderService.Search(pools, evaluator, TimeSpan.FromSeconds(10), CancellationToken.None,
-            // TaskDepth pinned: the default split depends on the core count, and so does the node count.
             new SearchLimits(NodeLimit: 5, Sequential: true, TaskDepth: 2));
 
         stopped.ProvenOptimal.Should().BeFalse();
@@ -376,8 +364,6 @@ public class GearBuilderSearchTests
     [Fact]
     public async Task Build_IsDeterministic()
     {
-        // Many optimal sets that tie on the whole objective (MND and HP both capped, so trades between
-        // slots tie), spread over many parallel tasks; only the deterministic merge keeps the answer fixed.
         var items = new Dictionary<string, List<GearItem>>();
         string[] slots = ["head", "neck", "body", "hands", "back", "waist", "legs", "feet", "ear1", "ring1"];
         string[] types = ["Head", "Neck", "Body", "Hands", "Back", "Waist", "Legs", "Feet", "Earring", "Ring"];

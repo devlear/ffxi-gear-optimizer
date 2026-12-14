@@ -15,7 +15,6 @@ public partial class GearCompatibilityExportTests
 {
     private static readonly string[] ExportFiles = ["ArmorDatExport.xml", "Armor2DatExport.xml", "NewArmorExport.xml"];
 
-    // Equip-slot bits of the export's "slots" field.
     private const int BodyBit = 0x20, LegsBit = 0x80;
 
     private static readonly Dictionary<string, string> SlotWords = new(StringComparer.OrdinalIgnoreCase)
@@ -26,7 +25,6 @@ public partial class GearCompatibilityExportTests
         ["foot"] = "feet", ["footgear"] = "feet", ["footwear"] = "feet",
     };
 
-    // "Cannot equip headgear", and the rarer "Unable to equip hand gear, leg gear, and footwear."
     [GeneratedRegex(@"(?:cannot|unable to) equip\s+(?<rest>[^\r\n]*)", RegexOptions.IgnoreCase)]
     private static partial Regex CannotEquip();
 
@@ -49,6 +47,11 @@ public partial class GearCompatibilityExportTests
         }
         return slots;
     }
+
+    private static readonly Dictionary<string, HashSet<string>> SeenInGame = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Onca Suit"] = ["hands", "legs", "feet"],
+    };
 
     private static List<(ExportItem Item, HashSet<string> Blocked)> BlockingExportItems()
     {
@@ -78,16 +81,16 @@ public partial class GearCompatibilityExportTests
         {
             if (blocked.Count == 0) failures.Add($"{item.Name}: no slot parsed from \"{item.Description}\"");
 
-            // The blocker is a body or legs piece and never blocks its own slot.
             var bits = Convert.ToInt32(item.Slots ?? "0", 16);
             var ownSlot = bits == BodyBit ? "body" : bits == LegsBit ? "legs" : null;
             if (ownSlot == null) failures.Add($"{item.Name}: unexpected equip slots {item.Slots}");
             else if (blocked.Contains(ownSlot)) failures.Add($"{item.Name}: blocks its own slot {ownSlot}");
 
+            var expected = SeenInGame.TryGetValue(item.Name, out var seen) ? seen : blocked;
             if (!GearCompatibility.SlotBlockingItems.TryGetValue(item.Name, out var tableSlots))
                 failures.Add($"{item.Name} ({item.SourceFile}): missing from the table");
-            else if (!tableSlots.SetEquals(blocked))
-                failures.Add($"{item.Name}: table blocks [{string.Join(", ", tableSlots)}], the export says [{string.Join(", ", blocked)}]");
+            else if (!tableSlots.SetEquals(expected))
+                failures.Add($"{item.Name}: table blocks [{string.Join(", ", tableSlots)}], expected [{string.Join(", ", expected)}]");
         }
         failures.Should().BeEmpty();
     }
@@ -101,7 +104,7 @@ public partial class GearCompatibilityExportTests
     }
 
     [Theory]
-    [InlineData("Onca Suit", "legs")]
+    [InlineData("Onca Suit", "hands", "legs", "feet")]
     [InlineData("Lugra Cloak", "head")]
     [InlineData("Lugra Cloak +1", "head")]
     [InlineData("Respite Cloak", "head")]
@@ -117,7 +120,6 @@ public partial class GearCompatibilityExportTests
     public void KnownBlockers_BlockTheirSlots(string name, params string[] slots)
     {
         GearCompatibility.SlotBlockingItems[name].Should().BeEquivalentTo(slots);
-        // Case-insensitive names.
         GearCompatibility.SlotBlockingItems[name.ToUpperInvariant()].Should().BeEquivalentTo(slots);
     }
 }
