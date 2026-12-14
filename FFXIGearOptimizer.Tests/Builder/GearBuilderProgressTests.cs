@@ -242,7 +242,8 @@ public class GearBuilderProgressTests
             TestContext.Current.CancellationToken);
 
         var reports = progress.Snapshot().Select(r => r.Report).ToList();
-        reports.Should().NotBeEmpty();
+        reports.Should().HaveCountGreaterThan(1);
+        reports.SkipLast(1).Should().Contain(r => r.BestSet != null, "live reports before the last carry the best set so far");
         reports.Where(r => r.BestTotals != null).Should().OnlyContain(r => r.BestSet != null);
         reports.SelectMany(r => r.BestSet?.Keys ?? []).Should().OnlyContain(k => BuilderResultSummary.SlotOrder.Contains(k));
     }

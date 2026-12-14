@@ -73,8 +73,8 @@
     {
         PlayerState.PropertyChanged += HandlePlayerStateChanged;
         PlayerState.SelectedEquipmentChanged += HandleSelectedEquipmentChanged;
-        OptimizerState.StateChanged += HandleOptimizerStateChanged;
         _allSpells = (await SpellRepository.GetAllAsync()).ToList();
+        OptimizerState.StateChanged += HandleOptimizerStateChanged;
         await RefreshAsync();
     }
 
@@ -85,11 +85,15 @@
 
     private async Task RefreshAsync()
     {
-        _availableWs = RunPicksLogic.AvailableWeaponSkills(
-            WeaponSkillAccess,
-            PlayerState.Equipment.GetValueOrDefault("main")?.EquippedItem,
-            PlayerState.Equipment.GetValueOrDefault("ranged")?.EquippedItem,
-            PlayerState.MainJob).ToList();
+        if (_wsListStale)
+        {
+            _wsListStale = false;
+            _availableWs = RunPicksLogic.AvailableWeaponSkills(
+                WeaponSkillAccess,
+                PlayerState.Equipment.GetValueOrDefault("main")?.EquippedItem,
+                PlayerState.Equipment.GetValueOrDefault("ranged")?.EquippedItem,
+                PlayerState.MainJob).ToList();
+        }
         _availableSpells = SpellCatalog.CastableBy(_allSpells, PlayerState.MainJob, PlayerState.SubJob).ToList();
 
         var keptWs = RunPicksLogic.KeepIfAvailable(OptimizerState.SelectedWeaponSkill, _availableWs);
@@ -160,6 +164,7 @@
     {
         if (!int.TryParse(e.Value?.ToString(), out var tp)) tp = OptimizerState.SelectedTpLevel;
         OptimizerState.SelectedTpLevel = Math.Clamp(tp, 1000, 3000);
+        StateHasChanged();
     }
 
     private void OnSpellChanged(ChangeEventArgs e)
@@ -170,23 +175,65 @@
 
     private void OnMagicBurstChanged(ChangeEventArgs e) => OptimizerState.MagicBurst = e.Value is true;
 
+    private bool _refreshing;
+    private bool _dirty;
+    private bool _refreshQueued;
+    private bool _wsListStale = true;
+
     private async void HandlePlayerStateChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName is nameof(PlayerState.MainJob) or nameof(PlayerState.SubJob) or nameof(PlayerState.Equipment))
+        if (e.PropertyName is nameof(PlayerState.MainJob) or nameof(PlayerState.SubJob))
+        {
+            _wsListStale = true;
             await RefreshAndRender();
+        }
     }
 
     private async void HandleSelectedEquipmentChanged(string slot, FFXIGearOptimizer.Core.Models.GearItem? item)
     {
-        if (slot is "main" or "ranged") await RefreshAndRender();
+        if (slot is "main" or "ranged") _wsListStale = true;
+        if (_refreshQueued) return;
+        _refreshQueued = true;
+        await Task.Yield();
+        _refreshQueued = false;
+        await RefreshAndRender();
     }
 
     private async void HandleOptimizerStateChanged() => await RefreshAndRender();
 
     private async Task RefreshAndRender()
     {
-        await RefreshAsync();
-        await InvokeAsync(StateHasChanged);
+        if (_refreshing)
+        {
+            _dirty = true;
+            return;
+        }
+        _refreshing = true;
+        try
+        {
+            do
+            {
+                _dirty = false;
+                try
+                {
+                    await RefreshAsync();
+                }
+                catch
+                {
+                    Estimates.SetWs(null);
+                    Estimates.SetSpell(null);
+                }
+            }
+            while (_dirty);
+            await InvokeAsync(StateHasChanged);
+        }
+        catch
+        {
+        }
+        finally
+        {
+            _refreshing = false;
+        }
     }
 
     public void Dispose()

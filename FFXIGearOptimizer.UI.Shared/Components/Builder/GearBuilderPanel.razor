@@ -482,11 +482,7 @@
             row.BaseAdjustment = g.BaseAdjustment;
         }
         OpenActiveGroups();
-        if (BuilderPresets.TurnsOnMagicBurst(name))
-        {
-            OptimizerState.MagicBurst = true;
-            OptimizerState.NotifyChanged();
-        }
+        if (BuilderPresets.TurnsOnMagicBurst(name)) OptimizerState.MagicBurst = true;
     }
 
     private void ToggleFilterStatus(GearOwnershipStatus status, bool include)
