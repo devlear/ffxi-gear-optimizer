@@ -21,7 +21,8 @@ namespace FFXIGearOptimizer.Core.Engine;
 /// once. Per gear set it computes only what the goals read: the stat sheet (shared by stat goals, the spell and its timing) and
 /// the weapon skill. The figures are <see cref="EngineCalculator"/>'s own (<see cref="EngineCalculator.StatsCore"/>,
 /// <see cref="EngineCalculator.WsCore"/>, <see cref="EngineCalculator.SpellCore"/>), so the calculator and the hill climb agree.
-/// A goal the engine cannot read is skipped with a warning, never read as 0. Register as a singleton.
+/// A goal the engine cannot read is skipped with a warning, never read as 0. Only the user's own set's unknown items are reported:
+/// a candidate the catalog lacks simply never helps (and is never chosen over an empty slot for its stats). Register as a singleton.
 /// </summary>
 public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusService? setBonuses = null) : IHillClimbStatSource
 {
@@ -58,10 +59,13 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
         private readonly bool _needStats;
         private readonly List<EngineWarning> _warnings = [];
 
-        // Each slot's candidates, mapped once when the run starts (read-only after, so safe to read in parallel), then any
-        // other item the run meets by the name the catalog is searched with (a worker decodes a new copy of an off-list item
-        // in every batch; the catalog's answer depends on the name and slot only).
+        /// <summary>Each slot's candidates, mapped once when the run starts (read-only after, so safe to read in parallel).</summary>
         private readonly Dictionary<GearItem, Item?>[] _premapped;
+
+        /// <summary>
+        /// Any other item the run meets, by the name the catalog is searched with (a worker decodes a new copy of an off-list item
+        /// in every batch; the catalog's answer depends on the name and slot only).
+        /// </summary>
         private readonly ConcurrentDictionary<string, Item?>[] _late;
 
         public Run(EngineCalculator calculator, SetBonusCatalog setBonuses, HillClimbRunContext context)
@@ -152,8 +156,6 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
             }
             foreach (var (key, list) in context.Candidates)
                 foreach (var item in list) Premap(key, item);
-            // Only the user's own set is reported: a candidate the catalog lacks simply never helps (and is never chosen over
-            // an empty slot for its stats).
             var unknown = new SortedSet<string>(StringComparer.Ordinal);
             foreach (var (key, item) in request.CurrentGear)
                 if (item is not null && EngineMapping.ToSlot(key) is not null && Premap(key, item) is null) unknown.Add($"{Shown(item)} ({key})");
@@ -253,16 +255,18 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
 
         private static IReadOnlyList<EngineWarning> Distinct(List<EngineWarning> warnings) => warnings.Distinct().ToList();
 
+        /// <summary>
+        /// The item's numeric raw keys and the nested ability stats the timing goals read ("Grimoire: Spellcasting Time%",
+        /// SpellTiming) as their own keys. An item the engine does not know counts as an empty slot: no stats.
+        /// </summary>
         public IReadOnlyDictionary<string, double>? NarrowingStats(GearItem item, string slot)
         {
             ArgumentNullException.ThrowIfNull(item);
             if (EngineMapping.ToSlot(slot) is not { } s) return null;
             var stats = new Dictionary<string, double>(StringComparer.Ordinal);
-            // An item the engine does not know counts as an empty slot: no stats.
             if (ItemFor(item, s) is not { } engineItem) return stats;
             foreach (var (key, value) in engineItem.Raw)
                 if (value.ValueKind == JsonValueKind.Number) stats[key] = value.GetDouble();
-            // The nested ability stats the timing goals read ("Grimoire: Spellcasting Time%", SpellTiming), as their own keys.
             foreach (var (key, value) in GearAbilityStats.KeyedStats(item)) stats[key] = value;
             return stats;
         }
@@ -277,13 +281,15 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
 
         private readonly ConcurrentDictionary<Item, string> _ammoKinds = new(ReferenceEqualityComparer.Instance);
 
+        /// <summary>
+        /// The item's weapon skill. Ammo the engine throws on its own (a shuriken) and ammo that needs a ranged weapon (an arrow)
+        /// carry the same keys; which one it is ("Thrown" or "Ammo") shows in the engine's ranged stats with the item alone.
+        /// </summary>
         public string? SkillOf(GearItem item, string slot)
         {
             ArgumentNullException.ThrowIfNull(item);
             if (EngineMapping.ToSlot(slot) is not { } s || ItemFor(item, s) is not { } engineItem) return item.SkillType;
             if (engineItem.WeaponSkill is { } skill) return skill.ToString();
-            // Ammo the engine throws on its own (a shuriken) and ammo that needs a ranged weapon (an arrow) carry the same keys;
-            // which one it is shows in the engine's ranged stats with the item alone.
             if (s == GearSlot.Ammo && _setup.Ok)
                 return _ammoKinds.GetOrAdd(engineItem, ammo =>
                 {

@@ -84,8 +84,12 @@ public static class EngineStatNames
     private static EngineStatTranslation Neg(string name, Stat stat) => new(name, EngineStatSource.NegatedStat, stat);
     private static EngineStatTranslation Gear(string name, string key) => new(name, EngineStatSource.GearTotal, GearKey: key);
 
-    // Names that do not spell an engine Stat member. Every other name is tried as a Stat member by its letters ("Store TP",
-    // "Hand-to-Hand Skill", "Elemental Magic Skill", "Weapon Skill Damage", ...).
+    /// <summary>
+    /// Names that do not spell an engine Stat member: the engine goals, the short names of
+    /// <c>HillClimbEvaluatorCore.MapStatName</c> and goal labels, the old player sheet's per-hand names, the damage taken goals
+    /// (read as the reduction, higher is better) and raw gear keys the engine's sheet ignores (spec 01 §2.4, summed from the
+    /// items). Every other name is tried as a Stat member by its letters ("Store TP", "Hand-to-Hand Skill", "Weapon Skill Damage", ...).
+    /// </summary>
     private static readonly Dictionary<string, EngineStatTranslation> Table = new[]
     {
         new EngineStatTranslation(WsDamage, EngineStatSource.WeaponSkillDamage),
@@ -95,7 +99,6 @@ public static class EngineStatNames
         new EngineStatTranslation(Recast, EngineStatSource.Recast),
         new EngineStatTranslation(TimeToTp, EngineStatSource.TimeToTp),
 
-        // Short names (HillClimbEvaluatorCore.MapStatName) and goal labels.
         S("WSD", Stat.WeaponSkillDamage), S("STP", Stat.StoreTP),
         S("DA", Stat.DoubleAttack), S("TA", Stat.TripleAttack), S("QA", Stat.QuadAttack),
         S("Quad Attack", Stat.QuadAttack), S("Quadruple Attack", Stat.QuadAttack),
@@ -107,20 +110,18 @@ public static class EngineStatNames
         S("MDef", Stat.MagicDefenseBonus), S("MDB", Stat.MagicDefenseBonus), S("Magic Defense", Stat.MagicDefenseBonus),
         S("SIRD", Stat.SpellInterruptionRate), S("Spell Interruption Rate", Stat.SpellInterruptionRate),
         S("Follow-up Attack", Stat.FollowUpAttack), S("FUA", Stat.FollowUpAttack),
-        // The old player sheet's per-hand names.
         S("Accuracy1", Stat.Accuracy), S("Accuracy2", Stat.AccuracyOffHand),
         S("Attack1", Stat.Attack), S("Attack2", Stat.AttackOffHand),
-        // Damage taken goals are the reduction (higher is better).
         Neg("DT", Stat.DamageTaken), Neg("PDT", Stat.PhysicalDamageTaken), Neg("MDT", Stat.MagicDamageTaken),
         Neg("BDT", Stat.BreathDamageTaken),
-        // Raw gear keys the engine's sheet ignores (spec 01 §2.4), summed from the items.
         Gear("Quick Cast", "Quick Cast%"), Gear("Quick Cast%", "Quick Cast%"),
         Gear("Enhancing Duration", "Enhancing Magic Duration"), Gear("Enhancing Magic Duration", "Enhancing Magic Duration"),
     }.ToDictionary(t => t.Name, StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
     /// The engine source of <paramref name="name"/>. With <paramref name="weaponSkillName"/>, a goal named after the selected
-    /// weapon skill means its damage (as the hill climb has always read it).
+    /// weapon skill means its damage (as the hill climb has always read it). A percent key ("HP%", "Attack%") never falls back to
+    /// the flat stat its letters spell.
     /// </summary>
     public static EngineStatTranslation Translate(string? name, string? weaponSkillName = null)
     {
@@ -130,7 +131,6 @@ public static class EngineStatNames
         if (Table.TryGetValue(trimmed, out var known)) return known with { Name = trimmed };
         if (weaponSkillName is not null && string.Equals(trimmed, weaponSkillName.Trim(), StringComparison.OrdinalIgnoreCase))
             return new(trimmed, EngineStatSource.WeaponSkillDamage);
-        // A percent key ("HP%", "Attack%") must not fall back to the flat stat its letters spell.
         if (!trimmed.Contains('%') && EngineMapping.TryEnum(trimmed, out Stat stat)) return S(trimmed, stat);
         return new(trimmed, EngineStatSource.NotAvailable,
             Reason: $"'{trimmed}' has no equivalent in the engine; the goal is skipped.");

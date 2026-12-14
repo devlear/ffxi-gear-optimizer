@@ -19,27 +19,32 @@ internal static class HillClimbStatInputs
     private const InputDirection Higher = InputDirection.Higher;
     private const InputDirection Lower = InputDirection.Lower;
 
-    // Skills a main weapon can use: the main hand's skill feeds Accuracy and Attack.
+    /// <summary>Skills a main weapon can use: the main hand's skill feeds Accuracy and Attack.</summary>
     private static readonly string[] MeleeSkills =
     [
         "Hand-to-Hand Skill", "Dagger Skill", "Sword Skill", "Great Sword Skill", "Axe Skill", "Great Axe Skill",
         "Scythe Skill", "Polearm Skill", "Katana Skill", "Great Katana Skill", "Club Skill", "Staff Skill",
     ];
 
-    // Skills a ranged weapon or ammo can use: the ranged slot's skill feeds Ranged Accuracy and Ranged Attack.
+    /// <summary>Skills a ranged weapon or ammo can use: the ranged slot's skill feeds Ranged Accuracy and Ranged Attack.</summary>
     private static readonly string[] RangedSkills = ["Archery Skill", "Marksmanship Skill", "Throwing Skill"];
 
     private static IReadOnlyList<(string, InputDirection)> Self(string key) => [(key, Higher)];
 
-    // Whether a ranged or ammo item is a weapon of its own (a shuriken, a throwing weapon) or needs its partner (an arrow) is not in
-    // its numbers, so ranged accuracy and attack compare only items of equal Delay (listed both ways: it must be equal).
+    /// <summary>
+    /// Whether a ranged or ammo item is a weapon of its own (a shuriken, a throwing weapon) or needs its partner (an arrow) is not in
+    /// its numbers, so ranged accuracy and attack compare only items of equal Delay (listed both ways: it must be equal).
+    /// </summary>
     private static IReadOnlyList<(string, InputDirection)> WithRangedSkills(params (string, InputDirection)[] inputs) =>
         [.. inputs, .. RangedSkills.Select(s => (s, Higher)), ("Delay", Higher), ("Delay", Lower)];
 
     private static IReadOnlyList<(string, InputDirection)> WithMeleeSkills(params (string, InputDirection)[] inputs) =>
         [.. inputs, .. MeleeSkills.Select(s => (s, Higher))];
 
-    /// <summary>Engine stat → raw item keys and the direction a higher goal needs them in.</summary>
+    /// <summary>
+    /// Engine stat → raw item keys and the direction a higher goal needs them in. Damage taken is negative; its goals read it
+    /// negated (the reduction), so a more negative raw key raises the goal.
+    /// </summary>
     private static readonly Dictionary<Stat, IReadOnlyList<(string RawStat, InputDirection WhenHigherIsWanted)>> ByStat = new()
     {
         [Stat.STR] = Self("STR"),
@@ -77,7 +82,6 @@ internal static class HillClimbStatInputs
         [Stat.SpellInterruptionRate] = Self("SIRD"),
         [Stat.FastCast] = Self("Fast Cast"),
         [Stat.ConserveMP] = Self("Conserve MP"),
-        // Damage taken is negative; the goals read it negated (the reduction), so a more negative raw key raises the goal.
         [Stat.DamageTaken] = [("DT", Lower)],
         [Stat.PhysicalDamageTaken] = [("PDT", Lower), ("DT", Lower), ("PDT2", Lower)],
         [Stat.MagicDamageTaken] = [("MDT", Lower), ("DT", Lower), ("MDT2", Lower)],
@@ -89,12 +93,14 @@ internal static class HillClimbStatInputs
         [Stat.BlueMagicSkill] = Self("Blue Magic Skill"),
     };
 
-    // The selected spell's seconds (SpellTiming): more Fast Cast, and more negative casting-time gear, shorten it. Every
-    // spell's keys are listed (a superset), so an item is never dropped for a key the spell does not read.
+    /// <summary>
+    /// The selected spell's seconds (SpellTiming): more Fast Cast, and more negative casting-time gear, shorten it. Every
+    /// spell's keys are listed (a superset), so an item is never dropped for a key the spell does not read.
+    /// </summary>
     private static readonly IReadOnlyList<(string, InputDirection)> CastTime =
         [("Fast Cast", Lower), .. SpellTiming.AllCastTimeKeys.Select(k => (k, Higher))];
 
-    // Recast also falls with gear and magic haste.
+    /// <summary>As <see cref="CastTime"/>; recast also falls with gear and magic haste.</summary>
     private static readonly IReadOnlyList<(string, InputDirection)> Recast =
         [("Fast Cast", Lower), ("Gear Haste", Lower), ("Magic Haste", Lower), .. SpellTiming.AllRecastKeys.Select(k => (k, Higher))];
 
@@ -134,7 +140,8 @@ internal static class HillClimbStatInputs
 
     /// <summary>
     /// How narrowing treats <paramref name="goal"/>, and its inputs when <see cref="GoalInputs.Listed"/> (or
-    /// <see cref="GoalInputs.AllStats"/> with keys of their own).
+    /// <see cref="GoalInputs.AllStats"/> with keys of their own). Damage taken is listed as its negated goal; any other sign has
+    /// no proven direction, so it is <see cref="GoalInputs.Unknown"/>.
     /// </summary>
     public static GoalInputs InputsFor(EngineStatTranslation goal, out IReadOnlyList<(string RawStat, InputDirection WhenHigherIsWanted)>? inputs)
     {
@@ -144,7 +151,6 @@ internal static class HillClimbStatInputs
             case EngineStatSource.Stat:
             case EngineStatSource.NegatedStat:
                 inputs = ByStat.GetValueOrDefault(goal.Stat!.Value);
-                // Damage taken is listed as its negated goal; any other sign has no proven direction.
                 if (inputs is not null && (goal.Source == EngineStatSource.NegatedStat) != IsDamageTaken(goal.Stat.Value)) inputs = null;
                 return inputs is null ? GoalInputs.Unknown : GoalInputs.Listed;
             case EngineStatSource.GearTotal:

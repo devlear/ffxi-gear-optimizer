@@ -26,13 +26,13 @@ internal sealed record GoalDominance(IReadOnlyList<bool> LowerIsBetter, Func<Gea
 
 internal static class CandidateNarrower
 {
-    // Smite is a trait the engine takes from the job, not gear; an item that names it is kept and it never takes part in dominance.
+    /// <summary>Smite is a trait the engine takes from the job, not gear; an item that names it is kept and it never takes part in dominance.</summary>
     private const string Smite = "Smite";
     private const string Delay = "Delay";
 
     private static readonly HashSet<string> PairedSlots = new(StringComparer.OrdinalIgnoreCase) { "ear1", "ear2", "ring1", "ring2" };
 
-    // Weapon type changes Attack, Accuracy, Fencer and dual wield, so these slots compare same-type items only.
+    /// <summary>Weapon type changes Attack, Accuracy, Fencer and dual wield, so these slots compare same-type items only.</summary>
     private static readonly HashSet<string> TypedSlots = new(StringComparer.OrdinalIgnoreCase) { "main", "sub", "ranged", "ammo" };
 
     /// <summary>
@@ -64,7 +64,6 @@ internal static class CandidateNarrower
     {
         unreadGoals = [];
         if (request.Constraints.Any(c => c.Operator == ConstraintOperator.Equal)) return null;
-        // A negative weight reverses the objective's direction; narrowing does not model that.
         if (request.Objectives.Any(o => !(o.Weight >= 0))) return null;
 
         var uses = request.Objectives.Select((o, i) => (Index: i, o.Stat, Higher: o.Target == OptimizationTarget.Maximize, Used: o.Weight != 0))
@@ -149,7 +148,10 @@ internal static class CandidateNarrower
 
     private enum Want { Higher, Lower, Equal }
 
-    /// <summary>Raw stat -> wanted direction for this slot, with "*" expanded to the slot's numeric stats.</summary>
+    /// <summary>
+    /// Raw stat -> wanted direction for this slot, with "*" expanded to the slot's numeric stats. Delay's effect on WS damage and
+    /// TP is not proven monotone, so "*" requires it to be equal.
+    /// </summary>
     private static Dictionary<string, Want> ExpandInputs(IReadOnlyList<NarrowingInput> inputs, IReadOnlyDictionary<string, double>?[] stats)
     {
         var slotStats = stats.Where(s => s != null).SelectMany(s => s!.Keys).Where(k => k != Smite).Distinct().ToList();
@@ -166,7 +168,6 @@ internal static class CandidateNarrower
             if (input.RawStat == NarrowingInput.AllStats)
                 foreach (var stat in slotStats)
                 {
-                    // Delay's effect on WS damage and TP is not proven monotone, so "*" requires it to be equal.
                     if (stat == Delay) wants[stat] = Want.Equal;
                     else Add(stat, input.Want);
                 }
@@ -176,16 +177,19 @@ internal static class CandidateNarrower
         return wants;
     }
 
+    /// <summary>
+    /// Items never dropped and never counted as dominators: the seed's item, exclusivity-group items, head blockers, Smite items,
+    /// WSC items, and items with slot stats ("Right ear: ..."), which are not in the base stats compared here and differ by ear.
+    /// </summary>
     internal static bool IsProtected(GearItem item, IReadOnlyDictionary<string, double> stats, GearItem? seedItem) =>
         (seedItem != null && string.Equals(item.Name, seedItem.Name, StringComparison.Ordinal))
         || GearCompatibility.HasExclusivityGroup(item)
         || GearCompatibility.BlocksAnySlot(item)
-        // Slot stats ("Right ear: ...") are not in the base stats compared here, and differ by ear.
         || GearSlotStats.Has(item)
         || stats.GetValueOrDefault(Smite) != 0
         || HasWsc(item);
 
-    // The WSC list is not numeric (it arrives in AdditionalData as a JSON array), so dominance cannot see it.
+    /// <summary>The WSC list is not numeric (it arrives in AdditionalData as a JSON array), so dominance cannot see it.</summary>
     private static bool HasWsc(GearItem item) =>
         item.AdditionalData != null
         && item.AdditionalData.TryGetValue("WSC", out var wsc)
