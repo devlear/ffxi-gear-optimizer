@@ -139,6 +139,7 @@ public class HostLoadingTests
     [InlineData("job_base_stats.json", true)]
     [InlineData("traits.json", false)]
     [InlineData("ranged_skill_types.json", false)]
+    [InlineData("tp_bonus_any_hand.json", false)]
     public void RequiredFile_Null_ThrowsFileNotFound_NamingIt(string file, bool gearSet)
     {
         var act = () => GameData.Load(Source(GearFiles.Value, gearSet ? [file] : []), Source(RebuiltFiles.Value, gearSet ? [] : [file]));

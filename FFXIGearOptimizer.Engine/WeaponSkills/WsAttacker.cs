@@ -182,9 +182,9 @@ public sealed record WsAttacker
             WeaponSkillAccuracy = I(stats[Stat.WeaponSkillAccuracy]) + (int)Math.Floor(ie?.WeaponSkillPhaseAccuracy ?? 0), // erratum I1
             Pdl = I(stats[Stat.PDL]),
             DamageLimitTrait = I(stats[Stat.DamageLimitTrait]),
-            TpBonusMelee = tpBonus - I(ranged?.GetStat("TP Bonus") ?? 0),
+            TpBonusMelee = tpBonus - OwnWsOnlyTpBonus(ranged),
             // Spec 07 §3.11: a restricted TP Bonus sits on the Ranged item, so only the ranged figure carries it.
-            TpBonusRanged = tpBonus - I(main?.GetStat("TP Bonus") ?? 0) - (ie?.TpBonusRemoved ?? 0),
+            TpBonusRanged = tpBonus - OwnWsOnlyTpBonus(main) - (ie?.TpBonusRemoved ?? 0),
             DoubleAttack = I(stats[Stat.DoubleAttack]),
             TripleAttack = I(stats[Stat.TripleAttack]),
             QuadAttack = I(stats[Stat.QuadAttack]),
@@ -203,6 +203,9 @@ public sealed record WsAttacker
 
     private static IReadOnlyDictionary<int, decimal>? OnWs(OccasionalAttacks? oa) =>
         oa is { WeaponSkills: OaOnWs.OncePerWeaponSkill } && oa.Distribution.Count > 0 ? oa.Distribution : null;
+
+    internal static int OwnWsOnlyTpBonus(Item? weapon) =>
+        weapon is null || weapon.TpBonusAnyHand ? 0 : I(weapon.GetStat("TP Bonus"));
 
     /// <summary>Spec 04 [A24]: adds an item's raw <c>WSC</c> [attr, pct] key as attr → pct/100 (shared with <see cref="WsCaster.From"/>).</summary>
     internal static void AddGearWsc(Item item, ref Dictionary<string, decimal>? wscBonus)

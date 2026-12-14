@@ -119,6 +119,33 @@ public sealed class ItemCatalog
         return typed;
     }
 
+    /// <summary>
+    /// Spec 01 erratum E18: reads data/rebuilt/tp_bonus_any_hand.json (<c>{ "items": [ { "name": &lt;Name2&gt;, "file": "weapons" | "ranged", … } ] }</c>)
+    /// and marks each listed item <see cref="Item.TpBonusAnyHand"/>. Returns how many items were marked.
+    /// </summary>
+    public int ApplyTpBonusAnyHand(string path) => ApplyTpBonusAnyHandJson(FileSources.ReadText(path));
+
+    /// <summary>Spec 10: <see cref="ApplyTpBonusAnyHand(string)"/> from the file's text.</summary>
+    public int ApplyTpBonusAnyHandJson(string json)
+    {
+        ArgumentNullException.ThrowIfNull(json);
+        using var doc = JsonDocument.Parse(json);
+        var listed = new HashSet<(string File, string Name)>();
+        if (doc.RootElement.TryGetProperty("items", out var items) && items.ValueKind == JsonValueKind.Array)
+            foreach (var e in items.EnumerateArray())
+                if (e.TryGetProperty("name", out var n) && n.GetString() is { } name
+                    && e.TryGetProperty("file", out var f) && f.GetString() is { } file)
+                    listed.Add((file + ".json", name));
+        int marked = 0;
+        foreach (var item in _items)
+        {
+            if (!listed.Contains((item.SourceFile, item.Name2))) continue;
+            item.MarkTpBonusAnyHand();
+            marked++;
+        }
+        return marked;
+    }
+
     private static void AddKey(Dictionary<string, Item> index, string key, Item item)
     {
         if (string.IsNullOrEmpty(key)) return;

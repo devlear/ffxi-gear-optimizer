@@ -86,6 +86,14 @@ public sealed class Item
             && skill is Engine.Skill.Archery or Engine.Skill.Marksmanship or Engine.Skill.Throwing)
             WeaponSkill = skill;
     }
+    /// <summary>
+    /// Spec 01 erratum E18, spec 04 erratum P13: the item is listed in data/rebuilt/tp_bonus_any_hand.json, so its TP Bonus
+    /// (an augment) counts from the Sub slot and for every weapon skill.
+    /// </summary>
+    public bool TpBonusAnyHand { get; private set; }
+
+    internal void MarkTpBonusAnyHand() => TpBonusAnyHand = true;
+
     public WeaponClass WeaponClass { get; }
     public double Damage { get; }
     public double Delay { get; }

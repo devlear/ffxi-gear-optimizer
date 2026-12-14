@@ -53,7 +53,7 @@ public sealed class GameData
 
     /// <param name="gearDataDirectory">Folder with the item files, set_bonuses.json and job_base_stats.json.</param>
     /// <param name="rebuiltDataDirectory">
-    /// Folder with traits.json, skill_caps.json, skill_rank_caps.json, job_gifts.json, ranged_skill_types.json
+    /// Folder with traits.json, skill_caps.json, skill_rank_caps.json, job_gifts.json, ranged_skill_types.json, tp_bonus_any_hand.json
     /// and buffs.json (optional: without it only <see cref="BuffSelection.None"/> can be computed), and item_effects.json
     /// (optional: spec 07, <see cref="ItemEffects"/>), spell_damage.json (optional: spec 08, <see cref="Spells"/>) and
     /// weaponskills.json (optional: <see cref="WeaponSkills"/>).
@@ -67,8 +67,8 @@ public sealed class GameData
     /// its workers, packaged desktop assets) use this overload.
     /// </summary>
     /// <param name="gear">The gear set: the item files, set_bonuses.json and job_base_stats.json (all required).</param>
-    /// <param name="rebuilt">The rebuilt set: ranged_skill_types.json, traits.json, skill_caps.json, skill_rank_caps.json and
-    /// job_gifts.json (required); buffs.json, item_effects.json, spell_damage.json and weaponskills.json (optional, null = absent).</param>
+    /// <param name="rebuilt">The rebuilt set: ranged_skill_types.json, tp_bonus_any_hand.json, traits.json, skill_caps.json,
+    /// skill_rank_caps.json and job_gifts.json (required); buffs.json, item_effects.json, spell_damage.json and weaponskills.json (optional, null = absent).</param>
     /// <exception cref="FileNotFoundException">A required file's source returned null; the message names the set and the file.</exception>
     public static GameData Load(Func<string, string?> gear, Func<string, string?> rebuilt)
     {
@@ -76,6 +76,7 @@ public sealed class GameData
         ArgumentNullException.ThrowIfNull(rebuilt);
         var items = ItemCatalog.Load(gear);
         items.ApplyRangedSkillTypesJson(FileSources.Require(rebuilt, RebuiltSet, "ranged_skill_types.json"));
+        items.ApplyTpBonusAnyHandJson(FileSources.Require(rebuilt, RebuiltSet, "tp_bonus_any_hand.json"));
         var buffs = rebuilt("buffs.json") is { } b ? BuffData.Parse(b) : null;
         var itemEffects = rebuilt("item_effects.json") is { } e ? ItemEffectCatalog.Parse(e, items) : null;
         var spells = rebuilt("spell_damage.json") is { } s ? SpellCatalog.Parse(s) : null;
