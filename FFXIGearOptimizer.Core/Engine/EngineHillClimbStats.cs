@@ -36,7 +36,10 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
     /// <summary>The <see cref="BuildInputs"/> a run computes with: the request's own, or its levels and job points with capped merits.</summary>
     public static BuildInputs BuildOf(OptimizationRequest request) => request.Build ?? BuildInputs.From(request);
 
-    private enum GoalKind { Skipped, Stat, GearTotal, WeaponSkill, Spell, CastTime, Recast }
+    /// <summary>The seconds a set with no Time to TP scores: one day, finite so a requirement's shortfall stays finite.</summary>
+    public const double NoTimeToTp = 86400;
+
+    private enum GoalKind { Skipped, Stat, GearTotal, WeaponSkill, Spell, CastTime, Recast, TimeToTp }
 
     internal sealed class Run : IHillClimbRunStats
     {
@@ -80,14 +83,16 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
 
             bool wantsWs = _goals.Any(g => g.Source == EngineStatSource.WeaponSkillDamage);
             bool wantsSpell = _goals.Any(g => g.Source == EngineStatSource.SpellDamage);
+            bool wantsTp = _goals.Any(g => g.Source == EngineStatSource.TimeToTp);
             string? enemyProblem = null;
-            if ((wantsWs || wantsSpell) && context.Enemy is { } enemy)
+            if ((wantsWs || wantsSpell || wantsTp) && context.Enemy is { } enemy)
             {
                 _enemy = EngineCalculator.CreateEnemy(enemy, context.Debuffs, context.Buffs);
                 _warnings.AddRange(_enemy.Warnings);
                 if (!_enemy.Ok) enemyProblem = _enemy.Error;
             }
             else enemyProblem = "No enemy is selected.";
+            string? tpRangeProblem = context.Tp is < 1000 or > 3000 ? $"TP {context.Tp} is outside 1000–3000." : null;
 
             string? wsProblem = null;
             if (wantsWs)
@@ -95,7 +100,7 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
                 if (string.IsNullOrWhiteSpace(context.WsName)) wsProblem = "No weapon skill is selected.";
                 else if (calculator.FindWeaponSkill(context.WsName) is not { } ws)
                     wsProblem = EngineCalculator.MissingWeaponSkillReason(context.WsName);
-                else if (context.Tp is < 1000 or > 3000) wsProblem = $"TP {context.Tp} is outside 1000–3000.";
+                else if (tpRangeProblem is not null) wsProblem = tpRangeProblem;
                 else _ws = ws;
                 wsProblem ??= enemyProblem;
                 if (_setup.Ok && wsProblem is null) _warnings.AddRange(EngineCalculator.WsOptionWarnings(_setup));
@@ -110,6 +115,8 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
                 spellProblem = _spell is null ? EngineCalculator.MissingSpellReason(appSpell.Name) : enemyProblem;
             }
 
+            string? tpProblem = tpRangeProblem ?? enemyProblem;
+
             for (int i = 0; i < _goals.Length; i++)
             {
                 var goal = _goals[i];
@@ -121,12 +128,13 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
                     EngineStatSource.SpellDamage => _spell is not null && spellProblem is null ? (GoalKind.Spell, null) : (GoalKind.Skipped, spellProblem),
                     EngineStatSource.CastTime => timingProblem is null ? (GoalKind.CastTime, (string?)null) : (GoalKind.Skipped, timingProblem),
                     EngineStatSource.Recast => timingProblem is null ? (GoalKind.Recast, (string?)null) : (GoalKind.Skipped, timingProblem),
+                    EngineStatSource.TimeToTp => tpProblem is null ? (GoalKind.TimeToTp, (string?)null) : (GoalKind.Skipped, tpProblem),
                     _ => (GoalKind.Skipped, goal.Reason),
                 };
                 if (_kinds[i] == GoalKind.Skipped)
                     _warnings.Add(new($"Goal \"{goal.Name}\"", $"is skipped: {problem ?? "it cannot be computed."}"));
             }
-            _needStats = _kinds.Any(k => k is GoalKind.Stat or GoalKind.Spell or GoalKind.CastTime or GoalKind.Recast);
+            _needStats = _kinds.Any(k => k is GoalKind.Stat or GoalKind.Spell or GoalKind.CastTime or GoalKind.Recast or GoalKind.TimeToTp);
 
             _premapped = new Dictionary<GearItem, Item?>[SlotCount];
             _late = new ConcurrentDictionary<string, Item?>[SlotCount];
@@ -170,7 +178,7 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
             ItemEffectTotals totals = ItemEffectTotals.None;
             if (_needStats) stats = _calculator.StatsCore(_setup, gear, out totals, out _);
             Dictionary<string, double>? timing = null;
-            double? ws = null, spell = null;
+            double? ws = null, spell = null, timeToTp = null;
 
             for (int i = 0; i < _goals.Length; i++)
             {
@@ -191,6 +199,11 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
                             stats, totals, null, null));
                         values[i] = spell.Value;
                         break;
+                    case GoalKind.TimeToTp:
+                        timeToTp ??= stats is null ? NoTimeToTp : Seconds(EngineCalculator.TimeToTpCore(_setup, _enemy!.Stats!, _context.Tp,
+                            gear, stats, totals));
+                        values[i] = timeToTp.Value;
+                        break;
                     case GoalKind.CastTime:
                         timing ??= EngineCalculator.TimingStats(stats, gear, set);
                         values[i] = SpellTiming.CastTime(timing, _context.Spell!, _context.Buffs);
@@ -205,6 +218,10 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
 
         /// <summary>A set with no figure (the weapon cannot use the weapon skill, the engine's data is incomplete) scores 0.</summary>
         private static double Figure(EngineOutcome outcome) => outcome.Status == CalculationStatus.Ok ? outcome.Damage : 0;
+
+        /// <summary>A set with no time (no TP gained, no melee weapon, an engine error) scores <see cref="NoTimeToTp"/>, never 0.</summary>
+        private static double Seconds(TimeToTpOutcome outcome) =>
+            outcome.Status == CalculationStatus.Ok && double.IsFinite(outcome.Seconds) ? outcome.Seconds : NoTimeToTp;
 
         public IReadOnlyList<EngineWarning> Explain(IReadOnlyDictionary<string, GearItem?> set)
         {
@@ -223,6 +240,13 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
                 var r = _calculator.ComputeSpell(_setup, _enemy!, _context.Spell!, _context.MagicBurst, set);
                 warnings.AddRange(r.Warnings);
                 if (r.Status != CalculationStatus.Ok) warnings.Add(new(_context.Spell!.Name, $"has no damage figure for this set: {r.Reason}"));
+            }
+            if (_kinds.Contains(GoalKind.TimeToTp))
+            {
+                var r = _calculator.ComputeTimeToTp(_setup, _enemy!, _context.Tp, set);
+                warnings.AddRange(r.Warnings);
+                if (r.Status != CalculationStatus.Ok)
+                    warnings.Add(new("Goal", $"\"{EngineStatNames.TimeToTp}\" has no time for this set: {r.Reason}"));
             }
             return Distinct(warnings);
         }

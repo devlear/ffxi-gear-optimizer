@@ -38,7 +38,8 @@ internal static class CandidateNarrower
     /// <summary>
     /// The run's inputs: Maximize and <c>&gt;=</c> use the table's direction, Minimize and <c>&lt;=</c> flip it. Each goal is
     /// translated as the fitness reads it (<see cref="EngineStatNames.Translate"/>, with the request's weapon skill).
-    /// "WS Damage" and "Spell Damage" add <see cref="NarrowingInput.AllStats"/>: an item is dropped only when another is at least
+    /// "WS Damage", "Spell Damage" and "Time to TP" add <see cref="NarrowingInput.AllStats"/> (Time to TP falls as stats rise,
+    /// and compares Dual Wield, Martial Arts and Delay both ways): an item is dropped only when another is at least
     /// as good on every numeric key. That is safe because every raw key the engine's weapon skill and spell code reads (attributes,
     /// accuracy, attack, skills, multi-attacks, crits, WSD, TP Bonus, magic attack/damage/accuracy, burst and elemental bonuses,
     /// Ninjutsu and Quick Draw keys) only raises damage, Delay must be equal, and items whose effect is conditional (item effects,
@@ -83,7 +84,7 @@ internal static class CandidateNarrower
                     continue;
                 case HillClimbStatInputs.GoalInputs.None:
                     continue;
-                case HillClimbStatInputs.GoalInputs.AllStats:
+                case HillClimbStatInputs.GoalInputs.AllStats when table is null:
                     inputs.Add(new(NarrowingInput.AllStats, higherWanted ? InputDirection.Higher : InputDirection.Lower));
                     continue;
             }

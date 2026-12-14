@@ -98,6 +98,18 @@ internal static class HillClimbStatInputs
     private static readonly IReadOnlyList<(string, InputDirection)> Recast =
         [("Fast Cast", Lower), ("Gear Haste", Lower), ("Magic Haste", Lower), .. SpellTiming.AllRecastKeys.Select(k => (k, Higher))];
 
+    /// <summary>
+    /// Time to TP falls as any raw stat rises, except Dual Wield and Martial Arts (a shorter round but less TP per hit) and
+    /// Delay, which must be equal.
+    /// </summary>
+    private static readonly IReadOnlyList<(string, InputDirection)> TimeToTp =
+    [
+        (NarrowingInput.AllStats, Lower),
+        ("Dual Wield", Higher), ("Dual Wield", Lower),
+        ("Martial Arts", Higher), ("Martial Arts", Lower),
+        ("Delay", Higher), ("Delay", Lower),
+    ];
+
     /// <summary>The engine stats the table covers.</summary>
     public static IEnumerable<Stat> KnownStats => ByStat.Keys;
 
@@ -109,7 +121,10 @@ internal static class HillClimbStatInputs
     {
         /// <summary>The goal reads the listed raw keys.</summary>
         Listed,
-        /// <summary>The goal's damage only rises with any raw stat: compare every numeric key (weapon skill and spell damage).</summary>
+        /// <summary>
+        /// The goal moves one way with any raw stat: compare every numeric key. Weapon skill and spell damage give no inputs (every
+        /// key raises the goal); Time to TP gives <see cref="NarrowingInput.AllStats"/> with its direction and its two-way keys.
+        /// </summary>
         AllStats,
         /// <summary>The goal is skipped by the fitness; it adds no input.</summary>
         None,
@@ -117,7 +132,10 @@ internal static class HillClimbStatInputs
         Unknown,
     }
 
-    /// <summary>How narrowing treats <paramref name="goal"/>, and its inputs when <see cref="GoalInputs.Listed"/>.</summary>
+    /// <summary>
+    /// How narrowing treats <paramref name="goal"/>, and its inputs when <see cref="GoalInputs.Listed"/> (or
+    /// <see cref="GoalInputs.AllStats"/> with keys of their own).
+    /// </summary>
     public static GoalInputs InputsFor(EngineStatTranslation goal, out IReadOnlyList<(string RawStat, InputDirection WhenHigherIsWanted)>? inputs)
     {
         inputs = null;
@@ -140,6 +158,9 @@ internal static class HillClimbStatInputs
                 return GoalInputs.Listed;
             case EngineStatSource.WeaponSkillDamage:
             case EngineStatSource.SpellDamage:
+                return GoalInputs.AllStats;
+            case EngineStatSource.TimeToTp:
+                inputs = TimeToTp;
                 return GoalInputs.AllStats;
             case EngineStatSource.NotAvailable:
                 return GoalInputs.None;

@@ -462,6 +462,53 @@ public sealed class EngineCalculator(EngineMapping mapping)
         }
     }
 
+    /// <summary>
+    /// The expected seconds of melee auto-attacks from 0 TP to <paramref name="targetTp"/> against <paramref name="enemy"/>.
+    /// A set that gains no TP, has no weapon in the main hand, or that the engine cannot take is not Ok, with the reason.
+    /// </summary>
+    public TimeToTpResult ComputeTimeToTp(EnginePlayerSetup setup, EngineEnemySetup enemy, int targetTp,
+        IEnumerable<KeyValuePair<string, GearItem?>> gear)
+    {
+        ArgumentNullException.ThrowIfNull(setup);
+        ArgumentNullException.ThrowIfNull(enemy);
+        ArgumentNullException.ThrowIfNull(gear);
+        var player = ComputePlayer(setup, gear);
+        var warnings = new List<EngineWarning>(player.Warnings);
+        warnings.AddRange(enemy.Warnings);
+
+        TimeToTpResult Fail(CalculationStatus status, string reason) =>
+            new(0) { Status = status, Reason = reason, Warnings = warnings };
+
+        if (player.Stats is not { } stats) return Fail(CalculationStatus.InvalidInput, player.Error!);
+        if (enemy.Stats is not { } target) return Fail(CalculationStatus.InvalidInput, enemy.Error!);
+        if (targetTp is < 1000 or > 3000) return Fail(CalculationStatus.InvalidInput, $"TP {targetTp} is outside 1000–3000.");
+        var o = TimeToTpCore(setup, target, targetTp, player.Gear!, stats, player.ItemEffects);
+        if (o.Status != CalculationStatus.Ok) return Fail(o.Status, o.Reason!);
+        return new(o.Seconds) { Warnings = warnings };
+    }
+
+    /// <summary>
+    /// <see cref="ComputeTimeToTp"/> from a stat sheet and item-effect totals already computed for a melee round
+    /// (<see cref="StatsCore"/>'s).
+    /// </summary>
+    internal static TimeToTpOutcome TimeToTpCore(EnginePlayerSetup setup, EnemyStats target, int targetTp, GearSet gear,
+        PlayerStats stats, ItemEffectTotals totals)
+    {
+        if (gear[GearSlot.Main] is null) return TimeToTpOutcome.Failed(CalculationStatus.NoDamage, "No weapon is in the main hand.");
+        try
+        {
+            var round = MeleeRoundCalculator.Compute(stats, target, MeleeLoadout.From(setup.Build!, gear), setup.Effects, totals,
+                new MeleeOptions { TargetTP = targetTp });
+            return double.IsFinite(round.SecondsToTarget)
+                ? new(CalculationStatus.Ok, round.SecondsToTarget, null)
+                : TimeToTpOutcome.Failed(CalculationStatus.NoDamage, "The set gains no TP from melee rounds.");
+        }
+        catch (ArgumentException e)
+        {
+            return TimeToTpOutcome.Failed(CalculationStatus.InvalidInput, e.Message);
+        }
+    }
+
     internal static EffectContext PlayerContext(EnginePlayerSetup setup) => new(Weather: Weather(setup));
 
     internal ItemEffectTotals Totals(GearSet gear, EffectContext context) =>
@@ -481,4 +528,9 @@ public sealed class EngineCalculator(EngineMapping mapping)
 internal readonly record struct EngineOutcome(CalculationStatus Status, double Damage, double TpReturn, string? Reason)
 {
     public static EngineOutcome Failed(CalculationStatus status, string reason) => new(status, 0, 0, reason);
+}
+
+internal readonly record struct TimeToTpOutcome(CalculationStatus Status, double Seconds, string? Reason)
+{
+    public static TimeToTpOutcome Failed(CalculationStatus status, string reason) => new(status, 0, reason);
 }

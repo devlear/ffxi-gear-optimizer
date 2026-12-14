@@ -20,6 +20,8 @@ public enum EngineStatSource
     CastTime,
     /// <summary>The selected spell's recast (app code, <c>SpellTiming</c>).</summary>
     Recast,
+    /// <summary>The melee round's seconds from 0 TP to the run's TP against the selected enemy (lower is better).</summary>
+    TimeToTp,
     /// <summary>
     /// The sum of one raw item key over the gear set (<see cref="EngineStatTranslation.GearKey"/>): stats the engine's sheet
     /// ignores but the app optimises directly (Quick Cast, Enhancing Magic Duration).
@@ -75,6 +77,8 @@ public static class EngineStatNames
     public const string CastTime = "Cast Time";
     /// <summary>The hill climb's "Recast" goal.</summary>
     public const string Recast = "Recast";
+    /// <summary>The hill climb's "Time to TP" goal.</summary>
+    public const string TimeToTp = "Time to TP";
 
     private static EngineStatTranslation S(string name, Stat stat) => new(name, EngineStatSource.Stat, stat);
     private static EngineStatTranslation Neg(string name, Stat stat) => new(name, EngineStatSource.NegatedStat, stat);
@@ -89,6 +93,7 @@ public static class EngineStatNames
         new EngineStatTranslation(SpellDamage, EngineStatSource.SpellDamage),
         new EngineStatTranslation(CastTime, EngineStatSource.CastTime),
         new EngineStatTranslation(Recast, EngineStatSource.Recast),
+        new EngineStatTranslation(TimeToTp, EngineStatSource.TimeToTp),
 
         // Short names (HillClimbEvaluatorCore.MapStatName) and goal labels.
         S("WSD", Stat.WeaponSkillDamage), S("STP", Stat.StoreTP),

@@ -64,6 +64,35 @@ public class HillClimbStatInputsTests
     }
 
     [Fact]
+    public void TimeToTp_ComparesDualWieldMartialArtsAndDelayBothWays()
+    {
+        Kind(EngineStatNames.TimeToTp, out _).Should().Be(GoalInputs.AllStats);
+        var request = new OptimizationRequest([new OptimizationObjective(EngineStatNames.TimeToTp, OptimizationTarget.Minimize)], [], [],
+            "NIN", "WAR", 99, 0, 0, new Dictionary<string, GearItem?>());
+        var inputs = CandidateNarrower.InputsFor(request)!;
+        var stats = new Dictionary<GearItem, IReadOnlyDictionary<string, double>>();
+        GearItem Item(string name, string key, double value)
+        {
+            var item = new GearItem { Name = name, Type = "Waist" };
+            stats[item] = new Dictionary<string, double> { ["Accuracy"] = 10, [key] = value };
+            return item;
+        }
+        List<GearItem> Narrow(params GearItem[] items) => CandidateNarrower.Narrow("waist", [.. items], inputs, i => stats[i], null);
+
+        foreach (var key in new[] { "Dual Wield", "Martial Arts", "Delay" })
+        {
+            var more = Item($"More {key}", key, 7);
+            var less = Item($"Less {key}", key, 3);
+            Narrow(more, less).Should().Equal(more, less);
+            Narrow(less, more).Should().Equal(less, more);
+        }
+
+        var moreStp = Item("More STP", "Store TP", 10);
+        var lessStp = Item("Less STP", "Store TP", 5);
+        Narrow(lessStp, moreStp).Should().Equal(moreStp);
+    }
+
+    [Fact]
     public void EveryTableStat_IsReachableByItsName()
     {
         foreach (var stat in HillClimbStatInputs.KnownStats.Where(s => !HillClimbStatInputs.IsDamageTaken(s)))
