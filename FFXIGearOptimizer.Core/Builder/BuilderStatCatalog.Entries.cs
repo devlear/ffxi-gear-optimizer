@@ -25,7 +25,8 @@ public static partial class BuilderStatCatalog
         .Append(DerivedEntry(SubtleBlowTotal, Melee, 1, [new("Subtle Blow", 1), new("Subtle Blow II", 1)],
             (stats, _) => Math.Min(stats.GetValueOrDefault("Subtle Blow"), SubtleBlowCap)
                 + Math.Min(stats.GetValueOrDefault("Subtle Blow II"), SubtleBlowCap),
-            lowerIsBetter: false, baseAdjustmentKey: "Subtle Blow", cap: SubtleBlowTotalCap));
+            lowerIsBetter: false, baseAdjustmentKey: "Subtle Blow", cap: SubtleBlowTotalCap))
+        .Append(EngineGoalEntry(EngineStatNames.TimeToTp, Melee, lowerIsBetter: true));
 
     public const string SubtleBlowTotal = "Subtle Blow Total";
     public const double SubtleBlowCap = 50;
@@ -53,8 +54,8 @@ public static partial class BuilderStatCatalog
             "Ninjutsu Magic Attack", "Klimaform Damage%")
         .Append(EngineGoalEntry(EngineStatNames.SpellDamage, MagicOffense));
 
-    private static BuilderStatDefinition EngineGoalEntry(string id, string category)
-        => new(id, id, category, [], 1, null, EngineGoal: true);
+    private static BuilderStatDefinition EngineGoalEntry(string id, string category, bool lowerIsBetter = false)
+        => new(id, id, category, [], 1, null, EngineGoal: true, EngineGoalLowerIsBetter: lowerIsBetter);
 
     private static IEnumerable<BuilderStatDefinition> CastingEntries()
         => Plains(Casting,

@@ -5,6 +5,7 @@ using FFXIGearOptimizer.Core.Combat.Models;
 using FFXIGearOptimizer.Core.Gear.Model;
 using FFXIGearOptimizer.Core.Gear;
 using FFXIGearOptimizer.Core.Mechanics.Models;
+using FFXIGearOptimizer.Core.Mechanics.Services;
 using FFXIGearOptimizer.Core.Mechanics.Services.HillClimb;
 using FFXIGearOptimizer.Core.Models;
 using FFXIGearOptimizer.Tests.Builder;
@@ -47,6 +48,22 @@ public class GoalRunScorerTests
     private sealed class FixedSets(SetBonusCatalog catalog) : ISetBonusService
     {
         public SetBonusCatalog Catalog { get; } = catalog;
+    }
+
+    [Fact]
+    public void PrepareRequest_TimeToTp_IsAMinimizeObjective_SoNarrowingKeepsTheFasterItems()
+    {
+        var request = Request([new("Time to TP", StatGoalKind.Minimize)]);
+
+        request.Objectives.Should().Equal(new OptimizationObjective("Time to TP", OptimizationTarget.Minimize, 1.0));
+    }
+
+    [Fact]
+    public void PrepareRequest_TimeToTp_NarrowingWantsMoreOfEveryStat()
+    {
+        var inputs = CandidateNarrower.InputsFor(Request([new("Time to TP", StatGoalKind.AtMost, 6)]));
+
+        inputs.Should().Contain(new NarrowingInput(NarrowingInput.AllStats, InputDirection.Higher));
     }
 
     [Fact]

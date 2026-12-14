@@ -32,7 +32,8 @@ internal sealed class GoalRunScorer
         if (request.Goals == null) return request;
         var engineGoals = request.Goals
             .Where(g => BuilderStatCatalog.Get(g.StatId).EngineGoal)
-            .Select(g => new OptimizationObjective(g.StatId, OptimizationTarget.Maximize))
+            .Select(g => new OptimizationObjective(g.StatId,
+                BuilderStatCatalog.Get(g.StatId).EngineGoalLowerIsBetter ? OptimizationTarget.Minimize : OptimizationTarget.Maximize))
             .ToList();
         var nuke = engineGoals.Any(g => string.Equals(g.Stat, EngineStatNames.SpellDamage, StringComparison.OrdinalIgnoreCase));
         return request with
@@ -65,7 +66,8 @@ internal sealed class GoalRunScorer
             values = values[..run.GoalCount];
             run.Read(set, values);
             for (var k = 0; k < engineGoals.Count; k++)
-                raw[engineGoals[k]] = k < run.GoalCount && !run.IsSkipped(k) ? values[k] : 0;
+                raw[engineGoals[k]] = k < run.GoalCount && !run.IsSkipped(k) ? values[k]
+                    : _evaluator.LowerIsBetter(engineGoals[k]) ? EngineHillClimbStats.NoTimeToTp : 0;
         }
         return raw;
     }

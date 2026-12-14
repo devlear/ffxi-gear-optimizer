@@ -96,7 +96,7 @@ public static class BuilderResultSummary
     }
 
     public static bool IsSeconds(BuilderStatDefinition? def) =>
-        def?.Id is Spells.SpellTiming.CastTimeGoal or Spells.SpellTiming.RecastGoal;
+        def?.Id is Spells.SpellTiming.CastTimeGoal or Spells.SpellTiming.RecastGoal or Engine.EngineStatNames.TimeToTp;
 
     /// <summary>The catalogue's display name, or the id for a stat it does not know.</summary>
     public static string DisplayName(string statId) => Definition(statId)?.DisplayName ?? statId;
