@@ -289,21 +289,57 @@ public class EngineBuffMappingTests
             .Should().Be(EngineMapping.BuffPropertyCoverage.Count(kv => kv.Value == "warned"));
     }
 
-    // A party member's main-job-only or high-level ability must not become the player's own sub-job ability.
-    [Theory]
-    [InlineData(nameof(BuffState.MightyStrikes))] // WAR SP ability: main job only
-    [InlineData(nameof(BuffState.BloodRage))]     // WAR level 87: above a level-59 sub job
-    public void SubJob_GetsOnlyAbilitiesItCanUseAtItsLevel(string property)
+    [Fact]
+    public void SubJob_GetsOnlyAbilitiesItCanUseAtItsLevel()
     {
         var drkWar = CharacterBuild.Capped(EngineJob.Drk, EngineJob.War);
-        var buffs = new BuffState { Berserk = true };
-        typeof(BuffState).GetProperty(property)!.SetValue(buffs, true);
+        var buffs = new BuffState { Berserk = true, MightyStrikes = true };
 
         var mapped = TestEngine.Mapping.MapBuffs(buffs, drkWar);
 
         mapped.Selection.JobAbilities.Should().Equal(
             new JobAbilityBuff(JobAbility.Berserk, Level: drkWar.SubJobLevel, JobPointLevels: 0, MeritLevels: 0));
         mapped.Warnings.Should().ContainSingle().Which.Message.Should().Contain("/WAR");
+    }
+
+    [Theory]
+    [InlineData(nameof(BuffState.Warcry), JobAbility.Warcry)]
+    [InlineData(nameof(BuffState.BloodRage), JobAbility.BloodRage)]
+    public void PartyWarcryAndBloodRage_ReachAPlayerWhoIsNotWar(string property, JobAbility ability)
+    {
+        var buffs = new BuffState();
+        typeof(BuffState).GetProperty(property)!.SetValue(buffs, true);
+
+        var mapped = TestEngine.Mapping.MapBuffs(buffs, CharacterBuild.Capped(EngineJob.Rdm, EngineJob.Dnc));
+
+        mapped.Selection.JobAbilities.Should().Equal(new JobAbilityBuff(ability));
+        mapped.Warnings.Should().BeEmpty();
+    }
+
+    [Fact]
+    public void PartyBloodRage_ReachesAWarSubJobAsTheLevel99Cast()
+    {
+        var mapped = TestEngine.Mapping.MapBuffs(new BuffState { BloodRage = true }, CharacterBuild.Capped(EngineJob.Drk, EngineJob.War));
+
+        mapped.Selection.JobAbilities.Should().Equal(new JobAbilityBuff(JobAbility.BloodRage));
+        mapped.Warnings.Should().BeEmpty();
+    }
+
+    [Theory]
+    [InlineData(nameof(BuffState.BoostStr), BaseStat.STR)]
+    [InlineData(nameof(BuffState.BoostDex), BaseStat.DEX)]
+    [InlineData(nameof(BuffState.BoostVit), BaseStat.VIT)]
+    [InlineData(nameof(BuffState.BoostAgi), BaseStat.AGI)]
+    [InlineData(nameof(BuffState.BoostInt), BaseStat.INT)]
+    [InlineData(nameof(BuffState.BoostMnd), BaseStat.MND)]
+    [InlineData(nameof(BuffState.BoostChr), BaseStat.CHR)]
+    public void EachBoost_MapsToItsStat(string property, BaseStat stat)
+    {
+        var buffs = new BuffState();
+        typeof(BuffState).GetProperty(property)!.SetValue(buffs, true);
+
+        TestEngine.Mapping.MapBuffs(buffs, CharacterBuild.Capped(EngineJob.Rdm, EngineJob.Dnc)).Selection.Boost
+            .Should().Be(new StatBoost(stat));
     }
 
     [Fact]

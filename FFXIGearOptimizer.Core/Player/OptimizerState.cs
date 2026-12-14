@@ -116,6 +116,12 @@ public class OptimizerState
         if (member != null)
         {
             member.SetValue(key, value);
+            if (value is true)
+                foreach (var other in BuffRegistry.ClearedBy(key))
+                {
+                    foreach (var m in ActivePartyMembers) m.SetValue(other, false);
+                    typeof(BuffState).GetProperty(other)?.SetValue(Buffs, false);
+                }
             UpdateConsolidatedBuffs();
             NotifyChanged();
         }

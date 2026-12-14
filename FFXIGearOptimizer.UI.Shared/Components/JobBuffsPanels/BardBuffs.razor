@@ -1,5 +1,6 @@
 @using FFXIGearOptimizer.Core.PlayerConfig
 @using FFXIGearOptimizer.Core.Combat.Models
+@using FFXIGearOptimizer.Core.Engine
 @inject OptimizerState OptimizerState
 
 <div class="buff-card">
@@ -12,15 +13,12 @@
         @foreach (var i in Enumerable.Range(1, 5))
         {
             var index = i;
-            <MudSelect T="string" Label="@($"Song {index}")" Value="@Member.GetValue($"Song{index}", "None")" ValueChanged="@((string v) => SetValue($"Song{index}", v))" Dense="true" Margin="Margin.Dense">
+            <MudSelect T="string" Label="@($"Song {index}")" Value="@Member.GetValue($"Song{index}", "None")" ValueChanged="@((string v) => SetValue($"Song{index}", v))" Dense="true" RelativeWidth="DropdownWidth.Adaptive" Margin="Margin.Dense">
                 <MudSelectItem Value='"None"'>None</MudSelectItem>
-                <MudSelectItem Value='"Honor March"'>Honor March</MudSelectItem>
-                <MudSelectItem Value='"Victory March"'>Victory March</MudSelectItem>
-                <MudSelectItem Value='"Advancing March"'>Advancing March</MudSelectItem>
-                <MudSelectItem Value='"Minuet V"'>Minuet V</MudSelectItem>
-                <MudSelectItem Value='"Minuet IV"'>Minuet IV</MudSelectItem>
-                <MudSelectItem Value='"Madrigal"'>Madrigal</MudSelectItem>
-                <MudSelectItem Value='"Scherzo"'>Scherzo</MudSelectItem>
+                @foreach (var song in PartyBuffCatalog.Songs)
+                {
+                    <MudSelectItem Value="@song">@song</MudSelectItem>
+                }
             </MudSelect>
         }
         <div class="d-flex gap-1 mt-1">

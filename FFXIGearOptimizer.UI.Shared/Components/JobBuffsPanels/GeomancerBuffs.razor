@@ -1,5 +1,6 @@
 @using FFXIGearOptimizer.Core.PlayerConfig
 @using FFXIGearOptimizer.Core.Combat.Models
+@using FFXIGearOptimizer.Core.Engine
 @inject OptimizerState OptimizerState
 
 <div class="buff-card">
@@ -11,27 +12,24 @@
         <MudNumericField Value="@Member.GetValue("GeoPlus", 10)" ValueChanged="@((int v) => SetValue("GeoPlus", v))" Label="Geo Plus" Variant="Variant.Text" Margin="Margin.Dense" Min="0" Max="10" />
         <MudSelect T="string" Label="Indi-Spell" Value="@Member.GetValue("Indi", "None")" ValueChanged="@((string v) => SetValue("Indi", v))" Dense="true" Margin="Margin.Dense">
             <MudSelectItem Value='"None"'>None</MudSelectItem>
-            <MudSelectItem Value='"Fury"'>Fury</MudSelectItem>
-            <MudSelectItem Value='"Frailty"'>Frailty</MudSelectItem>
-            <MudSelectItem Value='"Precision"'>Precision</MudSelectItem>
-            <MudSelectItem Value='"Haste"'>Haste</MudSelectItem>
-            <MudSelectItem Value='"Torpor"'>Torpor</MudSelectItem>
+            @foreach (var spell in PartyBuffCatalog.GeoSpells)
+            {
+                <MudSelectItem Value="@spell">@spell</MudSelectItem>
+            }
         </MudSelect>
         <MudSelect T="string" Label="Geo-Spell" Value="@Member.GetValue("Geo", "None")" ValueChanged="@((string v) => SetValue("Geo", v))" Dense="true" Margin="Margin.Dense">
             <MudSelectItem Value='"None"'>None</MudSelectItem>
-            <MudSelectItem Value='"Fury"'>Fury</MudSelectItem>
-            <MudSelectItem Value='"Frailty"'>Frailty</MudSelectItem>
-            <MudSelectItem Value='"Precision"'>Precision</MudSelectItem>
-            <MudSelectItem Value='"Haste"'>Haste</MudSelectItem>
-            <MudSelectItem Value='"Torpor"'>Torpor</MudSelectItem>
+            @foreach (var spell in PartyBuffCatalog.GeoSpells)
+            {
+                <MudSelectItem Value="@spell">@spell</MudSelectItem>
+            }
         </MudSelect>
         <MudSelect T="string" Label="Entrust" Value="@Member.GetValue("Entrust", "None")" ValueChanged="@((string v) => SetValue("Entrust", v))" Dense="true" Margin="Margin.Dense">
             <MudSelectItem Value='"None"'>None</MudSelectItem>
-            <MudSelectItem Value='"Fury"'>Fury</MudSelectItem>
-            <MudSelectItem Value='"Frailty"'>Frailty</MudSelectItem>
-            <MudSelectItem Value='"Precision"'>Precision</MudSelectItem>
-            <MudSelectItem Value='"Haste"'>Haste</MudSelectItem>
-            <MudSelectItem Value='"Torpor"'>Torpor</MudSelectItem>
+            @foreach (var spell in PartyBuffCatalog.GeoSpells)
+            {
+                <MudSelectItem Value="@spell">@spell</MudSelectItem>
+            }
         </MudSelect>
         <div class="d-flex gap-1 mt-1">
             <button type="button" class="buff-toggle-btn @(Member.GetValue("Bolster", false) ? "active" : "")" @onclick="ToggleBolster">Bolster</button>
