@@ -4,7 +4,6 @@ using FFXIGearOptimizer.Core.Gear;
 using FFXIGearOptimizer.Core.Mechanics.Models;
 using FFXIGearOptimizer.Core.Mechanics.Services.HillClimb;
 using FFXIGearOptimizer.Core.Models;
-using FFXIGearOptimizer.Core.Spells;
 using FFXIGearOptimizer.Engine;
 using FFXIGearOptimizer.Engine.Enemies;
 using FFXIGearOptimizer.Engine.ItemEffects;
@@ -28,7 +27,7 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
 
     public const double NoTimeToTp = 86400;
 
-    private enum GoalKind { Skipped, Stat, GearTotal, WeaponSkill, Spell, CastTime, Recast, TimeToTp }
+    private enum GoalKind { Skipped, WeaponSkill, Spell, TimeToTp }
 
     internal sealed class Run : IHillClimbRunStats
     {
@@ -94,8 +93,7 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
             }
 
             string? spellProblem = null;
-            string? timingProblem = null;
-            if (context.Spell is not { } appSpell) spellProblem = timingProblem = "No spell is selected.";
+            if (context.Spell is not { } appSpell) spellProblem = "No spell is selected.";
             else if (wantsSpell)
             {
                 _spell = calculator.FindSpell(appSpell.Name);
@@ -109,19 +107,15 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
                 var goal = _goals[i];
                 (_kinds[i], string? problem) = goal.Source switch
                 {
-                    EngineStatSource.Stat or EngineStatSource.NegatedStat => (GoalKind.Stat, null),
-                    EngineStatSource.GearTotal => (GoalKind.GearTotal, null),
                     EngineStatSource.WeaponSkillDamage => _ws is not null && wsProblem is null ? (GoalKind.WeaponSkill, null) : (GoalKind.Skipped, wsProblem),
                     EngineStatSource.SpellDamage => _spell is not null && spellProblem is null ? (GoalKind.Spell, null) : (GoalKind.Skipped, spellProblem),
-                    EngineStatSource.CastTime => timingProblem is null ? (GoalKind.CastTime, (string?)null) : (GoalKind.Skipped, timingProblem),
-                    EngineStatSource.Recast => timingProblem is null ? (GoalKind.Recast, (string?)null) : (GoalKind.Skipped, timingProblem),
                     EngineStatSource.TimeToTp => tpProblem is null ? (GoalKind.TimeToTp, (string?)null) : (GoalKind.Skipped, tpProblem),
-                    _ => (GoalKind.Skipped, goal.Reason),
+                    _ => (GoalKind.Skipped, goal.Reason ?? "only WS Damage, Spell Damage and Time to TP are read by the engine."),
                 };
                 if (_kinds[i] == GoalKind.Skipped)
                     _warnings.Add(new($"Goal \"{goal.Name}\"", $"is skipped: {problem ?? "it cannot be computed."}"));
             }
-            _needStats = _kinds.Any(k => k is GoalKind.Stat or GoalKind.Spell or GoalKind.CastTime or GoalKind.Recast or GoalKind.TimeToTp);
+            _needStats = _kinds.Any(k => k is GoalKind.Spell or GoalKind.TimeToTp);
 
             _premapped = new Dictionary<GearItem, Item?>[SlotCount];
             _late = new ConcurrentDictionary<string, Item?>[SlotCount];
@@ -163,19 +157,12 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
             PlayerStats? stats = null;
             ItemEffectTotals totals = ItemEffectTotals.None;
             if (_needStats) stats = _calculator.StatsCore(_setup, gear, out totals, out _);
-            Dictionary<string, double>? timing = null;
             double? ws = null, spell = null, timeToTp = null;
 
             for (int i = 0; i < _goals.Length; i++)
             {
                 switch (_kinds[i])
                 {
-                    case GoalKind.Stat:
-                        values[i] = stats is not null && _goals[i].TryRead(stats, out var v) ? v : 0;
-                        break;
-                    case GoalKind.GearTotal:
-                        values[i] = _goals[i].TryRead(gear, out var total) ? total : 0;
-                        break;
                     case GoalKind.WeaponSkill:
                         ws ??= Figure(_calculator.WsCore(_setup, _enemy!.Stats!, _ws!, _context.Tp, gear, null, null));
                         values[i] = ws.Value;
@@ -189,14 +176,6 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
                         timeToTp ??= stats is null ? NoTimeToTp : Seconds(EngineCalculator.TimeToTpCore(_setup, _enemy!.Stats!, _context.Tp,
                             gear, stats, totals));
                         values[i] = timeToTp.Value;
-                        break;
-                    case GoalKind.CastTime:
-                        timing ??= EngineCalculator.TimingStats(stats, gear, set);
-                        values[i] = SpellTiming.CastTime(timing, _context.Spell!, _context.Buffs);
-                        break;
-                    case GoalKind.Recast:
-                        timing ??= EngineCalculator.TimingStats(stats, gear, set);
-                        values[i] = SpellTiming.Recast(timing, _context.Spell!);
                         break;
                 }
             }

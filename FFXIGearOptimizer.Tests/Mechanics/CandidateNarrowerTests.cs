@@ -1,5 +1,6 @@
 using System.Text.Json;
 using AwesomeAssertions;
+using FFXIGearOptimizer.Core.Engine;
 using FFXIGearOptimizer.Core.Mechanics.Models;
 using FFXIGearOptimizer.Core.Mechanics.Services;
 using FFXIGearOptimizer.Core.Models;
@@ -77,11 +78,9 @@ public class CandidateNarrowerTests
     {
         var a = Item("A", "Body", 50);
         var b = Item("B", "Body", 30);
-        var inputs = CandidateNarrower.InputsFor(Request([new("HP", OptimizationTarget.Minimize)]));
+        NarrowingInput[] lower = [new("HP", InputDirection.Lower)];
 
-        // HP is HP × (1 + HP%/100), so HP% is an input too.
-        inputs.Should().Equal(new NarrowingInput("HP", InputDirection.Lower), new NarrowingInput("HP%", InputDirection.Lower));
-        Names(CandidateNarrower.Narrow("body", [a, b], inputs!, Stats(), null)).Should().Equal("B");
+        Names(CandidateNarrower.Narrow("body", [a, b], lower, Stats(), null)).Should().Equal("B");
     }
 
     [Fact]
@@ -252,74 +251,53 @@ public class CandidateNarrowerTests
         CandidateNarrower.InputsFor(Request([])).Should().BeNull();
     }
 
-    [Fact]
-    public void InputsFor_MapsRequestNamesToStatNames()
-    {
-        var inputs = CandidateNarrower.InputsFor(Request([new("Attack", OptimizationTarget.Maximize)]));
-
-        inputs.Should().Contain(new NarrowingInput("STR", InputDirection.Higher));
-        inputs.Should().Contain(new NarrowingInput("Attack", InputDirection.Higher));
-    }
-
-    [Fact]
-    public void InputsFor_ConflictingDirections_RequiresEquality()
-    {
-        var request = Request(
-            [new("HP", OptimizationTarget.Maximize), new("STR", OptimizationTarget.Maximize), new("HP", OptimizationTarget.Minimize)]);
-
-        var inputs = CandidateNarrower.InputsFor(request);
-
-        inputs.Should().BeEquivalentTo(
-        [
-            new NarrowingInput("HP", InputDirection.Higher),
-            new NarrowingInput("HP", InputDirection.Lower),
-            new NarrowingInput("HP%", InputDirection.Higher),
-            new NarrowingInput("HP%", InputDirection.Lower),
-            new NarrowingInput("STR", InputDirection.Higher),
-        ]);
-    }
-
-    [Fact]
-    public void InputsFor_DtMaximize_WantsLowerRawDt()
-    {
-        CandidateNarrower.InputsFor(Request([new("DT", OptimizationTarget.Maximize)]))
-            .Should().Equal(new NarrowingInput("DT", InputDirection.Lower));
-    }
-
-    [Fact]
-    public void InputsFor_StatOutsideTheTable_NarrowsNothing()
-    {
-        var request = Request([new("HP", OptimizationTarget.Maximize), new("JA Haste", OptimizationTarget.Maximize),
-            new("STR", OptimizationTarget.Maximize)]);
-
-        CandidateNarrower.InputsFor(request).Should().BeNull();
-        CandidateNarrower.InputsFor(Request([new("JA Haste", OptimizationTarget.Maximize)])).Should().BeNull();
-        CandidateNarrower.InputsFor(Request([new("HP", OptimizationTarget.Maximize), new("STR", OptimizationTarget.Maximize)])).Should().NotBeNullOrEmpty();
-    }
-
     [Theory]
-    [InlineData("DA"), InlineData("TA"), InlineData("QA"), InlineData("Crit Damage"), InlineData("MAcc"), InlineData("MAB")]
-    [InlineData("MDmg"), InlineData("MEva"), InlineData("MDB"), InlineData("RAcc"), InlineData("RAtt"), InlineData("DW")]
-    [InlineData("FUA"), InlineData("Accuracy2"), InlineData("Attack2"), InlineData("BDT")]
-    public void InputsFor_TheGoalsTheOldNarrowingRead_AreInTheTable(string goal)
+    [InlineData("WS Damage", OptimizationTarget.Maximize, true)]
+    [InlineData(EngineStatNames.SpellDamage, OptimizationTarget.Maximize, true)]
+    [InlineData("WS Damage", OptimizationTarget.Minimize, false)]
+    public void InputsFor_DamageGoals_CompareEveryStat(string goal, OptimizationTarget target, bool higher)
     {
-        CandidateNarrower.InputsFor(Request([new(goal, OptimizationTarget.Maximize)])).Should().NotBeNullOrEmpty();
+        CandidateNarrower.InputsFor(Request([new(goal, target)])).Should().Equal(new NarrowingInput(NarrowingInput.AllStats, higher ? InputDirection.Higher : InputDirection.Lower));
     }
 
     [Fact]
-    public void InputsFor_UnknownStat_AddsNoInput()
+    public void InputsFor_TimeToTp_ComparesDualWieldMartialArtsAndDelayBothWays()
+    {
+        var inputs = CandidateNarrower.InputsFor(Request([new(EngineStatNames.TimeToTp, OptimizationTarget.Minimize)]))!;
+        var stats = new Dictionary<GearItem, IReadOnlyDictionary<string, double>>();
+        GearItem Item(string name, string key, double value)
+        {
+            var item = new GearItem { Name = name, Type = "Waist" };
+            stats[item] = new Dictionary<string, double> { ["Accuracy"] = 10, [key] = value };
+            return item;
+        }
+        List<GearItem> Narrow(params GearItem[] items) => CandidateNarrower.Narrow("waist", [.. items], inputs, i => stats[i], null);
+
+        foreach (var key in new[] { "Dual Wield", "Martial Arts", "Delay" })
+        {
+            var more = Item($"More {key}", key, 7);
+            var less = Item($"Less {key}", key, 3);
+            Narrow(more, less).Should().Equal(more, less);
+            Narrow(less, more).Should().Equal(less, more);
+        }
+
+        var moreStp = Item("More STP", "Store TP", 10);
+        var lessStp = Item("Less STP", "Store TP", 5);
+        Narrow(lessStp, moreStp).Should().Equal(moreStp);
+    }
+
+    [Fact]
+    public void InputsFor_UnavailableGoal_AddsNoInput()
     {
         CandidateNarrower.InputsFor(Request([new("Some Unknown Stat", OptimizationTarget.Minimize)])).Should().BeNull();
-        CandidateNarrower.InputsFor(Request([new("Some Unknown Stat", OptimizationTarget.Maximize), new("HP", OptimizationTarget.Maximize)]))
-            .Should().BeEquivalentTo([new NarrowingInput("HP", InputDirection.Higher), new NarrowingInput("HP%", InputDirection.Higher)]);
+        CandidateNarrower.InputsFor(Request([new("Some Unknown Stat", OptimizationTarget.Maximize), new("WS Damage", OptimizationTarget.Maximize)]))
+            .Should().Equal(new NarrowingInput(NarrowingInput.AllStats, InputDirection.Higher));
     }
 
     [Fact]
-    public void InputsFor_WsDamage_UsesAllNumericStats()
+    public void InputsFor_AGoalTheEngineDoesNotRead_NarrowsNothing()
     {
-        var inputs = CandidateNarrower.InputsFor(Request([new("WS Damage", OptimizationTarget.Maximize), new("HP", OptimizationTarget.Maximize)]));
-
-        inputs.Should().BeEquivalentTo([new NarrowingInput("*", InputDirection.Higher), new NarrowingInput("HP", InputDirection.Higher),
-            new NarrowingInput("HP%", InputDirection.Higher)]);
+        CandidateNarrower.InputsFor(Request([new("WS Damage", OptimizationTarget.Maximize), new("STR", OptimizationTarget.Maximize)]))
+            .Should().BeNull();
     }
 }

@@ -6,6 +6,8 @@ using FFXIGearOptimizer.Core.Models;
 
 namespace FFXIGearOptimizer.Core.Mechanics.Services;
 
+internal enum InputDirection { Higher, Lower }
+
 internal sealed record NarrowingInput(string RawStat, InputDirection Want)
 {
     public const string AllStats = "*";
@@ -22,30 +24,36 @@ internal static class CandidateNarrower
 
     private static readonly HashSet<string> TypedSlots = new(StringComparer.OrdinalIgnoreCase) { "main", "sub", "ranged", "ammo" };
 
+    private static readonly (string RawStat, InputDirection WhenHigherIsWanted)[] TimeToTpInputs =
+    [
+        (NarrowingInput.AllStats, InputDirection.Lower),
+        ("Dual Wield", InputDirection.Higher), ("Dual Wield", InputDirection.Lower),
+        ("Martial Arts", InputDirection.Higher), ("Martial Arts", InputDirection.Lower),
+        (Delay, InputDirection.Higher), (Delay, InputDirection.Lower),
+    ];
+
     public static IReadOnlyList<NarrowingInput>? InputsFor(OptimizationRequest request)
     {
         var inputs = new List<NarrowingInput>();
-        var anyUnread = false;
         foreach (var (stat, target) in request.Objectives)
         {
             var higherWanted = target == OptimizationTarget.Maximize;
-            var goal = EngineStatNames.Translate(stat, request.SelectedWeaponSkill);
-            switch (HillClimbStatInputs.InputsFor(goal, out var table))
+            switch (EngineStatNames.Translate(stat, request.SelectedWeaponSkill).Source)
             {
-                case HillClimbStatInputs.GoalInputs.Unknown:
-                    anyUnread = true;
+                case EngineStatSource.NotAvailable:
                     continue;
-                case HillClimbStatInputs.GoalInputs.None:
-                    continue;
-                case HillClimbStatInputs.GoalInputs.AllStats when table is null:
+                case EngineStatSource.WeaponSkillDamage or EngineStatSource.SpellDamage:
                     inputs.Add(new(NarrowingInput.AllStats, higherWanted ? InputDirection.Higher : InputDirection.Lower));
                     continue;
+                case EngineStatSource.TimeToTp:
+                    foreach (var (rawStat, whenHigher) in TimeToTpInputs)
+                        inputs.Add(new(rawStat, higherWanted ? whenHigher : Flip(whenHigher)));
+                    continue;
+                default:
+                    return null;
             }
-            foreach (var (rawStat, whenHigher) in table!)
-                inputs.Add(new(rawStat, higherWanted ? whenHigher : Flip(whenHigher)));
         }
 
-        if (anyUnread) return null;
         var distinct = inputs.Distinct().ToList();
         return distinct.Count == 0 ? null : distinct;
     }

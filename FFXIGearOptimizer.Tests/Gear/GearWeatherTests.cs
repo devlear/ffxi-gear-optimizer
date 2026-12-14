@@ -109,7 +109,7 @@ public class GearWeatherTests
         var gloves = WeatherGloves();
         var buffs = Storm("Water", storm: false, storm2: true);
         var request = new OptimizationRequest(
-            [new OptimizationObjective("Accuracy", OptimizationTarget.Maximize)], [], "WAR", "NONE", 99, 0, 0,
+            [], [], "WAR", "NONE", 99, 0, 0,
             new Dictionary<string, GearItem?>());
         var ctx = new HillClimbRunContext(request, buffs, new DebuffState(), "WAR", "NONE", null, 1000, null, false,
             new Dictionary<string, IReadOnlyList<GearItem?>> { ["hands"] = [null, gloves] });
@@ -140,7 +140,7 @@ public class GearWeatherDataTests(WebApplicationFactory<Program> factory) : ICla
             .Single(i => i.Name == "Shigure Tekko +1");
         var core = new HillClimbEvaluatorCore(factory.Services.GetRequiredService<IHillClimbStatSource>());
         var request = new OptimizationRequest(
-            [new OptimizationObjective("Accuracy", OptimizationTarget.Maximize)], [], "NIN", "WAR", 99, 0, 0,
+            [], [], "NIN", "WAR", 99, 0, 0,
             new Dictionary<string, GearItem?>(), Goals: [new("Accuracy", StatGoalKind.Maximize)]);
         var empty = new[] { "main", "sub", "ranged", "ammo", "head", "neck", "ear1", "ear2", "body", "hands", "ring1", "ring2", "back", "waist", "legs", "feet" }
             .ToDictionary(s => s, _ => (GearItem?)null);

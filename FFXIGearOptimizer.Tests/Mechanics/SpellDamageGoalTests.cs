@@ -192,11 +192,6 @@ public class SpellDamageGoalEngineTests
 
     private static HillClimbEvaluatorCore Core() => new(new EngineHillClimbStats(TestEngine.Calculator));
 
-    private static HillClimbRunContext NukeContext(BuffState buffs, bool burst, List<OptimizationObjective>? objectives = null) =>
-        new(SpellDamageGoalTests.NukeRequest(objectives ?? [new(EngineStatNames.SpellDamage, OptimizationTarget.Maximize)], burst),
-            buffs, new DebuffState(), "BLM", "RDM", null, 1000, new EnemyDto(SpellDamageGoalTests.TestEnemy()), false,
-            new Dictionary<string, IReadOnlyList<GearItem?>>(), SpellDamageGoalTests.StoneVi(), burst);
-
     private static HillClimbRunContext NukeGoalContext(BuffState buffs, bool burst) =>
         new(GoalRunScorer.PrepareRequest(SpellDamageGoalTests.NukeGoalRequest([new(EngineStatNames.SpellDamage, StatGoalKind.Maximize)], burst)),
             buffs, new DebuffState(), "BLM", "RDM", null, 1000, new EnemyDto(SpellDamageGoalTests.TestEnemy()), false,
@@ -247,24 +242,6 @@ public class SpellDamageGoalEngineTests
         stormed.Should().Be(DirectCast(stormCtx, withObi));
         stormed.Should().BeGreaterThan(clear, "the obi adds damage under the spell's own Storm II");
         core.RunStats(stormCtx).AlwaysKeep(withObi["waist"]!, "waist").Should().BeTrue("narrowing never drops an item-effect item");
-    }
-
-    [Fact]
-    public void SpellPickedButNotAGoal_StatGoalsNeedNoEnemy()
-    {
-        var ctx = NukeContext(new BuffState(), burst: true, [new("Fast Cast", OptimizationTarget.Maximize)]) with { Enemy = null };
-        var set = SpellDamageGoalTests.EmptySet();
-        set["head"] = Real("Agwu's Cap");
-
-        var run = Core().RunStats(ctx);
-        var values = new double[1];
-        run.Read(set, values);
-
-        run.IsSkipped(0).Should().BeFalse();
-        run.Warnings.Should().BeEmpty();
-        var calculator = TestEngine.Calculator;
-        var player = calculator.ComputePlayer(calculator.CreateSetup("BLM", "RDM", ctx.Buffs, BuildInputs.From(ctx.Request)), set);
-        values[0].Should().Be(player.Stats![Stat.FastCast]).And.BeGreaterThan(0);
     }
 
     [Fact]

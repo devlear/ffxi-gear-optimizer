@@ -92,14 +92,9 @@ public class HillClimbRunCacheTests(WebApplicationFactory<Program> factory) : IC
         var calculator = TestEngine.Calculator;
         var setup = calculator.CreateSetup(ctx.MainJob, ctx.SubJob, ctx.Buffs, BuildInputs.From(ctx.Request));
         var enemy = EngineCalculator.CreateEnemy(ctx.Enemy!, ctx.Debuffs, ctx.Buffs);
-        var player = calculator.ComputePlayer(setup, set);
         var ws = calculator.ComputeWs(setup, enemy, ctx.WsName!, ctx.Tp, set);
-        return ctx.Request.Objectives.Select(o => o.Stat)
-            .Select(name => EngineStatNames.Translate(name, ctx.WsName))
-            .Select(goal => goal.Source == EngineStatSource.WeaponSkillDamage
-                ? (ws.Status == CalculationStatus.Ok ? ws.Damage : 0)
-                : goal.TryRead(player.Stats!, out var v) ? v : double.NaN)
-            .ToArray();
+        ctx.Request.Objectives.Select(o => o.Stat).Should().Equal("WS Damage");
+        return [ws.Status == CalculationStatus.Ok ? ws.Damage : 0];
     }
 
     private static double[] Read(IHillClimbRunStats run, IReadOnlyDictionary<string, GearItem?> set)
