@@ -19,19 +19,10 @@ namespace FFXIGearOptimizer.Tests.Mechanics;
 public class OptimizationServicePerformanceTests(WebApplicationFactory<Program> factory, ITestOutputHelper output)
     : IClassFixture<WebApplicationFactory<Program>>
 {
-    /// <summary>
-    /// The request the Live Calculator's "Tanky" hill-climb preset built for WHM/THF, before the DT stat existed,
-    /// with the default switches (Ignore Main/Sub and Ignore Ranged on): maximize HP, main/sub/ranged locked, no
-    /// weapon skill, empty seed. A goal run with a stat goal only.
-    /// </summary>
     private static OptimizationRequest TankyWhmThf() => new(
         [], [], ["main", "sub", "ranged"], "WHM", "THF", 99, 0, 0, new Dictionary<string, GearItem?>(),
         Goals: [new("HP", StatGoalKind.Maximize)]);
 
-    /// <summary>
-    /// The hill-climb presets (OptimizationCommandRow.ApplyPreset) for WHM/THF with main/sub/ranged locked and,
-    /// for "WS", Maxentius in main, Black Halo and an Apex Knight Lugcrawler target (alone, and with one constraint).
-    /// </summary>
     private async Task<(string Name, OptimizationRequest Request)[]> PresetRequests()
     {
         var sp = factory.Services;
@@ -54,17 +45,11 @@ public class OptimizationServicePerformanceTests(WebApplicationFactory<Program> 
                 [new("STR", OptimizationTarget.Maximize, 10), new("Attack", OptimizationTarget.Maximize, 5), new("Accuracy", OptimizationTarget.Maximize, 5)],
                 [], locked, "WHM", "THF", 99, 0, 0, new Dictionary<string, GearItem?>())),
             ("WS DAMAGE", WsDamage()),
-            // A constraint the narrowing table reads, and one it does not (its items are kept, the rest still narrows).
             ("WS DAMAGE + DA", WsDamage(new OptimizationConstraint("DA", ConstraintOperator.GreaterThanOrEqual, 10))),
             ("WS DAMAGE + Subtle Blow", WsDamage(new OptimizationConstraint("Subtle Blow", ConstraintOperator.GreaterThanOrEqual, 10))),
         ];
     }
 
-    /// <summary>
-    /// Each preset run unnarrowed and narrowed on real data, printing candidates per slot, fitness evaluations,
-    /// time and fitness (several minutes on desktop, so explicit only:
-    /// <c>dotnet test --filter FullyQualifiedName~OptimizationServicePerformanceTests -- xUnit.Explicit=only</c>).
-    /// </summary>
     [Fact(Explicit = true)]
     [Trait("Category", "Performance")]
     [Trait("Category", "Data")]
@@ -72,7 +57,6 @@ public class OptimizationServicePerformanceTests(WebApplicationFactory<Program> 
     {
         var ct = TestContext.Current.CancellationToken;
         var presets = await PresetRequests();
-        // Warm-up: the first run loads the gear files.
         await Create(cooperative: false).Service.OptimizeAsync(presets[0].Request, ct);
 
         var failures = new List<string>();
@@ -122,17 +106,12 @@ public class OptimizationServicePerformanceTests(WebApplicationFactory<Program> 
         return (service, stats);
     }
 
-    /// <summary>
-    /// Measurement for the browser hill-climb freeze, on the unnarrowed baseline (about 3 minutes on desktop, so explicit only:
-    /// <c>dotnet test --filter FullyQualifiedName~OptimizationServicePerformanceTests -- xUnit.Explicit=only</c>).
-    /// </summary>
     [Fact(Explicit = true)]
     [Trait("Category", "Performance")]
     [Trait("Category", "Data")]
     public async Task TankyWhmThf_RealData_CooperativeMatchesParallel_AndReportsCost()
     {
         var ct = TestContext.Current.CancellationToken;
-        // Warm-up: the first run loads the gear files.
         await Create(cooperative: false, disableNarrowing: true).Service.OptimizeGoalsAsync(TankyWhmThf(), ct: ct);
 
         var (parallel, _) = Create(cooperative: false, disableNarrowing: true);
@@ -156,7 +135,6 @@ public class OptimizationServicePerformanceTests(WebApplicationFactory<Program> 
         sequentialResult.ShouldMatch(parallelResult);
     }
 
-    /// <summary>The app's stat source, counting the sets it reads (one per fitness evaluation).</summary>
     private sealed class CountingStats(IHillClimbStatSource inner) : IHillClimbStatSource
     {
         private int _count;

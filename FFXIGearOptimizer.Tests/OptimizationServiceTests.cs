@@ -23,7 +23,6 @@ public class OptimizationServiceTests
     [Fact]
     public async Task CalculateFitness_RespectsConstraints_ByApplyingPenalty()
     {
-        // Arrange
         var gearServiceMock = new Mock<IGearService>();
         var optimizerState = new OptimizerState();
         var playerState = new PlayerState(TestStaticData.JobData());
@@ -38,11 +37,10 @@ public class OptimizationServiceTests
             traitServiceMock.Object,
             optimizerState,
             playerState,
-            new TestStatSource((_, goal, _) => goal == "DT" ? 10 : null), // low DT reduction
+            new TestStatSource((_, goal, _) => goal == "DT" ? 10 : null),
             enemyRepoMock.Object
         );
 
-        // Request DT >= 50
         var request = new OptimizationRequest(
             new List<OptimizationObjective>(),
             new List<OptimizationConstraint> { new OptimizationConstraint("DT", ConstraintOperator.GreaterThanOrEqual, 50) },
@@ -55,22 +53,18 @@ public class OptimizationServiceTests
             new Dictionary<string, GearItem?>()
         );
 
-        // We need to use reflection to call private CalculateFitnessAsync for a direct test of the penalty logic
         var method = typeof(OptimizationService).GetMethod("CalculateFitnessAsync", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
         if (method == null) throw new Exception("CalculateFitnessAsync method not found");
 
-        // Act
         var fitnessTask = (Task<double>)method!.Invoke(service, new object?[] { request, new Dictionary<string, GearItem?>(), "WAR", "NONE", null, 1000, null, NoBuffs() })!;
         var fitness = await fitnessTask;
 
-        // Assert
-        fitness.Should().BeLessThan(-500000); // Should have the 1,000,000 penalty
+        fitness.Should().BeLessThan(-500000);
     }
 
     [Fact]
     public async Task CalculateFitness_ReturnsPositiveValue_WhenObjectivesMet()
     {
-        // Arrange
         var gearServiceMock = new Mock<IGearService>();
         var optimizerState = new OptimizerState();
         var playerState = new PlayerState(TestStaticData.JobData());
@@ -89,7 +83,6 @@ public class OptimizationServiceTests
             enemyRepoMock.Object
         );
 
-        // Objective: Maximize STR
         var request = new OptimizationRequest(
             new List<OptimizationObjective> { new OptimizationObjective("STR", OptimizationTarget.Maximize, 1.0) },
             new List<OptimizationConstraint>(),
@@ -105,11 +98,9 @@ public class OptimizationServiceTests
         var method = typeof(OptimizationService).GetMethod("CalculateFitnessAsync", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
         if (method == null) throw new Exception("CalculateFitnessAsync method not found");
 
-        // Act
         var fitnessTask = (Task<double>)method!.Invoke(service, new object?[] { request, new Dictionary<string, GearItem?>(), "WAR", "NONE", null, 1000, null, NoBuffs() })!;
         var fitness = await fitnessTask;
 
-        // Assert
         fitness.Should().Be(100);
     }
 
@@ -119,14 +110,11 @@ public class OptimizationServiceTests
     [InlineData("Beithir Ring", "Beithir Ring", true)]
     public void IsDuplicate_IdentifiesRareDuplicates_ByName(string name1, string name2, bool expectedDuplicate)
     {
-        // Arrange
         var item1 = new GearItem { Name = name1, Type = "Ring" };
         var item2 = new GearItem { Name = name2, Type = "Ring" };
 
-        // Act
         var result = GearCompatibility.AreExclusive(item1, item2);
 
-        // Assert
         result.Should().Be(expectedDuplicate);
     }
 
@@ -136,13 +124,10 @@ public class OptimizationServiceTests
     [InlineData("Head", false)]
     public void IsRare_IdentifiesRingsAndEarrings_AsRare(string type, bool expectedRare)
     {
-        // Arrange
         var item = new GearItem { Name = "Test Item", Type = type };
 
-        // Act
         var result = GearCompatibility.IsRare(item);
 
-        // Assert
         result.Should().Be(expectedRare);
     }
 
@@ -379,7 +364,6 @@ public class OptimizationServiceTests
         OptimizationService.SwapPairsFor(withBlockers).Should().Equal(
             ("ear1", "ear2"), ("ring1", "ring2"), ("body", "head"), ("body", "legs"), ("legs", "feet"));
 
-        // A locked (absent) blocked slot gets no pair.
         withBlockers.Remove("feet");
         OptimizationService.SwapPairsFor(withBlockers).Should().Equal(("ear1", "ear2"), ("ring1", "ring2"), ("body", "head"), ("body", "legs"));
     }
@@ -388,7 +372,6 @@ public class OptimizationServiceTests
     public void SanitizeSeed_NullsMain_WhenIncompatibleWithSelectedWeaponSkill()
     {
         var service = CreateService();
-        // "Blade: Metsu" is restricted to Kikoku (its weaponskills.json notes: "Weapon skill access").
         var seed = FullSeed(
             ("main", new GearItem { Name = "Excalibur", SkillType = "Sword" })
         );
@@ -441,8 +424,6 @@ public class OptimizationServiceTests
         );
 
         var method = typeof(OptimizationService).GetMethod("SanitizeSeed", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-        // ring2 (the normally-preferred slot to null for a same-name rare duplicate) is
-        // locked, so ring1 should be nulled instead.
         method!.Invoke(service, new object?[] { seed, false, null, new List<string> { "ring2" } });
 
         seed["ring2"]!.Name.Should().Be("Ring A");
@@ -526,7 +507,6 @@ public class OptimizationExclusionTests
 
     internal const string WsDamage = "WS Damage";
 
-    /// <summary>An engine goal that ranks after the stat goals. It turns candidate narrowing on (a goal run narrows only for an engine goal) and reads the set's total STR.</summary>
     internal static StatGoal EngineTieBreak(int priority) => new(WsDamage, StatGoalKind.Maximize, Priority: priority);
 
     internal static List<StatGoal> HpGoals => [new("HP", StatGoalKind.Maximize), EngineTieBreak(2)];
@@ -540,7 +520,6 @@ public class OptimizationExclusionTests
         [new("STR", StatGoalKind.Maximize), new("Attack", StatGoalKind.Maximize, Priority: 2), new("Accuracy", StatGoalKind.Maximize, Priority: 3),
             EngineTieBreak(4)];
 
-    /// <summary>A stat source whose WS Damage is the set's total STR, a model narrowing is safe for (it never falls as a stat rises).</summary>
     internal static TestStatSource StrAsWsDamage(Action<HillClimbRunContext>? onRead = null) =>
         new((context, goal, set) =>
         {
@@ -552,7 +531,6 @@ public class OptimizationExclusionTests
     [Fact]
     public async Task OptimizeGoals_ExcludesNamedItems_FromCandidates()
     {
-        // Arrange
         var gearServiceMock = new Mock<IGearService>();
         var optimizerState = new OptimizerState();
         var playerState = new PlayerState(TestStaticData.JobData());
@@ -580,10 +558,6 @@ public class OptimizationExclusionTests
         gearServiceMock.Setup(m => m.GetEquipmentBySlot(It.Is<string>(s => s != "head")))
             .ReturnsAsync(new List<GearItem>());
 
-        // The stats must reflect the equipment they're given — a mock that always returns
-        // the same Player object makes every candidate's fitness identical, so the
-        // hill-climb never selects anything and "item X is never picked" assertions
-        // pass vacuously regardless of whether the exclusion filter actually works.
 
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
@@ -599,14 +573,9 @@ public class OptimizationExclusionTests
             Goals: StrGoals
         );
 
-        // Act
         service.AllowStatOnlyGoals = true;
         var result = await service.OptimizeGoalsAsync(request);
 
-        // Assert: the excluded item should never appear in the result. With the
-        // equipment-sensitive mock, Nyame Helm's higher STR (50 vs 30) would win the
-        // hill-climb and get selected if the exclusion filter didn't remove it first —
-        // so this genuinely fails without the filter, not just when nothing is selected.
         result.BestSet["head"].Should().NotBeNull();
         result.BestSet["head"]!.Name.Should().Be("Adhemar Bonnet +1");
         result.BestSet.Values.Should().NotContain(i => i != null && i.Name == "Nyame Helm");
@@ -615,7 +584,6 @@ public class OptimizationExclusionTests
     [Fact]
     public async Task OptimizeGoals_NullExcludedItemNames_DoesNotFilter()
     {
-        // Same setup but ExcludedItemNames = null — no filtering applied
         var gearServiceMock = new Mock<IGearService>();
         var traitServiceMock = new Mock<ITraitService>();
         var enemyRepoMock = new Mock<IRepository<Enemy>>();
@@ -637,11 +605,6 @@ public class OptimizationExclusionTests
         gearServiceMock.Setup(m => m.GetEquipmentBySlot(It.Is<string>(s => s != "head")))
             .ReturnsAsync(new List<GearItem>());
 
-        // The stats must reflect the equipment they're given — a mock that always returns
-        // the same Player object makes every candidate's fitness identical, so the
-        // hill-climb never selects anything and this test would pass by coincidence of
-        // nothing being selected rather than by proving the null exclusion list lets
-        // real selection through.
 
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
@@ -654,15 +617,11 @@ public class OptimizationExclusionTests
             "WAR", "NONE", 99, 0, 0,
             new Dictionary<string, GearItem?>(),
             Goals: StrGoals
-            // ExcludedItemNames omitted (null)
         );
 
         service.AllowStatOnlyGoals = true;
         var result = await service.OptimizeGoalsAsync(request);
 
-        // With no exclusion list, the only candidate (STR 50 vs an empty-slot baseline
-        // of 0) should genuinely get selected — proving the null-list codepath doesn't
-        // filter anything, not just that OptimizeGoalsAsync didn't throw.
         result.Should().NotBeNull();
         result.BestSet["head"].Should().NotBeNull();
         result.BestSet["head"]!.Name.Should().Be("Nyame Helm");
@@ -690,10 +649,6 @@ public class OptimizationExclusionTests
         gearServiceMock.Setup(m => m.GetEquipmentBySlot(It.Is<string>(s => s != "ear1" && s != "ear2")))
             .ReturnsAsync(new List<GearItem>());
 
-        // The stats must reflect the equipment they're given — a mock that always returns
-        // the same Player object makes every candidate's fitness identical, so the
-        // hill-climb never selects anything and "item X is never picked" assertions
-        // pass vacuously regardless of whether the guard under test actually works.
 
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
@@ -732,8 +687,6 @@ public class OptimizationExclusionTests
         traitServiceMock.Setup(m => m.GetActiveTraitsAsync(It.IsAny<string>(), It.IsAny<int>()))
             .ReturnsAsync(Enumerable.Empty<JobTrait>());
 
-        // "Blade: Metsu" is restricted to Kikoku (its weaponskills.json notes: "Weapon skill access").
-        // STR = 1 ensures it beats the empty baseline (STR = 0) so the optimizer selects it.
         var requiredWeapon = new GearItem { Name = "Kikoku", Jobs = new List<string> { "All" }, SkillType = "Katana", STR = 1 };
         var incompatibleWeapon = new GearItem { Name = "Excalibur", Jobs = new List<string> { "All" }, SkillType = "Sword", STR = 999 };
 
@@ -757,8 +710,6 @@ public class OptimizationExclusionTests
             Goals: StrGoals
         );
 
-        // Excalibur has far higher STR and would win a naive fitness comparison,
-        // but it cannot perform Blade: Metsu, so it must never be selected.
         service.AllowStatOnlyGoals = true;
         var result = await service.OptimizeGoalsAsync(request);
 
@@ -778,8 +729,6 @@ public class OptimizationExclusionTests
         traitServiceMock.Setup(m => m.GetActiveTraitsAsync(It.IsAny<string>(), It.IsAny<int>()))
             .ReturnsAsync(Enumerable.Empty<JobTrait>());
 
-        // "Savage Blade" requires a Sword-type weapon (its weaponskills.json weaponType).
-        // STR = 1 ensures it beats the empty baseline (STR = 0) so the optimizer selects it.
         var compatibleWeapon = new GearItem { Name = "Excalibur", Jobs = new List<string> { "All" }, SkillType = "Sword", STR = 1 };
         var incompatibleWeapon = new GearItem { Name = "Ukonvasara", Jobs = new List<string> { "All" }, SkillType = "Great Axe", STR = 999 };
 
@@ -822,8 +771,6 @@ public class OptimizationExclusionTests
         traitServiceMock.Setup(m => m.GetActiveTraitsAsync(It.IsAny<string>(), It.IsAny<int>()))
             .ReturnsAsync(Enumerable.Empty<JobTrait>());
 
-        // "Sidewinder" requires an Archery-type (bow) weapon, not Marksmanship (gun).
-        // STR = 1 ensures it beats the empty baseline (STR = 0) so the optimizer selects it.
         var compatibleBow = new GearItem { Name = "Yoichinoyumi", Jobs = new List<string> { "All" }, SkillType = "Archery", STR = 1 };
         var incompatibleGun = new GearItem { Name = "Armageddon", Jobs = new List<string> { "All" }, SkillType = "Marksmanship", STR = 999 };
 
@@ -876,10 +823,6 @@ public class OptimizationExclusionTests
         gearServiceMock.Setup(m => m.GetEquipmentBySlot(It.Is<string>(s => s != "body" && s != "head")))
             .ReturnsAsync(new List<GearItem>());
 
-        // The stats must reflect the equipment they're given — a mock that always returns
-        // the same Player object makes every candidate's fitness identical, so the
-        // hill-climb never selects anything and "item X is never picked" assertions
-        // pass vacuously regardless of whether the guard under test actually works.
 
         var service = new OptimizationService(
             gearServiceMock.Object, traitServiceMock.Object,
@@ -915,8 +858,6 @@ public class OptimizationExclusionTests
         traitServiceMock.Setup(m => m.GetActiveTraitsAsync(It.IsAny<string>(), It.IsAny<int>()))
             .ReturnsAsync(Enumerable.Empty<JobTrait>());
 
-        // No candidates anywhere — the search cannot improve on or replace the seed itself,
-        // so the only way the invalid combination is removed is by seed sanitization.
         gearServiceMock.Setup(m => m.GetEquipmentBySlot(It.IsAny<string>()))
             .ReturnsAsync(new List<GearItem>());
 
@@ -943,8 +884,6 @@ public class OptimizationExclusionTests
         service.AllowStatOnlyGoals = true;
         var result = await service.OptimizeGoalsAsync(request);
 
-        // The seed itself violated the headgear guard — with no candidates available to
-        // replace either slot, the only way this gets fixed is by sanitizing the seed.
         result.BestSet["body"].Should().NotBeNull();
         result.BestSet["body"]!.Name.Should().Be("Cohort Cloak +1");
         result.BestSet["head"].Should().BeNull();
@@ -971,8 +910,6 @@ public class OptimizationExclusionTests
             gearServiceMock.Object, traitServiceMock.Object,
             optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
 
-        // "Blade: Metsu" requires Kikoku; the seeded main (Excalibur) can't perform it, but
-        // the user has explicitly locked the main slot — that choice must survive sanitization.
         var seededGear = new Dictionary<string, GearItem?>
         {
             ["main"] = new GearItem { Name = "Excalibur", Jobs = new List<string> { "All" }, SkillType = "Sword", STR = 10 }
@@ -1024,8 +961,6 @@ public class OptimizationExclusionTests
             gearServiceMock.Object, traitServiceMock.Object,
             optimizerState, playerState, new TestStatSource(), enemyRepoMock.Object, weaponSkills: TestWeaponSkills.Access);
 
-        // Seed empty so ring1 legitimately discovers Medada's Ring on its own first
-        // (fitness-justified in isolation), which is what creates the local optimum.
         var request = new OptimizationRequest(
             new List<OptimizationObjective>(),
             new List<OptimizationConstraint>(),
@@ -1038,17 +973,12 @@ public class OptimizationExclusionTests
         service.AllowStatOnlyGoals = true;
         var result = await service.OptimizeGoalsAsync(request);
 
-        // Global optimum (30) requires ring1 to give up its individually-justified VR
-        // ring so ring2 can take the better one — single-slot search alone converges at
-        // 20 (ring1 = Medada's, ring2 stuck on a filler); only the two-slot swap reaches 30.
         result.BestSet["ring1"]!.Name.Should().Be("Filler Ring");
         result.BestSet["ring2"]!.Name.Should().Be("Gurebu-Ogurebu's Ring");
         result.Totals.Single().Raw.Should().Be(30);
     }
 
-    // ---- Cooperative (single-threaded browser) mode ----
 
-    /// <summary>Items per slot for the cooperative-mode fixture: distinct STR values, so there are no fitness ties.</summary>
     private static Dictionary<string, List<GearItem>> CooperativeFixtureGear()
     {
         var slots = new[] { "ammo", "head", "neck", "ear1", "ear2", "body", "hands", "ring1", "ring2", "back", "waist", "legs", "feet" };
@@ -1063,10 +993,6 @@ public class OptimizationExclusionTests
         return gear;
     }
 
-    /// <summary>
-    /// An OptimizationService over <see cref="CooperativeFixtureGear"/> whose WS Damage goal is the set's total STR,
-    /// with a counter of fitness evaluations (one stat read per evaluation).
-    /// </summary>
     private static (OptimizationService Service, Func<int> Evaluations) CreateCooperativeFixture(
         bool forceCooperative, Func<Task>? yieldAsync = null, int? batchSize = null)
     {
@@ -1112,8 +1038,6 @@ public class OptimizationExclusionTests
     [Fact]
     public async Task OptimizeGoals_ForceCooperative_YieldsAtLeastOncePerSlot()
     {
-        // 13 unlocked slots (main/sub/ranged locked). The yield records how many fitness evaluations
-        // ran since the previous yield, so the test also checks no stretch exceeds one batch.
         const int batchSize = 3;
         int yields = 0, evaluationsAtLastYield = 0, longestStretch = 0;
         Func<int> evaluations = null!;
@@ -1142,8 +1066,6 @@ public class OptimizationExclusionTests
         var (service, counter) = CreateCooperativeFixture(forceCooperative: true, yieldAsync: () =>
         {
             ++yields;
-            // The page's Cancel click lands while the search is yielded, after it has started evaluating (the seed is scored
-            // once the gear lists are loaded).
             if (evaluationsAtCancel < 0 && evaluations() > 0)
             {
                 yieldsAtCancel = yields;
@@ -1165,8 +1087,6 @@ public class OptimizationExclusionTests
     [Fact]
     public async Task OptimizeGoals_Parallel_PreCancelledToken_ReturnsSeedPromptly()
     {
-        // The parallel (desktop) path checks the token before each slot and pair: a token cancelled
-        // before the run starts ends it after the seed's own evaluation, returning the seed unchanged.
         using var cts = new CancellationTokenSource();
         cts.Cancel();
         var (service, evaluations) = CreateCooperativeFixture(forceCooperative: false);
@@ -1182,8 +1102,6 @@ public class OptimizationExclusionTests
     [Fact]
     public async Task OptimizeGoals_ForceCooperative_UsesBuffSnapshot_WhenStateChangesMidRun()
     {
-        // Toggling a buff while a run is in progress must not change (or break) the run: it evaluates
-        // every candidate against the buffs as they were when it started.
         var gear = CooperativeFixtureGear();
         var gearServiceMock = new Mock<IGearService>();
         gearServiceMock.Setup(m => m.GetEquipmentBySlot(It.IsAny<string>()))
@@ -1205,7 +1123,6 @@ public class OptimizationExclusionTests
             ForceCooperative = true,
             YieldAsync = () =>
             {
-                // The user turns Berserk on mid-run.
                 if (++yields == 3) optimizerState.Buffs.Berserk = true;
                 return Task.CompletedTask;
             },
@@ -1222,7 +1139,6 @@ public class OptimizationExclusionTests
         });
     }
 
-    // ---- DT hill-climb stat (its engine reading is tested in EngineHillClimbStatsTests) ----
 
     private static OptimizationService CreateRingFixture(params GearItem[] rings)
     {
@@ -1284,7 +1200,6 @@ public class OptimizationExclusionTests
     [Fact]
     public async Task Fitness_UnmetFloor_PenaltyShrinksAsShortfallShrinks()
     {
-        // Every slot locked, so each run's fitness is its seed's fitness.
         var dt10 = new GearItem { Name = "DT10 Ring", Jobs = new List<string> { "All" }, Type = "Ring", DT = -10 };
         var dt20 = new GearItem { Name = "DT20 Ring", Jobs = new List<string> { "All" }, Type = "Ring", DT = -20 };
         async Task<double> FitnessWith(GearItem ring)
@@ -1302,20 +1217,14 @@ public class OptimizationExclusionTests
         double fitness10 = await FitnessWith(dt10);
         double fitness20 = await FitnessWith(dt20);
 
-        // The rings carry no HP and the mocked mapper's HP is the gear's HP, so the objective part is 0: each set
-        // pays the base penalty (1,000,000) plus 10,000 per unit short of 30 (20 and 10 units).
+        // Penalty: 1,000,000 plus 10,000 per unit short of 30.
         fitness10.Should().Be(-1_200_000);
         fitness20.Should().Be(-1_100_000);
     }
 
-    // ---- Candidate narrowing ----
 
     private static List<string> AllJobs => new() { "All" };
 
-    /// <summary>
-    /// Six items per armor slot with seeded stats in coarse steps, so some items are dominated and some are not.
-    /// DT goes in AdditionalData, which the item mapping copies over the GearItem.DT property. ear2/ring2 share ear1/ring1's items.
-    /// </summary>
     internal static Dictionary<string, List<GearItem>> MixedStatGear()
     {
         var random = new Random(4321);
@@ -1342,7 +1251,6 @@ public class OptimizationExclusionTests
         return gear;
     }
 
-    /// <summary>The rings of <see cref="OptimizeGoals_EscapesLocalOptimum_ViaTwoSlotRingSwap"/>, VR rings included.</summary>
     internal static Dictionary<string, List<GearItem>> VrRingGear() => new()
     {
         ["ring1"] =
@@ -1357,11 +1265,6 @@ public class OptimizationExclusionTests
         ],
     };
 
-    /// <summary>
-    /// An OptimizationService over <paramref name="gear"/> whose goals are <see cref="TestStatSource.Linear"/>: the model narrowing
-    /// assumes, so these tests check the narrowing mechanics (dominance, pairs, ties, the seed). Its safety against the engine is
-    /// checked by HillClimbStatInputsDataTests and the real-data narrowed-equals-unnarrowed tests.
-    /// </summary>
     private static OptimizationService CreateNarrowingFixture(
         Dictionary<string, List<GearItem>> gear, bool disableNarrowing, bool cooperative,
         Func<Task>? yieldAsync = null, TestStatSource? stats = null)
@@ -1450,8 +1353,6 @@ public class OptimizationExclusionTests
     [InlineData(true)]
     public async Task Optimize_StatOutsideTheTable_KeepsItsItems_AndStillNarrowsTheRest(bool cooperative)
     {
-        // "JA Haste" is an engine stat the stat-input table does not list. Its inputs are unproven, so every item that changes it
-        // on its own is kept; HP still narrows the others. Here only "Haste Hat" carries JA Haste (5).
         var hats = new List<GearItem>
         {
             new() { Name = "Big Hat", Jobs = AllJobs, Type = "Head", HP = 100 },
@@ -1491,7 +1392,6 @@ public class OptimizationExclusionTests
     [InlineData(true)]
     public async Task Optimize_UnreachableConstraint_MatchesUnnarrowed(bool cooperative)
     {
-        // No set reaches 100000 HP: every set pays the penalty, and narrowing must not change the best of them.
         var request = WeightedNarrowingRequest(
             [new("STR", OptimizationTarget.Maximize)], [new("HP", ConstraintOperator.GreaterThanOrEqual, 100000)]);
 
@@ -1521,7 +1421,7 @@ public class OptimizationExclusionTests
 
         var diagnostics = narrowedService.LastDiagnostics!;
         diagnostics.Narrowed.Should().BeTrue();
-        diagnostics.CandidatesBefore["ring1"].Should().Be(5); // four rings and the empty choice
+        diagnostics.CandidatesBefore["ring1"].Should().Be(5);
         diagnostics.CandidatesAfter["ring1"].Should().BeLessThan(diagnostics.CandidatesBefore["ring1"]);
         diagnostics.Evaluations.Should().BeLessThan(unnarrowedService.LastDiagnostics!.Evaluations);
         unnarrowedService.LastDiagnostics.Narrowed.Should().BeFalse();
@@ -1531,7 +1431,6 @@ public class OptimizationExclusionTests
     [Fact]
     public async Task OptimizeGoals_Diagnostics_NotNarrowedWhenTheSourceGivesNoItemStats()
     {
-        // The stat source gives no stats for single items, so every slot is skipped.
         List<GearItem> rings =
         [
             new GearItem { Name = "A", Jobs = AllJobs, Type = "Ring", HP = 50 },
@@ -1550,7 +1449,7 @@ public class OptimizationExclusionTests
     [InlineData(true)]
     public async Task Optimize_PdtFloorCountsPdtAndDt(bool cooperative)
     {
-        // PDT reduction is -(PDT + DT): only the PDT ring plus the DT ring reach 25; MDT counts for nothing here.
+        // PDT reduction is -(PDT + DT).
         GearItem Item(string name, int pdt = 0, int mdt = 0, int dt = 0, int hp = 0) =>
             new() { Name = name, Jobs = AllJobs, Type = "Ring", PDT = pdt, MDT = mdt, DT = dt, HP = hp };
         var gear = new Dictionary<string, List<GearItem>>
@@ -1575,7 +1474,6 @@ public class OptimizationExclusionTests
     [InlineData(true)]
     public async Task Optimize_TankyDtFloorReachable(bool cooperative)
     {
-        // DT through the GearItem.DT property, as gear JSON binds it; the DT items sum to exactly 30% reduction.
         GearItem Item(string name, string type, int dt = 0, int hp = 0) =>
             new() { Name = name, Jobs = AllJobs, Type = type, DT = dt, HP = hp };
         var gear = new Dictionary<string, List<GearItem>>
@@ -1602,9 +1500,7 @@ public class OptimizationExclusionTests
     [InlineData(true)]
     public async Task Optimize_FloorReachedWhenHpWinsEachSlot(bool cooperative)
     {
-        // In every slot the HP item beats the DT item on the weights alone (5 x HP > 10 x DT reduction), but the
-        // DT items together reach exactly 30% reduction. Only a penalty that shrinks with the shortfall lets the
-        // hill-climb leave the all-HP set one slot at a time; a flat penalty scores every unmet set alike.
+        // 5 x HP > 10 x DT reduction in every slot.
         GearItem Item(string name, string type, int dt = 0, int hp = 0) =>
             new() { Name = name, Jobs = AllJobs, Type = type, DT = dt, HP = hp };
         var gear = new Dictionary<string, List<GearItem>>
@@ -1630,7 +1526,6 @@ public class OptimizationExclusionTests
     [InlineData(true)]
     public async Task Optimize_NegativeWeight_MatchesUnnarrowed(bool cooperative)
     {
-        // HP Maximize with weight -1 wants the lower-HP body; the DT floor rules out the empty choice.
         var gear = new Dictionary<string, List<GearItem>>
         {
             ["body"] =
@@ -1651,8 +1546,6 @@ public class OptimizationExclusionTests
     [Fact]
     public async Task OptimizeGoals_ForceCooperative_YieldsDuringNarrowing()
     {
-        // Narrowing runs after the seed's evaluation and before the search's second one. The search's first
-        // slot yields once in that window too; every other yield there comes from narrowing.
         var gear = MixedStatGear();
         var stats = StrAsWsDamage();
         int yieldsBeforeSecondEvaluation = 0;

@@ -19,10 +19,6 @@ using Moq;
 
 namespace FFXIGearOptimizer.Tests.Mechanics;
 
-/// <summary>
-/// The hill-climb's spell damage goal (and a magical weapon skill through "WS Damage") on real gear, spells and enemies:
-/// the reported damage is the engine's, the worker gives the local fitness, and narrowing loses nothing.
-/// </summary>
 public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
     private static readonly string[] AllSlots =
@@ -39,10 +35,6 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
     private async Task<Spell> SpellNamed(string name) =>
         (await Sp.GetRequiredService<IRepository<Spell>>().GetAllAsync()).First(s => s.Name == name);
 
-    /// <summary>
-    /// A hill climb over the real gear (or <paramref name="gear"/>, a subset of it), the real mapper and calculator, and
-    /// <paramref name="state"/>'s buffs.
-    /// </summary>
     private OptimizationService Service(OptimizerState state, bool disableNarrowing = false, Dictionary<string, List<GearItem>>? gear = null)
     {
         IGearService gearService = Sp.GetRequiredService<IGearService>();
@@ -73,7 +65,6 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
         [], [], locked ?? ["main", "sub", "ranged"], "BLM", "RDM", 99, 0, 0, new Dictionary<string, GearItem?>(), Goals: goals,
         SelectedEnemyId: (await Enemy("Apex Knight Lugcrawler")).Id.ToString(), SelectedSpell: "Stone VI", MagicBurst: true);
 
-    /// <summary>The spell's damage on <paramref name="set"/>, cast by the engine calculator with the request's build.</summary>
     private async Task<double> DirectCast(Dictionary<string, GearItem?> set, BuffState buffs, OptimizationRequest request)
     {
         var engine = Sp.GetRequiredService<EngineCalculator>();
@@ -119,8 +110,6 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
     [Trait("Category", "Data")]
     public async Task NukeRun_NarrowedEqualsUnnarrowed()
     {
-        // A slice of the real BLM gear, so the unnarrowed run stays quick: every 4th item per slot, plus the items with the
-        // most INT + Magic Attack + Magic Damage, so the slice holds real nuking gear for narrowing to compare.
         var all = Sp.GetRequiredService<IGearService>();
         var gear = new Dictionary<string, List<GearItem>>();
         foreach (var slot in AllSlots)
@@ -227,7 +216,6 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
         var ws = await sp.GetRequiredService<ICalculatorService>().CalculateWsAsync(new WsCalculationRequest(
             "RDM", "DRK", result.BestSet.Where(kv => kv.Value != null).ToDictionary(kv => kv.Key, kv => kv.Value!), new EnemyDto(toad),
             "Sanguine Blade", 2000, state.Buffs, state.Debuffs, BuildInputs.From(request)));
-        // The hill climb and the calculator are the same engine figure.
         ws.Status.Should().Be(CalculationStatus.Ok, ws.Reason);
         result.Totals.Single().Raw.Should().Be(ws.Damage);
 
@@ -261,9 +249,7 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
         result.Damage.Should().Be(direct.Damage).And.BeGreaterThan(calm.Damage, "Sandstorm II is weather of the spell's element");
     }
 
-    // --- Cast Time and Recast goals (SpellTiming), which never cast the spell ---
 
-    /// <summary>A casting-time run: the goals over the gear and the character's own timing stats (the Builder's stat base, as the page gives it).</summary>
     private OptimizationRequest CastingRequest(string job, string sub, string spell, List<StatGoal> goals, BuffState buffs, List<string>? locked = null)
     {
         var request = new OptimizationRequest([], [], locked ?? ["main", "sub", "ranged"], job, sub, 99, 0, 0,
@@ -275,7 +261,6 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
         };
     }
 
-    /// <summary>The seconds the calculator shows for <paramref name="set"/> (the engine's stats plus the gear's timing keys).</summary>
     private double TimingOf(Dictionary<string, GearItem?> set, string job, string sub, Spell spell, BuffState buffs, string goal,
         OptimizationRequest request)
     {
@@ -312,7 +297,6 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
     [Trait("Category", "Data")]
     public async Task CureCastTime_NarrowedEqualsUnnarrowed()
     {
-        // A slice of the real WHM gear (every 4th item plus the 10 with the most Fast Cast and Cure casting time per slot).
         var all = Sp.GetRequiredService<IGearService>();
         var gear = new Dictionary<string, List<GearItem>>();
         static double Casting(GearItem i) =>
@@ -336,7 +320,6 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
         var narrowed = await narrowedService.OptimizeGoalsAsync(request, ct: TestContext.Current.CancellationToken);
 
         narrowedService.LastDiagnostics!.Narrowed.Should().BeTrue();
-        // An augmented item and its base item tie on every goal, so the run may end on either: the goals' totals are compared.
         GoalRunAsserts.Raws(narrowed).Should().Equal(GoalRunAsserts.Raws(unnarrowed));
     }
 }

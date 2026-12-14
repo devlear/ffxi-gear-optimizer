@@ -16,11 +16,6 @@ using Moq;
 
 namespace FFXIGearOptimizer.Tests.Mechanics;
 
-/// <summary>
-/// Narrowing loses nothing on the engine, for the goals outside the stat sheet (casting time and recast with Arts/Grimoire gear,
-/// gear totals), for weapon skill damage, and for a goal the narrowing table does not list: on a slice of the real gear, the
-/// narrowed run's result is the unnarrowed run's.
-/// </summary>
 [Trait("Category", "Data")]
 public class NarrowingDataTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
@@ -32,7 +27,6 @@ public class NarrowingDataTests(WebApplicationFactory<Program> factory) : IClass
 
     private IServiceProvider Sp => factory.Services;
 
-    /// <summary>The job's real gear, every 5th item per slot plus <paramref name="include"/> (so the unnarrowed run stays quick).</summary>
     private async Task<Dictionary<string, List<GearItem>>> Slice(string job, params string[] include)
     {
         var all = Sp.GetRequiredService<IGearService>();
@@ -71,7 +65,6 @@ public class NarrowingDataTests(WebApplicationFactory<Program> factory) : IClass
         return (unnarrowed, narrowed, service);
     }
 
-    /// <summary>The goals, then WS Damage last unless they have it: an engine goal turns narrowing on (a run with no weapon skill skips its value).</summary>
     private static OptimizationRequest Request(string job, string sub, List<StatGoal> goals,
         string? spell = null, List<string>? locked = null) => new(
         [], [], locked ?? ["main", "sub", "ranged"], job, sub, 99, 0, 0, new Dictionary<string, GearItem?>(),
@@ -81,7 +74,6 @@ public class NarrowingDataTests(WebApplicationFactory<Program> factory) : IClass
     [Fact]
     public async Task CastTime_UnderDarkArts_KeepsGrimoireGear()
     {
-        // Pedagogy Mortarboard +3's Grimoire casting time is a nested ability stat; Amalric Coif +1 beats it on every plain key.
         var gear = await Slice("sch", "Pedagogy Mortarboard +3", "Amalric Coif +1", "Academic's Loafers +1", "Academic's Loafers +3");
         var state = new OptimizerState();
         state.Buffs.DarkArts = true;
@@ -93,8 +85,6 @@ public class NarrowingDataTests(WebApplicationFactory<Program> factory) : IClass
         service.LastDiagnostics!.Narrowed.Should().BeTrue();
         narrowed.ShouldMatch(unnarrowed);
 
-        // The case itself: Amalric Coif +1 is at least as good on every plain key, so only the nested Grimoire key (in the Cast Time
-        // goal's vector) keeps Pedagogy.
         var prepared = GoalRunScorer.PrepareRequest(request);
         var context = new HillClimbRunContext(prepared, state.Buffs, state.Debuffs,
             "SCH", "RDM", null, 1000, null, false, gear.ToDictionary(kv => kv.Key, kv => (IReadOnlyList<GearItem?>)[.. kv.Value]),
@@ -139,8 +129,8 @@ public class NarrowingDataTests(WebApplicationFactory<Program> factory) : IClass
     }
 
     [Theory]
-    [InlineData("DA", 10)]          // in the narrowing table
-    [InlineData("Subtle Blow", 10)] // a stat of its own: its items are kept when nothing else beats them on it
+    [InlineData("DA", 10)]
+    [InlineData("Subtle Blow", 10)]
     public async Task WsDamage_WithAConstraint_NarrowedEqualsUnnarrowed(string constraintStat, double floor)
     {
         var gear = await Slice("war");

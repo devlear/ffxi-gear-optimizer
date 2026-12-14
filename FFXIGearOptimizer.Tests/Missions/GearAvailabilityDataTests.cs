@@ -22,11 +22,6 @@ using Moq;
 
 namespace FFXIGearOptimizer.Tests.Missions;
 
-/// <summary>
-/// <see cref="GearAvailability"/> on both optimizers over the real gear (WHM/SCH): the hill climb (desktop, cooperative and
-/// worker paths) and the gear builder (desktop and cooperative) never return an item the character cannot have, the
-/// candidates the workers receive are already filtered, and narrowing loses nothing under a filter.
-/// </summary>
 public class GearAvailabilityDataTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
     private static readonly string[] AllSlots =
@@ -35,7 +30,6 @@ public class GearAvailabilityDataTests(WebApplicationFactory<Program> factory) :
         "body", "hands", "ring1", "ring2", "back", "waist", "legs", "feet",
     ];
 
-    /// <summary>No reward picks and no Odyssey or Nyame rank: every group item and every Odyssey item is filtered.</summary>
     private static readonly GearAvailability Restricted = new(new Dictionary<string, string>(), OdysseyRank: null, NyameRank: null,
         SuggestRewards: false);
 
@@ -66,11 +60,6 @@ public class GearAvailabilityDataTests(WebApplicationFactory<Program> factory) :
         };
     }
 
-    /// <summary>
-    /// WHM/SCH, weapons locked: as much of <paramref name="goal"/> as possible, HP as a tiebreaker. Unfiltered, "MND" picks Nyame
-    /// gear and "Magic Accuracy" picks a Voracious Beast reward ring. WS Damage ranks last (no weapon skill is picked, so it adds
-    /// nothing); an engine goal turns candidate narrowing on in a goal run.
-    /// </summary>
     private static OptimizationRequest Whm(string goal, GearAvailability? availability) => new(
         [], [], ["main", "sub", "ranged"],
         "WHM", "SCH", 99, 0, 0, new Dictionary<string, GearItem?>(), SelectedSpell: "Cure IV", Availability: availability,
@@ -115,8 +104,6 @@ public class GearAvailabilityDataTests(WebApplicationFactory<Program> factory) :
         transport.Sends.Should().BeGreaterThan(0);
         transport.Warnings.Should().BeEmpty();
         pool.IsReady.Should().BeTrue();
-        // What the workers search is exactly the page's filtered lists: every candidate a start message carried is allowed,
-        // and the availability itself reached the workers on the request.
         transport.Starts.Should().NotBeEmpty();
         foreach (var json in transport.Starts)
         {
@@ -137,7 +124,6 @@ public class GearAvailabilityDataTests(WebApplicationFactory<Program> factory) :
     public async Task HillClimb_SeededFilteredItem_DroppedUnlessLocked(bool cooperative)
     {
         var ct = TestContext.Current.CancellationToken;
-        // Unfiltered, MND picks these gauntlets, so a run that kept the seed would return them.
         var nyame = (await Sp.GetRequiredService<IGearService>().GetEquipmentBySlot("hands")).First(i => i.Name == "Nyame Gauntlets R30C");
         var nyame25 = new GearAvailability(new Dictionary<string, string>(), OdysseyRank: 30, NyameRank: 25, SuggestRewards: true);
         nyame25.Allows(nyame).Should().BeFalse();
@@ -155,8 +141,6 @@ public class GearAvailabilityDataTests(WebApplicationFactory<Program> factory) :
     [Trait("Category", "Data")]
     public async Task Narrowed_EqualsUnnarrowed_WithAvailability()
     {
-        // A slice of the real WHM gear (every 4th item plus the 10 with the most MND per slot, which holds Odyssey and reward
-        // gear the filter drops), so the unnarrowed run stays quick.
         var all = Sp.GetRequiredService<IGearService>();
         var gear = new Dictionary<string, List<GearItem>>();
         foreach (var slot in AllSlots)
@@ -204,7 +188,6 @@ public class GearAvailabilityDataTests(WebApplicationFactory<Program> factory) :
         filtered.BestSet.Values.Count(i => i != null).Should().BeGreaterThan(8);
     }
 
-    /// <summary>Real <see cref="HillClimbWorkerHost"/>s fed through the wire format, recording each start message.</summary>
     private sealed class HostTransport(Func<HillClimbWorkerHost> newHost, int workers = 3) : IWorkerPoolTransport
     {
         private readonly HillClimbWorkerHost[] _hosts = Enumerable.Range(0, workers).Select(_ => newHost()).ToArray();

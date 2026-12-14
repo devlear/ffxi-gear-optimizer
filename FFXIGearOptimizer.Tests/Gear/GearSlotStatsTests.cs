@@ -21,15 +21,10 @@ using Moq;
 
 namespace FFXIGearOptimizer.Tests.Gear;
 
-/// <summary>
-/// Slot stats ("Right ear: "Double Attack"+7%") count only where the item sits in that slot (ear1 = left ear,
-/// ear2 = right ear, main = main hand); ability stats ("Grimoire: Magic Accuracy+31") are never base stats.
-/// </summary>
 public class GearSlotStatsTests
 {
     private static readonly List<string> AllJobs = ["all"];
 
-    // Boii Earring as the enricher writes it: no base stats, "Right ear: "Double Attack"+7% / "Subtle Blow"+5".
     private static GearItem BoiiEarring() => new Earring
     {
         Name = "Boii Earring", Type = "Earring", Jobs = AllJobs,
@@ -129,7 +124,6 @@ public class GearSlotStatsTests
     }
 }
 
-/// <summary>The hill climb on the engine: Boii Earring's right-ear Double Attack counts in ear2 only.</summary>
 public class GearSlotStatsDataTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
     [Theory]
@@ -138,7 +132,6 @@ public class GearSlotStatsDataTests(WebApplicationFactory<Program> factory) : IC
     [InlineData(true)]
     public async Task HillClimb_PutsBoiiEarringInEar2_AndNarrowingKeepsIt(bool cooperative)
     {
-        // Boii Earring has no base DA: narrowing on base stats alone would drop it for any DA earring.
         var all = await factory.Services.GetRequiredService<IGearService>().GetEquipmentBySlot("ear1");
         var earrings = new[] { "Boii Earring", "Brutal Earring", "Cessance Earring", "Telos Earring" }
             .Select(n => all.First(i => i.Name == n)).ToList();

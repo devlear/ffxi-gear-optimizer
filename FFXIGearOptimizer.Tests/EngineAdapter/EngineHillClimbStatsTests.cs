@@ -21,11 +21,6 @@ using Moq;
 
 namespace FFXIGearOptimizer.Tests.EngineAdapter;
 
-/// <summary>
-/// The hill climb's goals read from the engine (<see cref="EngineHillClimbStats"/>): damage taken as its reduction, the run's
-/// buffs and build reaching the figures locally and in a worker (Review Focus 4), and a worker building GameData once (Review
-/// Focus 5).
-/// </summary>
 [Trait("Category", "Data")]
 public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
@@ -93,7 +88,6 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
         withSet.Warnings.Should().ContainSingle(w => w.Subject == "Gear").Which.Message.Should().Contain("Old Hat QA").And.NotContain("Old Ring QA");
     }
 
-    /// <summary>Review Focus 4: the same set with and without Haste II and Valor Minuet V gives other goal values, also in a worker.</summary>
     [Fact]
     public async Task Buffs_ReachTheHillClimb_LocallyAndInAWorker()
     {
@@ -112,7 +106,6 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
         buffed[0].Should().BeGreaterThan(plain[0], "Valor Minuet V adds Attack");
         buffed[1].Should().BeGreaterThan(plain[1], "Haste II adds magic haste");
 
-        // The wire carries the buffs, so a worker scores the buffed run as the page does.
         var host = new HillClimbWorkerHost(Core());
         foreach (var ctx in new[] { plainCtx, buffedCtx })
         {
@@ -126,7 +119,6 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
             .Should().BeGreaterThan((await core.EvaluateCandidateAsync(plainCtx, set, "head", head))![0]);
     }
 
-    /// <summary>Review Focus 4 through the service: the page's buffs (OptimizerState) change a goal run's weapon skill damage.</summary>
     [Fact]
     public async Task OptimizeGoals_ScoresWithThePagesBuffs()
     {
@@ -180,10 +172,6 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
         host.Context!.Request.Build.Should().BeNull();
     }
 
-    /// <summary>
-    /// Review Focus 5: a worker's container (as UI.Wasm.Worker builds it, over the shipped static data) builds the engine's
-    /// GameData once, at init, and no run or batch builds it again; its fitness is the page's.
-    /// </summary>
     [Fact]
     public async Task Worker_BuildsGameDataOnce_ForAllRunsAndBatches()
     {

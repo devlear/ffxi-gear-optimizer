@@ -15,10 +15,6 @@ using FFXIGearOptimizer.Tests.EngineAdapter;
 
 namespace FFXIGearOptimizer.Tests.Mechanics;
 
-/// <summary>
-/// The hill-climb's per-run stats (the engine's run setup and item lookups): each gives exactly what the calculator gives, bit
-/// for bit, and a run with other inputs never sees another run's cached values.
-/// </summary>
 public class HillClimbRunCacheTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
     private static readonly string[] AllSlots =
@@ -40,7 +36,6 @@ public class HillClimbRunCacheTests(WebApplicationFactory<Program> factory) : IC
         return bySlot;
     }
 
-    /// <summary>Random sets from <paramref name="gear"/>, some slots empty, in the hill-climb's slot order.</summary>
     private static List<Dictionary<string, GearItem?>> RandomSets(Dictionary<string, List<GearItem>> gear, int count, int seed)
     {
         var random = new Random(seed);
@@ -72,7 +67,6 @@ public class HillClimbRunCacheTests(WebApplicationFactory<Program> factory) : IC
         return buffs;
     }
 
-    // ---- The hill climb's run stats (engine) ----
 
     private async Task<HillClimbRunContext> WsContext(string mainJob, string subJob, string ws, int tp, string enemyName, BuffState buffs, DebuffState debuffs)
     {
@@ -94,7 +88,6 @@ public class HillClimbRunCacheTests(WebApplicationFactory<Program> factory) : IC
 
     private HillClimbEvaluatorCore Core() => new(factory.Services.GetRequiredService<IHillClimbStatSource>());
 
-    /// <summary>The calculator's own figures for each goal of <paramref name="ctx"/> (what the calculator page shows).</summary>
     private static double[] CalculatorValues(HillClimbRunContext ctx, IReadOnlyDictionary<string, GearItem?> set)
     {
         var calculator = TestEngine.Calculator;
@@ -152,7 +145,6 @@ public class HillClimbRunCacheTests(WebApplicationFactory<Program> factory) : IC
     {
         var shared = Core();
         var first = await WsContext("WHM", "THF", "Black Halo", 1000, "Apex Knight Lugcrawler", new BuffState(), new DebuffState());
-        // Each input a run holds, changed: TP, enemy, weapon skill, buffs, debuffs and the build.
         var others = new[]
         {
             first with { Tp = 2500 },
@@ -166,7 +158,6 @@ public class HillClimbRunCacheTests(WebApplicationFactory<Program> factory) : IC
         var sets = RandomSets(await GearFor("WHM"), 30, seed: 8);
         foreach (var set in sets)
         {
-            // Interleaved on one evaluator, as overlapping runs would be; each checked against a fresh evaluator.
             foreach (var ctx in others.Prepend(first))
             {
                 var expected = Core().Score(ctx, set);
@@ -177,7 +168,6 @@ public class HillClimbRunCacheTests(WebApplicationFactory<Program> factory) : IC
 
         others.Prepend(first).Select(shared.RunStatsFor).Should().OnlyHaveUniqueItems().And.NotContainNulls();
         shared.RunStats(first).Should().BeSameAs(shared.RunStats(first));
-        // A changed input does change the score, so a stale run would have been caught above.
         var firstRun = Core().RunStats(first);
         var withWeapon = sets.First(s => Read(firstRun, s)[0] > 0);
         for (int i = 0; i < others.Length; i++)
@@ -202,7 +192,6 @@ public class HillClimbRunCacheTests(WebApplicationFactory<Program> factory) : IC
         foreach (var set in RandomSets(gear, 200, seed: 4)) core.Score(ctx, set);
         run.LookupCount.Should().Be(mapped, "no evaluation maps an item again");
 
-        // Items outside the lists (a worker decodes a new copy in every batch) are mapped once per name, then reused.
         foreach (var copy in Enumerable.Range(0, 5).Select(_ => gear["head"][0] with { }))
             core.Score(ctx, new Dictionary<string, GearItem?> { ["head"] = copy });
         run.LookupCount.Should().Be(mapped + 1);

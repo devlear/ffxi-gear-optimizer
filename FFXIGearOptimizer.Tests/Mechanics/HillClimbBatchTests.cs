@@ -17,13 +17,8 @@ using Xunit;
 
 namespace FFXIGearOptimizer.Tests.Mechanics;
 
-/// <summary>
-/// The hill-climb's batch evaluation seam: a remote evaluator (the browser's workers) must give the same set and fitness
-/// as the cooperative path, whatever order its items finish in, and the service must fall back to local evaluation when it fails.
-/// </summary>
 public class HillClimbBatchTests
 {
-    // ---- Fixtures ----
 
     internal sealed record Fixture(
         Dictionary<string, List<GearItem>> Gear, OptimizationRequest Request, IHillClimbStatSource Stats)
@@ -53,11 +48,9 @@ public class HillClimbBatchTests
         }
     }
 
-    // Made-up gear the engine does not know: the goals are the linear model narrowing assumes (TestStatSource); WS Damage reads the set's STR.
     private static Fixture RealMapperFixture(Dictionary<string, List<GearItem>> gear, OptimizationRequest request) =>
         new(gear, request, OptimizationExclusionTests.StrAsWsDamage());
 
-    /// <summary>A weapon-skill fixture: the damage is a weighted sum of the set's STR, DEX, Attack and Accuracy.</summary>
     private static Fixture WsDamageFixture()
     {
         var stats = new TestStatSource((_, goal, set) => goal == "WS Damage"
@@ -92,11 +85,6 @@ public class HillClimbBatchTests
     public static TheoryData<string> Cases() => new("HpMax", "DtMaxWithFloor", "StrAttackMix", "VrRingStr", "WsDamage", "WeaponFollowUps",
         "OncaSuitSeededLegs", "CloakAndHoseSeeded");
 
-    /// <summary>
-    /// Maximizing HP with Onca Suit (blocks legs) the best body by far, starting from a set with legs equipped. A single
-    /// body move can't put Onca Suit on while legs hold an item, so only the (body, legs) swap reaches the expected set:
-    /// Onca Suit with empty legs (<see cref="ExpectCaseResult"/>).
-    /// </summary>
     private static Fixture OncaSuitFixture()
     {
         var gear = OptimizationExclusionTests.MixedStatGear();
@@ -108,10 +96,6 @@ public class HillClimbBatchTests
         return RealMapperFixture(gear, request);
     }
 
-    /// <summary>
-    /// Maximizing HP with Lugra Cloak +1 (blocks head) the best body and Esthete's Hose (blocks feet) the best legs, starting
-    /// from a set with head and feet equipped: the (body, head) and (legs, feet) swaps reach the expected set.
-    /// </summary>
     private static Fixture CloakAndHoseFixture()
     {
         var gear = OptimizationExclusionTests.MixedStatGear();
@@ -124,15 +108,6 @@ public class HillClimbBatchTests
         return RealMapperFixture(gear, request);
     }
 
-    /// <summary>
-    /// main, sub, ranged and ammo unlocked (WAR, no Dual Wield), maximizing STR, so the candidate evaluation's sub and ammo
-    /// follow-ups (which read the run context's "sub" and "ammo" lists) decide the result.
-    /// Pass 1 takes the great axe with a grip and the gun with a bullet: the sword and the bow lose while sub and ammo are empty.
-    /// Pass 2 can only improve through the follow-ups: the sword with the grip is invalid, so its follow-up picks the best
-    /// shield (sword 10 + shield 30 > axe 25 + grip 4); the bow with the bullet is invalid, so its follow-up picks the best
-    /// arrow (bow 5 + arrow 20 > gun 8 + bullet 6). The shield can't sit beside the axe and the arrow can't go with the gun,
-    /// so the expected set (<see cref="ExpectCaseResult"/>) is reachable only through those follow-ups.
-    /// </summary>
     private static Fixture WeaponFollowUpsFixture()
     {
         var all = new List<string> { "All" };
@@ -164,14 +139,10 @@ public class HillClimbBatchTests
         return RealMapperFixture(gear, request);
     }
 
-    /// <summary>
-    /// Every result is a valid set (no item in a slot another blocks). For the weapon case, the result must hold the weapons
-    /// that only the sub and ammo follow-ups can bring in; for the slot-blocker cases, the blockers with their slots empty.
-    /// </summary>
     internal static void ExpectCaseResult(string caseName, BuilderResult result)
     {
         GearCompatibility.Conflicts(result.BestSet).Should().BeFalse("the hill-climb never returns a blocked slot with an item in it");
-        var names = Names(result);
+        var names = GoalRunAsserts.Names(result);
         if (caseName == "OncaSuitSeededLegs")
         {
             names["body"].Should().Be("Onca Suit");
@@ -193,15 +164,7 @@ public class HillClimbBatchTests
         names["ammo"].Should().Be("Test Arrow");
     }
 
-    internal static Dictionary<string, string?> Names(BuilderResult result) =>
-        result.BestSet.ToDictionary(kv => kv.Key, kv => kv.Value?.Name);
 
-    // ---- Test evaluators ----
-
-    /// <summary>
-    /// Evaluates through a real <see cref="HillClimbEvaluatorCore"/>, each item after a seeded random delay so items finish
-    /// out of order, and returns the results in index order. Optionally throws on its Nth batch of one kind.
-    /// </summary>
     private sealed class ScrambledEvaluator(HillClimbEvaluatorCore core, int seed = 7) : IHillClimbEvaluator
     {
         private readonly Random _random = new(seed);
@@ -252,7 +215,6 @@ public class HillClimbBatchTests
         }
     }
 
-    /// <summary>Returns every item as skipped.</summary>
     private sealed class AllSkippedEvaluator : IHillClimbEvaluator
     {
         public int Calls;
@@ -274,7 +236,6 @@ public class HillClimbBatchTests
         }
     }
 
-    /// <summary>Counts every call; never completes a batch until its token is cancelled.</summary>
     private sealed class HangingEvaluator : IHillClimbEvaluator
     {
         public int Calls;
@@ -303,7 +264,6 @@ public class HillClimbBatchTests
         }
     }
 
-    // ---- Tests ----
 
     [Theory]
     [MemberData(nameof(Cases))]
@@ -331,7 +291,6 @@ public class HillClimbBatchTests
     [InlineData("remote")]
     public async Task Batch_Ties_LowestIndexWins(string path)
     {
-        // Twenty heads with equal STR: the first in list order must win on every path.
         var heads = Enumerable.Range(0, 20)
             .Select(i => new GearItem { Name = $"Tied Head {i}", Jobs = ["All"], Type = "Equipment", STR = 10 })
             .ToList();

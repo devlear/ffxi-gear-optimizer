@@ -19,21 +19,15 @@ using FFXIGearOptimizer.Tests.Mechanics;
 
 namespace FFXIGearOptimizer.Tests.Gear;
 
-/// <summary>
-/// A set holds at most one item of each exclusive reward group (<see cref="MissionCatalog.Groups"/>), across slots:
-/// Aesir Torque (neck) and Aesir Mantle (back) never go together. The hill climb and the builder both enforce it.
-/// </summary>
 public class RewardGroupExclusivityTests
 {
     private static readonly string[] AllSlots =
         ["main", "sub", "ranged", "ammo", "head", "neck", "ear1", "ear2", "body", "hands", "ring1", "ring2", "back", "waist", "legs", "feet"];
 
-    /// <summary>True when no two items of <paramref name="set"/> share a reward group (checked through the catalog directly).</summary>
     private static bool OneItemPerGroup(IReadOnlyDictionary<string, GearItem?> set) =>
         set.Values.OfType<GearItem>().Select(i => MissionCatalog.GroupOf(i.Name)?.Id).OfType<string>()
             .GroupBy(id => id).All(g => g.Count() == 1);
 
-    // ---- the rule ------------------------------------------------------------------------------
 
     [Fact]
     public void AesirTorqueAndAesirMantle_AreExclusive()
@@ -56,15 +50,12 @@ public class RewardGroupExclusivityTests
     {
         GearItem Ring(string name) => new() { Name = name, Type = "Ring" };
 
-        // Voracious Beast rings, by their data names (the data spells "ring" in lower case).
         GearCompatibility.AreExclusive(Ring("Medada's Ring"), Ring("Gurebu-Ogurebu's Ring")).Should().BeTrue();
         GearCompatibility.AreExclusive(Ring("Lehko Habhoka's ring"), Ring("Ephramad's Ring")).Should().BeTrue();
         GearCompatibility.AreExclusive(Ring("Cornelia's Ring"), Ring("Ragelise's Ring")).Should().BeTrue();
         GearCompatibility.AreExclusive(Ring("Fickblix's Ring"), Ring("Medada's Ring")).Should().BeTrue();
-        // An augmented copy is in its base item's group.
         GearCompatibility.AreExclusive(Ring("Medada's Ring (Augmented)"), Ring("Cornelia's Ring")).Should().BeTrue();
 
-        // Adoulin rings, +1 and NQ alike.
         GearCompatibility.AreExclusive(Ring("Adoulin Ring +1"), Ring("Gorney Ring +1")).Should().BeTrue();
         GearCompatibility.AreExclusive(Ring("Vocane Ring +1"), Ring("Woltaris Ring")).Should().BeTrue();
 
@@ -81,7 +72,6 @@ public class RewardGroupExclusivityTests
             new GearItem { Name = "Balder Earring +1", Type = "Earring" }).Should().BeTrue();
     }
 
-    // ---- hill climb ----------------------------------------------------------------------------
 
     private static OptimizationService HillClimbService(Dictionary<string, List<GearItem>> bySlot)
     {
@@ -91,7 +81,6 @@ public class RewardGroupExclusivityTests
         var traits = new Mock<ITraitService>();
         traits.Setup(m => m.GetActiveTraitsAsync(It.IsAny<string>(), It.IsAny<int>()))
             .ReturnsAsync(Enumerable.Empty<JobTrait>());
-        // STR is the sum of the set's items (the goal reader is the search's seam; the engine is not under test here).
         var stats = new TestStatSource((_, goal, set) => goal == "STR" ? set.Values.Where(v => v != null).Sum(v => v!.STR) : null);
         return new OptimizationService(gear.Object, traits.Object,
             new OptimizerState(), new PlayerState(TestStaticData.JobData()), stats, new Mock<IRepository<Enemy>>().Object) { AllowStatOnlyGoals = true };
@@ -106,7 +95,6 @@ public class RewardGroupExclusivityTests
     [Fact]
     public async Task HillClimb_NoCharacter_NeverReturnsTwoItemsOfOneGroup()
     {
-        // Aesir Torque and Aesir Mantle are each the best of their slot; together they would score 50.
         var service = HillClimbService(new()
         {
             ["neck"] = [Neck("Plain Torque", 5), Neck("Aesir Torque", 30)],
@@ -132,12 +120,10 @@ public class RewardGroupExclusivityTests
             ["back"] = [Back("Plain Mantle", 10), mantle]
         });
 
-        // Neither slot locked: the seed's conflict is resolved and the search finds the best valid set.
         var free = await service.OptimizeGoalsAsync(StrRequest(new() { ["neck"] = torque, ["back"] = mantle }));
         OneItemPerGroup(free.BestSet).Should().BeTrue();
         free.Totals.Single().Raw.Should().Be(40);
 
-        // The back is locked: it keeps Aesir Mantle, so the neck can't hold Aesir Torque.
         var locked = await service.OptimizeGoalsAsync(StrRequest(new() { ["neck"] = torque, ["back"] = mantle }, "back"));
         OneItemPerGroup(locked.BestSet).Should().BeTrue();
         locked.BestSet["back"]!.Name.Should().Be("Aesir Mantle");
@@ -163,7 +149,6 @@ public class RewardGroupExclusivityTests
         result.BestSet["back"]!.Name.Should().Be("Plain Mantle");
     }
 
-    // ---- builder -------------------------------------------------------------------------------
 
     private static IReadOnlyList<Pool> Pools(Dictionary<string, List<GearItem>> items, GoalEvaluator evaluator,
         bool prune = true, Dictionary<string, GearItem?>? locked = null) =>
@@ -186,11 +171,9 @@ public class RewardGroupExclusivityTests
 
         result.ProvenOptimal.Should().BeTrue();
         OneItemPerGroup(result.BestSet).Should().BeTrue();
-        // Best valid: Aesir Torque (30) + Plain Mantle (10) + Plain Earring + Other Earring (3) = 43.
         result.Totals.Single(t => t.StatId == "MND").Raw.Should().Be(43);
         result.BestSet["neck"]!.Name.Should().Be("Aesir Torque");
 
-        // With the back locked to Aesir Mantle, no other Aesir item may join it.
         var locked = new Dictionary<string, GearItem?> { ["back"] = items["back"][1] };
         var lockedResult = GearBuilderService.Search(Pools(items, evaluator, locked: locked), evaluator,
             TimeSpan.FromSeconds(30), CancellationToken.None);
@@ -199,7 +182,6 @@ public class RewardGroupExclusivityTests
         lockedResult.BestSet["neck"]!.Name.Should().Be("Plain Torque");
     }
 
-    // M5: two locked items of one reward group can't both be worn; the builder says so instead of a silent odd result.
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
@@ -255,7 +237,6 @@ public class RewardGroupExclusivityTests
         result.BestSet["back"]!.Name.Should().Be("Plain Mantle");
     }
 
-    /// <summary>Random items over slots with reward-group items in several of them (Aesir, Nesanica, Colossus).</summary>
     private static (Dictionary<string, List<GearItem>> Items, GoalEvaluator Evaluator) Generate(int seed)
     {
         var rng = new Random(seed);
@@ -282,7 +263,6 @@ public class RewardGroupExclusivityTests
         return (items, evaluator);
     }
 
-    /// <summary>The best (objective, then most empty slots) over every valid combination of the unpruned pools, groups checked by the catalog.</summary>
     private static (double[] Objective, int Empty) BruteForce(IReadOnlyList<Pool> pools, GoalEvaluator evaluator)
     {
         double[]? best = null;
@@ -345,8 +325,6 @@ public class RewardGroupExclusivityTests
     [Fact]
     public async Task Builder_CooperativePausedSearch_KeepsTheGroupMask()
     {
-        // Many tied sets over many tasks, with group items the best of their slots; a zero slice pauses every
-        // 1024 nodes and resumes the rest of the subtree as new tasks, which must carry the used groups.
         var items = new Dictionary<string, List<GearItem>>();
         string[] slots = ["head", "neck", "body", "hands", "back", "waist", "legs", "feet", "ear1", "ring1"];
         string[] types = ["Head", "Neck", "Body", "Hands", "Back", "Waist", "Legs", "Feet", "Earring", "Ring"];
