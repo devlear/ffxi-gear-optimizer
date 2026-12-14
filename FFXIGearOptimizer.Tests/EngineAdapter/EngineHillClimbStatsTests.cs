@@ -1,4 +1,5 @@
 using AwesomeAssertions;
+using FFXIGearOptimizer.Core.Builder;
 using FFXIGearOptimizer.Core.Combat.Models;
 using FFXIGearOptimizer.Core.Data.StaticData;
 using FFXIGearOptimizer.Core.Engine;
@@ -20,11 +21,6 @@ using Moq;
 
 namespace FFXIGearOptimizer.Tests.EngineAdapter;
 
-/// <summary>
-/// The hill climb's goals read from the engine (<see cref="EngineHillClimbStats"/>): damage taken as its reduction, the run's
-/// buffs and build reaching the figures locally and in a worker (Review Focus 4), and a worker building GameData once (Review
-/// Focus 5).
-/// </summary>
 [Trait("Category", "Data")]
 public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
@@ -40,12 +36,24 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
     private HillClimbEvaluatorCore Core() => new(factory.Services.GetRequiredService<IHillClimbStatSource>());
 
     private static OptimizationRequest Request(params string[] goals) => new(
-        [.. goals.Select(g => new OptimizationObjective(g, OptimizationTarget.Maximize))], [], ["main", "sub", "ranged"],
-        "WAR", "SAM", 99, 0, 0, new Dictionary<string, GearItem?>());
+        [.. goals.Select(g => new OptimizationObjective(g, OptimizationTarget.Maximize))], ["main", "sub", "ranged"],
+        "WAR", "SAM", 99, 0, 0, new Dictionary<string, GearItem?>(),
+        Goals: [.. goals.Select((g, i) => new StatGoal(g, StatGoalKind.Maximize, Priority: i + 1))]);
 
     private static HillClimbRunContext Context(OptimizationRequest request, BuffState buffs, IReadOnlyDictionary<string, IReadOnlyList<GearItem?>>? candidates = null) =>
         new(request, buffs, new DebuffState(), request.MainJob, request.SubJob, null, 1000, null, false,
             candidates ?? new Dictionary<string, IReadOnlyList<GearItem?>>());
+
+    private async Task<HillClimbRunContext> WsContext(BuffState buffs, IReadOnlyDictionary<string, IReadOnlyList<GearItem?>> candidates)
+    {
+        var naegling = await ItemAsync("main", "Naegling");
+        var toad = (await factory.Services.GetRequiredService<IRepository<Enemy>>().GetAllAsync()).First(e => e.Name == "Apex Knight Lugcrawler");
+        var request = GoalRunScorer.PrepareRequest(new OptimizationRequest([], ["main", "sub", "ranged"], "WAR", "SAM", 99, 0, 0,
+            new Dictionary<string, GearItem?> { ["main"] = naegling },
+            SelectedWeaponSkill: "Savage Blade", SelectedTpLevel: 1500, SelectedEnemyId: toad.Id.ToString(),
+            Goals: [new("WS Damage", StatGoalKind.Maximize)]));
+        return new(request, buffs, new DebuffState(), "WAR", "SAM", "Savage Blade", 1500, new EnemyDto(toad), false, candidates);
+    }
 
     private static double[] Read(IHillClimbRunStats run, IReadOnlyDictionary<string, GearItem?> set)
     {
@@ -92,7 +100,6 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
         withSet.Warnings.Should().ContainSingle(w => w.Subject == "Gear").Which.Message.Should().Contain("Old Hat QA").And.NotContain("Old Ring QA");
     }
 
-    /// <summary>Review Focus 4: the same set with and without Haste II and Valor Minuet V gives other goal values, also in a worker.</summary>
     [Fact]
     public async Task Buffs_ReachTheHillClimb_LocallyAndInAWorker()
     {
@@ -111,25 +118,31 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
         buffed[0].Should().BeGreaterThan(plain[0], "Valor Minuet V adds Attack");
         buffed[1].Should().BeGreaterThan(plain[1], "Haste II adds magic haste");
 
-        // The wire carries the buffs, so a worker scores the buffed run as the page does.
+        var wsPlain = await WsContext(new BuffState(), new Dictionary<string, IReadOnlyList<GearItem?>> { ["head"] = [null, head] });
+        var wsBuffed = wsPlain with { Buffs = HasteAndMinuet() };
+        var wsSet = new Dictionary<string, GearItem?>(set) { ["main"] = wsPlain.Request.CurrentGear["main"] };
         var host = new HillClimbWorkerHost(Core());
-        foreach (var ctx in new[] { plainCtx, buffedCtx })
+        var workerScores = new List<double[]>();
+        foreach (var ctx in new[] { wsPlain, wsBuffed })
         {
             var runId = Guid.NewGuid();
             host.Start(HillClimbWire.SerializeStart(runId, ctx));
-            var (_, fitness) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(
-                HillClimbWire.SerializeCandidates(runId, HillClimbItemIndex.For(ctx), set, "head", [head])));
-            fitness[0]![0].Should().Be((await core.EvaluateCandidateAsync(ctx, set, "head", head))![0]);
+            host.Context!.Buffs.Haste2.Should().Be(ctx.Buffs.Haste2);
+            host.Context.Buffs.Song1.Should().Be(ctx.Buffs.Song1);
+            var (_, scores) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(
+                HillClimbWire.SerializeCandidates(runId, HillClimbItemIndex.For(ctx), wsSet, "head", [head])));
+            scores[0]!.Should().Equal((await core.EvaluateCandidateAsync(ctx, wsSet, "head", head))!);
+            workerScores.Add(scores[0]!);
         }
-        (await core.EvaluateCandidateAsync(buffedCtx, set, "head", head))![0]
-            .Should().BeGreaterThan((await core.EvaluateCandidateAsync(plainCtx, set, "head", head))![0]);
+        HillClimbScore.IsBetter(workerScores[1], workerScores[0]).Should().BeTrue("Valor Minuet V adds Attack, so the buffed WS Damage is higher in the worker");
     }
 
-    /// <summary>Review Focus 4 through the service: the page's buffs (OptimizerState) change the run's score.</summary>
     [Fact]
-    public async Task OptimizeAsync_ScoresWithThePagesBuffs()
+    public async Task OptimizeGoals_ScoresWithThePagesBuffs()
     {
         var head = await ItemAsync("head", "Nyame Helm");
+        var naegling = await ItemAsync("main", "Naegling");
+        var toad = (await factory.Services.GetRequiredService<IRepository<Enemy>>().GetAllAsync()).First(e => e.Name == "Apex Knight Lugcrawler");
         var gear = new Mock<IGearService>();
         gear.Setup(m => m.GetEquipmentBySlot(It.IsAny<string>()))
             .ReturnsAsync((string slot) => slot == "head" ? [head] : new List<GearItem>());
@@ -143,16 +156,19 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
             }
             return new OptimizationService(gear.Object, factory.Services.GetRequiredService<ITraitService>(), state,
                 factory.Services.GetRequiredService<PlayerState>(), factory.Services.GetRequiredService<IHillClimbStatSource>(),
-                new Mock<IRepository<Enemy>>().Object) { YieldAsync = () => Task.CompletedTask };
+                factory.Services.GetRequiredService<IRepository<Enemy>>()) { YieldAsync = () => Task.CompletedTask };
         }
-        var request = Request("Attack");
+        var request = new OptimizationRequest([], ["main", "sub", "ranged"], "WAR", "SAM", 99, 0, 0,
+            new Dictionary<string, GearItem?> { ["main"] = naegling },
+            SelectedWeaponSkill: "Savage Blade", SelectedTpLevel: 1500, SelectedEnemyId: toad.Id.ToString(),
+            Goals: [new("WS Damage", StatGoalKind.Maximize)]);
         var ct = TestContext.Current.CancellationToken;
 
-        var plain = await Service(false).OptimizeAsync(request, ct);
-        var buffed = await Service(true).OptimizeAsync(request, ct);
+        var plain = await Service(false).OptimizeGoalsAsync(request, ct: ct);
+        var buffed = await Service(true).OptimizeGoalsAsync(request, ct: ct);
 
         plain.BestSet["head"]!.Name.Should().Be("Nyame Helm");
-        buffed.FitnessScore.Should().BeGreaterThan(plain.FitnessScore);
+        buffed.Totals.Single().Raw.Should().BeGreaterThan(plain.Totals.Single().Raw);
     }
 
     [Fact]
@@ -174,10 +190,6 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
         host.Context!.Request.Build.Should().BeNull();
     }
 
-    /// <summary>
-    /// Review Focus 5: a worker's container (as UI.Wasm.Worker builds it, over the shipped static data) builds the engine's
-    /// GameData once, at init, and no run or batch builds it again; its fitness is the page's.
-    /// </summary>
     [Fact]
     public async Task Worker_BuildsGameDataOnce_ForAllRunsAndBatches()
     {
@@ -197,18 +209,20 @@ public class EngineHillClimbStatsTests(WebApplicationFactory<Program> factory) :
         var heads = (await factory.Services.GetRequiredService<IGearService>().GetEquipmentBySlot("head")).Take(30).ToList();
         var page = Core();
         var set = AllSlots.ToDictionary(s => s, _ => (GearItem?)null);
+        set["main"] = await ItemAsync("main", "Naegling");
         foreach (var buffs in new[] { new BuffState(), HasteAndMinuet() })
         {
-            var ctx = Context(Request("HP", "Attack", "DT"), buffs, new Dictionary<string, IReadOnlyList<GearItem?>> { ["head"] = [null, .. heads] });
+            var ctx = await WsContext(buffs, new Dictionary<string, IReadOnlyList<GearItem?>> { ["head"] = [null, .. heads] });
             var runId = Guid.NewGuid();
             host.Start(HillClimbWire.SerializeStart(runId, ctx));
             foreach (var batch in heads.Chunk(10))
             {
-                var (_, fitness) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(
+                var (_, scores) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(
                     HillClimbWire.SerializeCandidates(runId, HillClimbItemIndex.For(ctx), set, "head", [.. batch])));
                 var expected = new List<double[]?>();
                 foreach (var item in batch) expected.Add(await page.EvaluateCandidateAsync(ctx, set, "head", item));
-                fitness.Select(s => s?[0]).Should().Equal(expected.Select(s => s?[0]));
+                scores.Should().HaveCount(expected.Count);
+                for (var i = 0; i < expected.Count; i++) scores[i].Should().Equal(expected[i]);
             }
         }
 

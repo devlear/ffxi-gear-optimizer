@@ -15,7 +15,6 @@ using Moq;
 
 namespace FFXIGearOptimizer.Tests.Mechanics;
 
-/// <summary>A Hill Climb goal run (WS Damage, Spell Damage or Time to TP among the Builder's goals) returns a Builder result.</summary>
 public class GoalHillClimbTests
 {
     private const string WsDamage = "WS Damage";
@@ -42,7 +41,7 @@ public class GoalHillClimbTests
 
     private static OptimizationService Service(Dictionary<string, List<GearItem>> gear, bool cooperative = false, Func<Task>? yieldAsync = null,
         Action<IReadOnlyDictionary<string, GearItem?>>? onRead = null, int batchSize = OptimizationService.DefaultCooperativeBatchSize,
-        Func<IReadOnlyDictionary<string, GearItem?>, double>? timeToTp = null)
+        Func<IReadOnlyDictionary<string, GearItem?>, double>? timeToTp = null, bool allowStatOnlyGoals = false, bool disableNarrowing = false)
     {
         var gearService = new Mock<IGearService>();
         gearService.Setup(m => m.GetEquipmentBySlot(It.IsAny<string>()))
@@ -58,6 +57,8 @@ public class GoalHillClimbTests
                 return Damage(set);
             }), new Mock<IRepository<Enemy>>().Object)
         {
+            AllowStatOnlyGoals = allowStatOnlyGoals,
+            DisableNarrowing = disableNarrowing,
             ForceCooperative = cooperative,
             YieldAsync = yieldAsync ?? (() => Task.CompletedTask),
             CooperativeBatchSize = batchSize,
@@ -65,7 +66,7 @@ public class GoalHillClimbTests
     }
 
     private static OptimizationRequest Request(List<StatGoal>? goals) => new(
-        [], [], [], "WAR", "NIN", 99, 0, 0, new Dictionary<string, GearItem?>(), Goals: goals);
+        [], [], "WAR", "NIN", 99, 0, 0, new Dictionary<string, GearItem?>(), Goals: goals);
 
     private static List<StatGoal> TankGoals(double reduction) =>
         [new("Physical Reduction", StatGoalKind.AtLeast, reduction), new(WsDamage, StatGoalKind.Maximize)];
@@ -229,6 +230,23 @@ public class GoalHillClimbTests
     }
 
     [Fact]
+    public async Task StatOnlyGoals_RunWhenTheSeamAllowsThem()
+    {
+        var defending = Item("Defending Ring", "Ring", new() { ["DT"] = -10 });
+        var gear = OptimizationExclusionTests.VrRingGear();
+        gear["ring1"] = [.. gear["ring1"], defending];
+        gear["ring2"] = [.. gear["ring2"], defending];
+        var service = Service(gear, allowStatOnlyGoals: true);
+
+        var result = await service.OptimizeGoalsAsync(Request([new("DT", StatGoalKind.Maximize)]), ct: TestContext.Current.CancellationToken);
+
+        result.Search.Should().Be(BuilderSearch.HillClimb);
+        result.Stopped.Should().BeFalse();
+        new[] { result.BestSet["ring1"]?.Name, result.BestSet["ring2"]?.Name }.Should().Contain("Defending Ring");
+        result.Totals.Single().Raw.Should().Be(10, "one defending ring: the same item cannot be worn twice");
+    }
+
+    [Fact]
     public async Task WithoutGoals_Throws()
     {
         var run = () => Service(Gear()).OptimizeGoalsAsync(Request(null), ct: TestContext.Current.CancellationToken);
@@ -244,32 +262,6 @@ public class GoalHillClimbTests
 
         await run.Should().ThrowAsync<ArgumentException>().WithMessage("*maximized*");
     }
-
-    [Fact]
-    public async Task OldWeightedRuns_AreUnchanged()
-    {
-        var gear = new Dictionary<string, List<GearItem>>
-        {
-            ["body"] = [new() { Name = "Strong Body", Type = "Equipment", Jobs = ["All"], STR = 30, DEX = 1 },
-                new() { Name = "Quick Body", Type = "Equipment", Jobs = ["All"], STR = 10, DEX = 25 }],
-            ["head"] = [new() { Name = "Strong Hat", Type = "Equipment", Jobs = ["All"], STR = 12 },
-                new() { Name = "Quick Hat", Type = "Equipment", Jobs = ["All"], STR = 2, DEX = 15 }],
-            ["ring1"] = [new() { Name = "Ring A", Type = "Equipment", Jobs = ["All"], STR = 5, DEX = 5 }],
-        };
-        var request = new OptimizationRequest(
-            [new("STR", OptimizationTarget.Maximize, 2), new("DEX", OptimizationTarget.Maximize, 1)],
-            [new("DEX", ConstraintOperator.GreaterThanOrEqual, 30)], [], "WAR", "NIN", 99, 0, 0, new Dictionary<string, GearItem?>());
-
-        var result = await Service(gear).OptimizeAsync(request, TestContext.Current.CancellationToken);
-
-        result.BestSet.Where(kv => kv.Value != null).ToDictionary(kv => kv.Key, kv => kv.Value!.Name).Should().BeEquivalentTo(
-            new Dictionary<string, string> { ["body"] = "Quick Body", ["head"] = "Strong Hat", ["ring1"] = "Ring A" });
-        result.FitnessScore.Should().Be(PinnedFitness);
-        result.Status.Should().Be(PinnedStatus);
-    }
-
-    private const double PinnedFitness = 84;
-    private const string PinnedStatus = "No further improvement found";
 
     [Fact]
     public async Task ReportsProgress()
@@ -294,6 +286,34 @@ public class GoalHillClimbTests
         var named = result.BestSet.Where(kv => kv.Value != null).ToDictionary(kv => kv.Key, kv => kv.Value!.Name);
         progress.Reports[^1].BestSet.Should().NotBeNullOrEmpty().And.BeEquivalentTo(named);
         progress.Reports.SelectMany(p => p.BestSet?.Keys ?? []).Should().OnlyContain(k => BuilderResultSummary.SlotOrder.Contains(k));
+    }
+
+    [Fact]
+    public async Task TwoSlotSwap_TreatsASameNameDifferentInstanceAsTheSeedItem()
+    {
+        var seedTwin = Item("Twin Ring", "Ring", damage: 100);
+        var copyTwin = Item("Twin Ring", "Ring", damage: 100);
+        var third = Item("Third Ring", "Ring", damage: 10);
+        var anchor = Item("Anchor Ring", "Ring", damage: 100);
+        var other = Item("Other Ring", "Ring", damage: 10);
+        var gear = new Dictionary<string, List<GearItem>> { ["ring1"] = [seedTwin, copyTwin, third], ["ring2"] = [anchor, other] };
+        var pairedWithOther = new List<GearItem?>();
+        var service = Service(gear, disableNarrowing: true, onRead: set =>
+        {
+            if (set.GetValueOrDefault("ring2") == other) lock (pairedWithOther) pairedWithOther.Add(set.GetValueOrDefault("ring1"));
+        });
+        var request = Request([new(WsDamage, StatGoalKind.Maximize)]) with
+        {
+            CurrentGear = new Dictionary<string, GearItem?> { ["ring1"] = seedTwin, ["ring2"] = anchor },
+        };
+
+        var result = await service.OptimizeGoalsAsync(request, ct: TestContext.Current.CancellationToken);
+
+        result.Stopped.Should().BeFalse();
+        result.BestSet["ring1"].Should().BeSameAs(seedTwin);
+        result.BestSet["ring2"].Should().BeSameAs(anchor);
+        pairedWithOther.Should().Contain(third, "the pair search ran and tried the other ring1 candidate");
+        pairedWithOther.Should().NotContain(copyTwin, "a same-name item is the seed item, not a change");
     }
 
     private sealed class Recorder(Action<BuilderProgress>? onReport = null) : IProgress<BuilderProgress>

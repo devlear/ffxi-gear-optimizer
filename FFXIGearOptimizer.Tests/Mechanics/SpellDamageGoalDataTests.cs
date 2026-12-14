@@ -1,4 +1,5 @@
 using AwesomeAssertions;
+using FFXIGearOptimizer.Core.Builder;
 using FFXIGearOptimizer.Core.Combat.Models;
 using FFXIGearOptimizer.Core.Enemies.Models;
 using FFXIGearOptimizer.Core.Engine;
@@ -18,10 +19,6 @@ using Moq;
 
 namespace FFXIGearOptimizer.Tests.Mechanics;
 
-/// <summary>
-/// The hill-climb's spell damage goal (and a magical weapon skill through "WS Damage") on real gear, spells and enemies:
-/// the reported damage is the engine's, the worker gives the local fitness, and narrowing loses nothing.
-/// </summary>
 public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
     private static readonly string[] AllSlots =
@@ -38,11 +35,8 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
     private async Task<Spell> SpellNamed(string name) =>
         (await Sp.GetRequiredService<IRepository<Spell>>().GetAllAsync()).First(s => s.Name == name);
 
-    /// <summary>
-    /// A hill climb over the real gear (or <paramref name="gear"/>, a subset of it), the real mapper and calculator, and
-    /// <paramref name="state"/>'s buffs.
-    /// </summary>
-    private OptimizationService Service(OptimizerState state, bool disableNarrowing = false, Dictionary<string, List<GearItem>>? gear = null)
+    private OptimizationService Service(OptimizerState state, bool disableNarrowing = false, Dictionary<string, List<GearItem>>? gear = null,
+        bool allowStatOnlyGoals = false)
     {
         IGearService gearService = Sp.GetRequiredService<IGearService>();
         if (gear != null)
@@ -56,6 +50,7 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
             state, Sp.GetRequiredService<PlayerState>(), Sp.GetRequiredService<IHillClimbStatSource>(), Sp.GetRequiredService<IRepository<Enemy>>(),
             spellRepository: Sp.GetRequiredService<IRepository<Spell>>())
         {
+            AllowStatOnlyGoals = allowStatOnlyGoals,
             DisableNarrowing = disableNarrowing,
         };
     }
@@ -68,11 +63,10 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
         return state;
     }
 
-    private async Task<OptimizationRequest> StoneViBurst(List<OptimizationObjective> objectives, List<string>? locked = null) => new(
-        objectives, [], locked ?? ["main", "sub", "ranged"], "BLM", "RDM", 99, 0, 0, new Dictionary<string, GearItem?>(),
+    private async Task<OptimizationRequest> StoneViBurst(List<StatGoal> goals, List<string>? locked = null) => new(
+        [], locked ?? ["main", "sub", "ranged"], "BLM", "RDM", 99, 0, 0, new Dictionary<string, GearItem?>(), Goals: goals,
         SelectedEnemyId: (await Enemy("Apex Knight Lugcrawler")).Id.ToString(), SelectedSpell: "Stone VI", MagicBurst: true);
 
-    /// <summary>The spell's damage on <paramref name="set"/>, cast by the engine calculator with the request's build.</summary>
     private async Task<double> DirectCast(Dictionary<string, GearItem?> set, BuffState buffs, OptimizationRequest request)
     {
         var engine = Sp.GetRequiredService<EngineCalculator>();
@@ -88,12 +82,12 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
     public async Task StoneVi_BurstOnApexToad_ReportedDamageIsCastSpellOnTheChosenSet()
     {
         var state = SandstormState();
-        var request = await StoneViBurst([new(HillClimbEvaluatorCore.SpellDamage, OptimizationTarget.Maximize)]);
+        var request = await StoneViBurst([new(EngineStatNames.SpellDamage, StatGoalKind.Maximize)]);
 
-        var result = await Service(state).OptimizeAsync(request, TestContext.Current.CancellationToken);
+        var result = await Service(state).OptimizeGoalsAsync(request, ct: TestContext.Current.CancellationToken);
 
         double direct = await DirectCast(result.BestSet, state.Buffs, request);
-        result.FitnessScore.Should().Be(direct);
+        result.Totals.Single().Raw.Should().Be(direct);
         direct.Should().BeGreaterThan(await DirectCast(AllSlots.ToDictionary(s => s, _ => (GearItem?)null), state.Buffs, request),
             "the chosen set out-damages no gear at all");
         result.BestSet.Values.Count(i => i != null).Should().BeGreaterThan(8);
@@ -105,21 +99,19 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
     {
         var head = (await Sp.GetRequiredService<IGearService>().GetEquipmentBySlot("head"))
             .Where(i => i.Jobs.Contains("blm", StringComparer.OrdinalIgnoreCase)).OrderByDescending(i => i.INT + i.MagicAttack).First();
-        var request = (await StoneViBurst([new(HillClimbEvaluatorCore.SpellDamage, OptimizationTarget.Maximize)],
+        var request = (await StoneViBurst([new(EngineStatNames.SpellDamage, StatGoalKind.Maximize)],
             AllSlots.Where(s => s != "head").ToList())) with { CurrentGear = new Dictionary<string, GearItem?> { ["head"] = head } };
 
         using var scope = Sp.CreateScope();
-        var result = await scope.ServiceProvider.GetRequiredService<IOptimizationService>().OptimizeAsync(request, TestContext.Current.CancellationToken);
+        var result = await scope.ServiceProvider.GetRequiredService<IOptimizationService>().OptimizeGoalsAsync(request, ct: TestContext.Current.CancellationToken);
 
-        result.FitnessScore.Should().BeGreaterThan(0, "the DI-built service finds Stone VI in the spell repository");
+        result.Totals.Single().Raw.Should().BeGreaterThan(0, "the DI-built service finds Stone VI in the spell repository");
     }
 
     [Fact]
     [Trait("Category", "Data")]
     public async Task NukeRun_NarrowedEqualsUnnarrowed()
     {
-        // A slice of the real BLM gear, so the unnarrowed run stays quick: every 4th item per slot, plus the items with the
-        // most INT + Magic Attack + Magic Damage, so the slice holds real nuking gear for narrowing to compare.
         var all = Sp.GetRequiredService<IGearService>();
         var gear = new Dictionary<string, List<GearItem>>();
         foreach (var slot in AllSlots)
@@ -132,27 +124,27 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
 
         var state = SandstormState();
         var request = await StoneViBurst(
-            [new(HillClimbEvaluatorCore.SpellDamage, OptimizationTarget.Maximize, 10), new("HP", OptimizationTarget.Maximize, 1)],
+            [new(EngineStatNames.SpellDamage, StatGoalKind.Maximize), new("HP", StatGoalKind.Maximize, Priority: 2)],
             ["main", "sub", "ranged", "ammo"]);
 
-        var unnarrowed = await Service(state, disableNarrowing: true, gear: gear).OptimizeAsync(request, TestContext.Current.CancellationToken);
+        var unnarrowed = await Service(state, disableNarrowing: true, gear: gear).OptimizeGoalsAsync(request, ct: TestContext.Current.CancellationToken);
         var narrowedService = Service(state, gear: gear);
-        var narrowed = await narrowedService.OptimizeAsync(request, TestContext.Current.CancellationToken);
+        var narrowed = await narrowedService.OptimizeGoalsAsync(request, ct: TestContext.Current.CancellationToken);
 
         narrowedService.LastDiagnostics!.Narrowed.Should().BeTrue();
         narrowedService.LastDiagnostics.CandidatesAfter.Values.Sum().Should().BeLessThan(narrowedService.LastDiagnostics.CandidatesBefore.Values.Sum());
-        // Equally fit items can differ between the two (narrowing keeps one of a tied group), so the fitness is compared.
-        narrowed.FitnessScore.Should().Be(unnarrowed.FitnessScore);
+        narrowed.ShouldMatch(unnarrowed);
     }
 
     [Fact]
     [Trait("Category", "Data")]
-    public async Task NukeRun_WorkerFitness_MatchesLocalFitness()
+    public async Task NukeRun_WorkerScores_MatchLocalScores()
     {
         var core = new HillClimbEvaluatorCore(Sp.GetRequiredService<IHillClimbStatSource>());
         var gear = Sp.GetRequiredService<IGearService>();
         var state = SandstormState();
-        var request = await StoneViBurst([new(HillClimbEvaluatorCore.SpellDamage, OptimizationTarget.Maximize, 10), new("HP", OptimizationTarget.Maximize)]);
+        var request = GoalRunScorer.PrepareRequest(await StoneViBurst(
+            [new(EngineStatNames.SpellDamage, StatGoalKind.Maximize), new("HP", StatGoalKind.Maximize, Priority: 2)]));
 
         var candidates = new Dictionary<string, IReadOnlyList<GearItem?>>();
         foreach (var slot in new[] { "head", "body", "waist", "neck" })
@@ -173,13 +165,13 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
 
         foreach (var (slot, items) in candidates)
         {
-            var (_, fitness) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(
+            var (_, scores) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(
                 HillClimbWire.SerializeCandidates(runId, index, bestSet, slot, items)));
             var expected = new List<double[]?>();
             foreach (var item in items) expected.Add(await core.EvaluateCandidateAsync(ctx, bestSet, slot, item));
 
-            fitness.Select(s => s?[0]).Should().Equal(expected.Select(s => s?[0]), $"slot {slot}");
-            fitness.Where(f => f != null).Select(f => f![0]).Distinct().Should().HaveCountGreaterThan(1, $"slot {slot} compares real, differing spell damage");
+            GoalRunAsserts.Scores(scores).Should().Equal(GoalRunAsserts.Scores(expected), $"slot {slot}");
+            GoalRunAsserts.Scores(scores.Where(f => f != null)).Distinct().Should().HaveCountGreaterThan(1, $"slot {slot} compares real, differing spell damage");
         }
     }
 
@@ -187,7 +179,7 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
     public void WireFormat_RoundTrip_SpellAndBurst()
     {
         var spell = new Spell { Id = 3, Name = "Doton: San", Type = SpellType.Ninjutsu, Element = "Earth", Tier = "San", MpCost = 0, Jobs = ["nin"] };
-        var request = new OptimizationRequest([new(HillClimbEvaluatorCore.SpellDamage, OptimizationTarget.Maximize)], [], [], "NIN", "WAR", 99, 0, 0,
+        var request = new OptimizationRequest([new(EngineStatNames.SpellDamage, OptimizationTarget.Maximize)], [], "NIN", "WAR", 99, 0, 0,
             new Dictionary<string, GearItem?>(), SelectedEnemyId: "4", SelectedSpell: "Doton: San", MagicBurst: true);
         var ctx = new HillClimbRunContext(request, new BuffState(), new DebuffState(), "NIN", "WAR", null, 1000, new EnemyDto { Name = "E" },
             false, new Dictionary<string, IReadOnlyList<GearItem?>>(), spell, MagicBurst: true);
@@ -216,18 +208,18 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
         var toad = await Enemy("Apex Knight Lugcrawler");
         var state = new OptimizerState();
         var request = new OptimizationRequest(
-            [new("WS Damage", OptimizationTarget.Maximize)], [], ["main", "sub", "ranged"], "RDM", "DRK", 99, 0, 0,
+            [], ["main", "sub", "ranged"], "RDM", "DRK", 99, 0, 0,
             new Dictionary<string, GearItem?> { ["main"] = naegling },
-            SelectedWeaponSkill: "Sanguine Blade", SelectedTpLevel: 2000, SelectedEnemyId: toad.Id.ToString());
+            SelectedWeaponSkill: "Sanguine Blade", SelectedTpLevel: 2000, SelectedEnemyId: toad.Id.ToString(),
+            Goals: [new("WS Damage", StatGoalKind.Maximize)]);
 
-        var result = await Service(state).OptimizeAsync(request, TestContext.Current.CancellationToken);
+        var result = await Service(state).OptimizeGoalsAsync(request, ct: TestContext.Current.CancellationToken);
 
         var ws = await sp.GetRequiredService<ICalculatorService>().CalculateWsAsync(new WsCalculationRequest(
             "RDM", "DRK", result.BestSet.Where(kv => kv.Value != null).ToDictionary(kv => kv.Key, kv => kv.Value!), new EnemyDto(toad),
             "Sanguine Blade", 2000, state.Buffs, state.Debuffs, BuildInputs.From(request)));
-        // The hill climb and the calculator are the same engine figure.
         ws.Status.Should().Be(CalculationStatus.Ok, ws.Reason);
-        result.FitnessScore.Should().Be(ws.Damage);
+        result.Totals.Single().Raw.Should().Be(ws.Damage);
 
         var bare = await sp.GetRequiredService<ICalculatorService>().CalculateWsAsync(new WsCalculationRequest(
             "RDM", "DRK", new Dictionary<string, GearItem> { ["main"] = naegling }, new EnemyDto(toad), "Sanguine Blade", 2000, state.Buffs, state.Debuffs,
@@ -259,13 +251,17 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
         result.Damage.Should().Be(direct.Damage).And.BeGreaterThan(calm.Damage, "Sandstorm II is weather of the spell's element");
     }
 
-    // --- Cast Time and Recast goals (SpellTiming), which never cast the spell ---
+    private OptimizationRequest CastingRequest(string job, string sub, string spell, List<StatGoal> goals, BuffState buffs, List<string>? locked = null)
+    {
+        var request = new OptimizationRequest([], locked ?? ["main", "sub", "ranged"], job, sub, 99, 0, 0,
+            new Dictionary<string, GearItem?>(), SelectedSpell: spell, Goals: goals);
+        var engine = Sp.GetRequiredService<EngineCalculator>();
+        return request with
+        {
+            StatBase = BuilderStatBase.Compute(engine, engine.CreateSetup(job, sub, buffs, BuildInputs.From(request))).Base,
+        };
+    }
 
-    private async Task<OptimizationRequest> CastingRequest(string job, string sub, string spell, string goal, List<string>? locked = null) => new(
-        [new(goal, OptimizationTarget.Minimize, 10)], [], locked ?? ["main", "sub", "ranged"], job, sub, 99, 0, 0,
-        new Dictionary<string, GearItem?>(), SelectedSpell: spell);
-
-    /// <summary>The seconds the calculator shows for <paramref name="set"/> (the engine's stats plus the gear's timing keys).</summary>
     private double TimingOf(Dictionary<string, GearItem?> set, string job, string sub, Spell spell, BuffState buffs, string goal,
         OptimizationRequest request)
     {
@@ -286,13 +282,14 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
     {
         var state = new OptimizerState();
         var spell = await SpellNamed(spellName);
-        var request = await CastingRequest(job, sub, spellName, goal);
+        var request = CastingRequest(job, sub, spellName, [new(goal, StatGoalKind.Minimize)], state.Buffs);
+        var service = Service(state, allowStatOnlyGoals: true);
 
-        var result = await Service(state).OptimizeAsync(request, TestContext.Current.CancellationToken);
+        var result = await service.OptimizeGoalsAsync(request, ct: TestContext.Current.CancellationToken);
 
         double seconds = TimingOf(result.BestSet, job, sub, spell, state.Buffs, goal, request);
         double bare = TimingOf(new Dictionary<string, GearItem?>(), job, sub, spell, state.Buffs, goal, request);
-        result.FitnessScore.Should().BeApproximately(-10 * seconds, 1e-9);
+        result.Totals.Single().Raw.Should().BeApproximately(seconds, 1e-9);
         seconds.Should().BeLessThan(bare, "the run finds casting gear");
     }
 
@@ -300,7 +297,6 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
     [Trait("Category", "Data")]
     public async Task CureCastTime_NarrowedEqualsUnnarrowed()
     {
-        // A slice of the real WHM gear (every 4th item plus the 10 with the most Fast Cast and Cure casting time per slot).
         var all = Sp.GetRequiredService<IGearService>();
         var gear = new Dictionary<string, List<GearItem>>();
         static double Casting(GearItem i) =>
@@ -315,16 +311,15 @@ public class SpellDamageGoalDataTests(WebApplicationFactory<Program> factory) : 
         }
 
         var state = new OptimizerState();
-        var request = (await CastingRequest("WHM", "SCH", "Cure IV", "Cast Time", ["main", "sub", "ranged", "ammo"])) with
-        {
-            Objectives = [new("Cast Time", OptimizationTarget.Minimize, 10), new("HP", OptimizationTarget.Maximize, 1)],
-        };
+        var request = CastingRequest("WHM", "SCH", "Cure IV",
+            [new("Cast Time", StatGoalKind.Minimize), new("HP", StatGoalKind.Maximize, Priority: 2),
+                new("WS Damage", StatGoalKind.Maximize, Priority: 3)], state.Buffs, ["main", "sub", "ranged", "ammo"]);
 
-        var unnarrowed = await Service(state, disableNarrowing: true, gear: gear).OptimizeAsync(request, TestContext.Current.CancellationToken);
+        var unnarrowed = await Service(state, disableNarrowing: true, gear: gear).OptimizeGoalsAsync(request, ct: TestContext.Current.CancellationToken);
         var narrowedService = Service(state, gear: gear);
-        var narrowed = await narrowedService.OptimizeAsync(request, TestContext.Current.CancellationToken);
+        var narrowed = await narrowedService.OptimizeGoalsAsync(request, ct: TestContext.Current.CancellationToken);
 
         narrowedService.LastDiagnostics!.Narrowed.Should().BeTrue();
-        narrowed.FitnessScore.Should().Be(unnarrowed.FitnessScore);
+        GoalRunAsserts.Raws(narrowed).Should().Equal(GoalRunAsserts.Raws(unnarrowed));
     }
 }

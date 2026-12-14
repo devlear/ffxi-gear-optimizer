@@ -38,7 +38,7 @@ internal sealed class GoalRunScorer
         var nuke = engineGoals.Any(g => string.Equals(g.Stat, EngineStatNames.SpellDamage, StringComparison.OrdinalIgnoreCase));
         return request with
         {
-            Objectives = engineGoals, Constraints = [],
+            Objectives = engineGoals,
             SelectedWeaponSkill = nuke ? null : request.SelectedWeaponSkill,
         };
     }
@@ -81,10 +81,6 @@ internal sealed class GoalRunScorer
         return score;
     }
 
-    /// <summary>
-    /// The item's goal vector in <paramref name="slot"/>, computed once per item: a candidate of the slot by reference, any other
-    /// item (locked or kept gear, which a worker decodes as a new copy in every batch) by slot and name.
-    /// </summary>
     public double[] ItemVector(string slot, GearItem item)
     {
         var listed = _listed.GetOrAdd(slot, s => new HashSet<GearItem>(

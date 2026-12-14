@@ -1,4 +1,5 @@
 using AwesomeAssertions;
+using FFXIGearOptimizer.Core.Builder;
 using FFXIGearOptimizer.Core.Combat.Models;
 using FFXIGearOptimizer.Core.Engine;
 using FFXIGearOptimizer.Core.Enemies.Models;
@@ -20,10 +21,6 @@ using Moq;
 
 namespace FFXIGearOptimizer.Tests.Mechanics;
 
-/// <summary>
-/// The hill-climb's "Spell Damage" goal. The search over made-up gear uses a stand-in damage (<see cref="TestStatSource"/>); the
-/// figure itself is the engine calculator's (<see cref="SpellDamageGoalEngineTests"/>).
-/// </summary>
 public class SpellDamageGoalTests
 {
     internal static readonly string[] AllSlots =
@@ -49,8 +46,7 @@ public class SpellDamageGoalTests
     private static GearItem MageHat => new() { Name = "Mage Hat", Jobs = AllJobs, Type = "Equipment", INT = 30, MagicAttack = 40, MagicAccuracy = 30 };
     private static GearItem WarriorHelm => new() { Name = "Warrior Helm", Jobs = AllJobs, Type = "Equipment", STR = 40, Attack = 40, Accuracy = 40 };
 
-    /// <summary>A stand-in spell damage that rises with INT, Magic Attack and Magic Accuracy.</summary>
-    private static TestStatSource NukeStats() => new((_, goal, set) => goal == HillClimbEvaluatorCore.SpellDamage
+    private static TestStatSource NukeStats() => new((_, goal, set) => goal == EngineStatNames.SpellDamage
         ? 1000 + set.Values.Where(i => i != null).Sum(i => i!.INT * 3 + i.MagicAttack * 5 + i.MagicAccuracy)
         : null);
 
@@ -72,14 +68,19 @@ public class SpellDamageGoalTests
             spellRepository: spells.Object)
         {
             DisableNarrowing = disableNarrowing,
+            AllowStatOnlyGoals = true,
             ForceCooperative = cooperative,
             YieldAsync = () => Task.CompletedTask,
         };
     }
 
     internal static OptimizationRequest NukeRequest(List<OptimizationObjective> objectives, bool burst = true) => new(
-        objectives, [], ["main", "sub", "ranged"], "BLM", "RDM", 99, 0, 0, new Dictionary<string, GearItem?>(),
+        objectives, ["main", "sub", "ranged"], "BLM", "RDM", 99, 0, 0, new Dictionary<string, GearItem?>(),
         SelectedEnemyId: "7", SelectedSpell: "Stone VI", MagicBurst: burst);
+
+    internal static OptimizationRequest NukeGoalRequest(List<StatGoal> goals, bool burst = true) => new(
+        [], ["main", "sub", "ranged"], "BLM", "RDM", 99, 0, 0, new Dictionary<string, GearItem?>(),
+        SelectedEnemyId: "7", SelectedSpell: "Stone VI", MagicBurst: burst, Goals: goals);
 
     [Theory]
     [InlineData(false)]
@@ -88,18 +89,18 @@ public class SpellDamageGoalTests
     {
         var gear = new Dictionary<string, List<GearItem>> { ["head"] = [WarriorHelm, MageHat] };
 
-        var nuke = await Service(gear, NukeStats(), cooperative: cooperative).OptimizeAsync(
-            NukeRequest([new(HillClimbEvaluatorCore.SpellDamage, OptimizationTarget.Maximize)]), TestContext.Current.CancellationToken);
-        var melee = await Service(gear, NukeStats(), cooperative: cooperative).OptimizeAsync(
-            NukeRequest([new("STR", OptimizationTarget.Maximize)]), TestContext.Current.CancellationToken);
+        var nuke = await Service(gear, NukeStats(), cooperative: cooperative).OptimizeGoalsAsync(
+            NukeGoalRequest([new(EngineStatNames.SpellDamage, StatGoalKind.Maximize)]), ct: TestContext.Current.CancellationToken);
+        var melee = await Service(gear, NukeStats(), cooperative: cooperative).OptimizeGoalsAsync(
+            NukeGoalRequest([new("STR", StatGoalKind.Maximize)]), ct: TestContext.Current.CancellationToken);
 
         nuke.BestSet["head"]!.Name.Should().Be("Mage Hat");
-        nuke.FitnessScore.Should().BeGreaterThan(0, "the fitness is the spell's damage");
+        nuke.Totals.Single().Raw.Should().Be(1000 + 30 * 3 + 40 * 5 + 30, "the goal's value is the spell's damage");
         melee.BestSet["head"]!.Name.Should().Be("Warrior Helm", "the same gear with a melee goal picks the melee item");
     }
 
     [Fact]
-    public async Task SpellGoal_CombinesWithConstraints()
+    public async Task SpellGoal_CombinesWithRequirements()
     {
         var dtHat = new GearItem
         {
@@ -108,15 +109,13 @@ public class SpellDamageGoalTests
         };
         var gear = new Dictionary<string, List<GearItem>> { ["head"] = [MageHat, dtHat] };
 
-        var result = await Service(gear, NukeStats()).OptimizeAsync(
-            NukeRequest([new(HillClimbEvaluatorCore.SpellDamage, OptimizationTarget.Maximize)]) with
-            {
-                Constraints = [new("DT", ConstraintOperator.GreaterThanOrEqual, 10)],
-            },
-            TestContext.Current.CancellationToken);
+        var result = await Service(gear, NukeStats()).OptimizeGoalsAsync(
+            NukeGoalRequest([new("DT", StatGoalKind.AtLeast, 10), new(EngineStatNames.SpellDamage, StatGoalKind.Maximize)]),
+            ct: TestContext.Current.CancellationToken);
 
         result.BestSet["head"]!.Name.Should().Be("Tank Hat", "the DT floor wins over raw spell damage");
-        result.FitnessScore.Should().BeGreaterThan(0);
+        result.RequirementsMet.Should().BeTrue();
+        result.Totals.Single(t => t.StatId == EngineStatNames.SpellDamage).Raw.Should().BePositive();
     }
 
     [Fact]
@@ -124,13 +123,12 @@ public class SpellDamageGoalTests
     {
         var gear = OptimizationExclusionTests.MixedStatGear();
         gear["head"] = [.. gear["head"], MageHat, WarriorHelm];
-        var request = NukeRequest([new(HillClimbEvaluatorCore.SpellDamage, OptimizationTarget.Maximize, 10), new("HP", OptimizationTarget.Maximize)]);
+        var request = NukeGoalRequest([new(EngineStatNames.SpellDamage, StatGoalKind.Maximize), new("HP", StatGoalKind.Maximize, Priority: 2)]);
 
-        var unnarrowed = await Service(gear, NukeStats(), disableNarrowing: true).OptimizeAsync(request, TestContext.Current.CancellationToken);
-        var narrowed = await Service(gear, NukeStats()).OptimizeAsync(request, TestContext.Current.CancellationToken);
+        var unnarrowed = await Service(gear, NukeStats(), disableNarrowing: true).OptimizeGoalsAsync(request, ct: TestContext.Current.CancellationToken);
+        var narrowed = await Service(gear, NukeStats()).OptimizeGoalsAsync(request, ct: TestContext.Current.CancellationToken);
 
-        // Equally fit items can differ between the two (narrowing keeps one of a tied group), so the fitness is compared.
-        narrowed.FitnessScore.Should().Be(unnarrowed.FitnessScore);
+        GoalRunAsserts.Raws(narrowed).Should().Equal(GoalRunAsserts.Raws(unnarrowed));
     }
 
     [Theory]
@@ -151,12 +149,10 @@ public class SpellDamageGoalTests
         GearWeather.StormSpell(null).Should().Be("None");
     }
 
-    // ---- Narrowing ----
-
     [Fact]
     public void Narrowing_SpellDamage_ComparesEveryStat_HigherIsBetter()
     {
-        var inputs = CandidateNarrower.InputsFor(NukeRequest([new(HillClimbEvaluatorCore.SpellDamage, OptimizationTarget.Maximize)]));
+        var inputs = CandidateNarrower.InputsFor(NukeRequest([new(EngineStatNames.SpellDamage, OptimizationTarget.Maximize)]));
 
         inputs.Should().Equal(new NarrowingInput(NarrowingInput.AllStats, InputDirection.Higher));
     }
@@ -168,16 +164,13 @@ public class SpellDamageGoalTests
         var mabBelt = new GearItem { Name = "MAB Belt", Jobs = AllJobs, Type = "Equipment", INT = 10, MagicAttack = 20 };
         var obi = new GearItem { Name = "Hachirin-no-Obi", Jobs = AllJobs, Type = "Equipment" };
         var dominated = new GearItem { Name = "Weak Belt", Jobs = AllJobs, Type = "Equipment", INT = 5, MagicAttack = 5 };
-        var inputs = CandidateNarrower.InputsFor(NukeRequest([new(HillClimbEvaluatorCore.SpellDamage, OptimizationTarget.Maximize)]))!;
+        var inputs = CandidateNarrower.InputsFor(NukeRequest([new(EngineStatNames.SpellDamage, OptimizationTarget.Maximize)]))!;
 
-        // The obi's effect is an item effect, which the engine source keeps (SpellDamageGoalEngineTests).
         var kept = CandidateNarrower.Narrow("waist", [plain, mabBelt, obi, dominated, null!], inputs, TestStatSource.Raw, seedItem: null,
             alwaysKeep: i => i.Name == "Hachirin-no-Obi");
 
         kept.Select(i => i?.Name).Should().Equal("Plain Belt", "MAB Belt", "Hachirin-no-Obi", null);
     }
-
-    // ---- The job's spell list ----
 
     [Fact]
     public void CastableSpells_AreTheMainOrSubJobsSpells_InListOrder()
@@ -192,10 +185,6 @@ public class SpellDamageGoalTests
     }
 }
 
-/// <summary>
-/// The "Spell Damage" goal read from the engine (shipped items named by their export names): the figure is the engine calculator's
-/// own, with the run's burst switch and storm, and a goal the engine cannot read is skipped with its reason (Review Focus 2, 3).
-/// </summary>
 [Trait("Category", "Data")]
 public class SpellDamageGoalEngineTests
 {
@@ -204,11 +193,18 @@ public class SpellDamageGoalEngineTests
     private static HillClimbEvaluatorCore Core() => new(new EngineHillClimbStats(TestEngine.Calculator));
 
     private static HillClimbRunContext NukeContext(BuffState buffs, bool burst, List<OptimizationObjective>? objectives = null) =>
-        new(SpellDamageGoalTests.NukeRequest(objectives ?? [new(HillClimbEvaluatorCore.SpellDamage, OptimizationTarget.Maximize)], burst),
+        new(SpellDamageGoalTests.NukeRequest(objectives ?? [new(EngineStatNames.SpellDamage, OptimizationTarget.Maximize)], burst),
             buffs, new DebuffState(), "BLM", "RDM", null, 1000, new EnemyDto(SpellDamageGoalTests.TestEnemy()), false,
             new Dictionary<string, IReadOnlyList<GearItem?>>(), SpellDamageGoalTests.StoneVi(), burst);
 
-    /// <summary>The calculator's figure for the same set, build, buffs and enemy.</summary>
+    private static HillClimbRunContext NukeGoalContext(BuffState buffs, bool burst) =>
+        new(GoalRunScorer.PrepareRequest(SpellDamageGoalTests.NukeGoalRequest([new(EngineStatNames.SpellDamage, StatGoalKind.Maximize)], burst)),
+            buffs, new DebuffState(), "BLM", "RDM", null, 1000, new EnemyDto(SpellDamageGoalTests.TestEnemy()), false,
+            new Dictionary<string, IReadOnlyList<GearItem?>>(), SpellDamageGoalTests.StoneVi(), burst);
+
+    private static async Task<double> Damage(HillClimbEvaluatorCore core, HillClimbRunContext ctx, Dictionary<string, GearItem?> set) =>
+        (await core.ScoreAsync(ctx, set))[1];
+
     private static double DirectCast(HillClimbRunContext ctx, Dictionary<string, GearItem?> set)
     {
         var calculator = TestEngine.Calculator;
@@ -219,16 +215,16 @@ public class SpellDamageGoalEngineTests
     }
 
     [Fact]
-    public async Task Fitness_IsTheCalculatorsSpellDamage_WithTheRunsBurstSwitch()
+    public async Task Score_IsTheCalculatorsSpellDamage_WithTheRunsBurstSwitch()
     {
         var set = SpellDamageGoalTests.EmptySet();
         set["head"] = Real("Wicce Petasos +3");
         var core = Core();
-        var offCtx = NukeContext(new BuffState(), burst: false);
-        var onCtx = NukeContext(new BuffState(), burst: true);
+        var offCtx = NukeGoalContext(new BuffState(), burst: false);
+        var onCtx = NukeGoalContext(new BuffState(), burst: true);
 
-        double off = await core.FitnessAsync(offCtx, set);
-        double on = await core.FitnessAsync(onCtx, set);
+        double off = await Damage(core, offCtx, set);
+        double on = await Damage(core, onCtx, set);
 
         off.Should().Be(DirectCast(offCtx, set));
         on.Should().Be(DirectCast(onCtx, set));
@@ -236,17 +232,17 @@ public class SpellDamageGoalEngineTests
     }
 
     [Fact]
-    public async Task Fitness_CountsTheRunsStorm_ForTheObi()
+    public async Task Score_CountsTheRunsStorm_ForTheObi()
     {
         var withObi = SpellDamageGoalTests.EmptySet();
         withObi["head"] = Real("Wicce Petasos +3");
         withObi["waist"] = Real("Hachirin-no-Obi");
         var sandstorm = new BuffState { Storm2 = true, StormElement = "Earth" };
         var core = Core();
-        var stormCtx = NukeContext(sandstorm, burst: false);
+        var stormCtx = NukeGoalContext(sandstorm, burst: false);
 
-        double stormed = await core.FitnessAsync(stormCtx, withObi);
-        double clear = await core.FitnessAsync(NukeContext(new BuffState(), burst: false), withObi);
+        double stormed = await Damage(core, stormCtx, withObi);
+        double clear = await Damage(core, NukeGoalContext(new BuffState(), burst: false), withObi);
 
         stormed.Should().Be(DirectCast(stormCtx, withObi));
         stormed.Should().BeGreaterThan(clear, "the obi adds damage under the spell's own Storm II");
@@ -276,36 +272,34 @@ public class SpellDamageGoalEngineTests
     {
         var set = SpellDamageGoalTests.EmptySet();
         set["head"] = Real("Wicce Petasos +3");
-        var ctx = NukeContext(new BuffState(), burst: true) with { Enemy = null };
+        var ctx = NukeGoalContext(new BuffState(), burst: true) with { Enemy = null };
         var core = Core();
 
-        (await core.FitnessAsync(ctx, set)).Should().Be(0);
+        (await Damage(core, ctx, set)).Should().Be(0);
         core.RunStats(ctx).IsSkipped(0).Should().BeTrue();
         core.RunStats(ctx).Warnings.Should().Contain(w => w.Message.Contains("No enemy is selected"));
     }
 
     [Fact]
-    public async Task OptimizeAsync_NoSpell_UnknownGoal_AndASpellTheEngineLacks_AreWarnedNotScored()
+    public async Task OptimizeGoals_NoSpell_AndASpellTheEngineLacks_AreWarnedNotScored()
     {
         var gear = new Dictionary<string, List<GearItem>> { ["head"] = [Real("Wicce Petasos +3")] };
         var stats = new EngineHillClimbStats(TestEngine.Calculator);
         var ct = TestContext.Current.CancellationToken;
 
-        var noSpell = await SpellDamageGoalTests.Service(gear, stats).OptimizeAsync(
-            SpellDamageGoalTests.NukeRequest([new(HillClimbEvaluatorCore.SpellDamage, OptimizationTarget.Maximize), new("No Such Stat", OptimizationTarget.Maximize)])
-                with { SelectedSpell = null }, ct);
+        var noSpell = await SpellDamageGoalTests.Service(gear, stats).OptimizeGoalsAsync(
+            SpellDamageGoalTests.NukeGoalRequest([new(EngineStatNames.SpellDamage, StatGoalKind.Maximize)])
+                with { SelectedSpell = null }, ct: ct);
 
-        noSpell.FitnessScore.Should().Be(0);
-        noSpell.Warnings.Should().Contain(w => w.Subject == $"Goal \"{HillClimbEvaluatorCore.SpellDamage}\"" && w.Message.Contains("No spell is selected"));
-        noSpell.Warnings.Should().Contain(w => w.Subject == "Goal \"No Such Stat\"" && w.Message.StartsWith("is skipped"));
+        noSpell.Totals.Single().Raw.Should().Be(0);
+        noSpell.Warnings.Should().Contain(w => w.Contains($"Goal \"{EngineStatNames.SpellDamage}\"") && w.Contains("No spell is selected"));
 
-        // A spell the engine's data lacks: its reason, not a 0 damage.
-        var ctx = NukeContext(new BuffState(), burst: false) with
+        var ctx = NukeGoalContext(new BuffState(), burst: false) with
         {
             Spell = new Spell { Name = "Not A Spell QA", Type = SpellType.ElementalMagic, Element = "Earth", Jobs = ["blm"] },
         };
         var run = new HillClimbEvaluatorCore(stats).RunStats(ctx);
         run.IsSkipped(0).Should().BeTrue();
-        run.Warnings.Should().Contain(w => w.Subject == $"Goal \"{HillClimbEvaluatorCore.SpellDamage}\"" && w.Message.Contains("Not A Spell QA"));
+        run.Warnings.Should().Contain(w => w.Subject == $"Goal \"{EngineStatNames.SpellDamage}\"" && w.Message.Contains("Not A Spell QA"));
     }
 }

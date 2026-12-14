@@ -39,7 +39,6 @@ public class HillClimbStatInputsTests
         inputs.Should().Contain(("Attack", InputDirection.Higher));
     }
 
-    /// <summary>The stat names the hill-climb UI sends (OptimizationCommandRow's InternalName values).</summary>
     [Theory]
     [InlineData("STR"), InlineData("DEX"), InlineData("VIT"), InlineData("AGI"), InlineData("INT"), InlineData("MND")]
     [InlineData("CHR"), InlineData("HP"), InlineData("MP"), InlineData("Gear Haste"), InlineData("Evasion")]
@@ -67,7 +66,7 @@ public class HillClimbStatInputsTests
     public void TimeToTp_ComparesDualWieldMartialArtsAndDelayBothWays()
     {
         Kind(EngineStatNames.TimeToTp, out _).Should().Be(GoalInputs.AllStats);
-        var request = new OptimizationRequest([new OptimizationObjective(EngineStatNames.TimeToTp, OptimizationTarget.Minimize)], [], [],
+        var request = new OptimizationRequest([new OptimizationObjective(EngineStatNames.TimeToTp, OptimizationTarget.Minimize)], [],
             "NIN", "WAR", 99, 0, 0, new Dictionary<string, GearItem?>());
         var inputs = CandidateNarrower.InputsFor(request)!;
         var stats = new Dictionary<GearItem, IReadOnlyDictionary<string, double>>();
@@ -114,7 +113,6 @@ public class HillClimbStatInputsTests
     [Fact]
     public void DamageTakenReadUnnegated_IsUnknown()
     {
-        // The table lists damage taken as its reduction; the raw (negative) stat has no proven direction.
         HillClimbStatInputs.InputsFor(new EngineStatTranslation("DamageTaken", EngineStatSource.Stat, Stat.DamageTaken), out _)
             .Should().Be(GoalInputs.Unknown);
     }
@@ -130,7 +128,7 @@ public class HillClimbStatInputsTests
     public void Narrower_UnavailableGoalIsIgnored_StatOutsideTheTableNarrowsNothing()
     {
         static OptimizationRequest Request(params string[] stats) => new(
-            [.. stats.Select(s => new OptimizationObjective(s, OptimizationTarget.Maximize))], [], [],
+            [.. stats.Select(s => new OptimizationObjective(s, OptimizationTarget.Maximize))], [],
             "WHM", "THF", 99, 0, 0, new Dictionary<string, GearItem?>());
 
         CandidateNarrower.InputsFor(Request("STR", "No Such Stat")).Should().Equal(CandidateNarrower.InputsFor(Request("STR")));

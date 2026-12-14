@@ -27,7 +27,7 @@ public class GoalRunScorerTests
     private static OptimizationRequest Request(List<StatGoal>? goals = null, Dictionary<string, double>? statBase = null) =>
         GoalRunScorer.PrepareRequest(new OptimizationRequest(
             [new OptimizationObjective("Accuracy", OptimizationTarget.Maximize)],
-            [new OptimizationConstraint("DA", ConstraintOperator.GreaterThanOrEqual, 1)], [], "WAR", "NONE", 99, 0, 0,
+            [], "WAR", "NONE", 99, 0, 0,
             new Dictionary<string, GearItem?>(), Goals: goals ?? Goals(), StatBase: statBase ?? Base));
 
     private static HillClimbRunContext Context(OptimizationRequest request) =>
@@ -56,7 +56,7 @@ public class GoalRunScorerTests
     {
         var request = Request([new("Time to TP", StatGoalKind.Minimize)]);
 
-        request.Objectives.Should().Equal(new OptimizationObjective("Time to TP", OptimizationTarget.Minimize, 1.0));
+        request.Objectives.Should().Equal(new OptimizationObjective("Time to TP", OptimizationTarget.Minimize));
     }
 
     private sealed class SkippedRun : IHillClimbRunStats
@@ -92,19 +92,18 @@ public class GoalRunScorerTests
     }
 
     [Fact]
-    public void PrepareRequest_ObjectivesAreTheEngineGoals_ConstraintsEmpty()
+    public void PrepareRequest_ObjectivesAreTheEngineGoals()
     {
         var request = Request();
 
-        request.Objectives.Should().Equal(new OptimizationObjective("WS Damage", OptimizationTarget.Maximize, 1.0));
-        request.Constraints.Should().BeEmpty();
+        request.Objectives.Should().Equal(new OptimizationObjective("WS Damage", OptimizationTarget.Maximize));
         request.Goals.Should().BeEquivalentTo(Goals());
     }
 
     [Fact]
     public void PrepareRequest_ForSpellDamage_DropsTheWeaponSkill()
     {
-        var request = new OptimizationRequest([], [], [], "BLM", "RDM", 99, 0, 0, new Dictionary<string, GearItem?>(),
+        var request = new OptimizationRequest([], [], "BLM", "RDM", 99, 0, 0, new Dictionary<string, GearItem?>(),
             SelectedWeaponSkill: "Savage Blade", Goals: [new("Spell Damage", StatGoalKind.Maximize)]);
 
         GoalRunScorer.PrepareRequest(request).SelectedWeaponSkill.Should().BeNull();

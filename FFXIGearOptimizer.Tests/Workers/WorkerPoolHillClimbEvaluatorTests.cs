@@ -9,18 +9,9 @@ using FFXIGearOptimizer.UI.Shared.Services.Workers;
 
 namespace FFXIGearOptimizer.Tests.Workers;
 
-/// <summary>
-/// The browser's worker pool behind <see cref="IHillClimbEvaluator"/>, with the JS module replaced by a fake transport:
-/// chunking and reassembly, failure handling, cancellation, and the same result as the cooperative path end to end.
-/// </summary>
 public class WorkerPoolHillClimbEvaluatorTests
 {
-    // ---- Fakes ----
 
-    /// <summary>
-    /// A scripted transport. <see cref="OnSend"/> answers each batch message; by default every item's fitness is its index
-    /// in the whole batch (read from the item's name), so reassembly order is visible.
-    /// </summary>
     private sealed class FakeTransport(int workers = 3) : IWorkerPoolTransport
     {
         public readonly ConcurrentQueue<(int Worker, string Kind, string Json)> Sends = new();
@@ -41,9 +32,7 @@ public class WorkerPoolHillClimbEvaluatorTests
         public async Task<string> SendAsync(int worker, string kind, string json, CancellationToken ct)
         {
             Sends.Enqueue((worker, kind, json));
-            var reply = OnSend != null ? OnSend(worker, kind, json, ct) : Task.FromResult(IndexFitness(json));
-            // Like a real worker, never reply synchronously: otherwise the first worker's loop would take every chunk
-            // before the other loops start.
+            var reply = OnSend != null ? OnSend(worker, kind, json, ct) : Task.FromResult(IndexScores(json));
             await Task.Yield();
             return await reply;
         }
@@ -55,25 +44,19 @@ public class WorkerPoolHillClimbEvaluatorTests
         }
     }
 
-    /// <summary>Items named "i{index}", so a result can name the batch index it belongs to.</summary>
     private static List<GearItem?> Items(int count) =>
         Enumerable.Range(0, count).Select(i => (GearItem?)new GearItem { Name = $"i{i}" }).ToList();
 
     private static int IndexOf(GearItem? item) => int.Parse(item!.Name[1..]);
 
-    /// <summary>
-    /// A batch's items, decoded with no run lists: <see cref="Context"/> has none, so the pool sends these tests' items as JSON.
-    /// </summary>
     private static GearItem?[] ItemsOf(string candidatesJson) => HillClimbWire.DecodeCandidates(candidatesJson).Items;
 
-    /// <summary>A result whose fitness for each item is that item's batch index.</summary>
-    private static string IndexFitness(string candidatesJson)
+    private static string IndexScores(string candidatesJson)
     {
         var message = HillClimbWire.DecodeCandidates(candidatesJson);
         return HillClimbWire.SerializeResult(message.RunId, message.Items.Select(i => new[] { (double)IndexOf(i) }).ToArray());
     }
 
-    /// <summary>Waits until <paramref name="condition"/> holds: the pool sends each chunk from its own task, after a yield.</summary>
     private static async Task WaitUntil(Func<bool> condition)
     {
         var waited = System.Diagnostics.Stopwatch.StartNew();
@@ -87,7 +70,7 @@ public class WorkerPoolHillClimbEvaluatorTests
     private static readonly IReadOnlyDictionary<string, GearItem?> EmptySet = new Dictionary<string, GearItem?>();
 
     private static HillClimbRunContext Context() => new(
-        new OptimizationRequest([], [], [], "WAR", "NONE", 99, 0, 0, new Dictionary<string, GearItem?>()),
+        new OptimizationRequest([], [], "WAR", "NONE", 99, 0, 0, new Dictionary<string, GearItem?>()),
         new BuffState(), new DebuffState(), "WAR", "NONE", null, 1000, null, false,
         new Dictionary<string, IReadOnlyList<GearItem?>>());
 
@@ -104,21 +87,18 @@ public class WorkerPoolHillClimbEvaluatorTests
         return pool;
     }
 
-    // ---- Tests ----
-
     [Fact]
     public async Task PoolEvaluator_OutOfOrderChunks_ReassembledInOrder()
     {
         var completions = new ConcurrentQueue<int>();
         var transport = new FakeTransport(workers: 3)
         {
-            // Earlier chunks take longer, so they finish after later ones.
             OnSend = async (_, _, json, ct) =>
             {
                 var first = IndexOf(ItemsOf(json)[0]);
                 await Task.Delay(5 + (100 - first) / 4, ct);
                 completions.Enqueue(first);
-                return IndexFitness(json);
+                return IndexScores(json);
             },
         };
         var pool = await ReadyPool(transport);
@@ -146,7 +126,7 @@ public class WorkerPoolHillClimbEvaluatorTests
         {
             OnSend = (_, _, json, _) =>
             {
-                if (!holdReplies) return Task.FromResult(IndexFitness(json));
+                if (!holdReplies) return Task.FromResult(IndexScores(json));
                 var reply = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
                 held.Enqueue((reply, json));
                 return reply.Task;
@@ -154,7 +134,6 @@ public class WorkerPoolHillClimbEvaluatorTests
         };
         var pool = await ReadyPool(transport);
 
-        // Run A is stopped while its chunks are out.
         var runA = Guid.NewGuid();
         await pool.StartRunAsync(runA, Context(), ct);
         using var stopA = new CancellationTokenSource();
@@ -166,14 +145,13 @@ public class WorkerPoolHillClimbEvaluatorTests
         Func<Task> waitA = () => batchA;
         await waitA.Should().ThrowAsync<OperationCanceledException>();
 
-        // Run B evaluates normally; then A's replies arrive late, including an error result like a worker's for a stale batch.
         holdReplies = false;
         var runB = Guid.NewGuid();
         await pool.StartRunAsync(runB, Context(), ct);
         var resultsB = await pool.EvaluateCandidatesAsync(runB, EmptySet, "head", Items(100), ct);
         var late = held.ToArray();
         late[0].Reply.SetResult(HillClimbWire.SerializeError(runA, $"Batch is for run {runA}, current run is {runB}."));
-        late[1].Reply.SetResult(IndexFitness(late[1].Json));
+        late[1].Reply.SetResult(IndexScores(late[1].Json));
         late[2].Reply.SetException(new InvalidOperationException("late failure"));
         await Task.Delay(20, ct);
 
@@ -194,10 +172,9 @@ public class WorkerPoolHillClimbEvaluatorTests
         var runId = Guid.NewGuid();
         var transport = new FakeTransport(workers: 3)
         {
-            OnSend = (worker, _, json, _) => worker != 1 ? Task.FromResult(IndexFitness(json)) : failure switch
+            OnSend = (worker, _, json, _) => worker != 1 ? Task.FromResult(IndexScores(json)) : failure switch
             {
                 "throws" => Task.FromException<string>(new InvalidOperationException("worker 1 crashed")),
-                // The JS pool rejects the promise on a { type: 'error' } reply; interop surfaces it as an exception.
                 "errorReply" => Task.FromException<string>(new Microsoft.JSInterop.JSException("The worker is not initialized; send init first.")),
                 "errorResult" => Task.FromResult(HillClimbWire.SerializeError(runId, "No run has started.")),
                 "otherRun" => Task.FromResult(HillClimbWire.SerializeResult(Guid.NewGuid(), new double[]?[ItemsOf(json).Length])),
@@ -252,7 +229,7 @@ public class WorkerPoolHillClimbEvaluatorTests
     {
         public Task<int> StartAsync(string baseUrl) { onStart(); return Task.FromResult(2); }
         public Task BroadcastStartAsync(byte[] utf8Json) => Task.CompletedTask;
-        public Task<string> SendAsync(int worker, string kind, string json, CancellationToken ct) => Task.FromResult(IndexFitness(json));
+        public Task<string> SendAsync(int worker, string kind, string json, CancellationToken ct) => Task.FromResult(IndexScores(json));
         public Task WarnAsync(string message) => Task.CompletedTask;
     }
 
@@ -260,7 +237,6 @@ public class WorkerPoolHillClimbEvaluatorTests
     public async Task PoolEvaluator_Cancel_StopsSending()
     {
         var ct = TestContext.Current.CancellationToken;
-        // The replies never come and the transport ignores the token: the pool must stop awaiting on its own.
         var transport = new FakeTransport(workers: 3) { OnSend = (_, _, _, _) => new TaskCompletionSource<string>().Task };
         var pool = await ReadyPool(transport);
         var runId = Guid.NewGuid();
@@ -287,13 +263,12 @@ public class WorkerPoolHillClimbEvaluatorTests
     public async Task PoolEvaluator_SlowWorker_FastWorkersTakeMoreChunks()
     {
         var ct = TestContext.Current.CancellationToken;
-        // Worker 0 takes 300 ms per chunk, the others reply at once.
         var transport = new FakeTransport(workers: 3)
         {
             OnSend = async (worker, _, json, token) =>
             {
                 if (worker == 0) await Task.Delay(300, token);
-                return IndexFitness(json);
+                return IndexScores(json);
             },
         };
         var pool = await ReadyPool(transport);
@@ -305,13 +280,9 @@ public class WorkerPoolHillClimbEvaluatorTests
         results.Select(r => r![0]).Should().Equal(Enumerable.Range(0, 100).Select(i => (double)i), "results are identical and in order");
         var perWorker = transport.Sends.GroupBy(s => s.Worker).ToDictionary(g => g.Key, g => g.Count());
         transport.Sends.Should().HaveCount(6);
-        // Worker 0 normally takes the first chunk, but on a starved thread pool workers 1 and 2 may drain all six before
-        // its loop starts; either way the slow worker never gets a second chunk.
         int slow = perWorker.GetValueOrDefault(0);
         slow.Should().BeLessThanOrEqualTo(1, "the slow worker is still on its first chunk when the others have taken the rest");
         (perWorker.GetValueOrDefault(1) + perWorker.GetValueOrDefault(2)).Should().Be(6 - slow);
-        // Chunks are taken in index order, whichever worker takes them. (Each is written after a yield, so on the test's
-        // thread pool two workers' sends may be recorded in either order; each worker's own sends stay ascending.)
         transport.Sends.Select(s => IndexOf(ItemsOf(s.Json)[0])).Should().BeEquivalentTo([0, 17, 34, 51, 68, 84]);
         transport.Sends.GroupBy(s => s.Worker).Should().AllSatisfy(g =>
             g.Select(s => IndexOf(ItemsOf(s.Json)[0])).Should().BeInAscendingOrder());
@@ -323,12 +294,11 @@ public class WorkerPoolHillClimbEvaluatorTests
         var ct = TestContext.Current.CancellationToken;
         var hung = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
         string? hungJson = null;
-        // Worker 1 never replies (until the test releases it late); the others reply at once.
         var transport = new FakeTransport(workers: 3)
         {
             OnSend = (worker, _, json, _) =>
             {
-                if (worker != 1) return Task.FromResult(IndexFitness(json));
+                if (worker != 1) return Task.FromResult(IndexScores(json));
                 hungJson = json;
                 return hung.Task;
             },
@@ -346,9 +316,8 @@ public class WorkerPoolHillClimbEvaluatorTests
         pool.IsReady.Should().BeFalse("a hung worker makes the pool unavailable for the session");
         transport.Warnings.Should().ContainSingle().Which.Should().Contain("no reply within 0.15 s");
 
-        // The late reply changes nothing: no second warning, still unavailable, and no further sends.
         var sends = transport.Sends.Count;
-        hung.SetResult(IndexFitness(hungJson!));
+        hung.SetResult(IndexScores(hungJson!));
         await Task.Delay(20, ct);
         transport.Warnings.Should().ContainSingle();
         pool.IsReady.Should().BeFalse();
@@ -360,22 +329,17 @@ public class WorkerPoolHillClimbEvaluatorTests
     {
         var ct = TestContext.Current.CancellationToken;
         var fixture = HillClimbBatchTests.CaseFixture("HpMax");
-        var cooperative = await fixture.Service(cooperative: true).OptimizeAsync(fixture.Request, ct);
+        var cooperative = await fixture.Service(cooperative: true).OptimizeGoalsAsync(fixture.Request, ct: ct);
 
         var transport = new HostTransport(() => new HillClimbWorkerHost(fixture.Core()), hangWorker: 2);
         var pool = await ReadyPool(transport, minRemoteBatch: 1, chunkTimeout: TimeSpan.FromMilliseconds(100));
-        var result = await fixture.Service(cooperative: true, pool, minRemoteBatch: 1).OptimizeAsync(fixture.Request, ct);
+        var result = await fixture.Service(cooperative: true, pool, minRemoteBatch: 1).OptimizeGoalsAsync(fixture.Request, ct: ct);
 
         pool.IsReady.Should().BeFalse();
         transport.Warnings.Should().ContainSingle();
-        result.FitnessScore.Should().Be(cooperative.FitnessScore);
-        HillClimbBatchTests.Names(result).Should().BeEquivalentTo(HillClimbBatchTests.Names(cooperative));
+        result.ShouldMatch(cooperative);
     }
 
-    /// <summary>
-    /// Three "workers", each a real <see cref="HillClimbWorkerHost"/> fed through the wire format, replying after a seeded
-    /// random delay, stand in for the browser's pool.
-    /// </summary>
     private sealed class HostTransport(Func<HillClimbWorkerHost> newHost, int workers = 3, int? hangWorker = null) : IWorkerPoolTransport
     {
         private readonly HillClimbWorkerHost[] _hosts = Enumerable.Range(0, workers).Select(_ => newHost()).ToArray();
@@ -422,21 +386,19 @@ public class WorkerPoolHillClimbEvaluatorTests
     {
         var ct = TestContext.Current.CancellationToken;
         var fixture = HillClimbBatchTests.CaseFixture(caseName);
-        var cooperative = await fixture.Service(cooperative: true).OptimizeAsync(fixture.Request, ct);
+        var cooperative = await fixture.Service(cooperative: true).OptimizeGoalsAsync(fixture.Request, ct: ct);
 
         var transport = new HostTransport(() => new HillClimbWorkerHost(fixture.Core()));
         var pool = await ReadyPool(transport, minRemoteBatch: 1);
-        var result = await fixture.Service(cooperative: true, pool, minRemoteBatch: 1).OptimizeAsync(fixture.Request, ct);
+        var result = await fixture.Service(cooperative: true, pool, minRemoteBatch: 1).OptimizeGoalsAsync(fixture.Request, ct: ct);
 
         transport.Sends.Should().BeGreaterThan(0);
         transport.Warnings.Should().BeEmpty();
         pool.IsReady.Should().BeTrue();
-        // Every item in every batch (candidates, pair members and the current set) is in its slot's list: indices only.
         transport.Batches.Should().AllSatisfy(json => json.Should().NotContain("\"Name\""));
         transport.Batches.Should().Contain(json => json.Contains("\"pairs\":[["), "the run reaches a pair batch");
-        result.FitnessScore.Should().Be(cooperative.FitnessScore);
-        HillClimbBatchTests.Names(result).Should().BeEquivalentTo(HillClimbBatchTests.Names(cooperative));
-        result.Status.Should().Be(cooperative.Status);
+        result.ShouldMatch(cooperative);
+        result.Stopped.Should().Be(cooperative.Stopped);
         HillClimbBatchTests.ExpectCaseResult(caseName, cooperative);
     }
 

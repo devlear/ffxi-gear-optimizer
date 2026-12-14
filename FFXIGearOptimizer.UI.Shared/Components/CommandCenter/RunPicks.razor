@@ -71,9 +71,10 @@
 
     protected override async Task OnInitializedAsync()
     {
+        _allSpells = (await SpellRepository.GetAllAsync()).ToList();
+        if (_disposed) return;
         PlayerState.PropertyChanged += HandlePlayerStateChanged;
         PlayerState.SelectedEquipmentChanged += HandleSelectedEquipmentChanged;
-        _allSpells = (await SpellRepository.GetAllAsync()).ToList();
         OptimizerState.StateChanged += HandleOptimizerStateChanged;
         await RefreshAsync();
     }
@@ -87,12 +88,12 @@
     {
         if (_wsListStale)
         {
-            _wsListStale = false;
             _availableWs = RunPicksLogic.AvailableWeaponSkills(
                 WeaponSkillAccess,
                 PlayerState.Equipment.GetValueOrDefault("main")?.EquippedItem,
                 PlayerState.Equipment.GetValueOrDefault("ranged")?.EquippedItem,
                 PlayerState.MainJob).ToList();
+            _wsListStale = false;
         }
         _availableSpells = SpellCatalog.CastableBy(_allSpells, PlayerState.MainJob, PlayerState.SubJob).ToList();
 
@@ -178,6 +179,7 @@
     private bool _refreshing;
     private bool _dirty;
     private bool _refreshQueued;
+    private bool _disposed;
     private bool _wsListStale = true;
 
     private async void HandlePlayerStateChanged(object? sender, PropertyChangedEventArgs e)
@@ -233,11 +235,13 @@
         finally
         {
             _refreshing = false;
+            if (_dirty && !_disposed) _ = RefreshAndRender();
         }
     }
 
     public void Dispose()
     {
+        _disposed = true;
         PlayerState.PropertyChanged -= HandlePlayerStateChanged;
         PlayerState.SelectedEquipmentChanged -= HandleSelectedEquipmentChanged;
         OptimizerState.StateChanged -= HandleOptimizerStateChanged;

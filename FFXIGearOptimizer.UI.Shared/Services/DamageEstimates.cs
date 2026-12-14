@@ -1,6 +1,5 @@
 using FFXIGearOptimizer.Core.Engine;
 using FFXIGearOptimizer.Core.Mechanics.Models;
-using FFXIGearOptimizer.Core.Mechanics.Services.HillClimb;
 using FFXIGearOptimizer.Core.Spells;
 
 namespace FFXIGearOptimizer.UI.Shared.Services;
@@ -25,16 +24,6 @@ public sealed class DamageEstimates
     {
         Spell = result;
         Changed?.Invoke();
-    }
-
-    public static bool GoalApplies(string goal, string? weaponSkill, string? spell)
-    {
-        if (string.Equals(goal, WsDamageGoal, StringComparison.OrdinalIgnoreCase)) return !string.IsNullOrEmpty(weaponSkill);
-        if (string.Equals(goal, HillClimbEvaluatorCore.SpellDamage, StringComparison.OrdinalIgnoreCase)
-            || string.Equals(goal, SpellTiming.CastTimeGoal, StringComparison.OrdinalIgnoreCase)
-            || string.Equals(goal, SpellTiming.RecastGoal, StringComparison.OrdinalIgnoreCase))
-            return !string.IsNullOrEmpty(spell);
-        return true;
     }
 
     public static IReadOnlyList<string> PickRows(string? weaponSkill, string? spell, bool spellDealsDamage)

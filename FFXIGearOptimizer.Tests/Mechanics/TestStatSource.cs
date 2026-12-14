@@ -7,13 +7,6 @@ using FFXIGearOptimizer.Core.Models;
 
 namespace FFXIGearOptimizer.Tests.Mechanics;
 
-/// <summary>
-/// A hill-climb stat source for tests of the search itself (guards, swaps, batches, pacing, narrowing mechanics), over made-up
-/// gear the engine's catalog does not have. By default a goal is <see cref="Linear"/>: the sum, over the set, of the raw item
-/// keys the goal reads in <see cref="HillClimbStatInputs"/>, signed by their direction (so "DT" is the reduction, -ΣDT), which
-/// is exactly the model narrowing assumes. <paramref name="value"/> overrides it per goal (return null for the default).
-/// Counts every set it reads (<see cref="Reads"/>: one per fitness evaluation).
-/// </summary>
 internal sealed class TestStatSource(Func<HillClimbRunContext, string, IReadOnlyDictionary<string, GearItem?>, double?>? value = null)
     : IHillClimbStatSource
 {
@@ -21,16 +14,12 @@ internal sealed class TestStatSource(Func<HillClimbRunContext, string, IReadOnly
     private int _reads;
     private int _runs;
 
-    /// <summary>Sets read so far (one per fitness evaluation).</summary>
     public int Reads => Volatile.Read(ref _reads);
 
-    /// <summary>Runs prepared so far.</summary>
     public int Runs => Volatile.Read(ref _runs);
 
-    /// <summary>Items narrowing must keep.</summary>
     public Func<GearItem, bool>? Keep { get; init; }
 
-    /// <summary>Give narrowing no item stats (it must then narrow nothing).</summary>
     public bool NoNarrowingStats { get; init; }
 
     public IHillClimbRunStats ForRun(HillClimbRunContext context)
@@ -39,7 +28,6 @@ internal sealed class TestStatSource(Func<HillClimbRunContext, string, IReadOnly
         return new Run(this, context);
     }
 
-    /// <summary>The item's numeric raw keys, as its JSON has them (typed properties and extension data).</summary>
     public static IReadOnlyDictionary<string, double> Raw(GearItem item) => RawCache.GetValue(item, i =>
     {
         var stats = new Dictionary<string, double>(StringComparer.Ordinal);
@@ -48,7 +36,6 @@ internal sealed class TestStatSource(Func<HillClimbRunContext, string, IReadOnly
         return stats;
     });
 
-    /// <summary>The linear model of <paramref name="goal"/> on <paramref name="set"/> (0 for a goal the table does not list).</summary>
     public static double Linear(string goal, IReadOnlyDictionary<string, GearItem?> set, string? wsName = null)
     {
         if (HillClimbStatInputs.InputsFor(EngineStatNames.Translate(goal, wsName), out var inputs) != HillClimbStatInputs.GoalInputs.Listed)
@@ -67,7 +54,7 @@ internal sealed class TestStatSource(Func<HillClimbRunContext, string, IReadOnly
     private sealed class Run(TestStatSource source, HillClimbRunContext context) : IHillClimbRunStats
     {
         private readonly string[] _goals =
-            context.Request.Objectives.Select(o => o.Stat).Concat(context.Request.Constraints.Select(c => c.Stat)).ToArray();
+            context.Request.Objectives.Select(o => o.Stat).ToArray();
 
         public int GoalCount => _goals.Length;
         public bool IsSkipped(int goal) => false;

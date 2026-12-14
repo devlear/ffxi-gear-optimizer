@@ -5,19 +5,8 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace FFXIGearOptimizer.Core.Mechanics.Services.HillClimb;
 
-/// <summary>
-/// The worker side of the hill-climb wire (<see cref="HillClimbWire"/>): one instance per worker, holding the current run's
-/// context. A batch's item references are resolved against the run's candidate lists (see <see cref="HillClimbWire"/>), and the
-/// batch is evaluated by <see cref="HillClimbEvaluatorCore"/>, the same fitness code the local search runs. A batch it cannot
-/// evaluate (no run started, another run's id, a bad message, an index out of range or a failed evaluation) gets an error result.
-/// </summary>
 public sealed class HillClimbWorkerHost(HillClimbEvaluatorCore core)
 {
-    /// <summary>
-    /// A worker's host from its container (<c>AddCoreDataServices</c> over the site's static data): the static data is loaded
-    /// and the engine's <see cref="GameData"/> built here, once for the worker's life (the container's <see cref="EngineHost"/>
-    /// is a singleton), so a data error fails the worker's init rather than its first batch, and no run or batch rebuilds it.
-    /// </summary>
     public static async Task<HillClimbWorkerHost> CreateAsync(IServiceProvider services, CancellationToken ct = default)
     {
         ArgumentNullException.ThrowIfNull(services);
@@ -28,20 +17,16 @@ public sealed class HillClimbWorkerHost(HillClimbEvaluatorCore core)
 
     private CurrentRun? _run;
 
-    /// <summary>The current run's id, or null before the first start.</summary>
     internal Guid? RunId => _run?.Id;
 
-    /// <summary>The current run's context, or null before the first start.</summary>
     internal HillClimbRunContext? Context => _run?.Context;
 
-    /// <summary>Starts a run (replacing any earlier one) from a start message.</summary>
     public void Start(string startJson)
     {
         var start = HillClimbWire.DeserializeStart(startJson);
         _run = new CurrentRun(start.RunId, HillClimbWire.ContextOf(start));
     }
 
-    /// <summary>Evaluates a candidates message; the result JSON is <c>{ runId, scores }</c> or <c>{ runId, error }</c>.</summary>
     public Task<string> EvaluateCandidatesAsync(string batchJson) =>
         EvaluateAsync(batchJson, HillClimbWire.DeserializeCandidates, m => m.RunId, async (ctx, message) =>
         {
@@ -52,7 +37,6 @@ public sealed class HillClimbWorkerHost(HillClimbEvaluatorCore core)
             return scores;
         });
 
-    /// <summary>Evaluates a pairs message; the result JSON is <c>{ runId, scores }</c> or <c>{ runId, error }</c>.</summary>
     public Task<string> EvaluatePairsAsync(string batchJson) =>
         EvaluateAsync(batchJson, HillClimbWire.DeserializePairs, m => m.RunId, async (ctx, message) =>
         {

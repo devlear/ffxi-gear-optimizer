@@ -2,43 +2,25 @@ using FFXIGearOptimizer.Engine;
 
 namespace FFXIGearOptimizer.Core.Engine;
 
-/// <summary>Where the value of a hill-climb goal (or any saved stat name) comes from once the engine computes it.</summary>
 public enum EngineStatSource
 {
-    /// <summary>The engine's stat sheet: <see cref="EngineStatTranslation.Stat"/>.</summary>
     Stat,
-    /// <summary>
-    /// The negated stat sheet value. The app's DT/PDT/MDT goals are the reduction (higher is better); the engine reports damage
-    /// taken as the (negative, capped) percent.
-    /// </summary>
     NegatedStat,
-    /// <summary>The selected weapon skill's expected damage.</summary>
     WeaponSkillDamage,
-    /// <summary>The selected spell's expected damage.</summary>
     SpellDamage,
-    /// <summary>The selected spell's casting time (app code, <c>SpellTiming</c>).</summary>
     CastTime,
-    /// <summary>The selected spell's recast (app code, <c>SpellTiming</c>).</summary>
     Recast,
-    /// <summary>The melee round's seconds from 0 TP to the run's TP against the selected enemy (lower is better).</summary>
     TimeToTp,
-    /// <summary>
-    /// The sum of one raw item key over the gear set (<see cref="EngineStatTranslation.GearKey"/>): stats the engine's sheet
-    /// ignores but the app optimises directly (Quick Cast, Enhancing Magic Duration).
-    /// </summary>
     GearTotal,
-    /// <summary>No engine equivalent: the goal is skipped with <see cref="EngineStatTranslation.Reason"/> shown, never read as 0.</summary>
     NotAvailable,
 }
 
-/// <summary>A stat or goal name translated for the engine.</summary>
 public sealed record EngineStatTranslation(string Name, EngineStatSource Source, Stat? Stat = null, string? GearKey = null, string? Reason = null)
 {
     private static readonly GearSlot[] Slots = Enum.GetValues<GearSlot>();
 
     public bool IsAvailable => Source != EngineStatSource.NotAvailable;
 
-    /// <summary>The value from a stat sheet, for <see cref="EngineStatSource.Stat"/> and <see cref="EngineStatSource.NegatedStat"/>; false otherwise.</summary>
     public bool TryRead(PlayerStats stats, out double value)
     {
         ArgumentNullException.ThrowIfNull(stats);
@@ -50,7 +32,6 @@ public sealed record EngineStatTranslation(string Name, EngineStatSource Source,
         }
     }
 
-    /// <summary>The value from a gear set, for <see cref="EngineStatSource.GearTotal"/>; false otherwise.</summary>
     public bool TryRead(GearSet gear, out double value)
     {
         ArgumentNullException.ThrowIfNull(gear);
@@ -62,34 +43,18 @@ public sealed record EngineStatTranslation(string Name, EngineStatSource Source,
     }
 }
 
-/// <summary>
-/// Translates every stat name the app saves or the hill climb reads (the goal list in <c>OptimizationCommandRow</c>, the short
-/// names of <c>HillClimbEvaluatorCore.MapStatName</c>, the old player sheet's names such as "Attack1", magic skill goals) to
-/// the engine. Saved names keep working without a migration. An unknown name gives <see cref="EngineStatSource.NotAvailable"/>.
-/// </summary>
 public static class EngineStatNames
 {
-    /// <summary>The hill climb's "WS Damage" goal.</summary>
     public const string WsDamage = "WS Damage";
-    /// <summary>The hill climb's "Spell Damage" goal.</summary>
     public const string SpellDamage = "Spell Damage";
-    /// <summary>The hill climb's "Cast Time" goal.</summary>
     public const string CastTime = "Cast Time";
-    /// <summary>The hill climb's "Recast" goal.</summary>
     public const string Recast = "Recast";
-    /// <summary>The hill climb's "Time to TP" goal.</summary>
     public const string TimeToTp = "Time to TP";
 
     private static EngineStatTranslation S(string name, Stat stat) => new(name, EngineStatSource.Stat, stat);
     private static EngineStatTranslation Neg(string name, Stat stat) => new(name, EngineStatSource.NegatedStat, stat);
     private static EngineStatTranslation Gear(string name, string key) => new(name, EngineStatSource.GearTotal, GearKey: key);
 
-    /// <summary>
-    /// Names that do not spell an engine Stat member: the engine goals, the short names of
-    /// <c>HillClimbEvaluatorCore.MapStatName</c> and goal labels, the old player sheet's per-hand names, the damage taken goals
-    /// (read as the reduction, higher is better) and raw gear keys the engine's sheet ignores (spec 01 §2.4, summed from the
-    /// items). Every other name is tried as a Stat member by its letters ("Store TP", "Hand-to-Hand Skill", "Weapon Skill Damage", ...).
-    /// </summary>
     private static readonly Dictionary<string, EngineStatTranslation> Table = new[]
     {
         new EngineStatTranslation(WsDamage, EngineStatSource.WeaponSkillDamage),
@@ -118,11 +83,6 @@ public static class EngineStatNames
         Gear("Enhancing Duration", "Enhancing Magic Duration"), Gear("Enhancing Magic Duration", "Enhancing Magic Duration"),
     }.ToDictionary(t => t.Name, StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>
-    /// The engine source of <paramref name="name"/>. With <paramref name="weaponSkillName"/>, a goal named after the selected
-    /// weapon skill means its damage (as the hill climb has always read it). A percent key ("HP%", "Attack%") never falls back to
-    /// the flat stat its letters spell.
-    /// </summary>
     public static EngineStatTranslation Translate(string? name, string? weaponSkillName = null)
     {
         if (string.IsNullOrWhiteSpace(name))

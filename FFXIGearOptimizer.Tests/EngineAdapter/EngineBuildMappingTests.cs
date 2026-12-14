@@ -30,7 +30,6 @@ public class EngineBuildMappingTests
             .Should().AllBeEquivalentTo(9);
         build.Merits[Merit.STR].Should().Be(5);
         build.Merits[Merit.CriticalHitRate].Should().Be(2);
-        // Merits the app has no field for keep the capped values.
         build.Merits[Merit.WarDoubleAttackRate].Should().Be(MeritSet.Capped(EngineJob.War)[Merit.WarDoubleAttackRate]);
         mapped.Warnings.Should().BeEmpty();
     }
@@ -60,7 +59,6 @@ public class EngineBuildMappingTests
         build.MasterLevel.Should().Be(10);
         build.JobPoints.Spent(EngineJob.Drk).Should().Be(100);
         build.Merits[Merit.DEX].Should().Be(3);
-        // PlayerState's no-character HP/MP merit default is 45; the engine's HP/MP merits have 15 levels.
         state.MeritHP.Should().Be(45);
         build.Merits[Merit.HP].Should().Be(15);
     }
@@ -68,7 +66,7 @@ public class EngineBuildMappingTests
     [Fact]
     public void CreateBuild_FromAnOptimizationRequest_ReadsMasterLevelAndJobPoints()
     {
-        var request = new OptimizationRequest([], [], [], "war", "sam", 99, 30, 1000, new Dictionary<string, GearItem?>());
+        var request = new OptimizationRequest([], [], "war", "sam", 99, 30, 1000, new Dictionary<string, GearItem?>());
 
         var build = EngineMapping.CreateBuild(request.MainJob, request.SubJob, BuildInputs.From(request)).Build!;
 
@@ -108,9 +106,9 @@ public class EngineBuildMappingTests
     }
 
     [Theory]
-    [InlineData(0, 100, 0, null)]    // level 0
-    [InlineData(135, -1, 0, null)]   // negative defense
-    [InlineData(135, 100, -60, null)] // MDB below -50
+    [InlineData(0, 100, 0, null)]
+    [InlineData(135, -1, 0, null)]
+    [InlineData(135, 100, -60, null)]
     [InlineData(135, 100, 0, "ok")]
     public void TryToEnemy_ReportsWhatTheEngineWouldReject(int level, int defense, int mdb, string? ok)
     {

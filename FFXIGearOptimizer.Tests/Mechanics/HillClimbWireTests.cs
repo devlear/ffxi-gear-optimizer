@@ -1,6 +1,7 @@
 using System.Reflection;
 using System.Text.Json;
 using AwesomeAssertions;
+using FFXIGearOptimizer.Core.Builder;
 using FFXIGearOptimizer.Core.Combat.Models;
 using FFXIGearOptimizer.Core.Enemies.Models;
 using FFXIGearOptimizer.Core.Gear.Services;
@@ -17,10 +18,6 @@ using Moq;
 
 namespace FFXIGearOptimizer.Tests.Mechanics;
 
-/// <summary>
-/// The hill-climb's worker wire format: a run's context and its batches survive the JSON round trip without losing a field
-/// the fitness reads, and the worker host gives exactly the fitness <see cref="HillClimbEvaluatorCore"/> gives on the originals.
-/// </summary>
 public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
     private static readonly string[] AllSlots =
@@ -45,7 +42,7 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
 
     [Fact]
     [Trait("Category", "Data")]
-    public async Task WireFormat_RoundTrip_PreservesAdditionalData_AndFitness()
+    public async Task WireFormat_RoundTrip_PreservesAdditionalData_AndScores()
     {
         var sp = factory.Services;
         var gear = sp.GetRequiredService<IGearService>();
@@ -62,11 +59,16 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
         augmented.Should().NotBeEmpty();
         var heads = (await gear.GetEquipmentBySlot("head")).Take(8).ToList();
 
-        var request = new OptimizationRequest(
-            [new("STR", OptimizationTarget.Maximize, 5), new("WS Damage", OptimizationTarget.Maximize, 10), new("Weapon Skill Damage", OptimizationTarget.Maximize, 5)],
-            [new("Accuracy", ConstraintOperator.GreaterThanOrEqual, 1100)],
-            ["ranged"], "RDM", "NIN", 99, 0, 0, new Dictionary<string, GearItem?> { ["main"] = wscSword },
-            SelectedWeaponSkill: "Savage Blade", SelectedTpLevel: 1500, SelectedEnemyId: toad.Id.ToString(), ExcludedItemNames: ["Excluded Thing"]);
+        var request = GoalRunScorer.PrepareRequest(new OptimizationRequest(
+            [], ["ranged"], "RDM", "NIN", 99, 0, 0, new Dictionary<string, GearItem?> { ["main"] = wscSword },
+            SelectedWeaponSkill: "Savage Blade", SelectedTpLevel: 1500, SelectedEnemyId: toad.Id.ToString(), ExcludedItemNames: ["Excluded Thing"],
+            Goals:
+            [
+                new("Accuracy", StatGoalKind.AtLeast, 1100),
+                new("WS Damage", StatGoalKind.Maximize),
+                new("STR", StatGoalKind.Maximize, Priority: 2),
+                new("Weapon Skill Damage", StatGoalKind.Maximize, Priority: 3),
+            ]));
         var ctx = new HillClimbRunContext(request, FilledBuffs(), FilledDebuffs(), "RDM", "NIN", "Savage Blade", 1500, new EnemyDto(toad),
             HasDualWield: true,
             new Dictionary<string, IReadOnlyList<GearItem?>>
@@ -96,17 +98,16 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
             var batchJson = HillClimbWire.SerializeCandidates(runId, index, bestSet, slot, items);
             ItemRefs(batchJson).Should().Equal(items.Select((item, i) => item == null ? "null" : $"{i}"), $"slot {slot} sends indices");
             var resultJson = await host.EvaluateCandidatesAsync(batchJson);
-            var (resultRunId, fitness) = HillClimbWire.DeserializeResult(resultJson);
+            var (resultRunId, scores) = HillClimbWire.DeserializeResult(resultJson);
 
             var expected = new List<double[]?>();
             foreach (var item in items) expected.Add(await core.EvaluateCandidateAsync(ctx, bestSet, slot, item));
 
             resultRunId.Should().Be(runId);
-            fitness.Select(s => s?[0]).Should().Equal(expected.Select(s => s?[0]), $"slot {slot}");
-            fitness.Where(f => f != null).Select(f => f![0]).Distinct().Should().HaveCountGreaterThan(1, $"slot {slot} compares real, differing fitness values");
+            GoalRunAsserts.Scores(scores).Should().Equal(GoalRunAsserts.Scores(expected), $"slot {slot}");
+            GoalRunAsserts.Scores(scores.Where(f => f != null)).Distinct().Should().HaveCountGreaterThan(1, $"slot {slot} compares real, differing scores");
         }
 
-        // The extension data itself survives (the WSC list and the augmented item's extra keys).
         var roundTripped = JsonSerializer.Deserialize<GearItem>(JsonSerializer.Serialize(wscSword, HillClimbWire.Options), HillClimbWire.Options)!;
         JsonElement.DeepEquals(roundTripped.AdditionalData!["WSC"], wscSword.AdditionalData!["WSC"]).Should().BeTrue();
         Json(roundTripped).Should().Be(Json(wscSword));
@@ -119,8 +120,8 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
     {
         var availability = new GearAvailability(new Dictionary<string, string> { ["dawn"] = "Rajas Ring", ["adoulin-neck"] = "Adoulin's Refuge +1" },
             OdysseyRank: 25, NyameRank: null, SuggestRewards: false);
-        var request = new OptimizationRequest([new("HP", OptimizationTarget.Maximize)], [], [], "WHM", "SCH", 99, 0, 0,
-            new Dictionary<string, GearItem?>(), Availability: availability);
+        var request = new OptimizationRequest([], [], "WHM", "SCH", 99, 0, 0,
+            new Dictionary<string, GearItem?>(), Availability: availability, Goals: [new("HP", StatGoalKind.Maximize)]);
         var ctx = new HillClimbRunContext(request, new BuffState(), new DebuffState(), "WHM", "SCH", null, 1000, null, false,
             new Dictionary<string, IReadOnlyList<GearItem?>>());
 
@@ -153,11 +154,18 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
             ["Magic Accuracy Skill"] = JsonSerializer.SerializeToElement(-7.5),
             ["Sword Skill"] = JsonSerializer.SerializeToElement(269),
         };
-        var request = new OptimizationRequest(
-            [new("HP", OptimizationTarget.Maximize, 5), new("DT", OptimizationTarget.Minimize, 2.5)],
-            [new("DT", ConstraintOperator.GreaterThanOrEqual, 30), new("STR", ConstraintOperator.LessThanOrEqual, 400), new("HP", ConstraintOperator.Equal, 2000)],
-            ["main", "sub"], "WAR", "SAM", 99, 20, 2100, new Dictionary<string, GearItem?> { ["main"] = item, ["sub"] = null },
-            SelectedWeaponSkill: "Upheaval", SelectedTpLevel: 2250, SelectedEnemyId: "42", ExcludedItemNames: ["A", "B"]);
+        var request = GoalRunScorer.PrepareRequest(new OptimizationRequest(
+            [], ["main", "sub"], "WAR", "SAM", 99, 20, 2100, new Dictionary<string, GearItem?> { ["main"] = item, ["sub"] = null },
+            SelectedWeaponSkill: "Upheaval", SelectedTpLevel: 2250, SelectedEnemyId: "42", ExcludedItemNames: ["A", "B"],
+            Goals:
+            [
+                new("WS Damage", StatGoalKind.Maximize),
+                new("HP", StatGoalKind.Maximize, Priority: 2),
+                new("DT", StatGoalKind.Minimize, Priority: 3, Cap: 40),
+                new("DT", StatGoalKind.AtLeast, 30),
+                new("STR", StatGoalKind.AtMost, 400, BaseAdjustment: 12),
+                new("HP", StatGoalKind.AtLeast, 2000, Cap: double.PositiveInfinity),
+            ]));
         var ctx = new HillClimbRunContext(request, FilledBuffs(), FilledDebuffs(), "WAR", "SAM", "Upheaval", 2250,
             Filled(new EnemyDto()), HasDualWield: true,
             new Dictionary<string, IReadOnlyList<GearItem?>> { ["head"] = [null, item], ["ring1"] = [item] });
@@ -175,8 +183,8 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
         Json(received.Request).Should().Be(Json(ctx.Request));
         Json(received.Candidates["head"][1]).Should().Be(Json(item));
         received.Candidates["head"][0].Should().BeNull();
-        received.Request.Objectives.Should().Equal(request.Objectives);
-        received.Request.Constraints.Should().Equal(request.Constraints);
+        received.Request.Goals.Should().Equal(request.Goals!);
+        received.Request.Objectives.Should().Equal(request.Objectives).And.ContainSingle().Which.Stat.Should().Be("WS Damage");
         received.Request.LockedSlots.Should().Equal(request.LockedSlots);
         received.Request.ExcludedItemNames.Should().Equal(request.ExcludedItemNames!);
         received.Request.CurrentGear.Should().ContainKey("sub").WhoseValue.Should().BeNull();
@@ -191,11 +199,10 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
         var bestSet = EmptySet();
         var item = new GearItem { Name = "Hat", Type = "Equipment", HP = 10 };
 
-        // Before any run starts.
         var early = await host.EvaluateCandidatesAsync(HillClimbWire.SerializeCandidates(Guid.NewGuid(), HillClimbItemIndex.Empty, bestSet, "head", [item]));
         FluentActions.Invoking(() => HillClimbWire.DeserializeResult(early)).Should().Throw<InvalidOperationException>();
 
-        var ctx = new HillClimbRunContext(OptimizationExclusionTests.NarrowingRequest([new("HP", OptimizationTarget.Maximize)]),
+        var ctx = new HillClimbRunContext(GoalRunScorer.PrepareRequest(OptimizationExclusionTests.NarrowingRequest(OptimizationExclusionTests.HpGoals)),
             new BuffState(), new DebuffState(), "WAR", "NONE", null, 1000, null, false, new Dictionary<string, IReadOnlyList<GearItem?>>());
         host.Start(HillClimbWire.SerializeStart(Guid.NewGuid(), ctx));
 
@@ -218,12 +225,12 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
         var gear = OptimizationExclusionTests.MixedStatGear();
         foreach (var (slot, items) in OptimizationExclusionTests.VrRingGear())
             gear[slot] = [.. gear.GetValueOrDefault(slot, []), .. items];
-        var request = OptimizationExclusionTests.NarrowingRequest(
-            [new("HP", OptimizationTarget.Maximize, 5), new("DT", OptimizationTarget.Maximize, 10), new("STR", OptimizationTarget.Maximize)],
-            [new("DT", ConstraintOperator.GreaterThanOrEqual, 20)]);
+        var request = GoalRunScorer.PrepareRequest(OptimizationExclusionTests.NarrowingRequest(
+            [new("DT", StatGoalKind.AtLeast, 20), new("DT", StatGoalKind.Maximize), new("HP", StatGoalKind.Maximize, Priority: 2),
+                new("STR", StatGoalKind.Maximize, Priority: 3), OptimizationExclusionTests.EngineTieBreak(4)]));
         var ctx = new HillClimbRunContext(request, new BuffState(), new DebuffState(), "WAR", "NONE", null, 1000, null, false,
             gear.ToDictionary(kv => kv.Key, kv => (IReadOnlyList<GearItem?>)[null, .. kv.Value]));
-        var core = new HillClimbEvaluatorCore(new TestStatSource());
+        var core = new HillClimbEvaluatorCore(OptimizationExclusionTests.StrAsWsDamage());
 
         var bestSet = EmptySet();
         foreach (var slot in new[] { "head", "body", "ear1", "ear2", "ring1", "ring2" }) bestSet[slot] = gear[slot][1];
@@ -246,13 +253,13 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
             decoded.Items.Select(p => (Json(p.A), Json(p.B))).Should().Equal(pairs.Select(p => (RoundTripJson(p.A), RoundTripJson(p.B))));
             decoded.BestSet.Select(kv => (kv.Key, Json(kv.Value))).Should().Equal(bestSet.Select(kv => (kv.Key, RoundTripJson(kv.Value))));
 
-            var (resultRunId, fitness) = HillClimbWire.DeserializeResult(await host.EvaluatePairsAsync(batchJson));
+            var (resultRunId, scores) = HillClimbWire.DeserializeResult(await host.EvaluatePairsAsync(batchJson));
 
             var expected = new List<double[]?>();
             foreach (var (a, b) in pairs) expected.Add(await core.EvaluatePairAsync(ctx, bestSet, slot1, slot2, a, b));
 
             resultRunId.Should().Be(runId);
-            fitness.Select(s => s?[0]).Should().Equal(expected.Select(s => s?[0]), $"pair {slot1}/{slot2}");
+            GoalRunAsserts.Scores(scores).Should().Equal(GoalRunAsserts.Scores(expected), $"pair {slot1}/{slot2}");
             if (slot1 == "ring1") expected.Should().Contain((double[]?)null, "the VR ring pair is skipped");
         }
     }
@@ -285,11 +292,11 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
             decoded.Items.Select(Json).Should().Equal(items.Select(RoundTripJson), $"slot {slot} decodes to the same items' data");
             decoded.BestSet.Select(kv => (kv.Key, Json(kv.Value))).Should().Equal(bestSet.Select(kv => (kv.Key, RoundTripJson(kv.Value))));
 
-            var (resultRunId, fitness) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(batchJson));
+            var (resultRunId, scores) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(batchJson));
             var expected = new List<double[]?>();
             foreach (var item in items) expected.Add(await core.EvaluateCandidateAsync(ctx, bestSet, slot, item));
             resultRunId.Should().Be(runId);
-            fitness.Select(s => s?[0]).Should().Equal(expected.Select(s => s?[0]), $"slot {slot}");
+            GoalRunAsserts.Scores(scores).Should().Equal(GoalRunAsserts.Scores(expected), $"slot {slot}");
         }
     }
 
@@ -305,7 +312,6 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
             AdditionalData = new() { ["DT"] = JsonSerializer.SerializeToElement(-9) },
         };
         var outsiderBody = new GearItem { Name = "Outsider Coat", Jobs = ["All"], Type = "Equipment", HP = 150 };
-        // A copy of an in-list item is a different instance: it is not found by reference, so it travels as JSON too.
         var copiedRing = JsonSerializer.Deserialize<GearItem>(Json(ctx.Candidates["ring1"][1]), HillClimbWire.Options)!;
         var bestSet = EmptySet();
         bestSet["body"] = outsiderBody;
@@ -322,19 +328,19 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
         candidatesJson.Should().Contain("Outsider Hat").And.Contain("Outsider Coat").And.Contain(copiedRing.Name);
         ItemRefs(candidatesJson)[..^1].Should().Equal(ctx.Candidates["head"].Select((item, i) => item == null ? "null" : $"{i}"));
         ItemRefs(candidatesJson)[^1].Should().StartWith("{");
-        var (_, fitness) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(candidatesJson));
+        var (_, scores) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(candidatesJson));
         var expected = new List<double[]?>();
         foreach (var item in heads) expected.Add(await core.EvaluateCandidateAsync(ctx, bestSet, "head", item));
-        fitness.Select(s => s?[0]).Should().Equal(expected.Select(s => s?[0]));
-        fitness[^1]![0].Should().Be(expected.Max(s => s![0]), "the outsider hat is the best head");
+        GoalRunAsserts.Scores(scores).Should().Equal(GoalRunAsserts.Scores(expected));
+        var outsider = scores[^1]!;
+        expected.Should().OnlyContain(s => !HillClimbScore.IsBetter(s!, outsider), "the outsider hat is the best head");
 
-        // A pair member from outside its slot's list, and an empty pair.
         List<(GearItem? A, GearItem? B)> pairs = [(outsiderBody, null), (ctx.Candidates["body"][1], outsiderHead), (null, null)];
         var pairsJson = HillClimbWire.SerializePairs(runId, index, bestSet, "body", "head", pairs);
-        var (_, pairFitness) = HillClimbWire.DeserializeResult(await host.EvaluatePairsAsync(pairsJson));
+        var (_, pairScores) = HillClimbWire.DeserializeResult(await host.EvaluatePairsAsync(pairsJson));
         var expectedPairs = new List<double[]?>();
         foreach (var (a, b) in pairs) expectedPairs.Add(await core.EvaluatePairAsync(ctx, bestSet, "body", "head", a, b));
-        pairFitness.Select(s => s?[0]).Should().Equal(expectedPairs.Select(s => s?[0]));
+        GoalRunAsserts.Scores(pairScores).Should().Equal(GoalRunAsserts.Scores(expectedPairs));
         using var doc = JsonDocument.Parse(pairsJson);
         var wirePairs = doc.RootElement.GetProperty("pairs");
         wirePairs[0][0].ValueKind.Should().Be(JsonValueKind.Object);
@@ -353,7 +359,6 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
         var runId = Guid.NewGuid();
         var headCount = ctx.Candidates["head"].Count;
 
-        // Before any run starts, an index cannot resolve.
         var early = await host.EvaluateCandidatesAsync($$"""{"runId":"{{runId}}","bestSet":{},"slot":"head","items":[0]}""");
         ErrorOf(early, runId).Should().Contain("No run has started");
         var earlyPairs = await host.EvaluatePairsAsync($$"""{"runId":"{{runId}}","bestSet":{},"slot1":"ring1","slot2":"ring2","pairs":[[0,0]]}""");
@@ -375,16 +380,14 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
             $$"""{"runId":"{{runId}}","bestSet":{},"slot1":"ring1","slot2":"ring2","pairs":[[0,0],[0,999]]}""");
         ErrorOf(badPair, runId).Should().Contain("out of range");
 
-        // A reference for another run is rejected before it is resolved.
         var other = Guid.NewGuid();
         ErrorOf(await host.EvaluateCandidatesAsync($$"""{"runId":"{{other}}","bestSet":{},"slot":"head","items":[0]}"""), other)
             .Should().Contain("current run");
 
-        // The run still evaluates in-range indices.
         var emptySet = "{" + string.Join(",", AllSlots.Select(slot => $"\"{slot}\":null")) + "}";
-        var (_, fitness) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(
+        var (_, scores) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(
             $$"""{"runId":"{{runId}}","bestSet":{{emptySet}},"slot":"head","items":[0,{{headCount - 1}}]}"""));
-        fitness.Should().HaveCount(2);
+        scores.Should().HaveCount(2);
     }
 
     [Fact]
@@ -400,23 +403,18 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
         pauses.Should().Be(ctx.Candidates.Values.Sum(list => list.Count), "a zero slice pauses before every item");
     }
 
-    // ---- Helpers ----
-
-    /// <summary>A context over a batch fixture's gear, every slot's list with the empty choice first.</summary>
     private static HillClimbRunContext FixtureContext(HillClimbBatchTests.Fixture fixture) =>
-        new(fixture.Request, new BuffState(), new DebuffState(), "WAR", "NONE", fixture.Request.SelectedWeaponSkill,
+        new(GoalRunScorer.PrepareRequest(fixture.Request), new BuffState(), new DebuffState(), "WAR", "NONE", fixture.Request.SelectedWeaponSkill,
             fixture.Request.SelectedTpLevel,
             fixture.Request.SelectedEnemyId == null ? null : new EnemyDto(new Enemy { Name = "Test Enemy", Level = 135, Defense = 1200 }),
             false, fixture.Gear.ToDictionary(kv => kv.Key, kv => (IReadOnlyList<GearItem?>)[null, .. kv.Value]));
 
-    /// <summary>A candidates message's item references, each as raw JSON.</summary>
     private static string[] ItemRefs(string candidatesJson)
     {
         using var doc = JsonDocument.Parse(candidatesJson);
         return doc.RootElement.GetProperty("items").EnumerateArray().Select(e => e.GetRawText()).ToArray();
     }
 
-    /// <summary>An error result's message, after checking it names <paramref name="runId"/>.</summary>
     private static string ErrorOf(string resultJson, Guid runId)
     {
         using var doc = JsonDocument.Parse(resultJson);
@@ -427,14 +425,9 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
 
     private static string Json<T>(T value) => JsonSerializer.Serialize(value, HillClimbWire.Options);
 
-    /// <summary>
-    /// An item's JSON after one trip through the wire, as the worker's start message gives it. (The batch fixtures keep DT in
-    /// AdditionalData, which a round trip moves to the DT property; the fitness is the same either way.)
-    /// </summary>
     private static string RoundTripJson(GearItem? item) =>
         Json(item == null ? null : JsonSerializer.Deserialize<GearItem>(Json(item), HillClimbWire.Options));
 
-    /// <summary>Every bool true and every int and string a distinct non-default value, so a field the wire drops shows up.</summary>
     private static T Filled<T>(T target) where T : class
     {
         int n = 1;
@@ -452,7 +445,6 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
     private static BuffState FilledBuffs()
     {
         var buffs = Filled(new BuffState());
-        // Names the mapper recognises, so the fitness path reads them too.
         buffs.Song1 = "Honor March";
         buffs.Song2 = "None";
         buffs.Song3 = "None";

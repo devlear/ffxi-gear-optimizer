@@ -11,11 +11,10 @@ namespace FFXIGearOptimizer.Tests.EngineAdapter;
 
 public class EngineStatNamesTests
 {
-    // The goal names OptimizationCommandRow saves (StatOption.InternalName) and the magic skill goals it adds from job_skills.json.
     public static TheoryData<string> GoalNames => new(
         "STR", "DEX", "VIT", "AGI", "INT", "MND", "CHR", "HP", "MP",
         "Gear Haste", "Evasion", "Attack", "Accuracy", "STP", "DT", "PDT", "MDT",
-        "WS Damage", HillClimbEvaluatorCore.SpellDamage, SpellTiming.CastTimeGoal, SpellTiming.RecastGoal,
+        "WS Damage", EngineStatNames.SpellDamage, SpellTiming.CastTimeGoal, SpellTiming.RecastGoal,
         "Fast Cast", "Quick Cast%", "Conserve MP", "SIRD", "Enhancing Duration", "Weapon Skill Damage", "PDL", "Crit Rate",
         "Divine Magic Skill", "Healing Magic Skill", "Enhancing Magic Skill", "Enfeebling Magic Skill", "Elemental Magic Skill",
         "Dark Magic Skill", "Summoning Magic Skill", "Blue Magic Skill");
@@ -25,7 +24,6 @@ public class EngineStatNamesTests
     public void EveryGoalTheUiOffers_HasAnEngineSource(string name) =>
         EngineStatNames.Translate(name).IsAvailable.Should().BeTrue();
 
-    // HillClimbEvaluatorCore.MapStatName's short names (lower case, as users and older saves typed them).
     [Theory]
     [InlineData("wsd", Stat.WeaponSkillDamage)] [InlineData("stp", Stat.StoreTP)] [InlineData("da", Stat.DoubleAttack)]
     [InlineData("ta", Stat.TripleAttack)] [InlineData("qa", Stat.QuadAttack)] [InlineData("crit rate", Stat.CritRate)]
@@ -62,14 +60,13 @@ public class EngineStatNamesTests
         EngineStatNames.Translate("WS Damage").Source.Should().Be(EngineStatSource.WeaponSkillDamage);
         EngineStatNames.Translate("Damage").Source.Should().Be(EngineStatSource.WeaponSkillDamage);
         EngineStatNames.Translate("Savage Blade", weaponSkillName: "Savage Blade").Source.Should().Be(EngineStatSource.WeaponSkillDamage);
-        EngineStatNames.Translate(HillClimbEvaluatorCore.SpellDamage).Source.Should().Be(EngineStatSource.SpellDamage);
+        EngineStatNames.Translate(EngineStatNames.SpellDamage).Source.Should().Be(EngineStatSource.SpellDamage);
         EngineStatNames.Translate(SpellTiming.CastTimeGoal).Source.Should().Be(EngineStatSource.CastTime);
         EngineStatNames.Translate(SpellTiming.RecastGoal).Source.Should().Be(EngineStatSource.Recast);
         EngineStatNames.Translate("Quick Cast").Should().Be(new EngineStatTranslation("Quick Cast", EngineStatSource.GearTotal, GearKey: "Quick Cast%"));
         EngineStatNames.Translate("Enhancing Duration").GearKey.Should().Be("Enhancing Magic Duration");
     }
 
-    // Review Focus 2: a saved goal whose name has no engine equivalent is "not available" with a reason, never 0.
     [Theory]
     [InlineData("Pet: Attack")] [InlineData("Bogus Stat")] [InlineData("HP%")] [InlineData("Savage Blade")] [InlineData("")] [InlineData(null)]
     public void UnknownGoal_IsNotAvailable_WithAReason(string? name)
@@ -91,7 +88,7 @@ public class EngineStatNamesTests
         var stats = StatCalculator.Compute(CharacterBuild.Capped(EngineJob.War, EngineJob.Sam), gear, BuffSelection.None);
 
         EngineStatNames.Translate("DT").TryRead(stats, out var dt).Should().BeTrue();
-        dt.Should().Be(7); // Nyame Helm DT-7%, read as a 7% reduction
+        dt.Should().Be(7);
         EngineStatNames.Translate("STR").TryRead(stats, out var str).Should().BeTrue();
         str.Should().Be(stats[Stat.STR]);
         EngineStatNames.Translate("Quick Cast").TryRead(gear, out var quickCast).Should().BeTrue();

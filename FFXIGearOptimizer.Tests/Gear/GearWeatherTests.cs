@@ -21,10 +21,6 @@ using Moq;
 
 namespace FFXIGearOptimizer.Tests.Gear;
 
-/// <summary>
-/// Gear weather stats ("Rainy weather: Accuracy+30") count only under the player's own Storm / Storm II of the
-/// weather's element, and the calculator, the gear builder and the hill-climb all see the same thing.
-/// </summary>
 public class GearWeatherTests
 {
     private static readonly List<string> AllJobs = ["all"];
@@ -44,10 +40,10 @@ public class GearWeatherTests
     [InlineData(true, false, false, "Water", "Water")]
     [InlineData(false, true, false, "water", "Water")]
     [InlineData(true, false, false, "Fire", "Fire")]
-    [InlineData(false, false, false, "Water", null)]   // no storm, no weather
-    [InlineData(false, false, true, "Water", null)]    // Klimaform alone makes no weather
+    [InlineData(false, false, false, "Water", null)]
+    [InlineData(false, false, true, "Water", null)]
     [InlineData(true, false, false, "None", null)]
-    [InlineData(true, false, false, "Lightning", null)] // not a storm element name
+    [InlineData(true, false, false, "Lightning", null)]
     public void ActiveElement_NeedsAStormAndAnElement(bool storm, bool storm2, bool klimaform, string element, string? expected)
     {
         GearWeather.ActiveElement(Storm(element, storm, storm2, klimaform)).Should().Be(expected);
@@ -113,7 +109,7 @@ public class GearWeatherTests
         var gloves = WeatherGloves();
         var buffs = Storm("Water", storm: false, storm2: true);
         var request = new OptimizationRequest(
-            [new OptimizationObjective("Accuracy", OptimizationTarget.Maximize, 1)], [], [], "WAR", "NONE", 99, 0, 0,
+            [new OptimizationObjective("Accuracy", OptimizationTarget.Maximize)], [], "WAR", "NONE", 99, 0, 0,
             new Dictionary<string, GearItem?>());
         var ctx = new HillClimbRunContext(request, buffs, new DebuffState(), "WAR", "NONE", null, 1000, null, false,
             new Dictionary<string, IReadOnlyList<GearItem?>> { ["hands"] = [null, gloves] });
@@ -126,37 +122,30 @@ public class GearWeatherTests
         var received = host.Context.Candidates["hands"][1]!;
         received.WeatherStats.Should().BeEquivalentTo(gloves.WeatherStats);
 
-        // A single item sent as JSON (not in the run's list) keeps them too.
         var json = JsonSerializer.Serialize(gloves, HillClimbWire.Options);
         JsonSerializer.Deserialize<GearItem>(json, HillClimbWire.Options)!.WeatherStats.Should().BeEquivalentTo(gloves.WeatherStats);
 
-        // The buff snapshot a run takes keeps the element.
         buffs.Clone().StormElement.Should().Be("Water");
     }
 }
 
-/// <summary>The shipped data: Shigure Tekko +1's "Rainy weather: Accuracy+30 Attack+30" under the player's storm.</summary>
 public class GearWeatherDataTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
 
-    /// <summary>
-    /// The hill climb reads Shigure Tekko +1 from the engine, whose item effects carry its weather stats: Accuracy +30 under the
-    /// player's water storm only, the same in a worker as locally, and narrowing always keeps it.
-    /// </summary>
     [Fact]
     [Trait("Category", "Data")]
-    public async Task HillClimb_Worker_SeesTheSameWeatherFitness_AsTheCore()
+    public async Task HillClimb_Worker_SeesTheSameWeatherScore_AsTheCore()
     {
         var tekko = (await factory.Services.GetRequiredService<IGearService>().GetEquipmentBySlot("hands"))
             .Single(i => i.Name == "Shigure Tekko +1");
         var core = new HillClimbEvaluatorCore(factory.Services.GetRequiredService<IHillClimbStatSource>());
         var request = new OptimizationRequest(
-            [new OptimizationObjective("Accuracy", OptimizationTarget.Maximize, 1)], [], [], "NIN", "WAR", 99, 0, 0,
-            new Dictionary<string, GearItem?>());
+            [new OptimizationObjective("Accuracy", OptimizationTarget.Maximize)], [], "NIN", "WAR", 99, 0, 0,
+            new Dictionary<string, GearItem?>(), Goals: [new("Accuracy", StatGoalKind.Maximize)]);
         var empty = new[] { "main", "sub", "ranged", "ammo", "head", "neck", "ear1", "ear2", "body", "hands", "ring1", "ring2", "back", "waist", "legs", "feet" }
             .ToDictionary(s => s, _ => (GearItem?)null);
 
-        async Task<(double? Core, double? Worker, bool Kept)> Fitness(BuffState buffs)
+        async Task<(double? Core, double? Worker, bool Kept)> Score(BuffState buffs)
         {
             var ctx = new HillClimbRunContext(request, buffs, new DebuffState(), "NIN", "WAR", null, 1000, null, false,
                 new Dictionary<string, IReadOnlyList<GearItem?>> { ["hands"] = [null, tekko] });
@@ -164,12 +153,12 @@ public class GearWeatherDataTests(WebApplicationFactory<Program> factory) : ICla
             var host = new HillClimbWorkerHost(core);
             host.Start(HillClimbWire.SerializeStart(runId, ctx));
             var batch = HillClimbWire.SerializeCandidates(runId, HillClimbItemIndex.For(ctx), empty, "hands", [tekko]);
-            var (_, fitness) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(batch));
-            return ((await core.EvaluateCandidateAsync(ctx, empty, "hands", tekko))?[0], fitness[0]?[0], core.RunStats(ctx).AlwaysKeep(tekko, "hands"));
+            var (_, scores) = HillClimbWire.DeserializeResult(await host.EvaluateCandidatesAsync(batch));
+            return ((await core.EvaluateCandidateAsync(ctx, empty, "hands", tekko))?.Sum(), scores[0]?.Sum(), core.RunStats(ctx).AlwaysKeep(tekko, "hands"));
         }
 
-        var water = await Fitness(new BuffState { Storm = true, StormElement = "Water" });
-        var fire = await Fitness(new BuffState { Storm = true, StormElement = "Fire" });
+        var water = await Score(new BuffState { Storm = true, StormElement = "Water" });
+        var fire = await Score(new BuffState { Storm = true, StormElement = "Fire" });
 
         water.Worker.Should().Be(water.Core);
         fire.Worker.Should().Be(fire.Core);

@@ -14,16 +14,6 @@ using EngineSpell = FFXIGearOptimizer.Engine.Spells.Spell;
 
 namespace FFXIGearOptimizer.Core.Engine;
 
-/// <summary>
-/// The hill climb's goals read from the engine. Per run (<see cref="ForRun"/>) it makes the <see cref="EnginePlayerSetup"/> (the
-/// request's build, or the capped character when it carries none, and the run's buffs), the enemy after its debuffs, the weapon
-/// skill and spell, translates each goal once (<see cref="EngineStatNames"/>), and maps every candidate item to its engine item
-/// once. Per gear set it computes only what the goals read: the stat sheet (shared by stat goals, the spell and its timing) and
-/// the weapon skill. The figures are <see cref="EngineCalculator"/>'s own (<see cref="EngineCalculator.StatsCore"/>,
-/// <see cref="EngineCalculator.WsCore"/>, <see cref="EngineCalculator.SpellCore"/>), so the calculator and the hill climb agree.
-/// A goal the engine cannot read is skipped with a warning, never read as 0. Only the user's own set's unknown items are reported:
-/// a candidate the catalog lacks simply never helps (and is never chosen over an empty slot for its stats). Register as a singleton.
-/// </summary>
 public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusService? setBonuses = null) : IHillClimbStatSource
 {
     private readonly EngineCalculator _calculator = calculator ?? throw new ArgumentNullException(nameof(calculator));
@@ -34,10 +24,8 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
         return new Run(_calculator, setBonuses?.Catalog ?? SetBonusCatalog.Empty, context);
     }
 
-    /// <summary>The <see cref="BuildInputs"/> a run computes with: the request's own, or its levels and job points with capped merits.</summary>
     public static BuildInputs BuildOf(OptimizationRequest request) => request.Build ?? BuildInputs.From(request);
 
-    /// <summary>The seconds a set with no Time to TP scores: one day, finite so a requirement's shortfall stays finite.</summary>
     public const double NoTimeToTp = 86400;
 
     private enum GoalKind { Skipped, Stat, GearTotal, WeaponSkill, Spell, CastTime, Recast, TimeToTp }
@@ -59,13 +47,8 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
         private readonly bool _needStats;
         private readonly List<EngineWarning> _warnings = [];
 
-        /// <summary>Each slot's candidates, mapped once when the run starts (read-only after, so safe to read in parallel).</summary>
         private readonly Dictionary<GearItem, Item?>[] _premapped;
 
-        /// <summary>
-        /// Any other item the run meets, by the name the catalog is searched with (a worker decodes a new copy of an off-list item
-        /// in every batch; the catalog's answer depends on the name and slot only).
-        /// </summary>
         private readonly ConcurrentDictionary<string, Item?>[] _late;
 
         public Run(EngineCalculator calculator, SetBonusCatalog setBonuses, HillClimbRunContext context)
@@ -81,7 +64,7 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
             if (!_setup.Ok)
                 _warnings.Add(new("Character", $"{_setup.Error} No goal can be computed."));
 
-            var names = request.Objectives.Select(o => o.Stat).Concat(request.Constraints.Select(c => c.Stat)).ToList();
+            var names = request.Objectives.Select(o => o.Stat).ToList();
             _goals = names.Select(n => EngineStatNames.Translate(n, context.WsName)).ToArray();
             _kinds = new GoalKind[_goals.Length];
 
@@ -219,10 +202,8 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
             }
         }
 
-        /// <summary>A set with no figure (the weapon cannot use the weapon skill, the engine's data is incomplete) scores 0.</summary>
         private static double Figure(EngineOutcome outcome) => outcome.Status == CalculationStatus.Ok ? outcome.Damage : 0;
 
-        /// <summary>A set with no time (no TP gained, no melee weapon, an engine error) scores <see cref="NoTimeToTp"/>, never 0.</summary>
         private static double Seconds(TimeToTpOutcome outcome) =>
             outcome.Status == CalculationStatus.Ok && double.IsFinite(outcome.Seconds) ? outcome.Seconds : NoTimeToTp;
 
@@ -256,10 +237,6 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
 
         private static IReadOnlyList<EngineWarning> Distinct(List<EngineWarning> warnings) => warnings.Distinct().ToList();
 
-        /// <summary>
-        /// The item's numeric raw keys and the nested ability stats the timing goals read ("Grimoire: Spellcasting Time%",
-        /// SpellTiming) as their own keys. An item the engine does not know counts as an empty slot: no stats.
-        /// </summary>
         public IReadOnlyDictionary<string, double>? NarrowingStats(GearItem item, string slot)
         {
             ArgumentNullException.ThrowIfNull(item);
@@ -282,10 +259,6 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
 
         private readonly ConcurrentDictionary<Item, string> _ammoKinds = new(ReferenceEqualityComparer.Instance);
 
-        /// <summary>
-        /// The item's weapon skill. Ammo the engine throws on its own (a shuriken) and ammo that needs a ranged weapon (an arrow)
-        /// carry the same keys; which one it is ("Thrown" or "Ammo") shows in the engine's ranged stats with the item alone.
-        /// </summary>
         public string? SkillOf(GearItem item, string slot)
         {
             ArgumentNullException.ThrowIfNull(item);
@@ -301,7 +274,6 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
             return item.SkillType;
         }
 
-        /// <summary>The engine gear set of an app set; an item the engine does not know for its slot leaves the slot empty.</summary>
         private GearSet Gear(IReadOnlyDictionary<string, GearItem?> set)
         {
             var gear = new GearSet(_data);
@@ -326,10 +298,8 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
 
         private int _lookups;
 
-        /// <summary>Catalog lookups so far (tests: each item is mapped once per run).</summary>
         internal int LookupCount => Volatile.Read(ref _lookups);
 
-        /// <summary>As <see cref="EngineMapping.MapGear"/>: Name2, or Name only when Name2 is blank.</summary>
         private Item? Lookup(GearItem item, GearSlot slot)
         {
             Interlocked.Increment(ref _lookups);
