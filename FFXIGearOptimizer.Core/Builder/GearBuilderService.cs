@@ -106,9 +106,7 @@ public sealed class GearBuilderService : IGearBuilderService
             hasDualWield = await _traitService.HasDualWieldAsync(mainJob, request.MainJobLevel + request.MasterLevel, request.SubJob, subJobLevel)
                 .WaitAsync(ct);
 
-            var excluded = request.ExcludedItemNames is { Count: > 0 }
-                ? new HashSet<string>(request.ExcludedItemNames, StringComparer.OrdinalIgnoreCase)
-                : null;
+            var excluded = GearCandidates.Excluded(request.ExcludedItemNames);
 
             foreach (var slot in LoadSlots)
             {
@@ -116,12 +114,7 @@ public sealed class GearBuilderService : IGearBuilderService
                 await YieldIfCooperative();
                 ct.ThrowIfCancellationRequested();
                 var items = await _gearService.GetEquipmentBySlot(slot).WaitAsync(ct);
-                itemsBySlot[slot] = items
-                    .Where(i => i != null && GearCompatibility.CanEquipIn(i, slot))
-                    .Where(i => i.Jobs.Contains(mainJob, StringComparer.OrdinalIgnoreCase) || i.Jobs.Contains("All", StringComparer.OrdinalIgnoreCase))
-                    .Where(i => excluded == null || !excluded.Contains(i.Name))
-                    .Where(i => request.Availability?.Allows(i) ?? true)
-                    .ToList();
+                itemsBySlot[slot] = GearCandidates.For(items, slot, mainJob, excluded, request.Availability);
             }
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)

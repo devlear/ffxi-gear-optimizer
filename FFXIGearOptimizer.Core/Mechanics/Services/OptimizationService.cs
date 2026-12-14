@@ -227,9 +227,7 @@ public class OptimizationService : IOptimizationService
         int iterations = 0;
         int maxIterations = 5;
 
-        var excluded = request.ExcludedItemNames is { Count: > 0 }
-            ? new HashSet<string>(request.ExcludedItemNames, StringComparer.OrdinalIgnoreCase)
-            : null;
+        var excluded = GearCandidates.Excluded(request.ExcludedItemNames);
 
         var candidates = new Dictionary<string, List<GearItem>>();
         foreach (var slot in AllSlots)
@@ -238,12 +236,7 @@ public class OptimizationService : IOptimizationService
 
             if (pacer != null) await pacer.YieldAsync();
             var items = await _gearService.GetEquipmentBySlot(slot);
-            candidates[slot] = items
-                .Where(i => GearCompatibility.CanEquipIn(i, slot))
-                .Where(i => i.Jobs.Contains(mainJob, StringComparer.OrdinalIgnoreCase) || i.Jobs.Contains("All", StringComparer.OrdinalIgnoreCase))
-                .Where(i => excluded == null || !excluded.Contains(i.Name))
-                .Where(i => request.Availability?.Allows(i) ?? true)
-                .ToList();
+            candidates[slot] = GearCandidates.For(items, slot, mainJob, excluded, request.Availability);
 
             candidates[slot].Add(null!);
         }
