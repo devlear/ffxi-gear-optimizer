@@ -1,16 +1,34 @@
-@* The builder's live progress line. It renders on its own (Show), so a progress sample, four a second, does not
-   re-render the whole builder panel and its goal table, which on the browser's one thread took about as long as
-   the search between two samples. *@
-<MudText Typo="Typo.body2" Class="mb-3 text-muted" role="status">@_text</MudText>
+<MudText Typo="Typo.body2" Class="mb-2 text-muted" role="status">@_text</MudText>
+@if (_bestSet.Count > 0)
+{
+    <div class="cc-progress-set mb-3">
+        @foreach (var (slot, item) in _bestSet)
+        {
+            <span class="cc-progress-chip">@SlotLabel(slot): @item</span>
+        }
+    </div>
+}
+
+<style>
+    .cc-progress-set { display: flex; flex-wrap: wrap; gap: 4px; }
+    .cc-progress-chip {
+        font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid #c9d0dc;
+        background: #f7f9fc; color: #1b2230; overflow-wrap: anywhere;
+    }
+</style>
 
 @code {
     private string _text = "Starting…";
+    private IReadOnlyList<(string Slot, string Item)> _bestSet = [];
 
-    /// <summary>Shows <paramref name="text"/>; safe to call from any progress callback.</summary>
-    public void Show(string text)
+    [Parameter] public Func<string, string> SlotLabel { get; set; } = slot => slot;
+
+    /// <summary>Shows <paramref name="text"/> and the best set so far; safe to call from any progress callback.</summary>
+    public void Show(string text, IReadOnlyList<(string Slot, string Item)> bestSet)
     {
-        if (text == _text) return;
+        if (text == _text && _bestSet.SequenceEqual(bestSet)) return;
         _text = text;
+        _bestSet = bestSet;
         _ = InvokeAsync(StateHasChanged);
     }
 }

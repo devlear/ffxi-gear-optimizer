@@ -4,7 +4,6 @@
 @using System.ComponentModel
 @using FFXIGearOptimizer.UI.Shared.Components.CommandCenter
 @using FFXIGearOptimizer.UI.Shared.Components.Equipment
-@using FFXIGearOptimizer.UI.Shared.Components.HillClimbing
 @using FFXIGearOptimizer.UI.Shared.Components.Builder
 @using FFXIGearOptimizer.UI.Shared.Components.Party
 @implements IDisposable
@@ -77,18 +76,10 @@
                 </div>
             </div>
 
-            @* Panels stay alive once built (hidden, not removed), so a running optimizer keeps its state across tabs. *@
-            <div id="cc-tabpanel-0" role="tabpanel" aria-labelledby="cc-tab-0" hidden="@(ActiveTab != HillClimbTab)">
-                <OptimizationCommandRow />
+            <div id="cc-tabpanel-0" role="tabpanel" aria-labelledby="cc-tab-0" hidden="@(ActiveTab != OptimizeTab)">
+                <GearBuilderPanel />
             </div>
-            <div id="cc-tabpanel-1" role="tabpanel" aria-labelledby="cc-tab-1" hidden="@(ActiveTab != BuilderTab)">
-                @* Built the first time its tab opens (most of the page's markup, so not on page load), then kept alive. *@
-                @if (_builderOpened)
-                {
-                    <GearBuilderPanel />
-                }
-            </div>
-            <div id="cc-tabpanel-2" role="tabpanel" aria-labelledby="cc-tab-2" hidden="@(ActiveTab != PartyTab)">
+            <div id="cc-tabpanel-1" role="tabpanel" aria-labelledby="cc-tab-1" hidden="@(ActiveTab != PartyTab)">
                 <ActiveBuffs />
             </div>
         </section>
@@ -96,33 +87,21 @@
 </div>
 
 @code {
-    private const int HillClimbTab = 0;
-    private const int BuilderTab = 1;
-    private const int PartyTab = 2;
-    private static readonly string[] TabNames = ["Hill climb", "Builder", "Party & buffs"];
+    private const int OptimizeTab = 0;
+    private const int PartyTab = 1;
+    private static readonly string[] TabNames = ["Optimize", "Party & buffs"];
 
-    private int _activeTab;
-    private bool _builderOpened;
+    private int ActiveTab { get; set; } = OptimizeTab;
     private string? _selectedSlot = "head";
     private string? _hoveredSlot;
     private string? _browsingSlot;
-
-    private int ActiveTab
-    {
-        get => _activeTab;
-        set
-        {
-            _activeTab = value;
-            if (value == BuilderTab) _builderOpened = true;
-        }
-    }
 
     protected override void OnInitialized()
     {
         PlayerState.PropertyChanged += HandlePropertyChanged;
         foreach (var slot in PlayerState.Equipment.Values)
             slot.PropertyChanged += HandleSlotChanged;
-        CharacterState.OnChanged += HandleCharacterChanged; // the item card's "Suggested reward" tag follows the mode
+        CharacterState.OnChanged += HandleCharacterChanged;
     }
 
     private void HandleCharacterChanged() => InvokeAsync(StateHasChanged);
@@ -134,7 +113,7 @@
     {
         _selectedSlot = slot;
         _hoveredSlot = null;
-        if (_browsingSlot != null && _browsingSlot != slot) _browsingSlot = slot; // follow the selection while browsing
+        if (_browsingSlot != null && _browsingSlot != slot) _browsingSlot = slot;
     }
 
     private void HoverSlot(string? slot) => _hoveredSlot = slot;
@@ -168,7 +147,6 @@
 }
 
 <style>
-    /* The page sits flush in the layout's content area. */
     .content {
         padding-top: 0 !important;
         padding-left: 0 !important;
@@ -196,8 +174,6 @@
     .cc-panel-title { margin: 0; font-size: 15px; font-weight: 600; color: #1b2230; }
     .cc-panel-hint { font-size: 12px; color: #5a6576; }
 
-    /* Main grid: one column on a phone, two (card under equipment) when narrower than about 900 px of content,
-       three side by side above that. Every area is as tall as its content (align-items: start). */
     .cc-grid {
         display: grid; gap: 20px; align-items: start;
         grid-template-columns: minmax(0, 1fr);
@@ -244,7 +220,6 @@
         .cc-tab { height: 44px; flex: 1 1 auto; }
         .cc-page { padding-bottom: 96px; }
 
-        /* The Run (or Build) button of the open optimizer stays at the bottom of the screen while scrolling. */
         .cc-page .cc-run-pin {
             position: fixed; left: 0; right: 0; bottom: 0; z-index: 1050;
             padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
