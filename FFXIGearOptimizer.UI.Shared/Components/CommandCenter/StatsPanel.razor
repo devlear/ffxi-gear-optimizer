@@ -55,19 +55,9 @@
                 @Line($"{key} (gear)", Num(value))
             }
         }
-        @foreach (var statName in OptimizerState.EnabledOptimizationStats)
-        {
-            if (!IsShownStat(statName) && DamageEstimates.GoalApplies(statName, OptimizerState.SelectedWeaponSkill, OptimizerState.SelectedSpell))
-            {
-                @Line(statName, GetStatValue(statName))
-            }
-        }
         @foreach (var rowName in DamageEstimates.PickRows(OptimizerState.SelectedWeaponSkill, OptimizerState.SelectedSpell, SelectedSpell is { Type: not SpellType.Other }))
         {
-            if (!OptimizerState.EnabledOptimizationStats.Contains(rowName))
-            {
-                @Line(rowName, GetStatValue(rowName))
-            }
+            @Line(rowName, GetStatValue(rowName))
         }
     </div>
 
@@ -140,14 +130,6 @@
         var options = new DialogOptions { CloseOnEscapeKey = true, MaxWidth = MaxWidth.Medium, FullWidth = true };
         return DialogService.ShowAsync<FullJobInfoDialog>("Character: Full Info", options);
     }
-
-    private static bool IsShownStat(string name) => name.ToUpperInvariant() switch
-    {
-        "STR" or "DEX" or "VIT" or "AGI" or "INT" or "MND" or "CHR" => true,
-        "HP" or "MP" or "CRIT" or "ATTACK" or "ACCURACY" or "DEFENSE" or "EVASION" => true,
-        "HASTE" or "STORE TP" or "STP" or "PDT" or "MDT" or "DT" => true,
-        _ => false
-    };
 
     private string GetStatValue(string name) => name.ToUpperInvariant() switch
     {

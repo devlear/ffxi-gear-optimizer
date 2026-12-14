@@ -3,7 +3,7 @@ using FFXIGearOptimizer.Core.Builder;
 using FFXIGearOptimizer.Core.Engine;
 using FFXIGearOptimizer.Core.PlayerConfig;
 
-namespace FFXIGearOptimizer.UI.Shared.Components.HillClimbing;
+namespace FFXIGearOptimizer.UI.Shared.Services;
 
 public static class OptimizationRequestFactory
 {

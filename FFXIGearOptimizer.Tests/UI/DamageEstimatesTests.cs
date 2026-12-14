@@ -6,21 +6,6 @@ namespace FFXIGearOptimizer.Tests.UI;
 
 public class DamageEstimatesTests
 {
-    [Theory]
-    [InlineData("WS Damage", "Savage Blade", null, true)]
-    [InlineData("WS Damage", null, "Fire V", false)]
-    [InlineData("WS Damage", "", null, false)]
-    [InlineData("Spell Damage", null, "Fire V", true)]
-    [InlineData("Spell Damage", "Savage Blade", null, false)]
-    [InlineData("Cast Time", null, null, false)]
-    [InlineData("Recast", null, "Cure IV", true)]
-    [InlineData("Fast Cast", null, null, true)]
-    [InlineData("WSD", null, null, true)]
-    public void GoalApplies_NeedsItsWeaponSkillOrSpell(string goal, string? ws, string? spell, bool expected)
-    {
-        DamageEstimates.GoalApplies(goal, ws, spell).Should().Be(expected);
-    }
-
     [Fact]
     public void Rows_NoPicks_ShowsNothing()
     {

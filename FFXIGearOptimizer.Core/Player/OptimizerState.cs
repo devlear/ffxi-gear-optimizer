@@ -55,14 +55,12 @@ public class OptimizerState
     private string? _selectedSpell;
     private bool _magicBurst;
 
-    /// <summary>The spell the hill climb's "Spell Damage" goal casts (a spells.json name), or null.</summary>
     public string? SelectedSpell
     {
         get => _selectedSpell;
         set { if (_selectedSpell != value) { _selectedSpell = value; NotifyChanged(); } }
     }
 
-    /// <summary>Whether the hill climb's spell is cast as a magic burst (off by default).</summary>
     public bool MagicBurst
     {
         get => _magicBurst;
@@ -74,8 +72,6 @@ public class OptimizerState
         get => _selectedTpLevel; 
         set { if (_selectedTpLevel != value) { _selectedTpLevel = value; NotifyChanged(); } }
     }
-
-    public HashSet<string> EnabledOptimizationStats { get; } = new(StringComparer.OrdinalIgnoreCase);
 
     public List<PartyMemberState> ActivePartyMembers { get; private set; } = new();
 
@@ -142,7 +138,6 @@ public class OptimizerState
             prop.SetValue(Buffs, maxVal);
         }
 
-        // Consolidated Songs
         var allSongs = ActivePartyMembers
             .SelectMany(m => new[] { 
                 m.GetValue<string>("Song1", "None"), 
@@ -162,7 +157,6 @@ public class OptimizerState
         Buffs.Song4 = allSongs.Count > 3 ? allSongs[3] : "None";
         Buffs.Song5 = allSongs.Count > 4 ? allSongs[4] : "None";
 
-        // Consolidated Rolls
         var allRolls = ActivePartyMembers
             .Select(m => new { Name1 = m.GetValue<string>("Roll1", "None"), Val1 = m.GetValue<int>("Roll1Value", 11), Name2 = m.GetValue<string>("Roll2", "None"), Val2 = m.GetValue<int>("Roll2Value", 11) })
             .SelectMany(r => new[] { new { r.Name1, Val = r.Val1 }, new { Name1 = r.Name2, Val = r.Val2 } })
@@ -177,19 +171,9 @@ public class OptimizerState
         Buffs.Roll2 = allRolls.Count > 1 ? allRolls[1].Name1 : "None";
         Buffs.Roll2Value = allRolls.Count > 1 ? allRolls[1].Val : 11;
 
-        // Consolidated Geomancy (Taking first non-None for each slot)
         Buffs.Indi = ActivePartyMembers.Select(m => m.GetValue<string>("Indi", "None")).FirstOrDefault(s => s != "None") ?? "None";
         Buffs.Geo = ActivePartyMembers.Select(m => m.GetValue<string>("Geo", "None")).FirstOrDefault(s => s != "None") ?? "None";
         Buffs.Entrust = ActivePartyMembers.Select(m => m.GetValue<string>("Entrust", "None")).FirstOrDefault(s => s != "None") ?? "None";
-    }
-
-    public void ToggleOptimizationStat(string stat, bool enabled)
-    {
-        bool changed = false;
-        if (enabled) changed = EnabledOptimizationStats.Add(stat);
-        else changed = EnabledOptimizationStats.Remove(stat);
-        
-        if (changed) NotifyChanged();
     }
 
     public event Action? StateChanged;
