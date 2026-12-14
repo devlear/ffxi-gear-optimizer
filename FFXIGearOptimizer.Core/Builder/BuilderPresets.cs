@@ -32,6 +32,14 @@ public static class BuilderPresets
                 new("Regen Potency", StatGoalKind.Maximize, Priority: 2),
                 new("Regen Duration", StatGoalKind.Maximize, Priority: 3),
             },
+            ["WS Damage"] = new List<StatGoal>
+            {
+                new("WS Damage", StatGoalKind.Maximize, Priority: 1),
+            },
+            ["Nuke"] = new List<StatGoal>
+            {
+                new("Spell Damage", StatGoalKind.Maximize, Priority: 1),
+            },
             ["Tanky"] = new List<StatGoal>
             {
                 new("Physical Reduction", StatGoalKind.AtLeast, 50),

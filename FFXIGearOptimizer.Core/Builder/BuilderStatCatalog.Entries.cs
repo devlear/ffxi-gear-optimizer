@@ -1,3 +1,4 @@
+using FFXIGearOptimizer.Core.Engine;
 using FFXIGearOptimizer.Core.Spells;
 
 namespace FFXIGearOptimizer.Core.Builder;
@@ -39,7 +40,8 @@ public static partial class BuilderStatCatalog
     private static IEnumerable<BuilderStatDefinition> WeaponSkillEntries()
         => Plains(WeaponSkills,
             "Weapon Skill Damage", "Weapon Skill Accuracy", "TP Bonus", "PDL", "Elemental WS Damage%", "Sekkanoki WSD%")
-        .Append(Plain("Skillchain Bonus", WeaponSkills, 50));
+        .Append(Plain("Skillchain Bonus", WeaponSkills, 50))
+        .Append(EngineGoalEntry(EngineStatNames.WsDamage, WeaponSkills));
 
     private static IEnumerable<BuilderStatDefinition> MagicOffenseEntries()
         => Plains(MagicOffense,
@@ -48,7 +50,11 @@ public static partial class BuilderStatCatalog
             "Fire Elemental Bonus", "Earth Elemental Bonus", "Wind Elemental Bonus", "Thunder Elemental Bonus",
             "Light Elemental Bonus", "Dark Elemental Bonus", "Occult Acumen", "Drain Potency%",
             "Drain and Aspir Potency%", "EnSpell Damage", "EnSpell Damage%", "Ninjutsu Damage%",
-            "Ninjutsu Magic Attack", "Klimaform Damage%");
+            "Ninjutsu Magic Attack", "Klimaform Damage%")
+        .Append(EngineGoalEntry(EngineStatNames.SpellDamage, MagicOffense));
+
+    private static BuilderStatDefinition EngineGoalEntry(string id, string category)
+        => new(id, id, category, [], 1, null, EngineGoal: true);
 
     private static IEnumerable<BuilderStatDefinition> CastingEntries()
         => Plains(Casting,

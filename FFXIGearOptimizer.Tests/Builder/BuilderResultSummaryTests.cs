@@ -135,11 +135,19 @@ public class BuilderResultSummaryTests
     }
 
     [Theory]
-    [InlineData(true, false, "Proven optimal")]
-    [InlineData(false, true, "Stopped early, not proven optimal")]
-    [InlineData(false, false, "Time limit reached, not proven optimal")]
-    public void Outcome_SaysWhetherTheSetIsProvenOptimal(bool proven, bool stopped, string expected) =>
-        BuilderResultSummary.Outcome(Result([], proven: proven), stopped).Should().Be(expected);
+    [InlineData(true, false, false, "Proven best")]
+    [InlineData(false, true, false, "Best found (stopped)")]
+    [InlineData(false, false, true, "Best found (stopped)")]
+    [InlineData(false, false, false, "Best found")]
+    public void Outcome_SaysWhetherTheSetIsProvenBest(bool proven, bool stoppedByUser, bool resultStopped, string expected) =>
+        BuilderResultSummary.Outcome(Result([], proven: proven) with { Stopped = resultStopped }, stoppedByUser).Should().Be(expected);
+
+    [Theory]
+    [InlineData(false, "Best found")]
+    [InlineData(true, "Best found (stopped)")]
+    public void Outcome_HillClimb(bool stopped, string expected) =>
+        BuilderResultSummary.Outcome(Result([], proven: false) with { Search = BuilderSearch.HillClimb, Stopped = stopped }, false)
+            .Should().Be(expected);
 
     [Theory]
     [InlineData(850, "850 ms")]

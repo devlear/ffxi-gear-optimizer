@@ -15,7 +15,7 @@ namespace FFXIGearOptimizer.Core.Mechanics.Services.HillClimb;
 /// with its candidate lists sent separately (so they can be written in pieces).</item>
 /// <item>Candidates: <c>{ runId, bestSet: { slot: ref }, slot, items: [ref] }</c>.</item>
 /// <item>Pairs: <c>{ runId, bestSet: { slot: ref }, slot1, slot2, pairs: [[refA, refB]] }</c>.</item>
-/// <item>Result: <c>{ runId, fitness: [number | null] }</c>, or <c>{ runId, error }</c> when the worker could not evaluate the batch.</item>
+/// <item>Result: <c>{ runId, scores: [[number, ...] | null] }</c>, or <c>{ runId, error }</c> when the worker could not evaluate the batch.</item>
 /// </list>
 /// A <c>ref</c> is an item in a batch: <c>null</c> for an empty slot, the item's index in the run's candidate list for the
 /// slot it is placed in (see <see cref="HillClimbItemIndex"/>), or the item's full JSON when it is not in that list.
@@ -34,7 +34,6 @@ public static class HillClimbWire
     public static string SerializeStart(Guid runId, HillClimbRunContext ctx)
     {
         var writing = SerializeStartAsync(runId, ctx, pauseAsync: null, TimeSpan.MaxValue);
-        // No pause, so nothing awaits: the task has already completed.
         Debug.Assert(writing.IsCompleted);
         return writing.GetAwaiter().GetResult();
     }
@@ -115,13 +114,13 @@ public static class HillClimbWire
         PreparePairs(runId, index, bestSet, slot1, slot2, pairs).Serialize(..);
 
     /// <summary>A worker's result, in the batch's order. Throws <see cref="InvalidOperationException"/> when it is an error result.</summary>
-    public static (Guid RunId, double?[] Fitness) DeserializeResult(string json)
+    public static (Guid RunId, double[]?[] Scores) DeserializeResult(string json)
     {
         var result = JsonSerializer.Deserialize<ResultMessage>(json, Options)
             ?? throw new InvalidOperationException("Hill-climb worker returned an empty result.");
         if (result.Error != null)
             throw new InvalidOperationException($"Hill-climb worker failed for run {result.RunId}: {result.Error}");
-        return (result.RunId, result.Fitness ?? throw new InvalidOperationException("Hill-climb worker result has no fitness list."));
+        return (result.RunId, result.Scores ?? throw new InvalidOperationException("Hill-climb worker result has no scores list."));
     }
 
     /// <summary>One batch's shared part and how to write each of its elements.</summary>
@@ -185,7 +184,6 @@ public static class HillClimbWire
         else JsonSerializer.Serialize(w, item, Options);
     }
 
-    // ---- Worker side ----
 
     internal static StartMessage DeserializeStart(string json) =>
         JsonSerializer.Deserialize<StartMessage>(json, Options) ?? throw new InvalidOperationException("Empty start message.");
@@ -242,8 +240,8 @@ public static class HillClimbWire
         }
     }
 
-    internal static string SerializeResult(Guid runId, double?[] fitness) =>
-        JsonSerializer.Serialize(new ResultMessage(runId, fitness, null), Options);
+    internal static string SerializeResult(Guid runId, double[]?[] scores) =>
+        JsonSerializer.Serialize(new ResultMessage(runId, scores, null), Options);
 
     internal static string SerializeError(Guid runId, string error) =>
         JsonSerializer.Serialize(new ResultMessage(runId, null, error), Options);
@@ -274,6 +272,6 @@ public static class HillClimbWire
 
     internal sealed record ResultMessage(
         [property: JsonPropertyName("runId")] Guid RunId,
-        [property: JsonPropertyName("fitness"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double?[]? Fitness,
+        [property: JsonPropertyName("scores"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double[]?[]? Scores,
         [property: JsonPropertyName("error"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Error);
 }

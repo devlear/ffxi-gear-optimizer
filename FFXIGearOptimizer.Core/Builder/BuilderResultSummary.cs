@@ -137,11 +137,14 @@ public static class BuilderResultSummary
             ? SuggestedReward
             : null;
 
-    /// <summary>"Proven optimal", or why the search stopped before it could prove it.</summary>
+    /// <summary>
+    /// "Proven best" for a finished exact search; "Best found (stopped)" when the user stopped the search; otherwise
+    /// "Best found" (a finished Hill Climb, or an exact search that ended unproven).
+    /// </summary>
     public static string Outcome(BuilderResult result, bool stoppedByUser) =>
-        result.ProvenOptimal ? "Proven optimal"
-        : stoppedByUser ? "Stopped early, not proven optimal"
-        : "Time limit reached, not proven optimal";
+        result.ProvenOptimal ? "Proven best"
+        : stoppedByUser || result.Stopped ? "Best found (stopped)"
+        : "Best found";
 
     /// <summary>"850 ms" under a second, else "4.2 s".</summary>
     public static string Elapsed(long ms) => ms < 1000 ? $"{ms} ms" : $"{ms / 1000.0:0.0} s";

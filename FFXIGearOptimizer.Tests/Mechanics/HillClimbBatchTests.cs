@@ -223,7 +223,7 @@ public class HillClimbBatchTests
             return Task.CompletedTask;
         }
 
-        public Task<IReadOnlyList<double?>> EvaluateCandidatesAsync(Guid runId, IReadOnlyDictionary<string, GearItem?> bestSet,
+        public Task<IReadOnlyList<double[]?>> EvaluateCandidatesAsync(Guid runId, IReadOnlyDictionary<string, GearItem?> bestSet,
             string slot, IReadOnlyList<GearItem?> items, CancellationToken ct)
         {
             if (_thrown) CallsAfterThrow++;
@@ -231,7 +231,7 @@ public class HillClimbBatchTests
             return Scrambled(items, item => core.EvaluateCandidateAsync(_context!, bestSet, slot, item), ct);
         }
 
-        public Task<IReadOnlyList<double?>> EvaluatePairsAsync(Guid runId, IReadOnlyDictionary<string, GearItem?> bestSet,
+        public Task<IReadOnlyList<double[]?>> EvaluatePairsAsync(Guid runId, IReadOnlyDictionary<string, GearItem?> bestSet,
             string slot1, string slot2, IReadOnlyList<(GearItem? A, GearItem? B)> pairs, CancellationToken ct)
         {
             if (_thrown) CallsAfterThrow++;
@@ -239,7 +239,7 @@ public class HillClimbBatchTests
             return Scrambled(pairs, pair => core.EvaluatePairAsync(_context!, bestSet, slot1, slot2, pair.A, pair.B), ct);
         }
 
-        private async Task<IReadOnlyList<double?>> Scrambled<T>(IReadOnlyList<T> items, Func<T, Task<double?>> evaluate, CancellationToken ct)
+        private async Task<IReadOnlyList<double[]?>> Scrambled<T>(IReadOnlyList<T> items, Func<T, Task<double[]?>> evaluate, CancellationToken ct)
         {
             var delays = items.Select(_ => _random.Next(0, 4)).ToArray();
             var tasks = items.Select(async (item, i) =>
@@ -258,18 +258,18 @@ public class HillClimbBatchTests
         public bool IsReady => true;
         public Task StartRunAsync(Guid runId, HillClimbRunContext context, CancellationToken ct) => Task.CompletedTask;
 
-        public Task<IReadOnlyList<double?>> EvaluateCandidatesAsync(Guid runId, IReadOnlyDictionary<string, GearItem?> bestSet,
+        public Task<IReadOnlyList<double[]?>> EvaluateCandidatesAsync(Guid runId, IReadOnlyDictionary<string, GearItem?> bestSet,
             string slot, IReadOnlyList<GearItem?> items, CancellationToken ct)
         {
             Calls++;
-            return Task.FromResult<IReadOnlyList<double?>>(new double?[items.Count]);
+            return Task.FromResult<IReadOnlyList<double[]?>>(new double[]?[items.Count]);
         }
 
-        public Task<IReadOnlyList<double?>> EvaluatePairsAsync(Guid runId, IReadOnlyDictionary<string, GearItem?> bestSet,
+        public Task<IReadOnlyList<double[]?>> EvaluatePairsAsync(Guid runId, IReadOnlyDictionary<string, GearItem?> bestSet,
             string slot1, string slot2, IReadOnlyList<(GearItem? A, GearItem? B)> pairs, CancellationToken ct)
         {
             Calls++;
-            return Task.FromResult<IReadOnlyList<double?>>(new double?[pairs.Count]);
+            return Task.FromResult<IReadOnlyList<double[]?>>(new double[]?[pairs.Count]);
         }
     }
 
@@ -285,7 +285,7 @@ public class HillClimbBatchTests
             return Task.CompletedTask;
         }
 
-        public async Task<IReadOnlyList<double?>> EvaluateCandidatesAsync(Guid runId, IReadOnlyDictionary<string, GearItem?> bestSet,
+        public async Task<IReadOnlyList<double[]?>> EvaluateCandidatesAsync(Guid runId, IReadOnlyDictionary<string, GearItem?> bestSet,
             string slot, IReadOnlyList<GearItem?> items, CancellationToken ct)
         {
             Interlocked.Increment(ref Calls);
@@ -293,7 +293,7 @@ public class HillClimbBatchTests
             throw new InvalidOperationException("unreachable");
         }
 
-        public async Task<IReadOnlyList<double?>> EvaluatePairsAsync(Guid runId, IReadOnlyDictionary<string, GearItem?> bestSet,
+        public async Task<IReadOnlyList<double[]?>> EvaluatePairsAsync(Guid runId, IReadOnlyDictionary<string, GearItem?> bestSet,
             string slot1, string slot2, IReadOnlyList<(GearItem? A, GearItem? B)> pairs, CancellationToken ct)
         {
             Interlocked.Increment(ref Calls);

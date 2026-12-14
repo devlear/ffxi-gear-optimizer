@@ -22,7 +22,7 @@ public class BuilderPresetsTests
     [Fact]
     public void Presets_MatchSpec()
     {
-        BuilderPresets.All.Keys.Should().BeEquivalentTo(["WHM Cure", "WHM Idle", "WHM Enhancing", "Tanky"]);
+        BuilderPresets.All.Keys.Should().BeEquivalentTo(["WHM Cure", "WHM Idle", "WHM Enhancing", "Tanky", "WS Damage", "Nuke"]);
 
         BuilderPresets.All["WHM Cure"].Select(Shape).Should().Equal(
             Shape(new StatGoal("Cure Potency", StatGoalKind.AtLeast, 50)),
@@ -55,5 +55,14 @@ public class BuilderPresetsTests
             goals.Where(g => g.StatId == "Magic Reduction").Should().OnlyContain(g => g.BaseAdjustment == 0);
             _ = new GoalEvaluator(goals);
         }
+    }
+
+    [Fact]
+    public void Presets_WsDamageAndNuke()
+    {
+        BuilderPresets.All["WS Damage"].Select(Shape).Should().Equal(
+            Shape(new StatGoal("WS Damage", StatGoalKind.Maximize, Priority: 1)));
+        BuilderPresets.All["Nuke"].Select(Shape).Should().Equal(
+            Shape(new StatGoal("Spell Damage", StatGoalKind.Maximize, Priority: 1)));
     }
 }

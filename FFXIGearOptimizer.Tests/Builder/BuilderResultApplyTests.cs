@@ -4,7 +4,7 @@ using FFXIGearOptimizer.Core.Models;
 
 namespace FFXIGearOptimizer.Tests.Builder;
 
-/// <summary>The Builder panel replaces the user's equipped gear only with a proven-optimal, non-empty set.</summary>
+/// <summary>The Builder panel replaces the user's equipped gear only with a proven-optimal or finished Hill Climb, non-empty set.</summary>
 public class BuilderResultApplyTests
 {
     private static readonly GearItem Hat = new() { Name = "Hat", Type = "Head" };
@@ -27,6 +27,31 @@ public class BuilderResultApplyTests
     public void NotProvenOptimal_IsNotAutoApplied()
     {
         BuilderResultApply.ShouldAutoApply(Result(false, new() { ["head"] = Hat }), NoLocks).Should().BeFalse();
+    }
+
+    [Fact]
+    public void FinishedHillClimb_IsAutoApplied()
+    {
+        var result = Result(false, new() { ["head"] = Hat }) with { Search = BuilderSearch.HillClimb };
+
+        BuilderResultApply.ShouldAutoApply(result, NoLocks).Should().BeTrue();
+    }
+
+    [Fact]
+    public void StoppedHillClimb_IsNotAutoApplied()
+    {
+        var result = Result(false, new() { ["head"] = Hat }) with { Search = BuilderSearch.HillClimb, Stopped = true };
+
+        BuilderResultApply.ShouldAutoApply(result, NoLocks).Should().BeFalse();
+    }
+
+    [Fact]
+    public void HillClimbWhoseOnlyItemsAreLocked_IsNotAutoApplied()
+    {
+        var locked = new Dictionary<string, GearItem?> { ["main"] = Club };
+        var result = Result(false, new() { ["main"] = Club, ["head"] = null }) with { Search = BuilderSearch.HillClimb };
+
+        BuilderResultApply.ShouldAutoApply(result, locked).Should().BeFalse();
     }
 
     [Fact]

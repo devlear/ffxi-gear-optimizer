@@ -35,6 +35,7 @@ public sealed class GoalEvaluator
         _componentStart = new int[_goals.Length];
         _context = context is null ? new DerivedContext(null, null) : context with { Buffs = context.Buffs?.Clone() };
         var components = new List<DerivedComponent>();
+        var engineGoals = new List<int>();
 
         for (var i = 0; i < _goals.Length; i++)
         {
@@ -45,6 +46,15 @@ public sealed class GoalEvaluator
 
             if (g.Kind is StatGoalKind.AtLeast or StatGoalKind.AtMost && g.Value == null)
                 throw new ArgumentException($"Goal '{g.StatId}' ({g.Kind}) requires a Value.", nameof(goals));
+
+            if (def.EngineGoal)
+            {
+                if (g.Kind is StatGoalKind.Minimize or StatGoalKind.AtMost)
+                    throw new ArgumentException($"{def.Id} can only be maximized or required with At least.", nameof(goals));
+                if (engineGoals.Count > 0)
+                    throw new ArgumentException("Only one of WS Damage and Spell Damage can be a goal in one run.", nameof(goals));
+                engineGoals.Add(i);
+            }
 
             _defs[i] = def;
             _caps[i] = g.Cap ?? def.DefaultCap ?? double.PositiveInfinity;
@@ -57,13 +67,14 @@ public sealed class GoalEvaluator
             }
         }
 
+        EngineGoals = engineGoals;
         _components = components.ToArray();
         VectorLength = _goals.Length + _components.Length;
         _max = new bool[VectorLength];
         for (var i = 0; i < _goals.Length; i++) _max[i] = _defs[i].Aggregation == StatAggregation.Max;
 
         var stats = statBase ?? new Dictionary<string, double>();
-        _goalBase = _goals.Select((g, i) => IsDerived(i) || _max[i] ? 0 : stats.GetValueOrDefault(g.StatId, 0)).ToArray();
+        _goalBase = _goals.Select((g, i) => IsDerived(i) || _max[i] || _defs[i].EngineGoal ? 0 : stats.GetValueOrDefault(g.StatId, 0)).ToArray();
         _componentBase = _components.Select(c => c.Keys.Sum(k => stats.GetValueOrDefault(k, 0))).ToArray();
         if (_components.Length > 0)
             _scratch = new ThreadLocal<Dictionary<string, double>[]>(() =>
@@ -94,6 +105,8 @@ public sealed class GoalEvaluator
     }
 
     public IReadOnlyList<StatGoal> ActiveGoals => _goals;
+
+    public IReadOnlyList<int> EngineGoals { get; }
 
     public int VectorLength { get; }
 
@@ -134,7 +147,7 @@ public sealed class GoalEvaluator
         var v = new double[VectorLength];
         if (item == null) return v;
         for (var i = 0; i < _goals.Length; i++)
-            if (!IsDerived(i)) v[i] = GearStatReader.Contribution(item, _defs[i], weather, slot);
+            if (!IsDerived(i) && !_defs[i].EngineGoal) v[i] = GearStatReader.Contribution(item, _defs[i], weather, slot);
         for (var k = 0; k < _components.Length; k++)
         {
             double sum = 0;

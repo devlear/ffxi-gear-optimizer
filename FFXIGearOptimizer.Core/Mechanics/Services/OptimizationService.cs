@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using FFXIGearOptimizer.Core.Builder;
 using FFXIGearOptimizer.Core.Combat.Models;
 using FFXIGearOptimizer.Core.Engine;
 using FFXIGearOptimizer.Core.Enemies.Models;
@@ -106,17 +108,26 @@ public class OptimizationService : IOptimizationService
 
     public Task<OptimizationResult> OptimizeAsync(OptimizationRequest request, CancellationToken ct = default)
     {
-        // The page can toggle buffs while a run is in progress; the run uses them as they were when it started.
         var buffs = new BuffSnapshot(_optimizerState.Buffs.Clone(), _optimizerState.Debuffs.Clone());
 
-        // A browser has one thread: Parallel.ForEachAsync over bodies that finish synchronously never hands
-        // it back, so the page freezes for the whole search. There, evaluate one candidate at a time and yield.
         if (OperatingSystem.IsBrowser() || ForceCooperative)
             return OptimizeCoreAsync(request, buffs, new CooperativePacer(YieldAsync, CooperativeBatchSize, ct), ct);
 
-        // The search runs on the thread pool so it never blocks the caller's synchronization context (the
-        // desktop UI thread). No token is passed to Task.Run: a cancelled run still returns or throws from the search.
         return Task.Run(() => OptimizeCoreAsync(request, buffs, pacer: null, ct));
+    }
+
+    internal const string NoEngineGoal = "Runs without WS Damage or Spell Damage use the Builder.";
+
+    public Task<BuilderResult> OptimizeGoalsAsync(OptimizationRequest request, IProgress<BuilderProgress>? progress = null,
+        CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var buffs = new BuffSnapshot(_optimizerState.Buffs.Clone(), _optimizerState.Debuffs.Clone());
+
+        if (OperatingSystem.IsBrowser() || ForceCooperative)
+            return OptimizeGoalsCoreAsync(request, buffs, new CooperativePacer(YieldAsync, CooperativeBatchSize, ct), progress, ct);
+
+        return Task.Run(() => OptimizeGoalsCoreAsync(request, buffs, pacer: null, progress, ct));
     }
 
     /// <summary>The buffs and debuffs one run evaluates against, copied from <see cref="OptimizerState"/> when it starts.</summary>
@@ -141,6 +152,28 @@ public class OptimizationService : IOptimizationService
         public CancellationToken Ct { get; } = ct;
     }
 
+    /// <summary>
+    /// One search's state as it goes: the best set (changed in place), the run's context once its inputs are known (without
+    /// candidates until they are loaded), the candidates, and, when the search finishes, its score and whether the last pass improved.
+    /// A goal run reads it after a stop to return the best set so far.
+    /// </summary>
+    private sealed class HillClimbSearch(OptimizationRequest request, bool goalRun)
+    {
+        public OptimizationRequest Request { get; } = request;
+        public bool GoalRun { get; } = goalRun;
+
+        /// <summary>Called after each slot and each swap pair.</summary>
+        public Action<HillClimbSearch>? AfterStep { get; init; }
+
+        public Dictionary<string, GearItem?> BestSet { get; set; } = new();
+        public double[] BestScore { get; set; } = [];
+        public bool Improved { get; set; }
+        public HillClimbRunContext? Context { get; set; }
+        public HillClimbRun? Run { get; set; }
+        public Dictionary<string, List<GearItem>>? Candidates { get; set; }
+        public Dictionary<string, int>? CandidatesBefore { get; set; }
+    }
+
     private Task CountEvaluation()
     {
         Interlocked.Increment(ref _evaluations);
@@ -150,16 +183,90 @@ public class OptimizationService : IOptimizationService
     private async Task<OptimizationResult> OptimizeCoreAsync(
         OptimizationRequest request, BuffSnapshot buffs, CooperativePacer? pacer, CancellationToken ct)
     {
-        string mainJob = request.MainJob;
-        string subJob = request.SubJob;
         Interlocked.Exchange(ref _evaluations, 0);
-
-        if (string.IsNullOrEmpty(mainJob))
+        if (string.IsNullOrEmpty(request.MainJob))
         {
             return new OptimizationResult(new Dictionary<string, GearItem?>(), 0, "Main job not selected.");
         }
 
-        // Get context info from request
+        var search = new HillClimbSearch(request, goalRun: false);
+        await SearchAsync(search, buffs, pacer, ct);
+
+        var warnings = _evaluator.RunStats(search.Run!.Context).Explain(search.BestSet);
+        return new OptimizationResult(search.BestSet, search.BestScore[0], search.Improved ? "Success" : "No further improvement found")
+            { Warnings = warnings };
+    }
+
+    private async Task<BuilderResult> OptimizeGoalsCoreAsync(OptimizationRequest request, BuffSnapshot buffs, CooperativePacer? pacer,
+        IProgress<BuilderProgress>? progress, CancellationToken ct)
+    {
+        var clock = Stopwatch.StartNew();
+        if (request.Goals == null) throw new ArgumentException(NoEngineGoal, nameof(request));
+        var goals = new GoalEvaluator(request.Goals, null, new DerivedContext(await FindSpellAsync(request.SelectedSpell), buffs.Buffs),
+            request.StatBase);
+        if (goals.EngineGoals.Count == 0) throw new ArgumentException(NoEngineGoal, nameof(request));
+
+        Interlocked.Exchange(ref _evaluations, 0);
+        if (string.IsNullOrEmpty(request.MainJob))
+            return new BuilderResult(new Dictionary<string, GearItem?>(), [], false, false, ["Main job not selected."],
+                new Dictionary<string, List<string>>(), Stats(null, clock), BuilderSearch.HillClimb);
+
+        var search = new HillClimbSearch(GoalRunScorer.PrepareRequest(request), goalRun: true)
+        {
+            AfterStep = progress == null ? null : s => progress.Report(GoalProgress(s, clock)),
+        };
+        var stopped = false;
+        try
+        {
+            await SearchAsync(search, buffs, pacer, ct);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested && search.Context != null)
+        {
+            stopped = true;
+        }
+        stopped |= ct.IsCancellationRequested;
+
+        var context = search.Run?.Context ?? search.Context!;
+        var scorer = _evaluator.GoalScorer(context);
+        var runStats = _evaluator.RunStats(context);
+        var raw = scorer.Raw(search.BestSet, runStats);
+        var totals = scorer.Evaluator.Totals(raw).ToList();
+        var met = scorer.Evaluator.IsFeasible(raw);
+        var warnings = runStats.Explain(search.BestSet).Select(w => w.ToString()).ToList();
+        if (!met)
+            warnings.Add("No set found that meets: "
+                + string.Join(", ", totals.Where(t => !t.Met).Select(t => BuilderResultSummary.DisplayName(t.StatId))));
+
+        return new BuilderResult(search.BestSet, totals, met, false, warnings, new Dictionary<string, List<string>>(),
+            Stats(search, clock), BuilderSearch.HillClimb, stopped);
+    }
+
+    private BuilderStats Stats(HillClimbSearch? search, Stopwatch clock) =>
+        new(Interlocked.Read(ref _evaluations), 0,
+            search?.CandidatesBefore ?? new Dictionary<string, int>(),
+            search?.Candidates?.ToDictionary(kv => kv.Key, kv => kv.Value.Count) ?? new Dictionary<string, int>(),
+            clock.ElapsedMilliseconds);
+
+    /// <summary>The goal run's progress: evaluations so far, elapsed time, and the totals of the best set and whether it meets every requirement.</summary>
+    private BuilderProgress GoalProgress(HillClimbSearch search, Stopwatch clock)
+    {
+        var context = search.Run!.Context;
+        var scorer = _evaluator.GoalScorer(context);
+        var raw = scorer.Raw(search.BestSet, _evaluator.RunStats(context));
+        return new BuilderProgress(Interlocked.Read(ref _evaluations), clock.ElapsedMilliseconds, scorer.Evaluator.Totals(raw),
+            scorer.Evaluator.IsFeasible(raw));
+    }
+
+    /// <summary>
+    /// The Hill Climb: seeds the best set from the request's gear, loads and filters the candidates, narrows them, then improves
+    /// one slot at a time and by two-slot swaps until a pass changes nothing (at most five passes). Results land in <paramref name="search"/>.
+    /// </summary>
+    private async Task SearchAsync(HillClimbSearch search, BuffSnapshot buffs, CooperativePacer? pacer, CancellationToken ct)
+    {
+        var request = search.Request;
+        string mainJob = request.MainJob;
+        string subJob = request.SubJob;
+
         string? wsName = request.SelectedWeaponSkill;
         int tp = request.SelectedTpLevel;
         EnemyDto? enemyDto = null;
@@ -170,18 +277,14 @@ public class OptimizationService : IOptimizationService
         }
         var spell = await FindSpellAsync(request.SelectedSpell);
 
-        // Initialize best set from the request
         var bestSet = AllSlots.ToDictionary(slot => slot, slot => request.CurrentGear.TryGetValue(slot, out var item) ? item : null);
+        search.BestSet = bestSet;
 
-        // Pre-fetch traits for compatibility checks — check both main and sub job for Dual Wield
         int subJobLevel = 49 + request.MasterLevel / 5;
         var mainTraits = await _traitService.GetActiveTraitsAsync(mainJob, request.MainJobLevel + request.MasterLevel);
         var subTraits  = await _traitService.GetActiveTraitsAsync(subJob, subJobLevel);
         bool hasDualWield = mainTraits.Any(t => t.Name == "Dual Wield") || subTraits.Any(t => t.Name == "Dual Wield");
 
-        // Gear the character cannot have is never a candidate, so it must not survive from the seed either. A locked
-        // slot is the user's explicit choice and keeps its item. Done before the guards below, so a conflict is never
-        // resolved in favour of an item that is then dropped here.
         if (request.Availability is { } availability)
         {
             foreach (var slot in AllSlots)
@@ -192,56 +295,53 @@ public class OptimizationService : IOptimizationService
             }
         }
 
-        // The seed can violate any guard the search enforces on candidates (it comes from
-        // the caller's live equipped gear, not from this search) — sanitize it once, up
-        // front, so bestFitness is computed from a valid starting point.
         SanitizeSeed(bestSet, hasDualWield, wsName, request.LockedSlots);
+        var baseContext = new HillClimbRunContext(request, buffs.Buffs, buffs.Debuffs, mainJob, subJob, wsName, tp, enemyDto, hasDualWield,
+            new Dictionary<string, IReadOnlyList<GearItem?>>(), spell, request.MagicBurst);
+        search.Context = baseContext;
 
         bool improved = true;
         int iterations = 0;
-        int maxIterations = 5; // Prevent infinite loops
+        int maxIterations = 5;
 
         var excluded = request.ExcludedItemNames is { Count: > 0 }
             ? new HashSet<string>(request.ExcludedItemNames, StringComparer.OrdinalIgnoreCase)
             : null;
 
-        // Candidate items per slot
         var candidates = new Dictionary<string, List<GearItem>>();
         foreach (var slot in AllSlots)
         {
             if (request.LockedSlots.Contains(slot, StringComparer.OrdinalIgnoreCase)) continue;
 
-            // One thread (the browser): a slot's first load parses its gear file (a few hundred ms there), so yield
-            // before each one rather than parse every file in one long task.
             if (pacer != null) await pacer.YieldAsync();
             var items = await _gearService.GetEquipmentBySlot(slot);
             candidates[slot] = items
                 .Where(i => GearCompatibility.CanEquipIn(i, slot))
                 .Where(i => i.Jobs.Contains(mainJob, StringComparer.OrdinalIgnoreCase) || i.Jobs.Contains("All", StringComparer.OrdinalIgnoreCase))
                 .Where(i => excluded == null || !excluded.Contains(i.Name))
-                .Where(i => request.Availability?.Allows(i) ?? true) // gear the character cannot have (null: no filter)
+                .Where(i => request.Availability?.Allows(i) ?? true)
                 .ToList();
 
-            // Add null (empty) as a candidate
             candidates[slot].Add(null!);
         }
 
         FilterWeaponSkillCandidates(candidates, wsName);
 
         var candidatesBefore = candidates.ToDictionary(kv => kv.Key, kv => kv.Value.Count);
+        search.CandidatesBefore = candidatesBefore;
+        search.Candidates = candidates;
 
-        // The run's stats (setup, enemy, every candidate mapped to the engine) are made once, here, for the seed, narrowing and
-        // the search; the search's context (the narrowed lists) shares them, so no parallel batch builds them again.
-        var context = new HillClimbRunContext(request, buffs.Buffs, buffs.Debuffs, mainJob, subJob, wsName, tp, enemyDto, hasDualWield,
-            SearchOrder(candidates), spell, request.MagicBurst);
+        var context = baseContext with { Candidates = SearchOrder(candidates) };
+        search.Context = context;
         var runStats = _evaluator.RunStats(context);
         await CountEvaluation();
-        double bestFitness = await _evaluator.FitnessAsync(context, bestSet);
+        double[] bestScore = await _evaluator.ScoreAsync(context, bestSet);
 
         IReadOnlyList<int> unreadGoals = [];
         var inputs = DisableNarrowing ? null : CandidateNarrower.InputsFor(request, out unreadGoals);
         bool narrowed = inputs != null
-            && await NarrowCandidatesAsync(candidates, inputs, unreadGoals, bestSet, runStats, pacer);
+            && await NarrowCandidatesAsync(candidates, inputs, unreadGoals, bestSet, runStats, pacer,
+                search.GoalRun ? _evaluator.GoalScorer(context) : null);
 
         Func<Task> beforeEvaluation = pacer == null
             ? CountEvaluation
@@ -249,6 +349,8 @@ public class OptimizationService : IOptimizationService
         var searchContext = context with { Candidates = SearchOrder(candidates) };
         _evaluator.ShareRun(context, searchContext);
         var run = new HillClimbRun(searchContext, pacer, _remote, beforeEvaluation, ct);
+        search.Run = run;
+        void AfterStep() => search.AfterStep?.Invoke(search);
 
         while (improved && iterations < maxIterations)
         {
@@ -263,21 +365,18 @@ public class OptimizationService : IOptimizationService
                 var slotCandidates = candidates[slot];
 
                 var bestItemInSlot = bestSet[slot];
-                double localBestFitness = bestFitness;
+                double[] localBestScore = bestScore;
 
-                // One thread (the browser): yield at least once per slot so the page can repaint and cancel.
                 if (pacer != null) await pacer.YieldAsync();
 
-                // One batch per slot, fully evaluated before bestSet changes. Strict '>' in list order keeps the first
-                // of equally fit candidates, whichever path evaluated them and in whatever order they finished.
                 var results = await EvaluateBatchAsync<GearItem?>(run, slotCandidates,
                     (item, before) => _evaluator.EvaluateCandidateAsync(run.Context, bestSet, slot, item, before),
                     remote => remote.EvaluateCandidatesAsync(run.Id, bestSet, slot, slotCandidates, ct));
                 for (int i = 0; i < results.Count; i++)
                 {
-                    if (results[i] is double fitness && fitness > localBestFitness)
+                    if (results[i] is { } score && HillClimbScore.IsBetter(score, localBestScore))
                     {
-                        localBestFitness = fitness;
+                        localBestScore = score;
                         bestItemInSlot = slotCandidates[i];
                         improved = true;
                     }
@@ -285,78 +384,78 @@ public class OptimizationService : IOptimizationService
 
                 if (improved)
                 {
-                    // If we improved, update the set and handle side-effects
                     if (slot == "ranged")
                     {
-                        var oldAmmo = bestSet["ammo"];
-                        bestSet["ranged"] = bestItemInSlot;
-                        if (!GearCompatibility.IsRangedAmmoValid(bestItemInSlot, oldAmmo))
+                        var trial = new Dictionary<string, GearItem?>(bestSet) { ["ranged"] = bestItemInSlot };
+                        if (!GearCompatibility.IsRangedAmmoValid(bestItemInSlot, trial["ammo"]))
                         {
-                            bestSet["ammo"] = null;
+                            trial["ammo"] = null;
                             string? targetAmmoType = HillClimbEvaluatorCore.GetRequiredAmmoType(bestItemInSlot);
                             if (targetAmmoType != null)
                             {
                                 var ammoCandidates = candidates["ammo"].Where(a => a != null && a.Type == targetAmmoType).ToList();
-                                double maxAmmoFitness = -1e9;
+                                double[]? maxAmmoScore = null;
                                 GearItem? bestAmmo = null;
 
                                 foreach (var a in ammoCandidates)
                                 {
-                                    double f = await PacedFitnessAsync(run, new Dictionary<string, GearItem?>(bestSet) { ["ammo"] = a });
-                                    if (f > maxAmmoFitness) { maxAmmoFitness = f; bestAmmo = a; }
+                                    var f = await PacedScoreAsync(run, new Dictionary<string, GearItem?>(trial) { ["ammo"] = a });
+                                    if (maxAmmoScore == null || HillClimbScore.IsBetter(f, maxAmmoScore)) { maxAmmoScore = f; bestAmmo = a; }
                                 }
-                                bestSet["ammo"] = bestAmmo;
+                                trial["ammo"] = bestAmmo;
                             }
                         }
+                        bestSet["ranged"] = trial["ranged"];
+                        bestSet["ammo"] = trial["ammo"];
                     }
                     else if (slot == "main")
                     {
-                        var oldSub = bestSet["sub"];
-                        bestSet["main"] = bestItemInSlot;
-                        if (!GearCompatibility.IsWeaponPairValid(bestItemInSlot, oldSub, hasDualWield))
+                        var trial = new Dictionary<string, GearItem?>(bestSet) { ["main"] = bestItemInSlot };
+                        if (!GearCompatibility.IsWeaponPairValid(bestItemInSlot, trial["sub"], hasDualWield))
                         {
-                            bestSet["sub"] = null;
+                            trial["sub"] = null;
                             string? preferredSub = HillClimbEvaluatorCore.GetPreferredSubType(bestItemInSlot, hasDualWield);
                             if (preferredSub != null)
                             {
                                 var subCandidates = candidates["sub"].Where(s => s != null && s.Type == preferredSub).ToList();
-                                double maxSubFitness = -1e9;
+                                double[]? maxSubScore = null;
                                 GearItem? bestSub = null;
 
                                 foreach (var s in subCandidates)
                                 {
-                                    double f = await PacedFitnessAsync(run, new Dictionary<string, GearItem?>(bestSet) { ["sub"] = s });
-                                    if (f > maxSubFitness) { maxSubFitness = f; bestSub = s; }
+                                    var f = await PacedScoreAsync(run, new Dictionary<string, GearItem?>(trial) { ["sub"] = s });
+                                    if (maxSubScore == null || HillClimbScore.IsBetter(f, maxSubScore)) { maxSubScore = f; bestSub = s; }
                                 }
-                                bestSet["sub"] = bestSub;
+                                trial["sub"] = bestSub;
                             }
                         }
+                        bestSet["main"] = trial["main"];
+                        bestSet["sub"] = trial["sub"];
                     }
                     else
                     {
                         bestSet[slot] = bestItemInSlot;
                     }
-                    bestFitness = localBestFitness;
+                    bestScore = localBestScore;
                 }
+                AfterStep();
             }
 
             if (!improved)
             {
-                var (twoSlotImproved, newFitness) = await TryTwoSlotSwapPacedAsync(run, bestSet, candidates, bestFitness);
+                var (twoSlotImproved, newScore) = await TryTwoSlotSwapPacedAsync(run, bestSet, candidates, bestScore, AfterStep);
                 if (twoSlotImproved)
                 {
-                    bestFitness = newFitness;
+                    bestScore = newScore;
                     improved = true;
                 }
             }
         }
 
+        search.BestScore = bestScore;
+        search.Improved = improved;
         LastDiagnostics = new OptimizationDiagnostics(candidatesBefore,
             candidates.ToDictionary(kv => kv.Key, kv => kv.Value.Count), Interlocked.Read(ref _evaluations), narrowed);
-        // What the run could not compute as asked, and what the chosen set's figures leave out (an unknown item, a weapon
-        // skill or spell with no figure and its reason): computed here, on the page, for the result.
-        var warnings = _evaluator.RunStats(run.Context).Explain(bestSet);
-        return new OptimizationResult(bestSet, bestFitness, improved ? "Success" : "No further improvement found") { Warnings = warnings };
     }
 
     /// <summary>The spell named <paramref name="name"/> (case-insensitive), or null when none is named or found.</summary>
@@ -377,9 +476,9 @@ public class OptimizationService : IOptimizationService
     /// batch runs in parallel on the desktop, filling an index-addressed array, and one item at a time with the pacer in
     /// the browser.
     /// </summary>
-    private async Task<IReadOnlyList<double?>> EvaluateBatchAsync<T>(HillClimbRun run, IReadOnlyList<T> items,
-        Func<T, Func<Task>, Task<double?>> evaluateLocal,
-        Func<IHillClimbEvaluator, Task<IReadOnlyList<double?>>> evaluateRemote)
+    private async Task<IReadOnlyList<double[]?>> EvaluateBatchAsync<T>(HillClimbRun run, IReadOnlyList<T> items,
+        Func<T, Func<Task>, Task<double[]?>> evaluateLocal,
+        Func<IHillClimbEvaluator, Task<IReadOnlyList<double[]?>>> evaluateRemote)
     {
         if (run.Remote is { IsReady: true } remote && items.Count >= MinRemoteBatch)
         {
@@ -402,12 +501,11 @@ public class OptimizationService : IOptimizationService
             }
             catch (Exception)
             {
-                // Evaluate this batch locally and keep the rest of the run local.
                 run.Remote = null;
             }
         }
 
-        var results = new double?[items.Count];
+        var results = new double[]?[items.Count];
         if (run.Pacer != null)
         {
             for (int i = 0; i < items.Count; i++)
@@ -429,12 +527,16 @@ public class OptimizationService : IOptimizationService
     /// the engine's item), read once per item for the run; items whose effect is not a sum of their stats are kept
     /// (<see cref="IHillClimbRunStats.AlwaysKeep"/>). Returns whether any slot was narrowed: a slot with fewer than two items
     /// has nothing to compare. On the cooperative path it yields before each slot, so the page stays responsive.
+    /// A goal run (<paramref name="goalScorer"/>) also compares the run's goal vector (<see cref="GoalRunScorer.ItemVector"/>) in the
+    /// same pass, so an item is dropped only when one other item beats it on both, and it keeps the pieces of a set with a bonus.
     /// </summary>
     private static async Task<bool> NarrowCandidatesAsync(Dictionary<string, List<GearItem>> candidates, IReadOnlyList<NarrowingInput> inputs,
-        IReadOnlyList<int> unreadGoals, Dictionary<string, GearItem?> bestSet, IHillClimbRunStats runStats, CooperativePacer? pacer)
+        IReadOnlyList<int> unreadGoals, Dictionary<string, GearItem?> bestSet, IHillClimbRunStats runStats, CooperativePacer? pacer,
+        GoalRunScorer? goalScorer = null)
     {
-        // A goal the table does not cover: its raw inputs are unknown, so an item that changes it is kept. "Changes" is checked
-        // alone in an empty set and in the seed's set (some stats need another slot's item, e.g. a ranged weapon's skill).
+        var goalDirections = goalScorer == null ? null
+            : Enumerable.Range(0, goalScorer.Evaluator.VectorLength).Select(goalScorer.Evaluator.LowerIsBetter).ToArray();
+        bool IsSetPiece(GearItem item) => goalScorer?.Evaluator.SetBonuses?.CountsOf([item]).Any(c => c > 0) == true;
         var emptySet = new Dictionary<string, GearItem?>();
         double[]? emptyValues = null;
         var seedValues = new Dictionary<string, double[]>();
@@ -464,10 +566,11 @@ public class OptimizationService : IOptimizationService
             var itemStats = new Dictionary<GearItem, IReadOnlyDictionary<string, double>?>(ReferenceEqualityComparer.Instance);
             foreach (var item in candidates[slot])
                 if (item != null) itemStats.TryAdd(item, runStats.NarrowingStats(item, slot));
-            // A source that gives no stats for an item leaves no basis to drop anything in its slot.
             if (itemStats.Values.Any(stats => stats == null)) continue;
+            var goals = goalScorer == null ? null : new GoalDominance(goalDirections!, item => goalScorer.ItemVector(slot, item));
             candidates[slot] = CandidateNarrower.Narrow(slot, candidates[slot], inputs, item => itemStats[item]!, bestSet[slot],
-                item => runStats.AlwaysKeep(item, slot) || ChangesAnUnreadGoal(item, slot), item => runStats.SkillOf(item, slot));
+                item => runStats.AlwaysKeep(item, slot) || ChangesAnUnreadGoal(item, slot) || IsSetPiece(item),
+                item => runStats.SkillOf(item, slot), goals);
             narrowed = true;
         }
         return narrowed;
@@ -475,8 +578,8 @@ public class OptimizationService : IOptimizationService
 
     private void FilterWeaponSkillCandidates(Dictionary<string, List<GearItem>> candidates, string? wsName)
     {
-        if (string.IsNullOrEmpty(wsName) || _weaponSkills?.Slot(wsName) is not { } targetSlot) return; // Unrecognized weapon skill — don't filter.
-        if (!candidates.TryGetValue(targetSlot, out var slotCandidates)) return; // Slot is locked.
+        if (string.IsNullOrEmpty(wsName) || _weaponSkills?.Slot(wsName) is not { } targetSlot) return;
+        if (!candidates.TryGetValue(targetSlot, out var slotCandidates)) return;
 
         candidates[targetSlot] = slotCandidates.Where(i => i != null && _weaponSkills.CanUse(wsName, i)).ToList();
     }
@@ -485,34 +588,24 @@ public class OptimizationService : IOptimizationService
     {
         bool IsLocked(string slot) => lockedSlots.Contains(slot, StringComparer.OrdinalIgnoreCase);
 
-        // Locking a slot is an explicit user choice that wins over sanitization — prefer
-        // nulling the unlocked member of a conflicting pair (the search can refill it);
-        // if both are locked, leave the pair as the user equipped it.
         void NullPreferringUnlocked(string preferredSlot, string fallbackSlot)
         {
             if (!IsLocked(preferredSlot)) seed[preferredSlot] = null;
             else if (!IsLocked(fallbackSlot)) seed[fallbackSlot] = null;
         }
 
-        // Weapon-skill compatibility for the seeded main/ranged weapon (mirrors
-        // FilterWeaponSkillCandidates' logic, applied to a single already-chosen item
-        // rather than a candidate list) — bails out on a locked target slot, the same
-        // way FilterWeaponSkillCandidates bails out on a locked candidate slot.
         if (!string.IsNullOrEmpty(wsName) && _weaponSkills?.Slot(wsName) is { } targetSlot && !IsLocked(targetSlot)
             && seed[targetSlot] is { } weapon && !_weaponSkills.CanUse(wsName, weapon))
             seed[targetSlot] = null;
 
         if (!GearCompatibility.IsWeaponPairValid(seed["main"], seed["sub"], hasDualWield)) NullPreferringUnlocked("sub", "main");
         if (!GearCompatibility.IsRangedAmmoValid(seed["ranged"], seed["ammo"])) NullPreferringUnlocked("ammo", "ranged");
-        // Exclusive items in any two slots (a rare duplicate, JSE earring and Balder, two items of one reward group such as
-        // Aesir Torque and Aesir Mantle): keep the one in a locked slot, else the first in slot order.
         for (var i = 0; i < AllSlots.Length; i++)
             for (var j = i + 1; j < AllSlots.Length; j++)
                 if (seed.GetValueOrDefault(AllSlots[i]) is { } first && seed.GetValueOrDefault(AllSlots[j]) is { } second
                     && GearCompatibility.AreExclusive(first, second))
                     NullPreferringUnlocked(AllSlots[j], AllSlots[i]);
 
-        // A slot-blocking item (a cloak, Onca Suit) and an item in a slot it blocks: empty the blocked slot.
         foreach (var blockerSlot in AllSlots)
             foreach (var blockedSlot in GearCompatibility.BlockableSlots)
                 if (seed.GetValueOrDefault(blockedSlot) != null
@@ -536,7 +629,7 @@ public class OptimizationService : IOptimizationService
         var pairs = new List<(string Slot1, string Slot2)>(TwoSlotSwapPairs);
         foreach (var blockerSlot in AllSlots)
         {
-            if (!candidates.TryGetValue(blockerSlot, out var items)) continue; // locked
+            if (!candidates.TryGetValue(blockerSlot, out var items)) continue;
             var blocked = 0;
             foreach (var item in items) blocked |= GearCompatibility.BlockedSlotMask(item);
             if (blocked == 0) continue;
@@ -556,7 +649,7 @@ public class OptimizationService : IOptimizationService
     private static bool IsSameItem(GearItem? a, GearItem? b) =>
         (a == null && b == null) || (a != null && b != null && a.Name == b.Name);
 
-    private Task<(bool Improved, double Fitness)> TryTwoSlotSwapAsync(
+    private Task<(bool Improved, double[] Score)> TryTwoSlotSwapAsync(
         OptimizationRequest request,
         Dictionary<string, GearItem?> bestSet,
         Dictionary<string, List<GearItem>> candidates,
@@ -565,20 +658,21 @@ public class OptimizationService : IOptimizationService
         string? wsName,
         int tp,
         EnemyDto? enemyDto,
-        double bestFitness,
+        double[] bestScore,
         CancellationToken ct)
     {
         var context = new HillClimbRunContext(request, _optimizerState.Buffs.Clone(), _optimizerState.Debuffs.Clone(),
             mainJob, subJob, wsName, tp, enemyDto, HasDualWield: false, SearchOrder(candidates));
         var run = new HillClimbRun(context, pacer: null, remote: null, CountEvaluation, ct);
-        return TryTwoSlotSwapPacedAsync(run, bestSet, candidates, bestFitness);
+        return TryTwoSlotSwapPacedAsync(run, bestSet, candidates, bestScore);
     }
 
-    private async Task<(bool Improved, double Fitness)> TryTwoSlotSwapPacedAsync(
+    private async Task<(bool Improved, double[] Score)> TryTwoSlotSwapPacedAsync(
         HillClimbRun run,
         Dictionary<string, GearItem?> bestSet,
         Dictionary<string, List<GearItem>> candidates,
-        double bestFitness)
+        double[] bestScore,
+        Action? afterPair = null)
     {
         bool improved = false;
         var ct = run.Ct;
@@ -587,18 +681,12 @@ public class OptimizationService : IOptimizationService
         {
             if (run.Pacer != null) await run.Pacer.YieldAsync();
             if (ct.IsCancellationRequested) break;
-            if (!candidates.TryGetValue(slot1, out var slot1Candidates)) continue; // locked
-            if (!candidates.TryGetValue(slot2, out var slot2Candidates)) continue; // locked
+            if (!candidates.TryGetValue(slot1, out var slot1Candidates)) continue;
+            if (!candidates.TryGetValue(slot2, out var slot2Candidates)) continue;
 
-            // Snapshot this pair's starting values once. Comparing candidates against a
-            // stable snapshot — rather than the live bestSet — means accepting one improving
-            // combination mid-sweep can't hide a further, better combination that happens to
-            // share one of the same two items.
             var originalItem1 = bestSet[slot1];
             var originalItem2 = bestSet[slot2];
 
-            // Both slots must actually change — a change to only one of the two is
-            // already covered by the existing single-slot hill-climb.
             var pairs = new List<(GearItem? A, GearItem? B)>();
             foreach (var item1 in slot1Candidates)
             {
@@ -610,18 +698,17 @@ public class OptimizationService : IOptimizationService
                 }
             }
 
-            // One batch per pair of slots, fully evaluated before bestSet changes; the first strictly best pair in list order wins.
             var results = await EvaluateBatchAsync(run, pairs,
                 (pair, beforeEvaluation) => _evaluator.EvaluatePairAsync(run.Context, bestSet, slot1, slot2, pair.A, pair.B, beforeEvaluation),
                 remote => remote.EvaluatePairsAsync(run.Id, bestSet, slot1, slot2, pairs, ct));
 
             int bestIndex = -1;
-            double pairBestFitness = bestFitness;
+            double[] pairBestScore = bestScore;
             for (int i = 0; i < results.Count; i++)
             {
-                if (results[i] is double fitness && fitness > pairBestFitness)
+                if (results[i] is { } score && HillClimbScore.IsBetter(score, pairBestScore))
                 {
-                    pairBestFitness = fitness;
+                    pairBestScore = score;
                     bestIndex = i;
                 }
             }
@@ -630,22 +717,23 @@ public class OptimizationService : IOptimizationService
             {
                 bestSet[slot1] = pairs[bestIndex].A;
                 bestSet[slot2] = pairs[bestIndex].B;
-                bestFitness = pairBestFitness;
+                bestScore = pairBestScore;
                 improved = true;
             }
+            afterPair?.Invoke();
         }
 
-        return (improved, bestFitness);
+        return (improved, bestScore);
     }
 
     /// <summary>
-    /// One fitness evaluation outside a batch (the ammo/sub follow-up of a new ranged/main weapon), counted and,
+    /// One score evaluation outside a batch (the ammo/sub follow-up of a new ranged/main weapon), counted and,
     /// on the cooperative path, preceded by a yield whenever a batch of evaluations has run since the last one.
     /// </summary>
-    private async Task<double> PacedFitnessAsync(HillClimbRun run, Dictionary<string, GearItem?> equipment)
+    private async Task<double[]> PacedScoreAsync(HillClimbRun run, Dictionary<string, GearItem?> equipment)
     {
         await run.BeforeEvaluation();
-        return await _evaluator.FitnessAsync(run.Context, equipment);
+        return await _evaluator.ScoreAsync(run.Context, equipment);
     }
 
     /// <summary>The fitness of <paramref name="equipment"/> (see <see cref="HillClimbEvaluatorCore.FitnessAsync"/>), counted.</summary>

@@ -46,7 +46,6 @@ public sealed class WorkerPoolHillClimbEvaluator : IHillClimbEvaluator, IHillCli
     private int _workers;
     private volatile bool _unavailable;
     private int _nextWorker;
-    // The started run and its item lookup, replaced as one reference.
     private StartedRun? _run;
 
     /// <param name="nav">Gives the site's base URL, where the workers load the worker app's settings and <c>GameData/</c>.</param>
@@ -97,7 +96,6 @@ public sealed class WorkerPoolHillClimbEvaluator : IHillClimbEvaluator, IHillCli
     {
         try
         {
-            // 0 = no workers (?workers=off, no Worker support, or a boot failure the module has already logged).
             _workers = Math.Max(0, await _transport.StartAsync(_baseUrl()));
         }
         catch (Exception ex)
@@ -110,7 +108,6 @@ public sealed class WorkerPoolHillClimbEvaluator : IHillClimbEvaluator, IHillCli
     {
         ThrowIfNotReady();
         ct.ThrowIfCancellationRequested();
-        // Batches of an earlier run must not resolve against this run's lists, so the old lookup goes first.
         _run = null;
         try
         {
@@ -126,11 +123,11 @@ public sealed class WorkerPoolHillClimbEvaluator : IHillClimbEvaluator, IHillCli
         }
     }
 
-    public Task<IReadOnlyList<double?>> EvaluateCandidatesAsync(Guid runId, IReadOnlyDictionary<string, GearItem?> bestSet,
+    public Task<IReadOnlyList<double[]?>> EvaluateCandidatesAsync(Guid runId, IReadOnlyDictionary<string, GearItem?> bestSet,
         string slot, IReadOnlyList<GearItem?> items, CancellationToken ct) =>
         EvaluateAsync(runId, "candidates", HillClimbWire.PrepareCandidates(runId, IndexFor(runId), bestSet, slot, items), ct);
 
-    public Task<IReadOnlyList<double?>> EvaluatePairsAsync(Guid runId, IReadOnlyDictionary<string, GearItem?> bestSet,
+    public Task<IReadOnlyList<double[]?>> EvaluatePairsAsync(Guid runId, IReadOnlyDictionary<string, GearItem?> bestSet,
         string slot1, string slot2, IReadOnlyList<(GearItem? A, GearItem? B)> pairs, CancellationToken ct) =>
         EvaluateAsync(runId, "pairs", HillClimbWire.PreparePairs(runId, IndexFor(runId), bestSet, slot1, slot2, pairs), ct);
 
@@ -138,24 +135,21 @@ public sealed class WorkerPoolHillClimbEvaluator : IHillClimbEvaluator, IHillCli
     private HillClimbItemIndex IndexFor(Guid runId) =>
         _run is { } run && run.Id == runId ? run.Index : HillClimbItemIndex.Empty;
 
-    private async Task<IReadOnlyList<double?>> EvaluateAsync(Guid runId, string kind, HillClimbWire.BatchMessage batch,
+    private async Task<IReadOnlyList<double[]?>> EvaluateAsync(Guid runId, string kind, HillClimbWire.BatchMessage batch,
         CancellationToken ct)
     {
         ThrowIfNotReady();
         ct.ThrowIfCancellationRequested();
         int workers = _workers;
         int count = batch.Count;
-        var results = new double?[count];
+        var results = new double[]?[count];
         var chunks = ChunkPlanner.Plan(count, workers, MinRemoteBatch);
         if (chunks.Count == 0) return results;
 
         int first = _nextWorker;
-        // Rotate which worker starts, so a one-chunk batch doesn't always land on worker 0.
         _nextWorker = (first + Math.Min(workers, chunks.Count)) % workers;
 
-        // Stopped by the caller's token, or by the first failure so the other workers send nothing more.
         using var stop = CancellationTokenSource.CreateLinkedTokenSource(ct);
-        // The next unsent chunk; every worker loop takes from it, so the chunks go out in index order.
         int nextChunk = -1;
         var queues = new Task[Math.Min(workers, chunks.Count)];
         for (int k = 0; k < queues.Length; k++)
@@ -175,21 +169,17 @@ public sealed class WorkerPoolHillClimbEvaluator : IHillClimbEvaluator, IHillCli
         }
         return results;
 
-        // One worker's loop: take the next unsent chunk, send it, wait for the reply, repeat until none is left.
         async Task SendQueueAsync(int worker)
         {
             try
             {
                 while (true)
                 {
-                    // One task per chunk's serialisation, so the first wave of chunks is not written in one long task.
                     await Task.Yield();
                     stop.Token.ThrowIfCancellationRequested();
                     int c = Interlocked.Increment(ref nextChunk);
                     if (c >= chunks.Count) return;
                     var (offset, length) = chunks[c].GetOffsetAndLength(count);
-                    // WaitAsync: stop awaiting on cancel, or after the timeout (a TimeoutException, so a failure), even if
-                    // the reply never comes; a late reply is then ignored (the JS pool matches replies by message id).
                     string reply;
                     try
                     {
@@ -200,12 +190,12 @@ public sealed class WorkerPoolHillClimbEvaluator : IHillClimbEvaluator, IHillCli
                     {
                         throw new TimeoutException($"Worker {worker} sent no reply within {ChunkTimeout.TotalSeconds:0.###} s.");
                     }
-                    var (resultRunId, fitness) = HillClimbWire.DeserializeResult(reply);
+                    var (resultRunId, scores) = HillClimbWire.DeserializeResult(reply);
                     if (resultRunId != runId)
                         throw new InvalidOperationException($"Worker {worker} returned a result for run {resultRunId}, expected {runId}.");
-                    if (fitness.Length != length)
-                        throw new InvalidOperationException($"Worker {worker} returned {fitness.Length} results for {length} items.");
-                    Array.Copy(fitness, 0, results, offset, length);
+                    if (scores.Length != length)
+                        throw new InvalidOperationException($"Worker {worker} returned {scores.Length} results for {length} items.");
+                    Array.Copy(scores, 0, results, offset, length);
                 }
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
@@ -238,7 +228,6 @@ public sealed class WorkerPoolHillClimbEvaluator : IHillClimbEvaluator, IHillCli
         }
         catch (Exception)
         {
-            // Logging must never turn a fallback into a failure.
         }
     }
 

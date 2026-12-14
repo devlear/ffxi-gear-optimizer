@@ -84,6 +84,10 @@ public sealed class GearBuilderService : IGearBuilderService
         var clock = Stopwatch.StartNew();
         var evaluator = new GoalEvaluator(request.Goals ?? [], _setBonusService?.Catalog,
             new DerivedContext(request.Spell, request.Buffs), request.StatBase);
+        if (evaluator.EngineGoals.Count > 0)
+            throw new ArgumentException(
+                $"{evaluator.ActiveGoals[evaluator.EngineGoals[0]].StatId} is computed by the engine; runs with it use the Hill Climb.",
+                nameof(request));
         var locked = request.LockedGear ?? new Dictionary<string, GearItem?>();
 
         if (evaluator.ActiveGoals.Count == 0)

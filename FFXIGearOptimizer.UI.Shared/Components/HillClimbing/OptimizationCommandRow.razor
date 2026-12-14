@@ -567,18 +567,8 @@
                 excludedItemNames = allTrackedVariants.Except(ownedNames, StringComparer.OrdinalIgnoreCase).ToList();
             }
 
-            var request = new OptimizationRequest(
-                objectives, constraints, lockedSlots,
-                PlayerState.MainJob, PlayerState.SubJob, PlayerState.MainJobLevel,
-                PlayerState.MasterLevel, PlayerState.JobPoints,
-                PlayerState.Equipment.ToDictionary(k => k.Key, v => v.Value.EquippedItem),
-                OptimizerState.SelectedWeaponSkill, OptimizerState.SelectedTpLevel, OptimizerState.SelectedEnemyId,
-                excludedItemNames,
-                string.IsNullOrEmpty(OptimizerState.SelectedSpell) ? null : OptimizerState.SelectedSpell,
-                OptimizerState.MagicBurst,
-                CharacterState.CurrentAvailability,
-                BuildInputs.From(PlayerState)
-            );
+            var request = OptimizationRequestFactory.Create(
+                PlayerState, OptimizerState, CharacterState, objectives, constraints, lockedSlots, excludedItemNames);
 
             var result = await OptimizationService.OptimizeAsync(request, cts.Token);
             if (cts.IsCancellationRequested) {
