@@ -99,29 +99,16 @@ public class GearService : IGearService
         var items = await GetEquipmentBySlotInternal(slot);
         var normalizedSlot = slot.ToLowerInvariant();
 
-        if (normalizedSlot == "ammo" && playerState != null)
-        {
-            var ranged = playerState.Equipment.GetValueOrDefault("ranged")?.EquippedItem;
-            if (ranged != null)
-            {
-                string rangedType = string.IsNullOrEmpty(ranged.Type) || ranged.Type == "Equipment" ? ranged.SkillType : ranged.Type;
-                if (rangedType == "Gun")
-                    items = items.Where(i => i.Type == "Bullet" || i.Type == "Ammo" || i.Type == "None");
-                else if (rangedType == "Bow")
-                    items = items.Where(i => i.Type == "Arrow" || i.Type == "Ammo" || i.Type == "None");
-                else if (rangedType == "Crossbow")
-                    items = items.Where(i => i.Type == "Bolt" || i.Type == "Ammo" || i.Type == "None");
-                else if (rangedType == "Throwing")
-                    items = Enumerable.Empty<GearItem>();
-            }
-        }
-        
         if (playerState != null)
         {
-            if (normalizedSlot == "main")
+            if (normalizedSlot == "ammo")
             {
-                items = items.Where(i => i.Type != "Grip" && i.Type != "Shield" && i.Type != "Ammo"
-                    && GearCompatibility.CanEquipIn(i, "main"));
+                var ranged = playerState.Equipment.GetValueOrDefault("ranged")?.EquippedItem;
+                items = items.Where(i => GearCompatibility.IsRangedAmmoValid(ranged, i));
+            }
+            else if (normalizedSlot == "main")
+            {
+                items = items.Where(i => GearCompatibility.IsWeaponPairValid(i, null, hasDualWield: false));
             }
             else if (normalizedSlot == "sub")
             {
@@ -132,15 +119,7 @@ public class GearService : IGearService
             }
         }
 
-        if (string.Equals(jobAbbr, "All", StringComparison.OrdinalIgnoreCase))
-        {
-            return items;
-        }
-
-        var normalizedJob = jobAbbr.ToUpperInvariant();
-        return items.Where(i => i.Jobs.Any(j => 
-            string.Equals(j, "All", StringComparison.OrdinalIgnoreCase) || 
-            string.Equals(j, normalizedJob, StringComparison.OrdinalIgnoreCase)));
+        return items.Where(i => GearCandidates.JobCanWear(i, jobAbbr));
     }
 
     private async Task<IEnumerable<GearItem>> GetEquipmentBySlotInternal(string slot)
