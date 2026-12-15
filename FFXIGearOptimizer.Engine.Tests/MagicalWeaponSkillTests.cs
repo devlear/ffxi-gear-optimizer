@@ -1023,8 +1023,13 @@ public class MagicalWeaponSkillTests
         var gear = Gear((GearSlot.Main, "Thibron"), (GearSlot.Ranged, "Fomalhaut R15"), (GearSlot.Ear1, "Moonshade Earring"));
         var stats = StatCalculator.Compute(CharacterBuild.Capped(Job.Cor, Job.Nin), gear, BuffSelection.None);
         stats[Stat.TPBonus].Should().Be(1750, "spec 01 TPBonus = Thibron 1000 + Fomalhaut 500 + Moonshade 250");
-        WsCaster.From(stats, gear, Ws("Leaden Salute"), 119).TpBonus.Should().Be(750, "1750 − Main 1000");
+        WsCaster.From(stats, gear, Ws("Leaden Salute"), 119).TpBonus.Should().Be(1750, "spec 04 P13: Thibron is any-hand, nothing subtracted");
         WsCaster.From(stats, gear, Ws("Seraph Blade"), 119).TpBonus.Should().Be(1250, "1750 − Ranged 500");
+
+        var unlisted = Gear((GearSlot.Main, "Sequence R15"), (GearSlot.Ranged, "Fomalhaut R15"), (GearSlot.Ear1, "Moonshade Earring"));
+        var stats2 = StatCalculator.Compute(CharacterBuild.Capped(Job.Cor, Job.Nin), unlisted, BuffSelection.None);
+        stats2[Stat.TPBonus].Should().Be(1250, "Sequence 500 + Fomalhaut 500 + Moonshade 250");
+        WsCaster.From(stats2, unlisted, Ws("Leaden Salute"), 119).TpBonus.Should().Be(750, "1250 − Main 500");
     }
 
     [Fact]

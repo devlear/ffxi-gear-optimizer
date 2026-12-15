@@ -119,7 +119,7 @@ public sealed record WsCaster(int Str, int Dex, int Vit, int Agi, int Int, int M
         if (ie is not null) ftpBonus += ie.FtpBonus;
         var (affinity, obi, twilight, mcrit) = ElementalGear(gear, subCounts, ie);
 
-        int tpBonus = I(stats[Stat.TPBonus]) - I((ws.Ranged ? main : ranged)?.GetStat("TP Bonus") ?? 0);
+        int tpBonus = I(stats[Stat.TPBonus]) - WsAttacker.OwnWsOnlyTpBonus(ws.Ranged ? main : ranged);
         // Spec 07 §3.11: the restricted TP Bonus is on the Ranged item, which only a ranged WS counts.
         if (ie is not null && ws.Ranged) tpBonus -= ie.TpBonusRemoved;
 

@@ -114,6 +114,7 @@ public static class StatCalculator
             }
 
             Add(g, item.Stats, role, ownKey, ref mainHandBonus, ref offHandBonus, ref rangedBonus, ref mainCrit, ref subCrit);
+            if (role == Role.SubWeapon && item.TpBonusAnyHand) g[(int)GearKey.TPBonus] += item.GetStat("TP Bonus");
             if ((GearSlot)slot == GearSlot.Ear2)
                 Add(g, item.Ear2Stats, Role.Other, -1, ref mainHandBonus, ref offHandBonus, ref rangedBonus, ref mainCrit, ref subCrit);
 
@@ -408,7 +409,7 @@ public static class StatCalculator
 
     /// <summary>
     /// Routes one stat vector into the gear sums (§5.3 per-hand rules): a weapon's own skill and Crit Rate go to its
-    /// hand; TP Bonus, Parrying Skill and Magic Accuracy Skill count only from Main; skills on Ranged/Ammo count only
+    /// hand; TP Bonus (except an E18 any-hand weapon's, added by the caller), Parrying Skill and Magic Accuracy Skill count only from Main; skills on Ranged/Ammo count only
     /// as the ranged weapon's skill; everything else counts for both hands.
     /// </summary>
     private static void Add(Span<double> g, in StatVector vector, Role role, int ownKey,

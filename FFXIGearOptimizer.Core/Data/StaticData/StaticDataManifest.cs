@@ -19,7 +19,7 @@ public static class StaticDataManifest
     // engine treats buffs, item_effects, spell_damage and weaponskills as optional, but the app needs all of them.
     private static readonly string[] EngineFiles =
     [
-        "buffs", "item_effects", "job_gifts", "ranged_skill_types", "skill_caps", "skill_rank_caps",
+        "buffs", "item_effects", "job_gifts", "ranged_skill_types", "skill_caps", "skill_rank_caps", "tp_bonus_any_hand",
         "spell_damage", "traits", "weaponskills"
     ];
 
