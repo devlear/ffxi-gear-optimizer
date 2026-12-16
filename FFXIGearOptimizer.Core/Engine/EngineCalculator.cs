@@ -200,7 +200,7 @@ public sealed class EngineCalculator(EngineMapping mapping)
         var breakdown = new Dictionary<string, object> { ["kind"] = ws.Kind.ToString(), ["tp"] = tp };
         var o = WsCore(setup, target, ws, tp, gearMapping.Gear, breakdown, warnings);
         if (o.Status != CalculationStatus.Ok) return Fail(o.Status, o.Reason!);
-        return new(o.Damage, breakdown) { TpReturn = o.TpReturn, Warnings = warnings };
+        return new(o.Damage, breakdown) { TpReturn = o.TpReturn, Warnings = warnings, AttackCapped = o.AttackCapped };
     }
 
     internal WeaponSkill? FindWeaponSkill(string? wsName) =>
@@ -227,7 +227,7 @@ public sealed class EngineCalculator(EngineMapping mapping)
                     if (r.Status != WsStatus.Ok) return EngineOutcome.Failed(ToStatus(r.Status), WsReason(ws, r.Status, r.Message));
                     if (breakdown is not null) AddPhysical(breakdown, r);
                     if (warnings is not null) Append(warnings, r.Warnings);
-                    return new(CalculationStatus.Ok, (double)r.ExpectedDamage, (double)r.ExpectedTpReturn, null);
+                    return new(CalculationStatus.Ok, (double)r.ExpectedDamage, (double)r.ExpectedTpReturn, null, AllCapped(r));
                 }
                 case WsKind.Hybrid:
                 {
@@ -244,7 +244,7 @@ public sealed class EngineCalculator(EngineMapping mapping)
                         AddMagical(breakdown, m);
                     }
                     if (warnings is not null) Append(warnings, p.Warnings.Concat(m.Warnings.Select(w => w.ToString())));
-                    return new(CalculationStatus.Ok, (double)m.ExpectedDamage, (double)p.ExpectedTpReturn, null);
+                    return new(CalculationStatus.Ok, (double)m.ExpectedDamage, (double)p.ExpectedTpReturn, null, AllCapped(p));
                 }
                 case WsKind.Magical:
                 {
@@ -287,6 +287,8 @@ public sealed class EngineCalculator(EngineMapping mapping)
         if (setup.Buffs?.SneakAttack == true) yield return new("Sneak Attack", "needs THF as the main or sub job; it is not applied.");
         if (setup.Buffs?.TrickAttack == true) yield return new("Trick Attack", "needs THF as the main or sub job; it is not applied.");
     }
+
+    private static bool AllCapped(WsResult r) => r.HitGroups.Count > 0 && r.HitGroups.All(g => g.AttackCapped);
 
     private static void AddPhysical(Dictionary<string, object> b, WsResult r)
     {
@@ -462,10 +464,6 @@ public sealed class EngineCalculator(EngineMapping mapping)
         }
     }
 
-    /// <summary>
-    /// The expected seconds of melee auto-attacks from 0 TP to <paramref name="targetTp"/> against <paramref name="enemy"/>.
-    /// A set that gains no TP, has no weapon in the main hand, or that the engine cannot take is not Ok, with the reason.
-    /// </summary>
     public TimeToTpResult ComputeTimeToTp(EnginePlayerSetup setup, EngineEnemySetup enemy, int targetTp,
         IEnumerable<KeyValuePair<string, GearItem?>> gear)
     {
@@ -487,10 +485,6 @@ public sealed class EngineCalculator(EngineMapping mapping)
         return new(o.Seconds) { Warnings = warnings };
     }
 
-    /// <summary>
-    /// <see cref="ComputeTimeToTp"/> from a stat sheet and item-effect totals already computed for a melee round
-    /// (<see cref="StatsCore"/>'s).
-    /// </summary>
     internal static TimeToTpOutcome TimeToTpCore(EnginePlayerSetup setup, EnemyStats target, int targetTp, GearSet gear,
         PlayerStats stats, ItemEffectTotals totals)
     {
@@ -525,7 +519,8 @@ public sealed class EngineCalculator(EngineMapping mapping)
     internal static string Format(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);
 }
 
-internal readonly record struct EngineOutcome(CalculationStatus Status, double Damage, double TpReturn, string? Reason)
+internal readonly record struct EngineOutcome(CalculationStatus Status, double Damage, double TpReturn, string? Reason,
+    bool AttackCapped = false)
 {
     public static EngineOutcome Failed(CalculationStatus status, string reason) => new(status, 0, 0, reason);
 }

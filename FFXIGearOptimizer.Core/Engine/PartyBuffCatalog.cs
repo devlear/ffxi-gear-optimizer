@@ -4,7 +4,7 @@ public static class PartyBuffCatalog
 {
     public static IReadOnlyList<string> Songs { get; } =
     [
-        "Honor March", "Victory March", "Advancing March",
+        "Honor March", "Victory March", "Advancing March", "Aria of Passion",
         "Valor Minuet V", "Valor Minuet IV", "Valor Minuet III", "Valor Minuet II", "Valor Minuet",
         "Blade Madrigal", "Sword Madrigal",
         "Archer's Prelude", "Hunter's Prelude",
