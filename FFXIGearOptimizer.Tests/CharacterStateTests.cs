@@ -123,6 +123,29 @@ public class CharacterStateTests
     }
 
     [Fact]
+    public void ApplyScanResults_MarksNonSetKnownItem()
+    {
+        var state = MakeState(out _);
+        var character = new Character { Name = "Test" };
+        var known = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "Moonshade Earring" };
+
+        var added = state.ApplyScanResults(character, new[] { "moonshade earring" }, MakeSetDefs(), known);
+
+        added.Should().Be(1);
+        character.GearOwnership.Should().ContainSingle(o => o.ItemName == "moonshade earring" && o.Status == GearOwnershipStatus.Owned);
+    }
+
+    [Fact]
+    public void ApplyScanResults_SkipsNameNotInKnownItems()
+    {
+        var state = MakeState(out _);
+        var character = new Character { Name = "Test" };
+        var known = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "Moonshade Earring" };
+
+        state.ApplyScanResults(character, new[] { "Not An Item" }, MakeSetDefs(), known).Should().Be(0);
+    }
+
+    [Fact]
     public void ApplyScanResults_IgnoresUnknownItemNames()
     {
         var state = MakeState(out _);
