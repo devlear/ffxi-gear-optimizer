@@ -1,0 +1,105 @@
+@using FFXIGearOptimizer.Core.Inventory
+@using FFXIGearOptimizer.Core.PlayerConfig
+
+<MudDialog>
+    <TitleContent>
+        <div class="d-flex align-items-center gap-2">
+            <MudIcon Icon="@Icons.Material.Filled.Inventory2" />
+            <MudText Typo="Typo.h6">Import from InvDump</MudText>
+        </div>
+    </TitleContent>
+    <DialogContent>
+        @if (FileCharacter != null && !string.Equals(FileCharacter, CharacterName, StringComparison.OrdinalIgnoreCase))
+        {
+            <MudAlert Severity="Severity.Warning" Dense="true" Class="mb-3">
+                This file is for <strong>@FileCharacter</strong>, but the selected character is <strong>@CharacterName</strong>.
+            </MudAlert>
+        }
+        else if (FileCharacter != null)
+        {
+            <MudText Typo="Typo.body2" Class="mb-3">Inventory of <strong>@FileCharacter</strong>.</MudText>
+        }
+
+        <MudText Typo="Typo.subtitle2" Class="mb-1">Will be marked Owned (@Plan.ToOwn.Count)</MudText>
+        @if (Plan.ToOwn.Count == 0)
+        {
+            <MudText Typo="Typo.body2" Class="mud-text-secondary mb-3">Nothing new.</MudText>
+        }
+        else
+        {
+            <div class="invdump-list mb-3">
+                @foreach (var item in Plan.ToOwn.OrderBy(o => o.Name, StringComparer.OrdinalIgnoreCase))
+                {
+                    <div class="invdump-row">
+                        <span>@item.Name</span>
+                        <span class="mud-text-secondary">@StatusLabel(item.Current)</span>
+                    </div>
+                }
+            </div>
+        }
+
+        <MudText Typo="Typo.subtitle2" Class="mb-1">No longer in the file (@Plan.Missing.Count)</MudText>
+        @if (Plan.Missing.Count == 0)
+        {
+            <MudText Typo="Typo.body2" Class="mud-text-secondary">Everything you marked Owned is in the file.</MudText>
+        }
+        else
+        {
+            <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mb-1">
+                Ticked items stop being Owned. Gear on Storage Slips or on another character isn't in the file, so untick anything you still have.
+            </MudText>
+            <div class="d-flex gap-2 mb-1">
+                <MudButton Size="Size.Small" Variant="Variant.Text" OnClick="() => _remove.UnionWith(Plan.Missing)">Tick all</MudButton>
+                <MudButton Size="Size.Small" Variant="Variant.Text" OnClick="() => _remove.Clear()">Untick all</MudButton>
+            </div>
+            <div class="invdump-list">
+                @foreach (var name in Plan.Missing)
+                {
+                    <label class="invdump-row invdump-check">
+                        <input type="checkbox" checked="@_remove.Contains(name)" @onchange="e => Toggle(name, e)" />
+                        <span>@name</span>
+                    </label>
+                }
+            </div>
+        }
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Cancel</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Apply">Apply</MudButton>
+    </DialogActions>
+</MudDialog>
+
+<style>
+    .invdump-list { max-height: 260px; overflow-y: auto; border: 1px solid var(--mud-palette-lines-default); border-radius: 4px; }
+    .invdump-row { display: flex; justify-content: space-between; gap: 8px; padding: 4px 8px; font-size: 0.875rem; }
+    .invdump-row + .invdump-row { border-top: 1px solid var(--mud-palette-lines-default); }
+    .invdump-check { justify-content: flex-start; align-items: center; cursor: pointer; }
+</style>
+
+@code {
+    [CascadingParameter] IMudDialogInstance MudDialog { get; set; } = default!;
+    [Parameter, EditorRequired] public InvDumpImportPlan Plan { get; set; } = default!;
+    [Parameter] public string? FileCharacter { get; set; }
+    [Parameter] public string CharacterName { get; set; } = "";
+
+    private readonly HashSet<string> _remove = new(StringComparer.OrdinalIgnoreCase);
+
+    protected override void OnInitialized() => _remove.UnionWith(Plan.Missing);
+
+    private void Toggle(string name, ChangeEventArgs e)
+    {
+        if (e.Value is true) _remove.Add(name);
+        else _remove.Remove(name);
+    }
+
+    private static string StatusLabel(GearOwnershipStatus? status) => status switch
+    {
+        GearOwnershipStatus.Wanted => "was Wanted",
+        GearOwnershipStatus.WorkingOn => "was Working On",
+        _ => "new",
+    };
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private void Apply() => MudDialog.Close(DialogResult.Ok<IReadOnlyList<string>>(Plan.Missing.Where(_remove.Contains).ToList()));
+}

@@ -4,6 +4,7 @@
 @using FFXIGearOptimizer.Core.GearSwap.Models
 @using FFXIGearOptimizer.Core.Gear.Services
 @using FFXIGearOptimizer.Core.Models
+@using FFXIGearOptimizer.Core.Inventory
 @using FFXIGearOptimizer.UI.Shared.Services.GearSwap
 @using FFXIGearOptimizer.UI.Shared.Components.GearSwap
 @inject CharacterState CharacterState
@@ -28,6 +29,14 @@
                     Scan from GearSwap
                 </MudButton>
             </MudTooltip>
+            <MudTooltip Text="Pick the inventory_full_….csv file the InvDump addon writes">
+                <MudButton HtmlTag="label" for="@_invDumpInputId" Variant="Variant.Outlined" Size="Size.Small"
+                           StartIcon="@Icons.Material.Filled.Inventory2" Disabled="_importing">
+                    @if (_importing) { <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="me-1" /> }
+                    Import from InvDump
+                </MudButton>
+            </MudTooltip>
+            <InputFile @key="_invDumpInputKey" id="@_invDumpInputId" accept=".csv" hidden OnChange="ImportInvDumpAsync" disabled="@_importing" />
         </div>
     </div>
 
@@ -246,6 +255,68 @@
     }
 
     private AllItemsList? _allItems;
+
+    private readonly string _invDumpInputId = $"invdump-{Guid.NewGuid():N}";
+    private bool _importing;
+    private int _invDumpInputKey;
+    private const long MaxInvDumpBytes = 5 * 1024 * 1024;
+
+    private async Task ImportInvDumpAsync(InputFileChangeEventArgs e)
+    {
+        _importing = true;
+        ClearScanMessages();
+        StateHasChanged();
+        try
+        {
+            string text;
+            await using (var stream = e.File.OpenReadStream(MaxInvDumpBytes))
+            using (var reader = new StreamReader(stream))
+                text = await reader.ReadToEndAsync();
+
+            var rows = InvDumpFile.Parse(text);
+            var equipment = await GearService.GetAllEquipment();
+            var matcher = new InvDumpMatcher(equipment);
+            var matched = rows.Select(matcher.Match).OfType<string>().ToList();
+            var known = equipment.Select(i => i.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var plan = InvDumpImport.Plan(Character, matched, known);
+
+            if (plan.IsEmpty)
+            {
+                _scanMessage = "Already up to date: everything in the file is marked Owned.";
+                return;
+            }
+
+            var parameters = new DialogParameters<InvDumpImportDialog>
+            {
+                { d => d.Plan, plan },
+                { d => d.FileCharacter, InvDumpFile.CharacterFromFileName(e.File.Name) },
+                { d => d.CharacterName, Character.Name },
+            };
+            var dialog = await DialogService.ShowAsync<InvDumpImportDialog>("Import from InvDump", parameters,
+                new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true, CloseButton = true });
+            var result = await dialog.Result;
+            if (result is not { Canceled: false, Data: IReadOnlyList<string> toRemove }) return;
+
+            CharacterState.ApplyInvDumpImport(Character, plan.ToOwn.Select(o => o.Name), toRemove, _setDefs);
+            await CharacterState.SaveAsync();
+            _allItems?.Refresh();
+            _scanMessage = $"Imported: {plan.ToOwn.Count} marked Owned, {toRemove.Count} removed.";
+        }
+        catch (FormatException ex)
+        {
+            _scanError = ex.Message;
+        }
+        catch (Exception ex)
+        {
+            _scanError = $"Import failed: {ex.Message}";
+        }
+        finally
+        {
+            _importing = false;
+            _invDumpInputKey++;
+            StateHasChanged();
+        }
+    }
 
     private bool PickedFilesMode => GearSwapSource.Mode == GearSwapSourceMode.PickedFiles;
 
