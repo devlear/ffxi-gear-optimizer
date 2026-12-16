@@ -1,9 +1,17 @@
 using FFXIGearOptimizer.Core.Data;
 using FFXIGearOptimizer.Core.Data.UserData;
+using FFXIGearOptimizer.Core.Gear.Custom;
 using FFXIGearOptimizer.Core.GearSets;
 using FFXIGearOptimizer.Core.Missions;
 
 namespace FFXIGearOptimizer.Core.PlayerConfig;
+
+public enum CustomItemValidationResult { Ok, NameEmpty, NameTaken, NameIsShipped }
+
+public record CustomItemValidation(CustomItemValidationResult Result, string Message)
+{
+    public bool IsOk => Result == CustomItemValidationResult.Ok;
+}
 
 public class CharacterState
 {
@@ -259,6 +267,50 @@ public class CharacterState
             added++;
         }
         return added;
+    }
+
+    public static CustomItemValidation ValidateCustomItem(Character c, CustomItem item, IReadOnlySet<string> shippedNames)
+    {
+        var name = item.Name?.Trim() ?? "";
+        if (name.Length == 0)
+            return new(CustomItemValidationResult.NameEmpty, "Give the item a name.");
+        if (shippedNames.Contains(name))
+            return new(CustomItemValidationResult.NameIsShipped, $"\"{name}\" is already a shipped item name.");
+        if (c.CustomItems.Any(o => o.Id != item.Id && string.Equals(o.Name?.Trim(), name, StringComparison.OrdinalIgnoreCase)))
+            return new(CustomItemValidationResult.NameTaken, $"You already have a custom item named \"{name}\".");
+        return new(CustomItemValidationResult.Ok, "");
+    }
+
+    public static void SaveCustomItem(Character c, CustomItem item)
+    {
+        var index = c.CustomItems.FindIndex(o => o.Id == item.Id);
+        if (index < 0)
+        {
+            c.CustomItems.Add(item);
+            return;
+        }
+
+        var oldName = c.CustomItems[index].Name;
+        c.CustomItems[index] = item;
+        if (string.Equals(oldName, item.Name, StringComparison.Ordinal))
+            return;
+
+        foreach (var o in c.GearOwnership.Where(o => string.Equals(o.ItemName, oldName, StringComparison.OrdinalIgnoreCase)))
+            o.ItemName = item.Name;
+        for (var i = 0; i < c.IgnoredItems.Count; i++)
+            if (string.Equals(c.IgnoredItems[i], oldName, StringComparison.OrdinalIgnoreCase))
+                c.IgnoredItems[i] = item.Name;
+    }
+
+    public static void DeleteCustomItem(Character c, Guid id)
+    {
+        var item = c.CustomItems.FirstOrDefault(o => o.Id == id);
+        if (item == null)
+            return;
+
+        c.CustomItems.Remove(item);
+        c.GearOwnership.RemoveAll(o => string.Equals(o.ItemName, item.Name, StringComparison.OrdinalIgnoreCase));
+        c.IgnoredItems.RemoveAll(n => string.Equals(n, item.Name, StringComparison.OrdinalIgnoreCase));
     }
 
     public void ApplyInvDumpImport(Character character, IEnumerable<string> toOwn, IEnumerable<string> toRemove,

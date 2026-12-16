@@ -14,4 +14,19 @@ public class SavedGearSet
 
     public bool SameSetAs(SavedGearSet other) =>
         other.BelongsTo(CharacterId, MainJob) && string.Equals(Name, other.Name, StringComparison.OrdinalIgnoreCase);
+
+    public static int RenameItem(IEnumerable<SavedGearSet> sets, string from, string to)
+    {
+        var changed = 0;
+        foreach (var set in sets)
+            foreach (var slot in set.Slots.Where(s => string.Equals(s.Value, from, StringComparison.OrdinalIgnoreCase)).Select(s => s.Key).ToList())
+            {
+                set.Slots[slot] = to;
+                changed++;
+            }
+        return changed;
+    }
+
+    public static int CountUses(IEnumerable<SavedGearSet> sets, string name) =>
+        sets.Sum(set => set.Slots.Count(s => string.Equals(s.Value, name, StringComparison.OrdinalIgnoreCase)));
 }
