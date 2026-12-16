@@ -261,6 +261,31 @@ public class CharacterState
         return added;
     }
 
+    public void ApplyInvDumpImport(Character character, IEnumerable<string> toOwn, IEnumerable<string> toRemove,
+                                   IReadOnlyList<GearSetDefinition> setDefinitions)
+    {
+        var owned = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var name in toOwn)
+        {
+            owned.Add(name);
+            var existing = character.GearOwnership.FirstOrDefault(
+                o => string.Equals(o.ItemName, name, StringComparison.OrdinalIgnoreCase));
+            if (existing == null)
+                character.GearOwnership.Add(new GearPieceOwnership { ItemName = name, Status = GearOwnershipStatus.Owned });
+            else
+                existing.Status = GearOwnershipStatus.Owned;
+
+            if (OneRankPiece(setDefinitions, name) is { } piece)
+                character.GearOwnership.RemoveAll(o => o.Status == GearOwnershipStatus.Owned
+                    && !string.Equals(o.ItemName, name, StringComparison.OrdinalIgnoreCase)
+                    && piece.Variants.Contains(o.ItemName, StringComparer.OrdinalIgnoreCase));
+        }
+
+        var remove = new HashSet<string>(toRemove, StringComparer.OrdinalIgnoreCase);
+        remove.ExceptWith(owned);
+        character.GearOwnership.RemoveAll(o => o.Status == GearOwnershipStatus.Owned && remove.Contains(o.ItemName));
+    }
+
     public void CycleOwnership(Character character, string itemName, IReadOnlyList<GearSetDefinition> setDefinitions)
     {
         var existing = character.GearOwnership.FirstOrDefault(
