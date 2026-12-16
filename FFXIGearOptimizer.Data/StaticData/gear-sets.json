@@ -198,5 +198,60 @@
       { "slot": "legs",  "variants": ["Vitiation Tights +1", "Vitiation Tights +2", "Vitiation Tights +3", "Vitiation Tights +4"] },
       { "slot": "feet",  "variants": ["Vitiation Boots +1", "Vitiation Boots +2", "Vitiation Boots +3", "Vitiation Boots +4"] }
     ]
+  },
+  {
+    "setName": "Clemency",
+    "oneRankOwned": true,
+    "pieces": [
+      { "slot": "head",  "variants": ["Clemency Somen", "Clemency Somen (R30)"] },
+      { "slot": "body",  "variants": ["Clemency Haramaki", "Clemency Haramaki (R30)"] },
+      { "slot": "hands", "variants": ["Clemency Kote", "Clemency Kote (R30)"] },
+      { "slot": "legs",  "variants": ["Clemency Haidate", "Clemency Haidate (R30)"] },
+      { "slot": "feet",  "variants": ["Clemency Sune-Ate", "Clemency Sune-Ate (R30)"] }
+    ]
+  },
+  {
+    "setName": "Duty",
+    "oneRankOwned": true,
+    "pieces": [
+      { "slot": "head",  "variants": ["Duty Crown", "Duty Crown (R30)"] },
+      { "slot": "body",  "variants": ["Duty Cyclas", "Duty Cyclas (R30)"] },
+      { "slot": "hands", "variants": ["Duty Gauntlets", "Duty Gauntlets (R30)"] },
+      { "slot": "legs",  "variants": ["Duty Flanchard", "Duty Flanchard (R30)"] },
+      { "slot": "feet",  "variants": ["Duty Sollerets", "Duty Sollerets (R30)"] }
+    ]
+  },
+  {
+    "setName": "Indomitable",
+    "oneRankOwned": true,
+    "pieces": [
+      { "slot": "head",  "variants": ["Indomitable Petasos", "Indomitable Petasos (R30)"] },
+      { "slot": "body",  "variants": ["Indomitable Coat", "Indomitable Coat (R30)"] },
+      { "slot": "hands", "variants": ["Indomitable Gloves", "Indomitable Gloves (R30)"] },
+      { "slot": "legs",  "variants": ["Indomitable Tonban", "Indomitable Tonban (R30)"] },
+      { "slot": "feet",  "variants": ["Indomitable Sabots", "Indomitable Sabots (R30)"] }
+    ]
+  },
+  {
+    "setName": "Revelation",
+    "oneRankOwned": true,
+    "pieces": [
+      { "slot": "head",  "variants": ["Revelation Masque", "Revelation Masque (R30)"] },
+      { "slot": "body",  "variants": ["Revelation Platemail", "Revelation Platemail (R30)"] },
+      { "slot": "hands", "variants": ["Revelation Gauntlets", "Revelation Gauntlets (R30)"] },
+      { "slot": "legs",  "variants": ["Revelation Brais", "Revelation Brais (R30)"] },
+      { "slot": "feet",  "variants": ["Revelation Sabatons", "Revelation Sabatons (R30)"] }
+    ]
+  },
+  {
+    "setName": "Sworn",
+    "oneRankOwned": true,
+    "pieces": [
+      { "slot": "head",  "variants": ["Sworn Crown", "Sworn Crown (R30)"] },
+      { "slot": "body",  "variants": ["Sworn Platemail", "Sworn Platemail (R30)"] },
+      { "slot": "hands", "variants": ["Sworn Gauntlets", "Sworn Gauntlets (R30)"] },
+      { "slot": "legs",  "variants": ["Sworn Brais", "Sworn Brais (R30)"] },
+      { "slot": "feet",  "variants": ["Sworn Sabatons", "Sworn Sabatons (R30)"] }
+    ]
   }
 ]

@@ -247,13 +247,53 @@ public class CharacterState
         int added = 0;
         foreach (var name in foundItemNames)
         {
-            if (knownVariants.Contains(name) && !existingNames.Contains(name))
-            {
-                character.GearOwnership.Add(new GearPieceOwnership { ItemName = name, Status = GearOwnershipStatus.Owned });
-                existingNames.Add(name);
-                added++;
-            }
+            if (!knownVariants.Contains(name) || existingNames.Contains(name)) continue;
+            if (OneRankPiece(setDefinitions, name) is { } piece
+                && piece.Variants.Any(v => StatusOf(character, v) == GearOwnershipStatus.Owned))
+                continue;
+
+            character.GearOwnership.Add(new GearPieceOwnership { ItemName = name, Status = GearOwnershipStatus.Owned });
+            existingNames.Add(name);
+            added++;
         }
         return added;
     }
+
+    public void CycleOwnership(Character character, string itemName, IReadOnlyList<GearSetDefinition> setDefinitions)
+    {
+        var existing = character.GearOwnership.FirstOrDefault(
+            o => string.Equals(o.ItemName, itemName, StringComparison.OrdinalIgnoreCase));
+
+        if (existing == null)
+        {
+            character.GearOwnership.Add(new GearPieceOwnership { ItemName = itemName, Status = GearOwnershipStatus.Wanted });
+            return;
+        }
+
+        switch (existing.Status)
+        {
+            case GearOwnershipStatus.Wanted:
+                existing.Status = GearOwnershipStatus.WorkingOn;
+                break;
+            case GearOwnershipStatus.WorkingOn:
+                existing.Status = GearOwnershipStatus.Owned;
+                if (OneRankPiece(setDefinitions, itemName) is { } piece)
+                    character.GearOwnership.RemoveAll(o => o.Status == GearOwnershipStatus.Owned
+                        && !string.Equals(o.ItemName, itemName, StringComparison.OrdinalIgnoreCase)
+                        && piece.Variants.Contains(o.ItemName, StringComparer.OrdinalIgnoreCase));
+                break;
+            default:
+                character.GearOwnership.Remove(existing);
+                break;
+        }
+    }
+
+    private static GearPieceDefinition? OneRankPiece(IEnumerable<GearSetDefinition> setDefinitions, string itemName) =>
+        setDefinitions.Where(s => s.OneRankOwned)
+            .SelectMany(s => s.Pieces)
+            .FirstOrDefault(p => p.Variants.Contains(itemName, StringComparer.OrdinalIgnoreCase));
+
+    private static GearOwnershipStatus? StatusOf(Character character, string itemName) =>
+        character.GearOwnership.FirstOrDefault(
+            o => string.Equals(o.ItemName, itemName, StringComparison.OrdinalIgnoreCase))?.Status;
 }
