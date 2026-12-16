@@ -47,7 +47,7 @@ public class CharacterState
             var loaded = await _repo.GetAllAsync();
             Characters.Clear();
             Characters.AddRange(loaded);
-            foreach (var c in Characters) c.IgnoredItems ??= new();
+            foreach (var c in Characters) { c.IgnoredItems ??= new(); c.CustomItems ??= new(); }
             IsLoaded = true;
             await MigrateAsync();
             await RestoreActiveAsync();
