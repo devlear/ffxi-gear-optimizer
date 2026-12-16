@@ -45,6 +45,12 @@
         }
         else
         {
+            @if (EquipOnly)
+            {
+                <MudAlert Severity="Severity.Warning" Dense="true" Class="mb-2">
+                    This file only lists your inventory and wardrobes (from <code>//invdump equip</code>), so gear in your Mog Safe, Storage, Locker, Satchel, Sack or Case looks missing. Nothing below is ticked; use <code>//invdump full</code> for a complete check.
+                </MudAlert>
+            }
             <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mb-1">
                 Ticked items stop being Owned. Gear on Storage Slips or on another character isn't in the file, so untick anything you still have.
             </MudText>
@@ -81,10 +87,14 @@
     [Parameter, EditorRequired] public InvDumpImportPlan Plan { get; set; } = default!;
     [Parameter] public string? FileCharacter { get; set; }
     [Parameter] public string CharacterName { get; set; } = "";
+    [Parameter] public bool EquipOnly { get; set; }
 
     private readonly HashSet<string> _remove = new(StringComparer.OrdinalIgnoreCase);
 
-    protected override void OnInitialized() => _remove.UnionWith(Plan.Missing);
+    protected override void OnInitialized()
+    {
+        if (!EquipOnly) _remove.UnionWith(Plan.Missing);
+    }
 
     private void Toggle(string name, ChangeEventArgs e)
     {

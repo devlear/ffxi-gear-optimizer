@@ -291,6 +291,7 @@
                 { d => d.Plan, plan },
                 { d => d.FileCharacter, InvDumpFile.CharacterFromFileName(e.File.Name) },
                 { d => d.CharacterName, Character.Name },
+                { d => d.EquipOnly, InvDumpFile.IsEquipOnly(rows) },
             };
             var dialog = await DialogService.ShowAsync<InvDumpImportDialog>("Import from InvDump", parameters,
                 new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true, CloseButton = true });

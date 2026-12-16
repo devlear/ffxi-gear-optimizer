@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 
 namespace FFXIGearOptimizer.Core.Inventory;
 
-public sealed record InvDumpRow(string ItemName, string ItemNameLog, int? Rank, string Augments);
+public sealed record InvDumpRow(string ItemName, string ItemNameLog, int? Rank, string Augments, string Container = "");
 
 public static partial class InvDumpFile
 {
@@ -20,6 +20,7 @@ public static partial class InvDumpFile
         var logCol = Column("item_name_log");
         var rankCol = Column("rank");
         var augCol = Column("augments");
+        var containerCol = Column("container_name");
 
         string At(List<string> fields, int col) => col >= 0 && col < fields.Count ? fields[col] : "";
 
@@ -30,10 +31,15 @@ public static partial class InvDumpFile
             var name = At(fields, nameCol).Trim();
             if (name.Length == 0) continue;
             int? rank = int.TryParse(At(fields, rankCol), NumberStyles.Integer, CultureInfo.InvariantCulture, out var r) ? r : null;
-            rows.Add(new InvDumpRow(name, At(fields, logCol).Trim(), rank, At(fields, augCol).Trim()));
+            rows.Add(new InvDumpRow(name, At(fields, logCol).Trim(), rank, At(fields, augCol).Trim(), At(fields, containerCol).Trim()));
         }
         return rows;
     }
+
+    public static bool IsEquipOnly(IReadOnlyList<InvDumpRow> rows) =>
+        rows.Count > 0 && rows.All(r =>
+            r.Container.Equals("inventory", StringComparison.OrdinalIgnoreCase)
+            || r.Container.StartsWith("wardrobe", StringComparison.OrdinalIgnoreCase));
 
     public static string? CharacterFromFileName(string fileName)
     {

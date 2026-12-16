@@ -58,4 +58,20 @@ public class InvDumpFileTests
     {
         InvDumpFile.CharacterFromFileName(fileName).Should().Be(expected);
     }
+
+    [Fact]
+    public void IsEquipOnly_InventoryAndWardrobesOnly()
+    {
+        var equip = InvDumpFile.Parse(Header + "\n" +
+            "0,inventory,1,1,Wind Crystal,wind crystal,1,0,,,00\n" +
+            "8,wardrobe,7,2,Crocea Mors,Crocea Mors,1,0,25,Path: C,00\n" +
+            "16,wardrobe8,1,3,Odnowa Earring +1,odnowa earring +1,1,0,15,Path: A,00\n");
+        var full = InvDumpFile.Parse(Header + "\n" +
+            "0,inventory,1,1,Wind Crystal,wind crystal,1,0,,,00\n" +
+            "1,safe,7,27008,Lanun Gants,lanun gants,1,0,,,00\n");
+
+        equip[1].Container.Should().Be("wardrobe");
+        InvDumpFile.IsEquipOnly(equip).Should().BeTrue();
+        InvDumpFile.IsEquipOnly(full).Should().BeFalse();
+    }
 }
