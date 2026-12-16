@@ -3274,6 +3274,36 @@
       "elementResist": null
     },
     {
+      "id": "AriaOfPassion",
+      "name": "Aria of Passion",
+      "family": "Aria",
+      "sources": [
+        {
+          "url": "https://www.bg-wiki.com/ffxi/Aria_of_Passion",
+          "revid": 784298
+        }
+      ],
+      "skillCap": "900",
+      "effects": [
+        {
+          "stat": "PDL",
+          "capPotency": 13,
+          "unit": "pct"
+        }
+      ],
+      "songPlusRule": "percent10",
+      "songPlusMax": 7,
+      "songPlusTable": null,
+      "exactPotency": true,
+      "meritPerLevel": null,
+      "meritMaxLevels": null,
+      "jobPointPerLevel": null,
+      "jobPointMaxLevels": null,
+      "etudeSkillTiers": null,
+      "elementResist": null,
+      "note": "Erratum B9 (spec 02). Page table gives PDL 15.6/16.9/18.2/19.5/20.8/22.1% at Song+ 2..7 (no +0/+1 rows), = 13 x (10 + n)/10 kept exact. Needs an advanced Loughnashade stage equipped (not checked)."
+    },
+    {
       "id": "FireCarol",
       "name": "Fire Carol",
       "family": "Carol",

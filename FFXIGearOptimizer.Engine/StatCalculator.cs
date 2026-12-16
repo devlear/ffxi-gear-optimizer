@@ -272,7 +272,7 @@ public static class StatCalculator
         double critDamage = g[(int)GearKey.CritDamage] + T[(int)TraitStat.CritDamage] + gift[(int)Bonus.CritDamage] + ix.CritDamage;
         SetCapped(v, Stat.CritDamage, Math.Min(critDamage, 100), critDamage);
         Set(v, Stat.WeaponSkillDamage, g[(int)GearKey.WeaponSkillDamage] + gift[(int)Bonus.WeaponSkillDamage] + ix.WeaponSkillDamage);
-        Set(v, Stat.PDL, g[(int)GearKey.PDL] + ix.Pdl);
+        Set(v, Stat.PDL, g[(int)GearKey.PDL] + ix.Pdl + B.FlatD(BuffStat.PDL)); // erratum B9: Aria of Passion
         Set(v, Stat.DamageLimitTrait, T[(int)TraitStat.DamageLimit]);
 
         // ---- 10. Damage taken (§4.10).

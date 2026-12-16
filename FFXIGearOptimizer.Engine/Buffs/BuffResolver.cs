@@ -38,7 +38,7 @@ public sealed class BuffResolver
     private void ResolveSongs(IReadOnlyList<SongBuff> songs, Accumulator acc)
     {
         // §4 item 1: different songs stack; the same song twice applies only the higher potency.
-        var best = new Dictionary<SongId, int[]>();
+        var best = new Dictionary<SongId, decimal[]>();
         for (int i = 0; i < songs.Count; i++)
         {
             var s = songs[i] ?? throw new ArgumentException("Null song.", $"Songs[{i}]");
@@ -58,9 +58,21 @@ public sealed class BuffResolver
         }
     }
 
-    private static int SongPotency(SongDef def, SongEffectDef e, SongBuff s)
+    private static decimal SongPotency(SongDef def, SongEffectDef e, SongBuff s)
     {
         int n = s.SongBonus;
+        if (def.ExactPotency)
+        {
+            // Erratum B9 (Aria of Passion): capPotency × (10 + Song+)/10 kept exact (B7); no merits or job points;
+            // Soul Voice ×2 and Marcato ×1.5 also without flooring.
+            decimal x = n < e.Table.Length ? e.Table[n] : def.PercentRule ? e.CapPotency * (10m + n) / 10m : e.CapPotency + n;
+            return s.Enhancer switch
+            {
+                SongEnhancer.SoulVoice => 2 * x,
+                SongEnhancer.Marcato => x * 1.5m,
+                _ => x,
+            };
+        }
         int p = n < e.Table.Length
             ? e.Table[n]
             : def.PercentRule ? e.CapPotency * (10 + n) / 10 : e.CapPotency + n;   // §3.1 step 1 fallback
@@ -423,12 +435,15 @@ public sealed class BuffResolver
 
         public void AddPercent(BuffStat stat, decimal value) => _pct[stat] = _pct.GetValueOrDefault(stat) + value;
 
-        public void AddFlatOrHaste(TargetStat t, int value)
+        public void AddFlatOrHaste(TargetStat t, int value) => AddFlatOrHaste(t, (decimal)value);
+
+        /// <summary>Haste and Blitzer's delay are whole /1024 and percent units; a flat stat may carry decimals (B7, B9).</summary>
+        public void AddFlatOrHaste(TargetStat t, decimal value)
         {
             switch (t.Target)
             {
-                case BuffTarget.MagicHaste: MagicHaste += value; break;
-                case BuffTarget.MeleeDelayReduction: BlitzerDelay += value; break;
+                case BuffTarget.MagicHaste: MagicHaste += (int)value; break;
+                case BuffTarget.MeleeDelayReduction: BlitzerDelay += (int)value; break;
                 default: AddFlat(t.Stat, value); break;
             }
         }

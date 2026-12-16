@@ -487,9 +487,9 @@ public class BuffTests
     // ---------------------------------------------------------------- fix round 1 (errata B1–B5, review minors)
 
     [Fact]
-    public void B1_FortyTwoSongIds_AllInData()
+    public void B1_B9_FortyThreeSongIds_AllInData()
     {
-        Enum.GetValues<SongId>().Should().HaveCount(42);
+        Enum.GetValues<SongId>().Should().HaveCount(43); // erratum B9: Aria of Passion makes 43
         foreach (var id in Enum.GetValues<SongId>())
             Resolve(new BuffSelection { Songs = [new SongBuff(id)] }); // every id resolves from buffs.json
     }
@@ -618,5 +618,64 @@ public class BuffTests
         var gear = new GearSet(Game);
         gear[GearSlot.Main] = Game.Items.Find("Heishi Shorinken R15", GearSlot.Main);
         return gear;
+    }
+
+    // ---------------------------------------------------------------- erratum B9: Aria of Passion
+
+    [Fact]
+    public void B9_AriaOfPassion_SongPlus2_Pdl15_6_Exact()
+    {
+        Flat(Resolve(new BuffSelection { Songs = [new SongBuff(SongId.AriaOfPassion, 2)] }), BuffStat.PDL).Should().Be(15.6m);
+    }
+
+    [Fact]
+    public void B9_AriaOfPassion_Marcato_Pdl23_4_NotFloored()
+    {
+        Flat(Resolve(new BuffSelection { Songs = [new SongBuff(SongId.AriaOfPassion, 2, SongEnhancer.Marcato)] }), BuffStat.PDL)
+            .Should().Be(23.4m);
+    }
+
+    [Theory]
+    [InlineData(0, "13")]
+    [InlineData(1, "14.3")]
+    [InlineData(3, "16.9")]
+    [InlineData(4, "18.2")]
+    [InlineData(5, "19.5")]
+    [InlineData(6, "20.8")]
+    [InlineData(7, "22.1")]
+    public void B9_AriaOfPassion_PageTable_TenPercentPerSongPlus(int songBonus, string pdl)
+    {
+        Flat(Resolve(new BuffSelection { Songs = [new SongBuff(SongId.AriaOfPassion, songBonus)] }), BuffStat.PDL)
+            .Should().Be(decimal.Parse(pdl, System.Globalization.CultureInfo.InvariantCulture));
+    }
+
+    [Fact]
+    public void B9_AriaOfPassion_SoulVoice_Doubles_Exact()
+    {
+        Flat(Resolve(new BuffSelection { Songs = [new SongBuff(SongId.AriaOfPassion, 3, SongEnhancer.SoulVoice)] }), BuffStat.PDL)
+            .Should().Be(33.8m);
+    }
+
+    [Fact]
+    public void B9_AriaOfPassion_SongBonusAbove7_IsError()
+    {
+        Invalid(new BuffSelection { Songs = [new SongBuff(SongId.AriaOfPassion, 8)] });
+    }
+
+    [Fact]
+    public void B9_AriaOfPassion_NoMeritsOrJobPoints()
+    {
+        Flat(Resolve(new BuffSelection { Songs = [new SongBuff(SongId.AriaOfPassion, 2, MeritLevels: 5, JobPointLevels: 20)] }), BuffStat.PDL)
+            .Should().Be(15.6m);
+    }
+
+    [Fact]
+    public void B9_AriaOfPassion_AddsToPlayerPdl_LikeGearPdl()
+    {
+        var build = CharacterBuild.Capped(Job.War, Job.Sam);
+        var none = StatCalculator.Compute(build, new GearSet(Game), BuffSelection.None)[Stat.PDL];
+        var aria = StatCalculator.Compute(build, new GearSet(Game),
+            new BuffSelection { Songs = [new SongBuff(SongId.AriaOfPassion, 2)] })[Stat.PDL];
+        ((decimal)(aria - none)).Should().BeApproximately(15.6m, 1e-9m);
     }
 }

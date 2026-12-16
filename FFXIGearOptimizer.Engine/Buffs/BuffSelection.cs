@@ -74,6 +74,7 @@ public enum SongId
     HerculeanEtude, UncannyEtude, VitalEtude, SwiftEtude, SageEtude, LogicalEtude, BewitchingEtude,
     ArmysPaeon, ArmysPaeonII, ArmysPaeonIII, ArmysPaeonIV, ArmysPaeonV, ArmysPaeonVI,
     MagesBallad, MagesBalladII, MagesBalladIII,
+    AriaOfPassion, // erratum B9
 }
 
 /// <summary>The 26 in-scope rolls (§3.2.2). Member names equal the <c>id</c> fields in buffs.json.</summary>
@@ -115,4 +116,6 @@ public enum BuffStat
     PetAttackPct, PetRangedAttackPct, PetAccuracyFlat, PetRangedAccuracyFlat,
     PetMagicAccuracy, PetMagicAttackBonus, PetRegain, PetRegen,
     TripleAttack, Enmity,
+    /// <summary>Physical Damage Limit, percent (erratum B9: Aria of Passion); added to spec 01 <c>PDL</c> like gear PDL.</summary>
+    PDL,
 }
