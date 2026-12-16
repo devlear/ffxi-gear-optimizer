@@ -95,6 +95,7 @@ public sealed class GearBuilderService : IGearBuilderService
 
         var mainJob = request.MainJob ?? string.Empty;
         var itemsBySlot = new Dictionary<string, IReadOnlyList<GearItem>>();
+        var countsBefore = new Dictionary<string, int>();
         bool hasDualWield;
         var cooperative = OperatingSystem.IsBrowser() || ForceCooperative;
         Task YieldIfCooperative() => cooperative ? CooperativeYieldAsync() : Task.CompletedTask;
@@ -107,6 +108,7 @@ public sealed class GearBuilderService : IGearBuilderService
                 .WaitAsync(ct);
 
             var excluded = GearCandidates.Excluded(request.ExcludedItemNames);
+            var included = GearCandidates.Included(request.IncludedItemNames);
 
             foreach (var slot in LoadSlots)
             {
@@ -114,7 +116,8 @@ public sealed class GearBuilderService : IGearBuilderService
                 await YieldIfCooperative();
                 ct.ThrowIfCancellationRequested();
                 var items = await _gearService.GetEquipmentBySlot(slot).WaitAsync(ct);
-                itemsBySlot[slot] = GearCandidates.For(items, slot, mainJob, excluded, request.Availability);
+                itemsBySlot[slot] = GearCandidates.For(items, slot, mainJob, excluded, request.Availability, included);
+                if (included != null) countsBefore[slot] = GearCandidates.For(items, slot, mainJob, excluded, request.Availability).Count;
             }
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
@@ -152,7 +155,9 @@ public sealed class GearBuilderService : IGearBuilderService
 
         if (result == null)
             return ReportFinal(LockedOrEmpty(locked, clock, provenOptimal: false), progress);
-        return result with { Stats = result.Stats with { ElapsedMs = clock.ElapsedMilliseconds } };
+        result = result with { Stats = result.Stats with { ElapsedMs = clock.ElapsedMilliseconds } };
+        var emptied = GearFilterWarnings.EmptySlots(countsBefore, itemsBySlot.ToDictionary(kv => kv.Key, kv => kv.Value.Count));
+        return emptied == null ? result : result with { Warnings = [.. result.Warnings, emptied] };
     }
 
     public static BuilderResult Search(IReadOnlyList<Pool> pools, GoalEvaluator evaluator, TimeSpan budget, CancellationToken ct,

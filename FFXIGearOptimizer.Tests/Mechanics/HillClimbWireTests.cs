@@ -156,7 +156,7 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
         };
         var request = GoalRunScorer.PrepareRequest(new OptimizationRequest(
             [], ["main", "sub"], "WAR", "SAM", 99, 20, 2100, new Dictionary<string, GearItem?> { ["main"] = item, ["sub"] = null },
-            SelectedWeaponSkill: "Upheaval", SelectedTpLevel: 2250, SelectedEnemyId: "42", ExcludedItemNames: ["A", "B"],
+            SelectedWeaponSkill: "Upheaval", SelectedTpLevel: 2250, SelectedEnemyId: "42", ExcludedItemNames: ["A", "B"], IncludedItemNames: ["C"],
             Goals:
             [
                 new("WS Damage", StatGoalKind.Maximize),
@@ -187,6 +187,7 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
         received.Request.Objectives.Should().Equal(request.Objectives).And.ContainSingle().Which.Stat.Should().Be("WS Damage");
         received.Request.LockedSlots.Should().Equal(request.LockedSlots);
         received.Request.ExcludedItemNames.Should().Equal(request.ExcludedItemNames!);
+        received.Request.IncludedItemNames.Should().Equal("C");
         received.Request.CurrentGear.Should().ContainKey("sub").WhoseValue.Should().BeNull();
         (received with { Request = ctx.Request, Buffs = ctx.Buffs, Debuffs = ctx.Debuffs, Enemy = ctx.Enemy, Candidates = ctx.Candidates })
             .Should().Be(ctx);

@@ -526,6 +526,63 @@ public class OptimizationExclusionTests
     }
 
     [Fact]
+    public async Task OptimizeGoals_SeededItemNotIncluded_IsReplaced_WhenSlotNotLocked()
+    {
+        var result = await RunIncludedHead(locked: false);
+
+        result.BestSet["head"]!.Name.Should().Be("Adhemar Bonnet +1");
+    }
+
+    [Fact]
+    public async Task OptimizeGoals_LockedSlot_KeepsItsItem_WhenNotIncluded()
+    {
+        var result = await RunIncludedHead(locked: true);
+
+        result.BestSet["head"]!.Name.Should().Be("Nyame Helm");
+    }
+
+    [Fact]
+    public async Task OptimizeGoals_Included_WarnsSlotsLeftEmpty()
+    {
+        var result = await RunIncludedHead(locked: false, includeNeck: false);
+
+        result.Warnings.Should().Contain("No marked items for: Neck");
+    }
+
+    private async Task<BuilderResult> RunIncludedHead(bool locked, bool includeNeck = true)
+    {
+        var gearServiceMock = new Mock<IGearService>();
+        var traitServiceMock = new Mock<ITraitService>();
+        traitServiceMock.Setup(m => m.GetActiveTraitsAsync(It.IsAny<string>(), It.IsAny<int>()))
+            .ReturnsAsync(Enumerable.Empty<JobTrait>());
+
+        var seeded = new GearItem { Name = "Nyame Helm", Jobs = new List<string> { "All" }, STR = 50 };
+        var other = new GearItem { Name = "Adhemar Bonnet +1", Jobs = new List<string> { "All" }, STR = 30 };
+        var neck = new GearItem { Name = "Fotia Gorget", Type = "Neck", Jobs = new List<string> { "All" }, STR = 1 };
+        gearServiceMock.Setup(m => m.GetEquipmentBySlot("head")).ReturnsAsync(new List<GearItem> { seeded, other });
+        gearServiceMock.Setup(m => m.GetEquipmentBySlot("neck")).ReturnsAsync(new List<GearItem> { neck });
+        gearServiceMock.Setup(m => m.GetEquipmentBySlot(It.Is<string>(s => s != "head" && s != "neck"))).ReturnsAsync(new List<GearItem>());
+
+        var service = new OptimizationService(
+            gearServiceMock.Object, traitServiceMock.Object,
+            new OptimizerState(), new PlayerState(TestStaticData.JobData()), StrAsWsDamage(),
+            new Mock<IRepository<Enemy>>().Object, weaponSkills: TestWeaponSkills.Access);
+
+        var included = new List<string> { "Adhemar Bonnet +1" };
+        if (includeNeck) included.Add("Fotia Gorget");
+        var request = new OptimizationRequest(
+            new List<OptimizationObjective>(),
+            locked ? new List<string> { "head" } : new List<string>(),
+            "WAR", "NONE", 99, 0, 0,
+            new Dictionary<string, GearItem?> { ["head"] = seeded },
+            Goals: StrGoalsWithEngine,
+            IncludedItemNames: included
+        );
+
+        return await service.OptimizeGoalsAsync(request);
+    }
+
+    [Fact]
     public async Task OptimizeGoals_ExcludedItemInCurrentGear_IsReplaced_WhenSlotNotLocked()
     {
         var gearServiceMock = new Mock<IGearService>();

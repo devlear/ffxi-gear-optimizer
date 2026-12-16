@@ -10,7 +10,8 @@ public static class OptimizationRequestFactory
     public static OptimizationRequest Create(
         PlayerState player, OptimizerState optimizer, CharacterState character,
         List<string> lockedSlots, List<string>? excludedItemNames,
-        List<StatGoal>? goals = null, IReadOnlyDictionary<string, double>? statBase = null)
+        List<StatGoal>? goals = null, IReadOnlyDictionary<string, double>? statBase = null,
+        List<string>? includedItemNames = null)
         => new(
             [], lockedSlots,
             player.MainJob, player.SubJob, player.MainJobLevel,
@@ -22,5 +23,5 @@ public static class OptimizationRequestFactory
             optimizer.MagicBurst,
             character.CurrentAvailability,
             BuildInputs.From(player),
-            goals, statBase);
+            goals, statBase, includedItemNames);
 }

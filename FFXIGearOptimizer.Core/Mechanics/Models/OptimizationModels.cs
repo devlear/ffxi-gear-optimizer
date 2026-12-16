@@ -35,5 +35,6 @@ public record OptimizationRequest(
     GearAvailability? Availability = null,
     BuildInputs? Build = null,
     List<StatGoal>? Goals = null,
-    IReadOnlyDictionary<string, double>? StatBase = null
+    IReadOnlyDictionary<string, double>? StatBase = null,
+    List<string>? IncludedItemNames = null
 );
