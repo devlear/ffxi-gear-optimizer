@@ -98,6 +98,13 @@
                             {
                                 <span class="cc-bres-reward">@changedLabel</span>
                             }
+                            @if (c.After is { } afterName)
+                            {
+                                var ignored = IsIgnored(afterName);
+                                <button type="button" class="cc-bres-ignore" disabled="@ignored"
+                                        title="@(ignored ? "Ignored" : $"Don't pick {afterName} in later runs")"
+                                        @onclick="() => IgnoreItem(afterName)">@(ignored ? "Ignored" : "Ignore")</button>
+                            }
                         </li>
                     }
                 </ul>
@@ -174,6 +181,17 @@
         }
     </div>
 
+    @if (IgnoredItems.Count > 0)
+    {
+        <div class="cc-ignored mb-3">
+            <span class="cc-ignored-label">Ignored (@IgnoredItems.Count)</span>
+            @foreach (var name in IgnoredItems.OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToList())
+            {
+                <MudChip T="string" Size="Size.Small" OnClose="@(_ => UnignoreItem(name))">@name</MudChip>
+            }
+        </div>
+    }
+
     @if (_error != null)
     {
         <MudAlert Severity="Severity.Error" Class="mb-3" ShowCloseIcon="true" CloseIconClicked="() => _error = null">@_error</MudAlert>
@@ -225,35 +243,45 @@
                                                 }
                                             </td>
                                             <td style="min-width:130px">
-                                                <MudSelect T="StatGoalKind?" @bind-Value="row.Kind" Disabled="@disabled" Dense="true" Margin="Margin.Dense" Variant="Variant.Text">
-                                                    <MudSelectItem T="StatGoalKind?" Value="@null">Off</MudSelectItem>
-                                                    @if (row.Allows(StatGoalKind.Maximize)) { <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.Maximize">Maximize</MudSelectItem> }
-                                                    @if (row.Allows(StatGoalKind.Minimize)) { <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.Minimize">Minimize</MudSelectItem> }
-                                                    @if (row.Allows(StatGoalKind.AtLeast)) { <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.AtLeast">At least</MudSelectItem> }
-                                                    @if (row.Allows(StatGoalKind.AtMost)) { <MudSelectItem T="StatGoalKind?" Value="@StatGoalKind.AtMost">At most</MudSelectItem> }
-                                                </MudSelect>
+                                                <select class="cc-goal-select" aria-label="@($"{row.Def.DisplayName} goal")" disabled="@disabled"
+                                                        value="@(row.Kind?.ToString() ?? "")" @onchange="e => SetKind(row, e.Value as string)">
+                                                    <option value="">Off</option>
+                                                    @if (row.Allows(StatGoalKind.Maximize)) { <option value="@StatGoalKind.Maximize">Maximize</option> }
+                                                    @if (row.Allows(StatGoalKind.Minimize)) { <option value="@StatGoalKind.Minimize">Minimize</option> }
+                                                    @if (row.Allows(StatGoalKind.AtLeast)) { <option value="@StatGoalKind.AtLeast">At least</option> }
+                                                    @if (row.Allows(StatGoalKind.AtMost)) { <option value="@StatGoalKind.AtMost">At most</option> }
+                                                </select>
                                             </td>
                                             <td style="width:100px">
-                                                <MudNumericField T="double?" @bind-Value="row.Value" Disabled="@(!row.NeedsValue)" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
+                                                @if (row.Kind.HasValue)
+                                                {
+                                                    <MudNumericField T="double?" @bind-Value="row.Value" Disabled="@(!row.NeedsValue)" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
+                                                }
                                             </td>
                                             <td style="width:80px">
-                                                <MudNumericField T="int" @bind-Value="row.Priority" Disabled="@(!row.Kind.HasValue)" Min="1" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
+                                                @if (row.Kind.HasValue)
+                                                {
+                                                    <MudNumericField T="int" @bind-Value="row.Priority" Min="1" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
+                                                }
                                             </td>
                                             <td style="width:100px">
-                                                @if (row.HasCap)
+                                                @if (row.Kind.HasValue && row.HasCap)
                                                 {
-                                                    <MudNumericField T="double?" @bind-Value="row.Cap" Disabled="@(!row.Kind.HasValue || row.NoCap)"
+                                                    <MudNumericField T="double?" @bind-Value="row.Cap" Disabled="@row.NoCap"
                                                                      Placeholder="@(row.Def.DefaultCap?.ToString("0.##") ?? "none")" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
                                                 }
                                             </td>
                                             <td>
-                                                @if (row.HasCap)
+                                                @if (row.Kind.HasValue && row.HasCap)
                                                 {
-                                                    <MudCheckBox T="bool" @bind-Value="row.NoCap" Disabled="@(!row.Kind.HasValue)" Dense="true" />
+                                                    <MudCheckBox T="bool" @bind-Value="row.NoCap" Dense="true" />
                                                 }
                                             </td>
                                             <td style="width:100px">
-                                                <MudNumericField T="double" @bind-Value="row.BaseAdjustment" Disabled="@(!row.Kind.HasValue)" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
+                                                @if (row.Kind.HasValue)
+                                                {
+                                                    <MudNumericField T="double" @bind-Value="row.BaseAdjustment" Margin="Margin.Dense" Variant="Variant.Text" HideSpinButtons="true" />
+                                                }
                                             </td>
                                         </tr>
                                     }
@@ -304,6 +332,18 @@
     .cc-bres-slot { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #5a6576; }
     .cc-bres-old { color: #5a6576; text-decoration: line-through; overflow-wrap: anywhere; }
     .cc-bres-new { color: #143f8c; font-weight: 600; overflow-wrap: anywhere; }
+    .cc-goal-select {
+        width: 100%; height: 32px; padding: 0 4px; border: 0; border-bottom: 1px solid rgba(0,0,0,0.42);
+        background: transparent; font: inherit; font-size: 14px; color: #1b2230; cursor: pointer;
+    }
+    .cc-goal-select:hover:not(:disabled) { border-bottom-color: #1b2230; }
+    .cc-goal-select:focus-visible { outline: 2px solid #1d5fd1; outline-offset: 1px; }
+    .cc-goal-select:disabled { cursor: default; color: rgba(0,0,0,0.38); }
+    .cc-bres-ignore { margin-left: 4px; height: 22px; padding: 0 8px; border: 1px solid #c9d0dc; border-radius: 6px; background: #fff; font: inherit; font-size: 12px; color: #1b2230; cursor: pointer; white-space: nowrap; }
+    .cc-bres-ignore:hover:not(:disabled) { border-color: #b42318; color: #b42318; }
+    .cc-bres-ignore:disabled { color: #5a6576; cursor: default; }
+    .cc-ignored { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+    .cc-ignored-label { font-size: 13px; font-weight: 600; color: #1b2230; margin-right: 4px; }
     .cc-bres-reward { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; color: #5b3a8c; background: #f2ecfb; border: 1px solid #d4c4ee; white-space: nowrap; }
     .cc-bres-more summary { cursor: pointer; font-size: 13px; color: #143f8c; }
     .cc-engine-line { font-size: 13px; color: #5a6576; }
@@ -394,6 +434,7 @@
         _stats = BuilderStatCatalog.All.ToList();
         _rows = _stats.Select(s => new GoalRow(s)).ToList();
         OptimizerState.StateChanged += HandleOptimizerChanged;
+        CharacterState.OnChanged += HandleOptimizerChanged;
     }
 
     private void HandleOptimizerChanged() => _ = InvokeAsync(StateHasChanged);
@@ -437,6 +478,9 @@
         r.Stopped ? "This set was not applied: the search was stopped."
         : r.ProvenOptimal || r.Search == BuilderSearch.HillClimb ? "This set was not applied: it leaves every open slot empty."
         : "This set was not applied: the search stopped before proving it optimal.";
+
+    private static void SetKind(GoalRow row, string? value) =>
+        row.Kind = Enum.TryParse<StatGoalKind>(value, out var kind) ? kind : null;
 
     private bool IsOpen(string group) => _showActiveOnly || !string.IsNullOrWhiteSpace(_filter) || _open.Contains(group);
 
@@ -503,19 +547,30 @@
 
     private async Task<List<string>?> BuildExcludedItemNames()
     {
-        if (!OptimizerState.UseCharacterGearFilter || CharacterState.ActiveCharacter == null) return null;
-        var setDefs = await GearSetRepo.GetAllAsync();
-        var allTrackedVariants = setDefs
-            .SelectMany(s => s.Pieces)
-            .SelectMany(p => p.Variants)
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var character = CharacterState.ActiveCharacter;
+        var setDefs = OptimizerState.UseCharacterGearFilter && character != null ? await GearSetRepo.GetAllAsync() : [];
+        return GearExclusions.Build(character, OptimizerState.UseCharacterGearFilter, OptimizerState.GearFilterStatuses,
+            setDefs, IgnoredItems);
+    }
 
-        var ownedNames = CharacterState.ActiveCharacter.GearOwnership
-            .Where(o => OptimizerState.GearFilterStatuses.Contains(o.Status))
-            .Select(o => o.ItemName)
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+    private ICollection<string> IgnoredItems => GearExclusions.IgnoredFor(CharacterState.ActiveCharacter, OptimizerState);
 
-        return allTrackedVariants.Except(ownedNames, StringComparer.OrdinalIgnoreCase).ToList();
+    private bool IsIgnored(string name) => IgnoredItems.Contains(name, StringComparer.OrdinalIgnoreCase);
+
+    private async Task IgnoreItem(string name)
+    {
+        if (IsIgnored(name)) return;
+        IgnoredItems.Add(name);
+        if (CharacterState.ActiveCharacter != null) await CharacterState.SaveAsync();
+    }
+
+    private async Task UnignoreItem(string name)
+    {
+        var items = IgnoredItems;
+        var match = items.FirstOrDefault(n => string.Equals(n, name, StringComparison.OrdinalIgnoreCase));
+        if (match == null) return;
+        items.Remove(match);
+        if (CharacterState.ActiveCharacter != null) await CharacterState.SaveAsync();
     }
 
     private async Task RunBuilder()
@@ -658,6 +713,7 @@
     public void Dispose()
     {
         OptimizerState.StateChanged -= HandleOptimizerChanged;
+        CharacterState.OnChanged -= HandleOptimizerChanged;
         try { _cts?.Cancel(); } catch (ObjectDisposedException) { }
     }
 }

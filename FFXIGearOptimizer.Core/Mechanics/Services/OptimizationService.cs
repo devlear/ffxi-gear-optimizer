@@ -208,14 +208,13 @@ public class OptimizationService : IOptimizationService
         int subJobLevel = 49 + request.MasterLevel / 5;
         bool hasDualWield = await _traitService.HasDualWieldAsync(mainJob, request.MainJobLevel + request.MasterLevel, subJob, subJobLevel);
 
-        if (request.Availability is { } availability)
+        var seedExcluded = GearCandidates.Excluded(request.ExcludedItemNames);
+        foreach (var slot in AllSlots)
         {
-            foreach (var slot in AllSlots)
-            {
-                if (bestSet[slot] is { } seeded && !availability.Allows(seeded)
-                    && !request.LockedSlots.Contains(slot, StringComparer.OrdinalIgnoreCase))
-                    bestSet[slot] = null;
-            }
+            if (bestSet[slot] is not { } seeded || request.LockedSlots.Contains(slot, StringComparer.OrdinalIgnoreCase)) continue;
+            if ((request.Availability is { } availability && !availability.Allows(seeded))
+                || (seedExcluded?.Contains(seeded.Name) ?? false))
+                bestSet[slot] = null;
         }
 
         SanitizeSeed(bestSet, hasDualWield, wsName, request.LockedSlots);

@@ -80,6 +80,8 @@ public class OptimizerState
     public HashSet<GearOwnershipStatus> GearFilterStatuses { get; set; } =
         new() { GearOwnershipStatus.Owned, GearOwnershipStatus.WorkingOn };
 
+    public HashSet<string> SessionIgnoredItems { get; } = new(StringComparer.OrdinalIgnoreCase);
+
     public void AddPartyMember(string job)
     {
         ActivePartyMembers.Add(new PartyMemberState { MainJob = job });

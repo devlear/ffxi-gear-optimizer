@@ -226,26 +226,7 @@
 
     private async Task CycleOwnership(string itemName)
     {
-        var existing = Character.GearOwnership.FirstOrDefault(
-            o => string.Equals(o.ItemName, itemName, StringComparison.OrdinalIgnoreCase));
-
-        if (existing == null)
-        {
-            Character.GearOwnership.Add(new GearPieceOwnership { ItemName = itemName, Status = GearOwnershipStatus.Wanted });
-        }
-        else if (existing.Status == GearOwnershipStatus.Wanted)
-        {
-            existing.Status = GearOwnershipStatus.WorkingOn;
-        }
-        else if (existing.Status == GearOwnershipStatus.WorkingOn)
-        {
-            existing.Status = GearOwnershipStatus.Owned;
-        }
-        else
-        {
-            Character.GearOwnership.Remove(existing);
-        }
-
+        CharacterState.CycleOwnership(Character, itemName, _setDefs);
         await CharacterState.SaveAsync();
     }
 
