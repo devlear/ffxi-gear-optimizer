@@ -28,6 +28,7 @@ All read 2026-12-01. `rev` is the page revision id.
 | Bgwiki:SongPotency (per-Song+ tables at capped skill) | https://www.bg-wiki.com/ffxi/Bgwiki:SongPotency | 778413 |
 | Category:Minuet | https://www.bg-wiki.com/ffxi/Category:Minuet | 735344 |
 | Valor Minuet V | https://www.bg-wiki.com/ffxi/Valor_Minuet_V | 723029 |
+| Aria of Passion | https://www.bg-wiki.com/ffxi/Aria_of_Passion | 784298 |
 | Category:March | https://www.bg-wiki.com/ffxi/Category:March | 782791 |
 | Victory March | https://www.bg-wiki.com/ffxi/Victory_March | 755464 |
 | Honor March | https://www.bg-wiki.com/ffxi/Honor_March | 750440 |
@@ -272,7 +273,7 @@ Values (capPotency at skill cap = Song+ 0; from the category pages' "Skill Caps 
 
 Honor March's Song+ table (Honor March page): haste 126, 138, 150, 162, 174 (/1024); attack 168, 184, 200, 216, 232; accuracy 42, 46, 50, 54, 58 for +0..+4. Soul Voice / Marcato multiply all three.
 
-Carols (elemental resistance) and Threnody/Lullaby/Requiem/Elegy (enemy debuffs) are out of scope: elemental resistance isn't a stat the engine uses. Aubade, Pastoral, Fantasia, Operetta, Capriccio, Round, Gavotte, Hymnus, Mazurka, Sirvente, Dirge, Scherzo, Aria of Passion: out of scope (no stat the engine uses).
+Carols (elemental resistance) and Threnody/Lullaby/Requiem/Elegy (enemy debuffs) are out of scope: elemental resistance isn't a stat the engine uses. Aubade, Pastoral, Fantasia, Operetta, Capriccio, Round, Gavotte, Hymnus, Mazurka, Sirvente, Dirge, Scherzo: out of scope (no stat the engine uses). Aria of Passion: see errata B9.
 
 ### 3.2 Corsair rolls
 
@@ -677,3 +678,4 @@ These corrections come from the task review's BG Wiki checks and **override** an
 | B6 | Foods | Food **HP% and MP%** follow B3: they are percentages of maximum HP/MP, so they are added to the `HpPercent` / `MpPercent` outputs and **not** applied to spec 01's bonus-only `HP` / `MP`. Flat food HP/MP still adds to `HP` / `MP`. | Food item pages ("HP +x%") |
 | B7 | §2 `Flat` values | A buff value BG Wiki gives as a fraction (e.g. Focus's critical hit rate) is kept exact, not rounded: `Flat` values may carry decimals where the source does. | [Focus] |
 | B8 | §4 | Attack and accuracy buffs apply to the **off hand** exactly as to the main hand (BG Wiki treats the off hand differently only in its STR term). | [Attack] rev 587629, [Warcry] rev 779775 |
+| B9 | §3.1, B1 | **Aria of Passion is in scope** (replaces "Aria of Passion: out of scope"): it raises Physical Damage Limit, which specs 01 and 04 use (`PDL`). [Aria of Passion] rev 784298: "Increases Physical Damage Limit for party members within area of effect"; its "Potency per equipment bonus" table gives PDL +15.6% at +2, 16.9% at +3, 18.2% at +4, 19.5% at +5, 20.8% at +6, 22.1% at +7. That is the "+10% per +1" rule on a base of 13: add family **Aria** to the §3.1 table with Aria of Passion, capPotency **13**, stat **PDL** (percent, added to spec 01 `PDL` like gear PDL), Song+ rule +10%/pt, max **+7**, no merits or job points. Keep the potency exact, not floored (B7): `p = 13 × (10 + SongBonus) / 10`; Soul Voice and Marcato multiply it as in §3.1 step 3, also without flooring. That makes **43** song ids (B1). It needs one of the "3 advanced stages of Loughnashade variants" equipped; the engine does not check the singer's weapon (§8 A1 style assumption). **Worked check:** Aria of Passion, `SongBonus` 2, no enhancer → `PDL` +**15.6**; with Marcato → 15.6 × 1.5 = **23.4**. Physical WS cap with Pdl 15.6 (1H, DamageLimitTrait 0): 3.25 × 1.156 = **3.757**. Open: the page lists no +0/+1 values (the rule gives 13.0 and 14.3). | [Aria of Passion] rev 784298 |
