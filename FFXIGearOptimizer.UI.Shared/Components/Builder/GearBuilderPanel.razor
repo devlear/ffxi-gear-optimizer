@@ -98,6 +98,13 @@
                             {
                                 <span class="cc-bres-reward">@changedLabel</span>
                             }
+                            @if (c.After is { } afterName)
+                            {
+                                var ignored = IsIgnored(afterName);
+                                <button type="button" class="cc-bres-ignore" disabled="@ignored"
+                                        title="@(ignored ? "Ignored" : $"Don't pick {afterName} in later runs")"
+                                        @onclick="() => IgnoreItem(afterName)">@(ignored ? "Ignored" : "Ignore")</button>
+                            }
                         </li>
                     }
                 </ul>
@@ -173,6 +180,17 @@
                          ValueChanged="@(v => ToggleFilterStatus(GearOwnershipStatus.Wanted, v))" Label="Wanted" Dense="true" />
         }
     </div>
+
+    @if (IgnoredItems.Count > 0)
+    {
+        <div class="cc-ignored mb-3">
+            <span class="cc-ignored-label">Ignored (@IgnoredItems.Count)</span>
+            @foreach (var name in IgnoredItems.OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToList())
+            {
+                <MudChip T="string" Size="Size.Small" OnClose="@(_ => UnignoreItem(name))">@name</MudChip>
+            }
+        </div>
+    }
 
     @if (_error != null)
     {
@@ -304,6 +322,11 @@
     .cc-bres-slot { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #5a6576; }
     .cc-bres-old { color: #5a6576; text-decoration: line-through; overflow-wrap: anywhere; }
     .cc-bres-new { color: #143f8c; font-weight: 600; overflow-wrap: anywhere; }
+    .cc-bres-ignore { margin-left: 4px; height: 22px; padding: 0 8px; border: 1px solid #c9d0dc; border-radius: 6px; background: #fff; font: inherit; font-size: 12px; color: #1b2230; cursor: pointer; white-space: nowrap; }
+    .cc-bres-ignore:hover:not(:disabled) { border-color: #b42318; color: #b42318; }
+    .cc-bres-ignore:disabled { color: #5a6576; cursor: default; }
+    .cc-ignored { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+    .cc-ignored-label { font-size: 13px; font-weight: 600; color: #1b2230; margin-right: 4px; }
     .cc-bres-reward { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; color: #5b3a8c; background: #f2ecfb; border: 1px solid #d4c4ee; white-space: nowrap; }
     .cc-bres-more summary { cursor: pointer; font-size: 13px; color: #143f8c; }
     .cc-engine-line { font-size: 13px; color: #5a6576; }
@@ -503,19 +526,30 @@
 
     private async Task<List<string>?> BuildExcludedItemNames()
     {
-        if (!OptimizerState.UseCharacterGearFilter || CharacterState.ActiveCharacter == null) return null;
-        var setDefs = await GearSetRepo.GetAllAsync();
-        var allTrackedVariants = setDefs
-            .SelectMany(s => s.Pieces)
-            .SelectMany(p => p.Variants)
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var character = CharacterState.ActiveCharacter;
+        var setDefs = OptimizerState.UseCharacterGearFilter && character != null ? await GearSetRepo.GetAllAsync() : [];
+        return GearExclusions.Build(character, OptimizerState.UseCharacterGearFilter, OptimizerState.GearFilterStatuses,
+            setDefs, IgnoredItems);
+    }
 
-        var ownedNames = CharacterState.ActiveCharacter.GearOwnership
-            .Where(o => OptimizerState.GearFilterStatuses.Contains(o.Status))
-            .Select(o => o.ItemName)
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+    private ICollection<string> IgnoredItems => GearExclusions.IgnoredFor(CharacterState.ActiveCharacter, OptimizerState);
 
-        return allTrackedVariants.Except(ownedNames, StringComparer.OrdinalIgnoreCase).ToList();
+    private bool IsIgnored(string name) => IgnoredItems.Contains(name, StringComparer.OrdinalIgnoreCase);
+
+    private async Task IgnoreItem(string name)
+    {
+        if (IsIgnored(name)) return;
+        IgnoredItems.Add(name);
+        if (CharacterState.ActiveCharacter != null) await CharacterState.SaveAsync();
+    }
+
+    private async Task UnignoreItem(string name)
+    {
+        var items = IgnoredItems;
+        var match = items.FirstOrDefault(n => string.Equals(n, name, StringComparison.OrdinalIgnoreCase));
+        if (match == null) return;
+        items.Remove(match);
+        if (CharacterState.ActiveCharacter != null) await CharacterState.SaveAsync();
     }
 
     private async Task RunBuilder()

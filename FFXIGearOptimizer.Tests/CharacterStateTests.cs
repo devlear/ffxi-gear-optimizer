@@ -358,4 +358,45 @@ public class CharacterStateTests
         await reloaded.LoadAsync();
         reloaded.Characters.Should().ContainSingle().Which.Name.Should().Be("Saved");
     }
+
+    [Fact]
+    public async Task IgnoredItems_AreSavedWithTheCharacter()
+    {
+        var store = new InMemoryUserDataStore();
+        var state = MakeState(out _, store);
+        await state.LoadAsync();
+        state.Characters.Add(new Character { Name = "Saved", IgnoredItems = { "Clemency Kote (R30)" } });
+        await state.SaveAsync();
+
+        var reloaded = MakeState(out _, store);
+        await reloaded.LoadAsync();
+
+        reloaded.Characters.Single().IgnoredItems.Should().Equal("Clemency Kote (R30)");
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("remove")]
+    public async Task Load_OldCharacterWithoutIgnoredItems_HasEmptyList(string? mode)
+    {
+        var store = new InMemoryUserDataStore();
+        var state = MakeState(out _, store);
+        await state.LoadAsync();
+        state.Characters.Add(new Character { Name = "Old" });
+        await state.SaveAsync();
+
+        foreach (var key in await store.ListKeysAsync(""))
+        {
+            var json = await store.GetAsync(key);
+            if (json == null || !json.Contains("gnoredItems")) continue;
+            var replaced = System.Text.RegularExpressions.Regex.Replace(json, "\"[iI]gnoredItems\"\\s*:\\s*\\[\\s*\\]",
+                mode == null ? "\"IgnoredItems\":null" : "\"Unused\":0");
+            await store.SetAsync(key, replaced);
+        }
+
+        var reloaded = MakeState(out _, store);
+        await reloaded.LoadAsync();
+
+        reloaded.Characters.Single().IgnoredItems.Should().NotBeNull().And.BeEmpty();
+    }
 }
