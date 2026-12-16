@@ -117,6 +117,8 @@
             </MudExpansionPanel>
         }
     </MudExpansionPanels>
+
+    <AllItemsList @ref="_allItems" Character="Character" SetDefs="_setDefs" Changed="StateHasChanged" />
 </div>
 
 @code {
@@ -240,7 +242,10 @@
     {
         CharacterState.CycleOwnership(Character, itemName, _setDefs);
         await CharacterState.SaveAsync();
+        _allItems?.Refresh();
     }
+
+    private AllItemsList? _allItems;
 
     private bool PickedFilesMode => GearSwapSource.Mode == GearSwapSourceMode.PickedFiles;
 
@@ -311,6 +316,7 @@
             var canonicalFound = foundNames.Select(n => _canonicalNames.TryGetValue(n, out var c) ? c : n);
             var known = _canonicalNames.Values.ToHashSet(StringComparer.OrdinalIgnoreCase);
             var added = CharacterState.ApplyScanResults(Character, canonicalFound, _setDefs, known);
+            _allItems?.Refresh();
             await CharacterState.SaveAsync();
             _scanMessage = $"Scan complete — {added} item{(added == 1 ? "" : "s")} marked Owned.";
             if (unreadable.Count > 0)
