@@ -123,6 +123,19 @@
     private Dictionary<string, GearOwnershipStatus> _statusByName = new(StringComparer.OrdinalIgnoreCase);
     private CancellationTokenSource? _debounce;
 
+    private Character? _shownCharacter;
+
+    protected override void OnParametersSet()
+    {
+        if (ReferenceEquals(_shownCharacter, Character))
+        {
+            RefreshStatuses();
+            return;
+        }
+        _shownCharacter = Character;
+        ApplyFilter();
+    }
+
     private async Task ToggleOpen()
     {
         _open = !_open;
