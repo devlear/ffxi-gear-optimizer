@@ -57,6 +57,36 @@ public class AugmentParserTests
         unread.Should().Equal("Foo Bar+3");
     }
 
+    [Theory]
+    [InlineData("Accuracy+5 Pet: Attack+5")]
+    [InlineData("Accuracy+5 Latent effect")]
+    [InlineData("Accuracy+5 Latent effect+3")]
+    public void Parse_PartlyUnreadLine_GoesWholeToUnread(string line)
+    {
+        var (stats, unread) = AugmentParser.Parse(line);
+        stats.Should().BeEmpty();
+        unread.Should().Equal(line);
+    }
+
+    public static TheoryData<string> StatKeys
+    {
+        get
+        {
+            var d = new TheoryData<string>();
+            foreach (var k in AugmentParser.StatKeys) d.Add(k);
+            return d;
+        }
+    }
+
+    [Theory]
+    [MemberData(nameof(StatKeys))]
+    public void EveryParsedKey_IsReadBackByGearStatReader(string key)
+    {
+        var custom = new CustomItem { Name = "x", Augments = new() { [key] = 7 } };
+        var item = CustomItems.ToGearItem(custom, new FFXIGearOptimizer.Core.Models.GearItem { Name = "b", Name2 = "b" });
+        FFXIGearOptimizer.Core.Builder.GearStatReader.Get(item, key).Should().Be(7, key);
+    }
+
     [Fact]
     public void Parse_Keys_AreReadByGearStatReader()
     {

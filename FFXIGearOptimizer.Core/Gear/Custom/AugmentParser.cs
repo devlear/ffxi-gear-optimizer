@@ -27,6 +27,8 @@ public static partial class AugmentParser
         ["TP Bonus"] = "TP Bonus",
     });
 
+    internal static IEnumerable<string> StatKeys => Labels.Values.Distinct();
+
     public static (Dictionary<string, double> Stats, List<string> Unread) Parse(string augments)
     {
         var stats = new Dictionary<string, double>();
@@ -37,7 +39,7 @@ public static partial class AugmentParser
         {
             var line = raw.Trim();
             if (line.Length == 0) continue;
-            if (line.StartsWith("Pet:", StringComparison.OrdinalIgnoreCase)) { unread.Add(line); continue; }
+            if (line.Contains("Pet:", StringComparison.OrdinalIgnoreCase)) { unread.Add(line); continue; }
 
             var found = new List<(string Key, double Value)>();
             var ok = true;
@@ -46,6 +48,7 @@ public static partial class AugmentParser
                 if (!Labels.TryGetValue(Normalize(m.Groups["label"].Value), out var key)) { ok = false; break; }
                 found.Add((key, double.Parse(m.Groups["num"].Value.Replace(" ", ""), System.Globalization.CultureInfo.InvariantCulture)));
             }
+            if (ok && Leftover().Replace(Token().Replace(line, ""), "").Length > 0) ok = false;
             if (!ok || found.Count == 0) { unread.Add(line); continue; }
             foreach (var (key, value) in found)
                 stats[key] = stats.GetValueOrDefault(key) + value;
@@ -58,6 +61,9 @@ public static partial class AugmentParser
 
     private static string Normalize(string label) =>
         new string(label.Where(c => c != '"' && !char.IsWhiteSpace(c)).ToArray()).TrimEnd('.').ToLowerInvariant();
+
+    [GeneratedRegex(@"[\s/,]+")]
+    private static partial Regex Leftover();
 
     [GeneratedRegex("""(?<label>"[^"]+"|[A-Za-z][A-Za-z. ]*?)\s*(?<num>[+-]\s?\d+(?:\.\d+)?)%?""")]
     private static partial Regex Token();
