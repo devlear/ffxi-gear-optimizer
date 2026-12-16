@@ -314,10 +314,18 @@ public class CharacterState
     }
 
     public void ApplyInvDumpImport(Character character, IEnumerable<string> toOwn, IEnumerable<string> toRemove,
-                                   IReadOnlyList<GearSetDefinition> setDefinitions)
+                                   IEnumerable<CustomItem> newCustom, IReadOnlyList<GearSetDefinition> setDefinitions)
     {
+        var added = new List<string>();
+        foreach (var item in newCustom)
+        {
+            if (!character.CustomItems.Any(c => string.Equals(c.Name, item.Name, StringComparison.OrdinalIgnoreCase)))
+                character.CustomItems.Add(item);
+            added.Add(item.Name);
+        }
+
         var owned = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var name in toOwn)
+        foreach (var name in toOwn.Concat(added))
         {
             owned.Add(name);
             var existing = character.GearOwnership.FirstOrDefault(

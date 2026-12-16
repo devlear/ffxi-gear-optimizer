@@ -58,4 +58,11 @@ public class CustomItemsTests
         CustomItems.StatsEqual(new Dictionary<string, double> { ["A"] = 1 }, new Dictionary<string, double> { ["A"] = 2 }).Should().BeFalse();
         CustomItems.StatsOf(Plain())["Accuracy"].Should().Be(10);
     }
+
+    [Fact]
+    public void StatsOf_SkipsIdentityFields()
+    {
+        var stats = CustomItems.StatsOf(Plain() with { Id = 7, IconId = 26261 });
+        stats.Should().NotContainKey("Id").And.NotContainKey("IconId");
+    }
 }

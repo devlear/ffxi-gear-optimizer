@@ -25,9 +25,11 @@ public static class CustomItems
         shipped.FirstOrDefault(i => string.Equals(
             string.IsNullOrEmpty(i.Name2) ? i.Name : i.Name2, baseItem, StringComparison.OrdinalIgnoreCase));
 
-    public static string NextName(Character c, string baseName)
+    public static string NextName(Character c, string baseName) =>
+        NextName(c.CustomItems.Select(i => i.Name).ToHashSet(StringComparer.OrdinalIgnoreCase), baseName);
+
+    public static string NextName(IReadOnlySet<string> taken, string baseName)
     {
-        var taken = c.CustomItems.Select(i => i.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
         for (var n = 1; ; n++)
         {
             var name = $"{baseName} (custom {n})";
@@ -42,7 +44,7 @@ public static class CustomItems
     {
         var stats = new Dictionary<string, double>();
         foreach (var (key, value) in JsonSerializer.SerializeToNode(item)!.AsObject())
-            if (value is JsonValue v && v.TryGetValue<double>(out var d))
+            if (key is not (nameof(GearItem.Id) or nameof(GearItem.IconId)) && value is JsonValue v && v.TryGetValue<double>(out var d))
                 stats[key] = d;
         return stats;
     }

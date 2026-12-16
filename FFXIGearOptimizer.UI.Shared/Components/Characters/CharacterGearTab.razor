@@ -298,7 +298,7 @@
             var result = await dialog.Result;
             if (result is not { Canceled: false, Data: IReadOnlyList<string> toRemove }) return;
 
-            CharacterState.ApplyInvDumpImport(Character, plan.ToOwn.Select(o => o.Name), toRemove, _setDefs);
+            CharacterState.ApplyInvDumpImport(Character, plan.ToOwn.Select(o => o.Name), toRemove, [], _setDefs);
             await CharacterState.SaveAsync();
             _allItems?.Refresh();
             _scanMessage = $"Imported: {plan.ToOwn.Count} marked Owned, {toRemove.Count} removed.";
