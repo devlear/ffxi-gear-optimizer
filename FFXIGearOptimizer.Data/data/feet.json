@@ -1569,7 +1569,10 @@
       "run"
     ],
     "Name2": "Herculean Boots",
-    "IconId": 27496
+    "IconId": 27496,
+    "Defense": 79,
+    "HP": 9,
+    "Subtle Blow": 6
   },
   {
     "Name": "Herculean Boots",
@@ -21055,5 +21058,36 @@
     "IconId": 27493,
     "Cure Potency": 12,
     "Conserve MP": 7
+  },
+  {
+    "Name": "Merlinic Crackows",
+    "Name2": "Merlinic Crackows",
+    "STR": 6,
+    "DEX": 6,
+    "VIT": 6,
+    "AGI": 26,
+    "INT": 24,
+    "MND": 23,
+    "CHR": 35,
+    "Evasion": 60,
+    "Magic Evasion": 118,
+    "Magic Attack": 15,
+    "Magic Defense": 6,
+    "Gear Haste": 3,
+    "Jobs": [
+      "blm",
+      "rdm",
+      "smn",
+      "sch",
+      "geo"
+    ],
+    "IconId": 27497,
+    "Fast Cast": 5,
+    "Conserve MP": 4,
+    "Aliases": [],
+    "Defense": 67,
+    "HP": 4,
+    "MP": 20,
+    "Drain and Aspir Potency%": 7
   }
 ]

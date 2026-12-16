@@ -1552,5 +1552,12 @@
   {"Name": "Ogma's Cape (TP)", "BaseItem": "Ogma's Cape", "Add": true, "Stats": {"DEX": 20, "Accuracy": 30, "Attack": 20, "DA": 10, "DT": -5}},
   {"Name": "Ogma's Cape (WS DEX, Dimidiation)", "BaseItem": "Ogma's Cape", "Add": true, "Stats": {"DEX": 30, "Accuracy": 20, "Attack": 20, "Weapon Skill Damage": 10, "PDT": -10}},
   {"Name": "Ogma's Cape (WS STR DA, Resolution)", "BaseItem": "Ogma's Cape", "Add": true, "Stats": {"STR": 30, "Accuracy": 20, "Attack": 20, "DA": 10, "PDT": -10}},
-  {"Name": "Anwig Salade", "Stats": {"Attack": 6, "Pet DT": -10, "Pet Regen": 1}}
+  {"Name": "Anwig Salade", "Stats": {"Attack": 6, "Pet DT": -10, "Pet Regen": 1}},
+  {"Name": "Merlinic Jubbah", "BaseItem": "Merlinic Jubbah", "Remove": ["Occult Acumen"], "Stats": {"Defense": 124, "HP": 41, "MP": 67, "Enmity": -5, "Fast Cast": 6}},
+  {"Name": "Merlinic Dastanas", "BaseItem": "Merlinic Dastanas", "Remove": ["Occult Acumen"], "Stats": {"Defense": 84, "HP": 9, "MP": 20, "Enmity": 5}},
+  {"Name": "Merlinic Crackows", "BaseItem": "Merlinic Crackows", "Remove": ["Occult Acumen"], "Stats": {"Defense": 67, "HP": 4, "MP": 20, "Drain and Aspir Potency%": 7}},
+  {"Name": "Herculean Vest", "Stats": {"Defense": 133, "HP": 61}},
+  {"Name": "Herculean Gloves", "Stats": {"Defense": 97, "HP": 20, "Subtle Blow": 5}},
+  {"Name": "Herculean Trousers", "Stats": {"Defense": 114, "HP": 38}},
+  {"Name": "Herculean Boots", "Stats": {"Defense": 79, "HP": 9, "Subtle Blow": 6}}
 ]

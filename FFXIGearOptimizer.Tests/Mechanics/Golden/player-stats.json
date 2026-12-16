@@ -51090,52 +51090,52 @@
     ]
   },
   {
-    "Id": "BLM/RDM|set0|none|main=Ajja Rod,sub=Apamajas II,ranged=Raetic Bow \u002B1,ammo=Tengu-No-Hane,neck=Cougar Pendant,ear1=Bruiser\u0027s Earring,ear2=Cessance Earring,body=Shango Robe,ring1=Diamond Ring,ring2=Eihwaz Ring,back=Sapient Cape,waist=Ocean Sash,feet=Medium\u0027s Sabots",
+    "Id": "BLM/RDM|set0|none|main=Ajja Rod,sub=Apamajas II,ranged=Raetic Bow \u002B1,ammo=Tengu-No-Hane,neck=Cougar Pendant,ear1=Bruiser\u0027s Earring,ear2=Cessance Earring,body=Shamash Robe,ring1=Diamond Ring,ring2=Eihwaz Ring,back=Sapient Cape,waist=Ocean Sash,feet=Manabyss Pigaches",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "194",
-        "Bits": 4641029784749473792
+        "Value": "203",
+        "Bits": 4641346444098273280
       },
       {
         "Key": "DEX",
-        "Value": "200",
-        "Bits": 4641240890982006784
+        "Value": "209",
+        "Bits": 4641557550330806272
       },
       {
         "Key": "VIT",
-        "Value": "189",
-        "Bits": 4640853862889029632
+        "Value": "198",
+        "Bits": 4641170522237829120
       },
       {
         "Key": "AGI",
-        "Value": "224",
-        "Bits": 4642085315912138752
+        "Value": "233",
+        "Bits": 4642401975260938240
       },
       {
         "Key": "INT",
-        "Value": "222",
-        "Bits": 4642014947167961088
+        "Value": "235",
+        "Bits": 4642472344005115904
       },
       {
         "Key": "MND",
-        "Value": "214",
-        "Bits": 4641733472191250432
+        "Value": "225",
+        "Bits": 4642120500284227584
       },
       {
         "Key": "CHR",
-        "Value": "228",
-        "Bits": 4642226053400494080
+        "Value": "229",
+        "Bits": 4642261237772582912
       },
       {
         "Key": "HP",
-        "Value": "750",
-        "Bits": 4649808285585637376
+        "Value": "755",
+        "Bits": 4649852266050748416
       },
       {
         "Key": "MP",
-        "Value": "359",
-        "Bits": 4645023210981556224
+        "Value": "447",
+        "Bits": 4646571323353464832
       },
       {
         "Key": "HPPercent",
@@ -51149,8 +51149,8 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "591",
-        "Bits": 4648409706795106304
+        "Value": "597",
+        "Bits": 4648462483353239552
       },
       {
         "Key": "AccuracyOffHand",
@@ -51159,13 +51159,13 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "408",
-        "Bits": 4645885228097732608
+        "Value": "414",
+        "Bits": 4645990781213999104
       },
       {
         "Key": "Attack",
-        "Value": "646",
-        "Bits": 4648893491911327744
+        "Value": "655",
+        "Bits": 4648972656748527616
       },
       {
         "Key": "AttackOffHand",
@@ -51174,38 +51174,38 @@
       },
       {
         "Key": "RangedAttack",
-        "Value": "380",
-        "Bits": 4645392646888488960
+        "Value": "389",
+        "Bits": 4645550976562888704
       },
       {
         "Key": "Evasion",
-        "Value": "557",
-        "Bits": 4648110639632351232
+        "Value": "570",
+        "Bits": 4648224988841639936
       },
       {
         "Key": "Defense",
-        "Value": "605",
-        "Bits": 4648532852097417216
+        "Value": "633",
+        "Bits": 4648779142702039040
       },
       {
         "Key": "MagicAttackBonus",
-        "Value": "90",
-        "Bits": 4636033603912859648
+        "Value": "153",
+        "Bits": 4639587225493831680
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "130",
-        "Bits": 4638777984935788544
+        "Value": "127",
+        "Bits": 4638637247447433216
       },
       {
         "Key": "MagicEvasion",
-        "Value": "229",
-        "Bits": 4642261237772582912
+        "Value": "255",
+        "Bits": 4643176031446892544
       },
       {
         "Key": "MagicDefenseBonus",
-        "Value": "38",
-        "Bits": 4630544841867001856
+        "Value": "37",
+        "Bits": 4630404104378646528
       },
       {
         "Key": "MagicDamage",
@@ -51319,8 +51319,8 @@
       },
       {
         "Key": "PhysicalDamageTaken",
-        "Value": "-3",
-        "Bits": -4609434218613702656
+        "Value": "-13",
+        "Bits": -4599864069405540352
       },
       {
         "Key": "MagicDamageTaken",
@@ -51349,13 +51349,13 @@
       },
       {
         "Key": "Enmity",
-        "Value": "3",
-        "Bits": 4613937818241073152
+        "Value": "-11",
+        "Bits": -4600989969312382976
       },
       {
         "Key": "FastCast",
-        "Value": "28",
-        "Bits": 4628574517030027264
+        "Value": "20",
+        "Bits": 4626322717216342016
       },
       {
         "Key": "SkillchainBonus",
@@ -51629,8 +51629,8 @@
       },
       {
         "Key": "Refresh",
-        "Value": "0",
-        "Bits": 0
+        "Value": "3",
+        "Bits": 4613937818241073152
       },
       {
         "Key": "Regen",
@@ -51699,8 +51699,8 @@
       },
       {
         "Key": "CurePotency",
-        "Value": "7",
-        "Bits": 4619567317775286272
+        "Value": "0",
+        "Bits": 0
       },
       {
         "Key": "CurePotencyII",
@@ -51745,52 +51745,52 @@
     ]
   },
   {
-    "Id": "BLM/RDM|set0|melee|main=Ajja Rod,sub=Apamajas II,ranged=Raetic Bow \u002B1,ammo=Tengu-No-Hane,neck=Cougar Pendant,ear1=Bruiser\u0027s Earring,ear2=Cessance Earring,body=Shango Robe,ring1=Diamond Ring,ring2=Eihwaz Ring,back=Sapient Cape,waist=Ocean Sash,feet=Medium\u0027s Sabots",
+    "Id": "BLM/RDM|set0|melee|main=Ajja Rod,sub=Apamajas II,ranged=Raetic Bow \u002B1,ammo=Tengu-No-Hane,neck=Cougar Pendant,ear1=Bruiser\u0027s Earring,ear2=Cessance Earring,body=Shamash Robe,ring1=Diamond Ring,ring2=Eihwaz Ring,back=Sapient Cape,waist=Ocean Sash,feet=Manabyss Pigaches",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "194",
-        "Bits": 4641029784749473792
+        "Value": "203",
+        "Bits": 4641346444098273280
       },
       {
         "Key": "DEX",
-        "Value": "200",
-        "Bits": 4641240890982006784
+        "Value": "209",
+        "Bits": 4641557550330806272
       },
       {
         "Key": "VIT",
-        "Value": "189",
-        "Bits": 4640853862889029632
+        "Value": "198",
+        "Bits": 4641170522237829120
       },
       {
         "Key": "AGI",
-        "Value": "224",
-        "Bits": 4642085315912138752
+        "Value": "233",
+        "Bits": 4642401975260938240
       },
       {
         "Key": "INT",
-        "Value": "222",
-        "Bits": 4642014947167961088
+        "Value": "235",
+        "Bits": 4642472344005115904
       },
       {
         "Key": "MND",
-        "Value": "214",
-        "Bits": 4641733472191250432
+        "Value": "225",
+        "Bits": 4642120500284227584
       },
       {
         "Key": "CHR",
-        "Value": "228",
-        "Bits": 4642226053400494080
+        "Value": "229",
+        "Bits": 4642261237772582912
       },
       {
         "Key": "HP",
-        "Value": "750",
-        "Bits": 4649808285585637376
+        "Value": "755",
+        "Bits": 4649852266050748416
       },
       {
         "Key": "MP",
-        "Value": "359",
-        "Bits": 4645023210981556224
+        "Value": "447",
+        "Bits": 4646571323353464832
       },
       {
         "Key": "HPPercent",
@@ -51804,8 +51804,8 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "649",
-        "Bits": 4648919880190394368
+        "Value": "655",
+        "Bits": 4648972656748527616
       },
       {
         "Key": "AccuracyOffHand",
@@ -51814,13 +51814,13 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "466",
-        "Bits": 4646905574888308736
+        "Value": "472",
+        "Bits": 4647011128004575232
       },
       {
         "Key": "Attack",
-        "Value": "2719",
-        "Bits": 4658197559305568256
+        "Value": "2739",
+        "Bits": 4658241539770679296
       },
       {
         "Key": "AttackOffHand",
@@ -51829,38 +51829,38 @@
       },
       {
         "Key": "RangedAttack",
-        "Value": "1971",
-        "Bits": 4656383365119737856
+        "Value": "1992",
+        "Bits": 4656475724096471040
       },
       {
         "Key": "Evasion",
-        "Value": "557",
-        "Bits": 4648110639632351232
+        "Value": "570",
+        "Bits": 4648224988841639936
       },
       {
         "Key": "Defense",
-        "Value": "605",
-        "Bits": 4648532852097417216
+        "Value": "633",
+        "Bits": 4648779142702039040
       },
       {
         "Key": "MagicAttackBonus",
-        "Value": "90",
-        "Bits": 4636033603912859648
+        "Value": "153",
+        "Bits": 4639587225493831680
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "130",
-        "Bits": 4638777984935788544
+        "Value": "127",
+        "Bits": 4638637247447433216
       },
       {
         "Key": "MagicEvasion",
-        "Value": "229",
-        "Bits": 4642261237772582912
+        "Value": "255",
+        "Bits": 4643176031446892544
       },
       {
         "Key": "MagicDefenseBonus",
-        "Value": "38",
-        "Bits": 4630544841867001856
+        "Value": "37",
+        "Bits": 4630404104378646528
       },
       {
         "Key": "MagicDamage",
@@ -51974,8 +51974,8 @@
       },
       {
         "Key": "PhysicalDamageTaken",
-        "Value": "-3",
-        "Bits": -4609434218613702656
+        "Value": "-13",
+        "Bits": -4599864069405540352
       },
       {
         "Key": "MagicDamageTaken",
@@ -52004,13 +52004,13 @@
       },
       {
         "Key": "Enmity",
-        "Value": "3",
-        "Bits": 4613937818241073152
+        "Value": "-11",
+        "Bits": -4600989969312382976
       },
       {
         "Key": "FastCast",
-        "Value": "28",
-        "Bits": 4628574517030027264
+        "Value": "20",
+        "Bits": 4626322717216342016
       },
       {
         "Key": "SkillchainBonus",
@@ -52284,8 +52284,8 @@
       },
       {
         "Key": "Refresh",
-        "Value": "0",
-        "Bits": 0
+        "Value": "3",
+        "Bits": 4613937818241073152
       },
       {
         "Key": "Regen",
@@ -52354,8 +52354,8 @@
       },
       {
         "Key": "CurePotency",
-        "Value": "7",
-        "Bits": 4619567317775286272
+        "Value": "0",
+        "Bits": 0
       },
       {
         "Key": "CurePotencyII",
@@ -52400,52 +52400,52 @@
     ]
   },
   {
-    "Id": "BLM/RDM|set0|support|main=Ajja Rod,sub=Apamajas II,ranged=Raetic Bow \u002B1,ammo=Tengu-No-Hane,neck=Cougar Pendant,ear1=Bruiser\u0027s Earring,ear2=Cessance Earring,body=Shango Robe,ring1=Diamond Ring,ring2=Eihwaz Ring,back=Sapient Cape,waist=Ocean Sash,feet=Medium\u0027s Sabots",
+    "Id": "BLM/RDM|set0|support|main=Ajja Rod,sub=Apamajas II,ranged=Raetic Bow \u002B1,ammo=Tengu-No-Hane,neck=Cougar Pendant,ear1=Bruiser\u0027s Earring,ear2=Cessance Earring,body=Shamash Robe,ring1=Diamond Ring,ring2=Eihwaz Ring,back=Sapient Cape,waist=Ocean Sash,feet=Manabyss Pigaches",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "219",
-        "Bits": 4641909394051694592
-      },
-      {
-        "Key": "DEX",
-        "Value": "200",
-        "Bits": 4641240890982006784
-      },
-      {
-        "Key": "VIT",
-        "Value": "189",
-        "Bits": 4640853862889029632
-      },
-      {
-        "Key": "AGI",
-        "Value": "224",
-        "Bits": 4642085315912138752
-      },
-      {
-        "Key": "INT",
-        "Value": "222",
-        "Bits": 4642014947167961088
-      },
-      {
-        "Key": "MND",
-        "Value": "214",
-        "Bits": 4641733472191250432
-      },
-      {
-        "Key": "CHR",
         "Value": "228",
         "Bits": 4642226053400494080
       },
       {
+        "Key": "DEX",
+        "Value": "209",
+        "Bits": 4641557550330806272
+      },
+      {
+        "Key": "VIT",
+        "Value": "198",
+        "Bits": 4641170522237829120
+      },
+      {
+        "Key": "AGI",
+        "Value": "233",
+        "Bits": 4642401975260938240
+      },
+      {
+        "Key": "INT",
+        "Value": "235",
+        "Bits": 4642472344005115904
+      },
+      {
+        "Key": "MND",
+        "Value": "225",
+        "Bits": 4642120500284227584
+      },
+      {
+        "Key": "CHR",
+        "Value": "229",
+        "Bits": 4642261237772582912
+      },
+      {
         "Key": "HP",
-        "Value": "750",
-        "Bits": 4649808285585637376
+        "Value": "755",
+        "Bits": 4649852266050748416
       },
       {
         "Key": "MP",
-        "Value": "359",
-        "Bits": 4645023210981556224
+        "Value": "447",
+        "Bits": 4646571323353464832
       },
       {
         "Key": "HPPercent",
@@ -52459,8 +52459,8 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "910",
-        "Bits": 4651215660469190656
+        "Value": "916",
+        "Bits": 4651268437027323904
       },
       {
         "Key": "AccuracyOffHand",
@@ -52469,13 +52469,13 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "608",
-        "Bits": 4648559240376483840
+        "Value": "614",
+        "Bits": 4648612016934617088
       },
       {
         "Key": "Attack",
-        "Value": "897",
-        "Bits": 4651101311259901952
+        "Value": "906",
+        "Bits": 4651180476097101824
       },
       {
         "Key": "AttackOffHand",
@@ -52484,38 +52484,38 @@
       },
       {
         "Key": "RangedAttack",
-        "Value": "631",
-        "Bits": 4648761550515994624
+        "Value": "640",
+        "Bits": 4648840715353194496
       },
       {
         "Key": "Evasion",
-        "Value": "557",
-        "Bits": 4648110639632351232
+        "Value": "570",
+        "Bits": 4648224988841639936
       },
       {
         "Key": "Defense",
-        "Value": "605",
-        "Bits": 4648532852097417216
+        "Value": "633",
+        "Bits": 4648779142702039040
       },
       {
         "Key": "MagicAttackBonus",
-        "Value": "90",
-        "Bits": 4636033603912859648
+        "Value": "153",
+        "Bits": 4639587225493831680
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "130",
-        "Bits": 4638777984935788544
+        "Value": "127",
+        "Bits": 4638637247447433216
       },
       {
         "Key": "MagicEvasion",
-        "Value": "229",
-        "Bits": 4642261237772582912
+        "Value": "255",
+        "Bits": 4643176031446892544
       },
       {
         "Key": "MagicDefenseBonus",
-        "Value": "38",
-        "Bits": 4630544841867001856
+        "Value": "37",
+        "Bits": 4630404104378646528
       },
       {
         "Key": "MagicDamage",
@@ -52629,8 +52629,8 @@
       },
       {
         "Key": "PhysicalDamageTaken",
-        "Value": "-3",
-        "Bits": -4609434218613702656
+        "Value": "-13",
+        "Bits": -4599864069405540352
       },
       {
         "Key": "MagicDamageTaken",
@@ -52659,13 +52659,13 @@
       },
       {
         "Key": "Enmity",
-        "Value": "3",
-        "Bits": 4613937818241073152
+        "Value": "-11",
+        "Bits": -4600989969312382976
       },
       {
         "Key": "FastCast",
-        "Value": "28",
-        "Bits": 4628574517030027264
+        "Value": "20",
+        "Bits": 4626322717216342016
       },
       {
         "Key": "SkillchainBonus",
@@ -52939,8 +52939,8 @@
       },
       {
         "Key": "Refresh",
-        "Value": "0",
-        "Bits": 0
+        "Value": "3",
+        "Bits": 4613937818241073152
       },
       {
         "Key": "Regen",
@@ -53009,8 +53009,8 @@
       },
       {
         "Key": "CurePotency",
-        "Value": "7",
-        "Bits": 4619567317775286272
+        "Value": "0",
+        "Bits": 0
       },
       {
         "Key": "CurePotencyII",
@@ -53055,67 +53055,67 @@
     ]
   },
   {
-    "Id": "BLM/RDM|set1|none|main=Bunzi\u0027s Rod,sub=Bunzi\u0027s Rod,ranged=Raetic Bow \u002B1,head=Orvail Corona,neck=Fortified Chain,ear1=Dellingr Earring,ear2=Drone Earring,hands=Fea\u0027s Cuffs,ring1=Flock Ring,ring2=Gelatinous Ring,back=White Cape,legs=Telchine Braconi,feet=Tutyr Sabots",
+    "Id": "BLM/RDM|set1|none|main=Bunzi\u0027s Rod,sub=Bunzi\u0027s Rod,ranged=Raetic Bow \u002B1,head=Orvail Corona,neck=Fortified Chain,ear1=Dellingr Earring,ear2=Drone Earring,hands=Ea Cuffs \u002B1,ring1=Flock Ring,ring2=Gelatinous Ring,back=White Cape,legs=Telchine Braconi,feet=Tethyan Clogs \u002B2",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "215",
-        "Bits": 4641768656563339264
+        "Value": "205",
+        "Bits": 4641416812842450944
       },
       {
         "Key": "DEX",
-        "Value": "198",
-        "Bits": 4641170522237829120
+        "Value": "209",
+        "Bits": 4641557550330806272
       },
       {
         "Key": "VIT",
-        "Value": "190",
-        "Bits": 4640889047261118464
+        "Value": "210",
+        "Bits": 4641592734702895104
       },
       {
         "Key": "AGI",
-        "Value": "234",
-        "Bits": 4642437159633027072
+        "Value": "201",
+        "Bits": 4641276075354095616
       },
       {
         "Key": "INT",
-        "Value": "257",
-        "Bits": 4643228808005025792
+        "Value": "275",
+        "Bits": 4643545467353825280
       },
       {
         "Key": "MND",
-        "Value": "240",
-        "Bits": 4642648265865560064
+        "Value": "267",
+        "Bits": 4643404729865469952
       },
       {
         "Key": "CHR",
-        "Value": "230",
-        "Bits": 4642296422144671744
+        "Value": "225",
+        "Bits": 4642120500284227584
       },
       {
         "Key": "HP",
-        "Value": "631",
-        "Bits": 4648761550515994624
+        "Value": "618",
+        "Bits": 4648647201306705920
       },
       {
         "Key": "MP",
-        "Value": "385",
-        "Bits": 4645480607818711040
+        "Value": "371",
+        "Bits": 4645234317214089216
       },
       {
         "Key": "HPPercent",
-        "Value": "0",
-        "Bits": 0
+        "Value": "1",
+        "Bits": 4607182418800017408
       },
       {
         "Key": "MPPercent",
-        "Value": "0",
-        "Bits": 0
+        "Value": "1",
+        "Bits": 4607182418800017408
       },
       {
         "Key": "Accuracy",
-        "Value": "820",
-        "Bits": 4650424012097191936
+        "Value": "828",
+        "Bits": 4650494380841369600
       },
       {
         "Key": "AccuracyOffHand",
@@ -53124,13 +53124,13 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "415",
-        "Bits": 4646008373400043520
+        "Value": "390",
+        "Bits": 4645568568748933120
       },
       {
         "Key": "Attack",
-        "Value": "909",
-        "Bits": 4651206864376168448
+        "Value": "899",
+        "Bits": 4651118903445946368
       },
       {
         "Key": "AttackOffHand",
@@ -53139,33 +53139,33 @@
       },
       {
         "Key": "RangedAttack",
-        "Value": "401",
-        "Bits": 4645762082795421696
+        "Value": "391",
+        "Bits": 4645586160934977536
       },
       {
         "Key": "Evasion",
-        "Value": "548",
-        "Bits": 4648031474795151360
+        "Value": "513",
+        "Bits": 4647723611539374080
       },
       {
         "Key": "Defense",
-        "Value": "682",
-        "Bits": 4649210151260127232
+        "Value": "634",
+        "Bits": 4648787938795061248
       },
       {
         "Key": "MagicAttackBonus",
-        "Value": "199",
-        "Bits": 4641205706609917952
+        "Value": "209",
+        "Bits": 4641557550330806272
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "125",
-        "Bits": 4638496509959077888
+        "Value": "178",
+        "Bits": 4640466834796052480
       },
       {
         "Key": "MagicEvasion",
-        "Value": "285",
-        "Bits": 4643721389214269440
+        "Value": "279",
+        "Bits": 4643615836098002944
       },
       {
         "Key": "MagicDefenseBonus",
@@ -53179,8 +53179,8 @@
       },
       {
         "Key": "GearHaste",
-        "Value": "11",
-        "Bits": 4622382067542392832
+        "Value": "8",
+        "Bits": 4620693217682128896
       },
       {
         "Key": "MagicHaste",
@@ -53194,8 +53194,8 @@
       },
       {
         "Key": "HasteTotal",
-        "Value": "11",
-        "Bits": 4622382067542392832
+        "Value": "8",
+        "Bits": 4620693217682128896
       },
       {
         "Key": "DualWield",
@@ -53204,8 +53204,8 @@
       },
       {
         "Key": "DelayMain",
-        "Value": "192.24",
-        "Bits": 4640967860254597448
+        "Value": "198.72",
+        "Bits": 4641195854985733079
       },
       {
         "Key": "DelayOffHand",
@@ -53219,8 +53219,8 @@
       },
       {
         "Key": "DelayReduction",
-        "Value": "0.10999999999999999",
-        "Bits": 4592590756007337000
+        "Value": "0.07999999999999996",
+        "Bits": 4590429028186199160
       },
       {
         "Key": "StoreTP",
@@ -53314,8 +53314,8 @@
       },
       {
         "Key": "Enmity",
-        "Value": "-12",
-        "Bits": -4600427019358961664
+        "Value": "-5",
+        "Bits": -4606056518893174784
       },
       {
         "Key": "FastCast",
@@ -53329,8 +53329,8 @@
       },
       {
         "Key": "MagicBurstDamage",
-        "Value": "66",
-        "Bits": 4634344754052595712
+        "Value": "78",
+        "Bits": 4635189178982727680
       },
       {
         "Key": "MainHandSkill",
@@ -53710,67 +53710,67 @@
     ]
   },
   {
-    "Id": "BLM/RDM|set1|melee|main=Bunzi\u0027s Rod,sub=Bunzi\u0027s Rod,ranged=Raetic Bow \u002B1,head=Orvail Corona,neck=Fortified Chain,ear1=Dellingr Earring,ear2=Drone Earring,hands=Fea\u0027s Cuffs,ring1=Flock Ring,ring2=Gelatinous Ring,back=White Cape,legs=Telchine Braconi,feet=Tutyr Sabots",
+    "Id": "BLM/RDM|set1|melee|main=Bunzi\u0027s Rod,sub=Bunzi\u0027s Rod,ranged=Raetic Bow \u002B1,head=Orvail Corona,neck=Fortified Chain,ear1=Dellingr Earring,ear2=Drone Earring,hands=Ea Cuffs \u002B1,ring1=Flock Ring,ring2=Gelatinous Ring,back=White Cape,legs=Telchine Braconi,feet=Tethyan Clogs \u002B2",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "215",
-        "Bits": 4641768656563339264
+        "Value": "205",
+        "Bits": 4641416812842450944
       },
       {
         "Key": "DEX",
-        "Value": "198",
-        "Bits": 4641170522237829120
+        "Value": "209",
+        "Bits": 4641557550330806272
       },
       {
         "Key": "VIT",
-        "Value": "190",
-        "Bits": 4640889047261118464
+        "Value": "210",
+        "Bits": 4641592734702895104
       },
       {
         "Key": "AGI",
-        "Value": "234",
-        "Bits": 4642437159633027072
+        "Value": "201",
+        "Bits": 4641276075354095616
       },
       {
         "Key": "INT",
-        "Value": "257",
-        "Bits": 4643228808005025792
+        "Value": "275",
+        "Bits": 4643545467353825280
       },
       {
         "Key": "MND",
-        "Value": "240",
-        "Bits": 4642648265865560064
+        "Value": "267",
+        "Bits": 4643404729865469952
       },
       {
         "Key": "CHR",
-        "Value": "230",
-        "Bits": 4642296422144671744
+        "Value": "225",
+        "Bits": 4642120500284227584
       },
       {
         "Key": "HP",
-        "Value": "631",
-        "Bits": 4648761550515994624
+        "Value": "618",
+        "Bits": 4648647201306705920
       },
       {
         "Key": "MP",
-        "Value": "385",
-        "Bits": 4645480607818711040
+        "Value": "371",
+        "Bits": 4645234317214089216
       },
       {
         "Key": "HPPercent",
-        "Value": "0",
-        "Bits": 0
+        "Value": "1",
+        "Bits": 4607182418800017408
       },
       {
         "Key": "MPPercent",
-        "Value": "0",
-        "Bits": 0
+        "Value": "1",
+        "Bits": 4607182418800017408
       },
       {
         "Key": "Accuracy",
-        "Value": "878",
-        "Bits": 4650934185492480000
+        "Value": "886",
+        "Bits": 4651004554236657664
       },
       {
         "Key": "AccuracyOffHand",
@@ -53779,13 +53779,13 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "473",
-        "Bits": 4647028720190619648
+        "Value": "448",
+        "Bits": 4646588915539509248
       },
       {
         "Key": "Attack",
-        "Value": "3322",
-        "Bits": 4659523570328666112
+        "Value": "3299",
+        "Bits": 4659472992793788416
       },
       {
         "Key": "AttackOffHand",
@@ -53794,33 +53794,33 @@
       },
       {
         "Key": "RangedAttack",
-        "Value": "2019",
-        "Bits": 4656594471352270848
+        "Value": "1997",
+        "Bits": 4656497714329026560
       },
       {
         "Key": "Evasion",
-        "Value": "548",
-        "Bits": 4648031474795151360
+        "Value": "513",
+        "Bits": 4647723611539374080
       },
       {
         "Key": "Defense",
-        "Value": "682",
-        "Bits": 4649210151260127232
+        "Value": "634",
+        "Bits": 4648787938795061248
       },
       {
         "Key": "MagicAttackBonus",
-        "Value": "199",
-        "Bits": 4641205706609917952
+        "Value": "209",
+        "Bits": 4641557550330806272
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "125",
-        "Bits": 4638496509959077888
+        "Value": "178",
+        "Bits": 4640466834796052480
       },
       {
         "Key": "MagicEvasion",
-        "Value": "285",
-        "Bits": 4643721389214269440
+        "Value": "279",
+        "Bits": 4643615836098002944
       },
       {
         "Key": "MagicDefenseBonus",
@@ -53834,8 +53834,8 @@
       },
       {
         "Key": "GearHaste",
-        "Value": "11",
-        "Bits": 4622382067542392832
+        "Value": "8",
+        "Bits": 4620693217682128896
       },
       {
         "Key": "MagicHaste",
@@ -53849,8 +53849,8 @@
       },
       {
         "Key": "HasteTotal",
-        "Value": "54.75",
-        "Bits": 4632902194796953600
+        "Value": "51.75",
+        "Bits": 4632479982331887616
       },
       {
         "Key": "DualWield",
@@ -53859,8 +53859,8 @@
       },
       {
         "Key": "DelayMain",
-        "Value": "97.74000000000001",
-        "Bits": 4636578257992794768
+        "Value": "104.22000000000001",
+        "Bits": 4637034247455066031
       },
       {
         "Key": "DelayOffHand",
@@ -53874,8 +53874,8 @@
       },
       {
         "Key": "DelayReduction",
-        "Value": "0.5474999999999999",
-        "Bits": 4603106661137247108
+        "Value": "0.5175",
+        "Bits": 4602836445159604879
       },
       {
         "Key": "StoreTP",
@@ -53969,8 +53969,8 @@
       },
       {
         "Key": "Enmity",
-        "Value": "-12",
-        "Bits": -4600427019358961664
+        "Value": "-5",
+        "Bits": -4606056518893174784
       },
       {
         "Key": "FastCast",
@@ -53984,8 +53984,8 @@
       },
       {
         "Key": "MagicBurstDamage",
-        "Value": "66",
-        "Bits": 4634344754052595712
+        "Value": "78",
+        "Bits": 4635189178982727680
       },
       {
         "Key": "MainHandSkill",
@@ -54365,67 +54365,67 @@
     ]
   },
   {
-    "Id": "BLM/RDM|set1|support|main=Bunzi\u0027s Rod,sub=Bunzi\u0027s Rod,ranged=Raetic Bow \u002B1,head=Orvail Corona,neck=Fortified Chain,ear1=Dellingr Earring,ear2=Drone Earring,hands=Fea\u0027s Cuffs,ring1=Flock Ring,ring2=Gelatinous Ring,back=White Cape,legs=Telchine Braconi,feet=Tutyr Sabots",
+    "Id": "BLM/RDM|set1|support|main=Bunzi\u0027s Rod,sub=Bunzi\u0027s Rod,ranged=Raetic Bow \u002B1,head=Orvail Corona,neck=Fortified Chain,ear1=Dellingr Earring,ear2=Drone Earring,hands=Ea Cuffs \u002B1,ring1=Flock Ring,ring2=Gelatinous Ring,back=White Cape,legs=Telchine Braconi,feet=Tethyan Clogs \u002B2",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "240",
-        "Bits": 4642648265865560064
-      },
-      {
-        "Key": "DEX",
-        "Value": "198",
-        "Bits": 4641170522237829120
-      },
-      {
-        "Key": "VIT",
-        "Value": "190",
-        "Bits": 4640889047261118464
-      },
-      {
-        "Key": "AGI",
-        "Value": "234",
-        "Bits": 4642437159633027072
-      },
-      {
-        "Key": "INT",
-        "Value": "257",
-        "Bits": 4643228808005025792
-      },
-      {
-        "Key": "MND",
-        "Value": "240",
-        "Bits": 4642648265865560064
-      },
-      {
-        "Key": "CHR",
         "Value": "230",
         "Bits": 4642296422144671744
       },
       {
+        "Key": "DEX",
+        "Value": "209",
+        "Bits": 4641557550330806272
+      },
+      {
+        "Key": "VIT",
+        "Value": "210",
+        "Bits": 4641592734702895104
+      },
+      {
+        "Key": "AGI",
+        "Value": "201",
+        "Bits": 4641276075354095616
+      },
+      {
+        "Key": "INT",
+        "Value": "275",
+        "Bits": 4643545467353825280
+      },
+      {
+        "Key": "MND",
+        "Value": "267",
+        "Bits": 4643404729865469952
+      },
+      {
+        "Key": "CHR",
+        "Value": "225",
+        "Bits": 4642120500284227584
+      },
+      {
         "Key": "HP",
-        "Value": "631",
-        "Bits": 4648761550515994624
+        "Value": "618",
+        "Bits": 4648647201306705920
       },
       {
         "Key": "MP",
-        "Value": "385",
-        "Bits": 4645480607818711040
+        "Value": "371",
+        "Bits": 4645234317214089216
       },
       {
         "Key": "HPPercent",
-        "Value": "0",
-        "Bits": 0
+        "Value": "1",
+        "Bits": 4607182418800017408
       },
       {
         "Key": "MPPercent",
-        "Value": "0",
-        "Bits": 0
+        "Value": "1",
+        "Bits": 4607182418800017408
       },
       {
         "Key": "Accuracy",
-        "Value": "1139",
-        "Bits": 4652724190422499328
+        "Value": "1147",
+        "Bits": 4652759374794588160
       },
       {
         "Key": "AccuracyOffHand",
@@ -54434,13 +54434,13 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "615",
-        "Bits": 4648620813027639296
+        "Value": "590",
+        "Bits": 4648400910702084096
       },
       {
         "Key": "Attack",
-        "Value": "1160",
-        "Bits": 4652816549399232512
+        "Value": "1150",
+        "Bits": 4652772568934121472
       },
       {
         "Key": "AttackOffHand",
@@ -54449,33 +54449,33 @@
       },
       {
         "Key": "RangedAttack",
-        "Value": "652",
-        "Bits": 4648946268469460992
+        "Value": "642",
+        "Bits": 4648858307539238912
       },
       {
         "Key": "Evasion",
-        "Value": "548",
-        "Bits": 4648031474795151360
+        "Value": "513",
+        "Bits": 4647723611539374080
       },
       {
         "Key": "Defense",
-        "Value": "682",
-        "Bits": 4649210151260127232
+        "Value": "634",
+        "Bits": 4648787938795061248
       },
       {
         "Key": "MagicAttackBonus",
-        "Value": "199",
-        "Bits": 4641205706609917952
+        "Value": "209",
+        "Bits": 4641557550330806272
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "125",
-        "Bits": 4638496509959077888
+        "Value": "178",
+        "Bits": 4640466834796052480
       },
       {
         "Key": "MagicEvasion",
-        "Value": "285",
-        "Bits": 4643721389214269440
+        "Value": "279",
+        "Bits": 4643615836098002944
       },
       {
         "Key": "MagicDefenseBonus",
@@ -54489,8 +54489,8 @@
       },
       {
         "Key": "GearHaste",
-        "Value": "11",
-        "Bits": 4622382067542392832
+        "Value": "8",
+        "Bits": 4620693217682128896
       },
       {
         "Key": "MagicHaste",
@@ -54504,8 +54504,8 @@
       },
       {
         "Key": "HasteTotal",
-        "Value": "54.75",
-        "Bits": 4632902194796953600
+        "Value": "51.75",
+        "Bits": 4632479982331887616
       },
       {
         "Key": "DualWield",
@@ -54514,8 +54514,8 @@
       },
       {
         "Key": "DelayMain",
-        "Value": "97.74000000000001",
-        "Bits": 4636578257992794768
+        "Value": "104.22000000000001",
+        "Bits": 4637034247455066031
       },
       {
         "Key": "DelayOffHand",
@@ -54529,8 +54529,8 @@
       },
       {
         "Key": "DelayReduction",
-        "Value": "0.5474999999999999",
-        "Bits": 4603106661137247108
+        "Value": "0.5175",
+        "Bits": 4602836445159604879
       },
       {
         "Key": "StoreTP",
@@ -54624,8 +54624,8 @@
       },
       {
         "Key": "Enmity",
-        "Value": "-12",
-        "Bits": -4600427019358961664
+        "Value": "-5",
+        "Bits": -4606056518893174784
       },
       {
         "Key": "FastCast",
@@ -54639,8 +54639,8 @@
       },
       {
         "Key": "MagicBurstDamage",
-        "Value": "66",
-        "Bits": 4634344754052595712
+        "Value": "78",
+        "Bits": 4635189178982727680
       },
       {
         "Key": "MainHandSkill",
@@ -55020,52 +55020,52 @@
     ]
   },
   {
-    "Id": "BLM/RDM|set2|none|main=Homestead Wand,sub=Elder\u0027s Grip,ammo=Sihirik,head=Wicce Petasos \u002B2,neck=Lacono Necklace \u002B1,ear1=Federation Earring,body=Helios Jacket,hands=Otomi Gloves,ring1=Hennetiel Ring,ring2=Ifrit Ring,waist=Windbuffet Belt \u002B1,legs=Auspex Slops,feet=Coalrake Sabots",
+    "Id": "BLM/RDM|set2|none|main=Homestead Wand,sub=Elder\u0027s Grip,ammo=Sihirik,head=Wicce Petasos \u002B2,neck=Lacono Necklace \u002B1,ear1=Federation Earring,body=Hedera Cotehardie,hands=Orvail Cuffs,ring1=Hennetiel Ring,ring2=Ifrit Ring,waist=Windbuffet Belt \u002B1,legs=Auspex Slops,feet=Chelona Boots",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "225",
-        "Bits": 4642120500284227584
+        "Value": "187",
+        "Bits": 4640783494144851968
       },
       {
         "Key": "DEX",
-        "Value": "242",
-        "Bits": 4642718634609737728
+        "Value": "190",
+        "Bits": 4640889047261118464
       },
       {
         "Key": "VIT",
-        "Value": "226",
-        "Bits": 4642155684656316416
+        "Value": "177",
+        "Bits": 4640431650423963648
       },
       {
         "Key": "AGI",
-        "Value": "234",
-        "Bits": 4642437159633027072
+        "Value": "173",
+        "Bits": 4640290912935608320
       },
       {
         "Key": "INT",
-        "Value": "281",
-        "Bits": 4643651020470091776
+        "Value": "229",
+        "Bits": 4642261237772582912
       },
       {
         "Key": "MND",
-        "Value": "271",
-        "Bits": 4643475098609647616
+        "Value": "218",
+        "Bits": 4641874209679605760
       },
       {
         "Key": "CHR",
-        "Value": "273",
-        "Bits": 4643510282981736448
+        "Value": "213",
+        "Bits": 4641698287819161600
       },
       {
         "Key": "HP",
-        "Value": "585",
-        "Bits": 4648356930236973056
+        "Value": "560",
+        "Bits": 4648137027911417856
       },
       {
         "Key": "MP",
-        "Value": "510",
-        "Bits": 4647679631074263040
+        "Value": "440",
+        "Bits": 4646448178051153920
       },
       {
         "Key": "HPPercent",
@@ -55079,8 +55079,8 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "659",
-        "Bits": 4649007841120616448
+        "Value": "610",
+        "Bits": 4648576832562528256
       },
       {
         "Key": "AccuracyOffHand",
@@ -55094,8 +55094,8 @@
       },
       {
         "Key": "Attack",
-        "Value": "685",
-        "Bits": 4649236539539193856
+        "Value": "647",
+        "Bits": 4648902288004349952
       },
       {
         "Key": "AttackOffHand",
@@ -55109,43 +55109,43 @@
       },
       {
         "Key": "Evasion",
-        "Value": "659",
-        "Bits": 4649007841120616448
+        "Value": "515",
+        "Bits": 4647741203725418496
       },
       {
         "Key": "Defense",
-        "Value": "749",
-        "Bits": 4649799489492615168
+        "Value": "540",
+        "Bits": 4647961106050973696
       },
       {
         "Key": "MagicAttackBonus",
-        "Value": "165",
-        "Bits": 4640009437958897664
+        "Value": "152",
+        "Bits": 4639552041121742848
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "136",
-        "Bits": 4638989091168321536
+        "Value": "128",
+        "Bits": 4638707616191610880
       },
       {
         "Key": "MagicEvasion",
-        "Value": "387",
-        "Bits": 4645515792190799872
+        "Value": "182",
+        "Bits": 4640607572284407808
       },
       {
         "Key": "MagicDefenseBonus",
-        "Value": "48",
-        "Bits": 4631952216750555136
+        "Value": "35",
+        "Bits": 4630122629401935872
       },
       {
         "Key": "MagicDamage",
-        "Value": "198",
-        "Bits": 4641170522237829120
+        "Value": "188",
+        "Bits": 4640818678516940800
       },
       {
         "Key": "GearHaste",
-        "Value": "15",
-        "Bits": 4624633867356078080
+        "Value": "13",
+        "Bits": 4623507967449235456
       },
       {
         "Key": "MagicHaste",
@@ -55159,8 +55159,8 @@
       },
       {
         "Key": "HasteTotal",
-        "Value": "15",
-        "Bits": 4624633867356078080
+        "Value": "13",
+        "Bits": 4623507967449235456
       },
       {
         "Key": "DualWield",
@@ -55169,8 +55169,8 @@
       },
       {
         "Key": "DelayMain",
-        "Value": "183.6",
-        "Bits": 4640663867279749939
+        "Value": "187.92",
+        "Bits": 4640815863767173693
       },
       {
         "Key": "DelayOffHand",
@@ -55184,8 +55184,8 @@
       },
       {
         "Key": "DelayReduction",
-        "Value": "0.15000000000000002",
-        "Bits": 4594572339843380020
+        "Value": "0.13",
+        "Bits": 4593851763903000740
       },
       {
         "Key": "StoreTP",
@@ -55279,13 +55279,13 @@
       },
       {
         "Key": "Enmity",
-        "Value": "-14",
-        "Bits": -4599301119452119040
+        "Value": "-13",
+        "Bits": -4599864069405540352
       },
       {
         "Key": "FastCast",
-        "Value": "23",
-        "Bits": 4627167142146473984
+        "Value": "20",
+        "Bits": 4626322717216342016
       },
       {
         "Key": "SkillchainBonus",
@@ -55509,8 +55509,8 @@
       },
       {
         "Key": "ConserveMP",
-        "Value": "31",
-        "Bits": 4629418941960159232
+        "Value": "37",
+        "Bits": 4630404104378646528
       },
       {
         "Key": "ConserveTP",
@@ -55564,8 +55564,8 @@
       },
       {
         "Key": "Regen",
-        "Value": "1",
-        "Bits": 4607182418800017408
+        "Value": "0",
+        "Bits": 0
       },
       {
         "Key": "FollowUpAttack",
@@ -55675,52 +55675,52 @@
     ]
   },
   {
-    "Id": "BLM/RDM|set2|melee|main=Homestead Wand,sub=Elder\u0027s Grip,ammo=Sihirik,head=Wicce Petasos \u002B2,neck=Lacono Necklace \u002B1,ear1=Federation Earring,body=Helios Jacket,hands=Otomi Gloves,ring1=Hennetiel Ring,ring2=Ifrit Ring,waist=Windbuffet Belt \u002B1,legs=Auspex Slops,feet=Coalrake Sabots",
+    "Id": "BLM/RDM|set2|melee|main=Homestead Wand,sub=Elder\u0027s Grip,ammo=Sihirik,head=Wicce Petasos \u002B2,neck=Lacono Necklace \u002B1,ear1=Federation Earring,body=Hedera Cotehardie,hands=Orvail Cuffs,ring1=Hennetiel Ring,ring2=Ifrit Ring,waist=Windbuffet Belt \u002B1,legs=Auspex Slops,feet=Chelona Boots",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "225",
-        "Bits": 4642120500284227584
+        "Value": "187",
+        "Bits": 4640783494144851968
       },
       {
         "Key": "DEX",
-        "Value": "242",
-        "Bits": 4642718634609737728
+        "Value": "190",
+        "Bits": 4640889047261118464
       },
       {
         "Key": "VIT",
-        "Value": "226",
-        "Bits": 4642155684656316416
+        "Value": "177",
+        "Bits": 4640431650423963648
       },
       {
         "Key": "AGI",
-        "Value": "234",
-        "Bits": 4642437159633027072
+        "Value": "173",
+        "Bits": 4640290912935608320
       },
       {
         "Key": "INT",
-        "Value": "281",
-        "Bits": 4643651020470091776
+        "Value": "229",
+        "Bits": 4642261237772582912
       },
       {
         "Key": "MND",
-        "Value": "271",
-        "Bits": 4643475098609647616
+        "Value": "218",
+        "Bits": 4641874209679605760
       },
       {
         "Key": "CHR",
-        "Value": "273",
-        "Bits": 4643510282981736448
+        "Value": "213",
+        "Bits": 4641698287819161600
       },
       {
         "Key": "HP",
-        "Value": "585",
-        "Bits": 4648356930236973056
+        "Value": "560",
+        "Bits": 4648137027911417856
       },
       {
         "Key": "MP",
-        "Value": "510",
-        "Bits": 4647679631074263040
+        "Value": "440",
+        "Bits": 4646448178051153920
       },
       {
         "Key": "HPPercent",
@@ -55734,8 +55734,8 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "717",
-        "Bits": 4649518014515904512
+        "Value": "668",
+        "Bits": 4649087005957816320
       },
       {
         "Key": "AccuracyOffHand",
@@ -55749,8 +55749,8 @@
       },
       {
         "Key": "Attack",
-        "Value": "2808",
-        "Bits": 4658393272375312384
+        "Value": "2721",
+        "Bits": 4658201957352079360
       },
       {
         "Key": "AttackOffHand",
@@ -55764,43 +55764,43 @@
       },
       {
         "Key": "Evasion",
-        "Value": "659",
-        "Bits": 4649007841120616448
+        "Value": "515",
+        "Bits": 4647741203725418496
       },
       {
         "Key": "Defense",
-        "Value": "749",
-        "Bits": 4649799489492615168
+        "Value": "540",
+        "Bits": 4647961106050973696
       },
       {
         "Key": "MagicAttackBonus",
-        "Value": "165",
-        "Bits": 4640009437958897664
+        "Value": "152",
+        "Bits": 4639552041121742848
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "136",
-        "Bits": 4638989091168321536
+        "Value": "128",
+        "Bits": 4638707616191610880
       },
       {
         "Key": "MagicEvasion",
-        "Value": "387",
-        "Bits": 4645515792190799872
+        "Value": "182",
+        "Bits": 4640607572284407808
       },
       {
         "Key": "MagicDefenseBonus",
-        "Value": "48",
-        "Bits": 4631952216750555136
+        "Value": "35",
+        "Bits": 4630122629401935872
       },
       {
         "Key": "MagicDamage",
-        "Value": "198",
-        "Bits": 4641170522237829120
+        "Value": "188",
+        "Bits": 4640818678516940800
       },
       {
         "Key": "GearHaste",
-        "Value": "15",
-        "Bits": 4624633867356078080
+        "Value": "13",
+        "Bits": 4623507967449235456
       },
       {
         "Key": "MagicHaste",
@@ -55814,8 +55814,8 @@
       },
       {
         "Key": "HasteTotal",
-        "Value": "58.75",
-        "Bits": 4633465144750374912
+        "Value": "56.75",
+        "Bits": 4633183669773664256
       },
       {
         "Key": "DualWield",
@@ -55824,8 +55824,8 @@
       },
       {
         "Key": "DelayMain",
-        "Value": "89.1",
-        "Bits": 4635970272043099750
+        "Value": "93.42",
+        "Bits": 4636274265017947259
       },
       {
         "Key": "DelayOffHand",
@@ -55839,8 +55839,8 @@
       },
       {
         "Key": "DelayReduction",
-        "Value": "0.5875",
-        "Bits": 4603466949107436749
+        "Value": "0.5675",
+        "Bits": 4603286805122341929
       },
       {
         "Key": "StoreTP",
@@ -55934,13 +55934,13 @@
       },
       {
         "Key": "Enmity",
-        "Value": "-14",
-        "Bits": -4599301119452119040
+        "Value": "-13",
+        "Bits": -4599864069405540352
       },
       {
         "Key": "FastCast",
-        "Value": "23",
-        "Bits": 4627167142146473984
+        "Value": "20",
+        "Bits": 4626322717216342016
       },
       {
         "Key": "SkillchainBonus",
@@ -56164,8 +56164,8 @@
       },
       {
         "Key": "ConserveMP",
-        "Value": "31",
-        "Bits": 4629418941960159232
+        "Value": "37",
+        "Bits": 4630404104378646528
       },
       {
         "Key": "ConserveTP",
@@ -56219,8 +56219,8 @@
       },
       {
         "Key": "Regen",
-        "Value": "1",
-        "Bits": 4607182418800017408
+        "Value": "0",
+        "Bits": 0
       },
       {
         "Key": "FollowUpAttack",
@@ -56330,52 +56330,52 @@
     ]
   },
   {
-    "Id": "BLM/RDM|set2|support|main=Homestead Wand,sub=Elder\u0027s Grip,ammo=Sihirik,head=Wicce Petasos \u002B2,neck=Lacono Necklace \u002B1,ear1=Federation Earring,body=Helios Jacket,hands=Otomi Gloves,ring1=Hennetiel Ring,ring2=Ifrit Ring,waist=Windbuffet Belt \u002B1,legs=Auspex Slops,feet=Coalrake Sabots",
+    "Id": "BLM/RDM|set2|support|main=Homestead Wand,sub=Elder\u0027s Grip,ammo=Sihirik,head=Wicce Petasos \u002B2,neck=Lacono Necklace \u002B1,ear1=Federation Earring,body=Hedera Cotehardie,hands=Orvail Cuffs,ring1=Hennetiel Ring,ring2=Ifrit Ring,waist=Windbuffet Belt \u002B1,legs=Auspex Slops,feet=Chelona Boots",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "250",
-        "Bits": 4643000109586448384
+        "Value": "212",
+        "Bits": 4641663103447072768
       },
       {
         "Key": "DEX",
-        "Value": "242",
-        "Bits": 4642718634609737728
+        "Value": "190",
+        "Bits": 4640889047261118464
       },
       {
         "Key": "VIT",
-        "Value": "226",
-        "Bits": 4642155684656316416
+        "Value": "177",
+        "Bits": 4640431650423963648
       },
       {
         "Key": "AGI",
-        "Value": "234",
-        "Bits": 4642437159633027072
+        "Value": "173",
+        "Bits": 4640290912935608320
       },
       {
         "Key": "INT",
-        "Value": "281",
-        "Bits": 4643651020470091776
+        "Value": "229",
+        "Bits": 4642261237772582912
       },
       {
         "Key": "MND",
-        "Value": "271",
-        "Bits": 4643475098609647616
+        "Value": "218",
+        "Bits": 4641874209679605760
       },
       {
         "Key": "CHR",
-        "Value": "273",
-        "Bits": 4643510282981736448
+        "Value": "213",
+        "Bits": 4641698287819161600
       },
       {
         "Key": "HP",
-        "Value": "585",
-        "Bits": 4648356930236973056
+        "Value": "560",
+        "Bits": 4648137027911417856
       },
       {
         "Key": "MP",
-        "Value": "510",
-        "Bits": 4647679631074263040
+        "Value": "440",
+        "Bits": 4646448178051153920
       },
       {
         "Key": "HPPercent",
@@ -56389,8 +56389,8 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "978",
-        "Bits": 4651813794794700800
+        "Value": "929",
+        "Bits": 4651382786236612608
       },
       {
         "Key": "AccuracyOffHand",
@@ -56404,8 +56404,8 @@
       },
       {
         "Key": "Attack",
-        "Value": "936",
-        "Bits": 4651444358887768064
+        "Value": "898",
+        "Bits": 4651110107352924160
       },
       {
         "Key": "AttackOffHand",
@@ -56419,43 +56419,43 @@
       },
       {
         "Key": "Evasion",
-        "Value": "659",
-        "Bits": 4649007841120616448
+        "Value": "515",
+        "Bits": 4647741203725418496
       },
       {
         "Key": "Defense",
-        "Value": "749",
-        "Bits": 4649799489492615168
+        "Value": "540",
+        "Bits": 4647961106050973696
       },
       {
         "Key": "MagicAttackBonus",
-        "Value": "165",
-        "Bits": 4640009437958897664
+        "Value": "152",
+        "Bits": 4639552041121742848
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "136",
-        "Bits": 4638989091168321536
+        "Value": "128",
+        "Bits": 4638707616191610880
       },
       {
         "Key": "MagicEvasion",
-        "Value": "387",
-        "Bits": 4645515792190799872
+        "Value": "182",
+        "Bits": 4640607572284407808
       },
       {
         "Key": "MagicDefenseBonus",
-        "Value": "48",
-        "Bits": 4631952216750555136
+        "Value": "35",
+        "Bits": 4630122629401935872
       },
       {
         "Key": "MagicDamage",
-        "Value": "198",
-        "Bits": 4641170522237829120
+        "Value": "188",
+        "Bits": 4640818678516940800
       },
       {
         "Key": "GearHaste",
-        "Value": "15",
-        "Bits": 4624633867356078080
+        "Value": "13",
+        "Bits": 4623507967449235456
       },
       {
         "Key": "MagicHaste",
@@ -56469,8 +56469,8 @@
       },
       {
         "Key": "HasteTotal",
-        "Value": "58.75",
-        "Bits": 4633465144750374912
+        "Value": "56.75",
+        "Bits": 4633183669773664256
       },
       {
         "Key": "DualWield",
@@ -56479,8 +56479,8 @@
       },
       {
         "Key": "DelayMain",
-        "Value": "89.1",
-        "Bits": 4635970272043099750
+        "Value": "93.42",
+        "Bits": 4636274265017947259
       },
       {
         "Key": "DelayOffHand",
@@ -56494,8 +56494,8 @@
       },
       {
         "Key": "DelayReduction",
-        "Value": "0.5875",
-        "Bits": 4603466949107436749
+        "Value": "0.5675",
+        "Bits": 4603286805122341929
       },
       {
         "Key": "StoreTP",
@@ -56589,13 +56589,13 @@
       },
       {
         "Key": "Enmity",
-        "Value": "-14",
-        "Bits": -4599301119452119040
+        "Value": "-13",
+        "Bits": -4599864069405540352
       },
       {
         "Key": "FastCast",
-        "Value": "23",
-        "Bits": 4627167142146473984
+        "Value": "20",
+        "Bits": 4626322717216342016
       },
       {
         "Key": "SkillchainBonus",
@@ -56819,8 +56819,8 @@
       },
       {
         "Key": "ConserveMP",
-        "Value": "31",
-        "Bits": 4629418941960159232
+        "Value": "37",
+        "Bits": 4630404104378646528
       },
       {
         "Key": "ConserveTP",
@@ -56874,8 +56874,8 @@
       },
       {
         "Key": "Regen",
-        "Value": "1",
-        "Bits": 4607182418800017408
+        "Value": "0",
+        "Bits": 0
       },
       {
         "Key": "FollowUpAttack",
@@ -56985,52 +56985,52 @@
     ]
   },
   {
-    "Id": "BLM/RDM|set3|none|main=Marin Staff \u002B1,ranged=Raetic Bow \u002B1,ammo=Seraphic Ampulla,head=Buremte Hat,neck=Nodens Gorget,ear2=Hirudinea Earring,body=Respite Cloak,hands=Yaoyotl Gloves,ring1=Kshama Ring No.5,back=Intensifying Cape,waist=Chaac Belt,legs=Nyame Flanchard R25C,feet=Nyame Sollerets R30D",
+    "Id": "BLM/RDM|set3|none|main=Marin Staff \u002B1,ranged=Raetic Bow \u002B1,ammo=Seraphic Ampulla,head=Buremte Hat,neck=Nodens Gorget,ear2=Hirudinea Earring,body=Psycloth Vest (Path C),hands=Wicce Gloves \u002B2,ring1=Kshama Ring No.5,back=Intensifying Cape,waist=Chaac Belt,legs=Nyame Flanchard R25C,feet=Nyame Sollerets R30A",
     "Stats": [
       {
         "Key": "STR",
+        "Value": "277",
+        "Bits": 4643580651725914112
+      },
+      {
+        "Key": "DEX",
+        "Value": "275",
+        "Bits": 4643545467353825280
+      },
+      {
+        "Key": "VIT",
         "Value": "286",
         "Bits": 4643738981400313856
       },
       {
-        "Key": "DEX",
-        "Value": "282",
-        "Bits": 4643668612656136192
-      },
-      {
-        "Key": "VIT",
-        "Value": "292",
-        "Bits": 4643844534516580352
-      },
-      {
         "Key": "AGI",
-        "Value": "312",
-        "Bits": 4644196378237468672
-      },
-      {
-        "Key": "INT",
-        "Value": "384",
-        "Bits": 4645463015632666624
-      },
-      {
-        "Key": "MND",
-        "Value": "349",
-        "Bits": 4644847289121112064
-      },
-      {
-        "Key": "CHR",
         "Value": "323",
         "Bits": 4644389892283957248
       },
       {
+        "Key": "INT",
+        "Value": "375",
+        "Bits": 4645304685958266880
+      },
+      {
+        "Key": "MND",
+        "Value": "332",
+        "Bits": 4644548221958356992
+      },
+      {
+        "Key": "CHR",
+        "Value": "312",
+        "Bits": 4644196378237468672
+      },
+      {
         "Key": "HP",
-        "Value": "972",
-        "Bits": 4651761018236567552
+        "Value": "854",
+        "Bits": 4650723079259947008
       },
       {
         "Key": "MP",
-        "Value": "632",
-        "Bits": 4648770346609016832
+        "Value": "527",
+        "Bits": 4647846756841684992
       },
       {
         "Key": "HPPercent",
@@ -57044,8 +57044,8 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "947",
-        "Bits": 4651541115911012352
+        "Value": "994",
+        "Bits": 4651954532283056128
       },
       {
         "Key": "AccuracyOffHand",
@@ -57054,13 +57054,13 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "554",
-        "Bits": 4648084251353284608
+        "Value": "592",
+        "Bits": 4648418502888128512
       },
       {
         "Key": "Attack",
-        "Value": "1050",
-        "Bits": 4652332764283011072
+        "Value": "1041",
+        "Bits": 4652293181864411136
       },
       {
         "Key": "AttackOffHand",
@@ -57069,48 +57069,48 @@
       },
       {
         "Key": "RangedAttack",
-        "Value": "532",
-        "Bits": 4647890737306796032
+        "Value": "523",
+        "Bits": 4647811572469596160
       },
       {
         "Key": "Evasion",
-        "Value": "836",
-        "Bits": 4650564749585547264
+        "Value": "842",
+        "Bits": 4650617526143680512
       },
       {
         "Key": "Defense",
-        "Value": "1256",
-        "Bits": 4653238761864298496
+        "Value": "1067",
+        "Bits": 4652407531073699840
       },
       {
         "Key": "MagicAttackBonus",
-        "Value": "223",
-        "Bits": 4642050131540049920
+        "Value": "285",
+        "Bits": 4643721389214269440
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "260",
-        "Bits": 4643281584563159040
+        "Value": "254",
+        "Bits": 4643140847074803712
       },
       {
         "Key": "MagicEvasion",
-        "Value": "600",
-        "Bits": 4648488871632306176
+        "Value": "575",
+        "Bits": 4648268969306750976
       },
       {
         "Key": "MagicDefenseBonus",
-        "Value": "57",
-        "Bits": 4633218854145753088
+        "Value": "54",
+        "Bits": 4632796641680687104
       },
       {
         "Key": "MagicDamage",
-        "Value": "325",
-        "Bits": 4644425076656046080
+        "Value": "347",
+        "Bits": 4644812104749023232
       },
       {
         "Key": "GearHaste",
-        "Value": "17",
-        "Bits": 4625478292286210048
+        "Value": "14",
+        "Bits": 4624070917402656768
       },
       {
         "Key": "MagicHaste",
@@ -57124,8 +57124,8 @@
       },
       {
         "Key": "HasteTotal",
-        "Value": "17",
-        "Bits": 4625478292286210048
+        "Value": "14",
+        "Bits": 4624070917402656768
       },
       {
         "Key": "DualWield",
@@ -57134,8 +57134,8 @@
       },
       {
         "Key": "DelayMain",
-        "Value": "295.47999999999996",
-        "Bits": 4643905755324014919
+        "Value": "306.15999999999997",
+        "Bits": 4644093639870969282
       },
       {
         "Key": "DelayOffHand",
@@ -57149,13 +57149,13 @@
       },
       {
         "Key": "DelayReduction",
-        "Value": "0.17000000000000015",
-        "Bits": 4595292915783759304
+        "Value": "0.14000000000000012",
+        "Bits": 4594212051873190384
       },
       {
         "Key": "StoreTP",
-        "Value": "1",
-        "Bits": 4607182418800017408
+        "Value": "14",
+        "Bits": 4624070917402656768
       },
       {
         "Key": "DoubleAttack",
@@ -57199,8 +57199,8 @@
       },
       {
         "Key": "PDL",
-        "Value": "0",
-        "Bits": 0
+        "Value": "5",
+        "Bits": 4617315517961601024
       },
       {
         "Key": "DamageLimitTrait",
@@ -57209,23 +57209,23 @@
       },
       {
         "Key": "DamageTaken",
-        "Value": "-18",
-        "Bits": -4597612269591855104
+        "Value": "-30",
+        "Bits": -4594234569871327232
       },
       {
         "Key": "PhysicalDamageTaken",
-        "Value": "-18",
-        "Bits": -4597612269591855104
+        "Value": "-30",
+        "Bits": -4594234569871327232
       },
       {
         "Key": "MagicDamageTaken",
-        "Value": "-18",
-        "Bits": -4597612269591855104
+        "Value": "-30",
+        "Bits": -4594234569871327232
       },
       {
         "Key": "BreathDamageTaken",
-        "Value": "-18",
-        "Bits": -4597612269591855104
+        "Value": "-30",
+        "Bits": -4594234569871327232
       },
       {
         "Key": "SubtleBlow",
@@ -57244,8 +57244,8 @@
       },
       {
         "Key": "Enmity",
-        "Value": "-6",
-        "Bits": -4604930618986332160
+        "Value": "-7",
+        "Bits": -4603804719079489536
       },
       {
         "Key": "FastCast",
@@ -57524,8 +57524,8 @@
       },
       {
         "Key": "Refresh",
-        "Value": "3",
-        "Bits": 4613937818241073152
+        "Value": "0",
+        "Bits": 0
       },
       {
         "Key": "Regen",
@@ -57640,52 +57640,52 @@
     ]
   },
   {
-    "Id": "BLM/RDM|set3|melee|main=Marin Staff \u002B1,ranged=Raetic Bow \u002B1,ammo=Seraphic Ampulla,head=Buremte Hat,neck=Nodens Gorget,ear2=Hirudinea Earring,body=Respite Cloak,hands=Yaoyotl Gloves,ring1=Kshama Ring No.5,back=Intensifying Cape,waist=Chaac Belt,legs=Nyame Flanchard R25C,feet=Nyame Sollerets R30D",
+    "Id": "BLM/RDM|set3|melee|main=Marin Staff \u002B1,ranged=Raetic Bow \u002B1,ammo=Seraphic Ampulla,head=Buremte Hat,neck=Nodens Gorget,ear2=Hirudinea Earring,body=Psycloth Vest (Path C),hands=Wicce Gloves \u002B2,ring1=Kshama Ring No.5,back=Intensifying Cape,waist=Chaac Belt,legs=Nyame Flanchard R25C,feet=Nyame Sollerets R30A",
     "Stats": [
       {
         "Key": "STR",
+        "Value": "277",
+        "Bits": 4643580651725914112
+      },
+      {
+        "Key": "DEX",
+        "Value": "275",
+        "Bits": 4643545467353825280
+      },
+      {
+        "Key": "VIT",
         "Value": "286",
         "Bits": 4643738981400313856
       },
       {
-        "Key": "DEX",
-        "Value": "282",
-        "Bits": 4643668612656136192
-      },
-      {
-        "Key": "VIT",
-        "Value": "292",
-        "Bits": 4643844534516580352
-      },
-      {
         "Key": "AGI",
-        "Value": "312",
-        "Bits": 4644196378237468672
-      },
-      {
-        "Key": "INT",
-        "Value": "384",
-        "Bits": 4645463015632666624
-      },
-      {
-        "Key": "MND",
-        "Value": "349",
-        "Bits": 4644847289121112064
-      },
-      {
-        "Key": "CHR",
         "Value": "323",
         "Bits": 4644389892283957248
       },
       {
+        "Key": "INT",
+        "Value": "375",
+        "Bits": 4645304685958266880
+      },
+      {
+        "Key": "MND",
+        "Value": "332",
+        "Bits": 4644548221958356992
+      },
+      {
+        "Key": "CHR",
+        "Value": "312",
+        "Bits": 4644196378237468672
+      },
+      {
         "Key": "HP",
-        "Value": "972",
-        "Bits": 4651761018236567552
+        "Value": "854",
+        "Bits": 4650723079259947008
       },
       {
         "Key": "MP",
-        "Value": "632",
-        "Bits": 4648770346609016832
+        "Value": "527",
+        "Bits": 4647846756841684992
       },
       {
         "Key": "HPPercent",
@@ -57699,8 +57699,8 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "1005",
-        "Bits": 4652051289306300416
+        "Value": "1052",
+        "Bits": 4652341560376033280
       },
       {
         "Key": "AccuracyOffHand",
@@ -57709,13 +57709,13 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "612",
-        "Bits": 4648594424748572672
+        "Value": "650",
+        "Bits": 4648928676283416576
       },
       {
         "Key": "Attack",
-        "Value": "3645",
-        "Bits": 4660233854840209408
+        "Value": "3624",
+        "Bits": 4660187675351842816
       },
       {
         "Key": "AttackOffHand",
@@ -57724,48 +57724,48 @@
       },
       {
         "Key": "RangedAttack",
-        "Value": "2320",
-        "Bits": 4657320149026603008
+        "Value": "2299",
+        "Bits": 4657273969538236416
       },
       {
         "Key": "Evasion",
-        "Value": "836",
-        "Bits": 4650564749585547264
+        "Value": "842",
+        "Bits": 4650617526143680512
       },
       {
         "Key": "Defense",
-        "Value": "1256",
-        "Bits": 4653238761864298496
+        "Value": "1067",
+        "Bits": 4652407531073699840
       },
       {
         "Key": "MagicAttackBonus",
-        "Value": "223",
-        "Bits": 4642050131540049920
+        "Value": "285",
+        "Bits": 4643721389214269440
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "260",
-        "Bits": 4643281584563159040
+        "Value": "254",
+        "Bits": 4643140847074803712
       },
       {
         "Key": "MagicEvasion",
-        "Value": "600",
-        "Bits": 4648488871632306176
+        "Value": "575",
+        "Bits": 4648268969306750976
       },
       {
         "Key": "MagicDefenseBonus",
-        "Value": "57",
-        "Bits": 4633218854145753088
+        "Value": "54",
+        "Bits": 4632796641680687104
       },
       {
         "Key": "MagicDamage",
-        "Value": "325",
-        "Bits": 4644425076656046080
+        "Value": "347",
+        "Bits": 4644812104749023232
       },
       {
         "Key": "GearHaste",
-        "Value": "17",
-        "Bits": 4625478292286210048
+        "Value": "14",
+        "Bits": 4624070917402656768
       },
       {
         "Key": "MagicHaste",
@@ -57779,8 +57779,8 @@
       },
       {
         "Key": "HasteTotal",
-        "Value": "60.75",
-        "Bits": 4633746619727085568
+        "Value": "57.75",
+        "Bits": 4633324407262019584
       },
       {
         "Key": "DualWield",
@@ -57789,8 +57789,8 @@
       },
       {
         "Key": "DelayMain",
-        "Value": "139.73",
-        "Bits": 4639120328876212879
+        "Value": "150.41",
+        "Bits": 4639496097970121605
       },
       {
         "Key": "DelayOffHand",
@@ -57804,13 +57804,13 @@
       },
       {
         "Key": "DelayReduction",
-        "Value": "0.6075",
-        "Bits": 4603647093092531569
+        "Value": "0.5775",
+        "Bits": 4603376877114889339
       },
       {
         "Key": "StoreTP",
-        "Value": "1",
-        "Bits": 4607182418800017408
+        "Value": "14",
+        "Bits": 4624070917402656768
       },
       {
         "Key": "DoubleAttack",
@@ -57854,8 +57854,8 @@
       },
       {
         "Key": "PDL",
-        "Value": "0",
-        "Bits": 0
+        "Value": "5",
+        "Bits": 4617315517961601024
       },
       {
         "Key": "DamageLimitTrait",
@@ -57864,23 +57864,23 @@
       },
       {
         "Key": "DamageTaken",
-        "Value": "-18",
-        "Bits": -4597612269591855104
+        "Value": "-30",
+        "Bits": -4594234569871327232
       },
       {
         "Key": "PhysicalDamageTaken",
-        "Value": "-18",
-        "Bits": -4597612269591855104
+        "Value": "-30",
+        "Bits": -4594234569871327232
       },
       {
         "Key": "MagicDamageTaken",
-        "Value": "-18",
-        "Bits": -4597612269591855104
+        "Value": "-30",
+        "Bits": -4594234569871327232
       },
       {
         "Key": "BreathDamageTaken",
-        "Value": "-18",
-        "Bits": -4597612269591855104
+        "Value": "-30",
+        "Bits": -4594234569871327232
       },
       {
         "Key": "SubtleBlow",
@@ -57899,8 +57899,8 @@
       },
       {
         "Key": "Enmity",
-        "Value": "-6",
-        "Bits": -4604930618986332160
+        "Value": "-7",
+        "Bits": -4603804719079489536
       },
       {
         "Key": "FastCast",
@@ -58179,8 +58179,8 @@
       },
       {
         "Key": "Refresh",
-        "Value": "3",
-        "Bits": 4613937818241073152
+        "Value": "0",
+        "Bits": 0
       },
       {
         "Key": "Regen",
@@ -58295,52 +58295,52 @@
     ]
   },
   {
-    "Id": "BLM/RDM|set3|support|main=Marin Staff \u002B1,ranged=Raetic Bow \u002B1,ammo=Seraphic Ampulla,head=Buremte Hat,neck=Nodens Gorget,ear2=Hirudinea Earring,body=Respite Cloak,hands=Yaoyotl Gloves,ring1=Kshama Ring No.5,back=Intensifying Cape,waist=Chaac Belt,legs=Nyame Flanchard R25C,feet=Nyame Sollerets R30D",
+    "Id": "BLM/RDM|set3|support|main=Marin Staff \u002B1,ranged=Raetic Bow \u002B1,ammo=Seraphic Ampulla,head=Buremte Hat,neck=Nodens Gorget,ear2=Hirudinea Earring,body=Psycloth Vest (Path C),hands=Wicce Gloves \u002B2,ring1=Kshama Ring No.5,back=Intensifying Cape,waist=Chaac Belt,legs=Nyame Flanchard R25C,feet=Nyame Sollerets R30A",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "311",
-        "Bits": 4644178786051424256
+        "Value": "302",
+        "Bits": 4644020456377024512
       },
       {
         "Key": "DEX",
-        "Value": "282",
-        "Bits": 4643668612656136192
+        "Value": "275",
+        "Bits": 4643545467353825280
       },
       {
         "Key": "VIT",
-        "Value": "292",
-        "Bits": 4643844534516580352
+        "Value": "286",
+        "Bits": 4643738981400313856
       },
       {
         "Key": "AGI",
-        "Value": "312",
-        "Bits": 4644196378237468672
-      },
-      {
-        "Key": "INT",
-        "Value": "384",
-        "Bits": 4645463015632666624
-      },
-      {
-        "Key": "MND",
-        "Value": "349",
-        "Bits": 4644847289121112064
-      },
-      {
-        "Key": "CHR",
         "Value": "323",
         "Bits": 4644389892283957248
       },
       {
+        "Key": "INT",
+        "Value": "375",
+        "Bits": 4645304685958266880
+      },
+      {
+        "Key": "MND",
+        "Value": "332",
+        "Bits": 4644548221958356992
+      },
+      {
+        "Key": "CHR",
+        "Value": "312",
+        "Bits": 4644196378237468672
+      },
+      {
         "Key": "HP",
-        "Value": "972",
-        "Bits": 4651761018236567552
+        "Value": "854",
+        "Bits": 4650723079259947008
       },
       {
         "Key": "MP",
-        "Value": "632",
-        "Bits": 4648770346609016832
+        "Value": "527",
+        "Bits": 4647846756841684992
       },
       {
         "Key": "HPPercent",
@@ -58354,8 +58354,8 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "1266",
-        "Bits": 4653282742329409536
+        "Value": "1313",
+        "Bits": 4653489450515431424
       },
       {
         "Key": "AccuracyOffHand",
@@ -58364,13 +58364,13 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "754",
-        "Bits": 4649843469957726208
+        "Value": "792",
+        "Bits": 4650177721492570112
       },
       {
         "Key": "Attack",
-        "Value": "1301",
-        "Bits": 4653436673957298176
+        "Value": "1292",
+        "Bits": 4653397091538698240
       },
       {
         "Key": "AttackOffHand",
@@ -58379,48 +58379,48 @@
       },
       {
         "Key": "RangedAttack",
-        "Value": "783",
-        "Bits": 4650098556655370240
+        "Value": "774",
+        "Bits": 4650019391818170368
       },
       {
         "Key": "Evasion",
-        "Value": "836",
-        "Bits": 4650564749585547264
+        "Value": "842",
+        "Bits": 4650617526143680512
       },
       {
         "Key": "Defense",
-        "Value": "1256",
-        "Bits": 4653238761864298496
+        "Value": "1067",
+        "Bits": 4652407531073699840
       },
       {
         "Key": "MagicAttackBonus",
-        "Value": "223",
-        "Bits": 4642050131540049920
+        "Value": "285",
+        "Bits": 4643721389214269440
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "260",
-        "Bits": 4643281584563159040
+        "Value": "254",
+        "Bits": 4643140847074803712
       },
       {
         "Key": "MagicEvasion",
-        "Value": "600",
-        "Bits": 4648488871632306176
+        "Value": "575",
+        "Bits": 4648268969306750976
       },
       {
         "Key": "MagicDefenseBonus",
-        "Value": "57",
-        "Bits": 4633218854145753088
+        "Value": "54",
+        "Bits": 4632796641680687104
       },
       {
         "Key": "MagicDamage",
-        "Value": "325",
-        "Bits": 4644425076656046080
+        "Value": "347",
+        "Bits": 4644812104749023232
       },
       {
         "Key": "GearHaste",
-        "Value": "17",
-        "Bits": 4625478292286210048
+        "Value": "14",
+        "Bits": 4624070917402656768
       },
       {
         "Key": "MagicHaste",
@@ -58434,8 +58434,8 @@
       },
       {
         "Key": "HasteTotal",
-        "Value": "60.75",
-        "Bits": 4633746619727085568
+        "Value": "57.75",
+        "Bits": 4633324407262019584
       },
       {
         "Key": "DualWield",
@@ -58444,8 +58444,8 @@
       },
       {
         "Key": "DelayMain",
-        "Value": "139.73",
-        "Bits": 4639120328876212879
+        "Value": "150.41",
+        "Bits": 4639496097970121605
       },
       {
         "Key": "DelayOffHand",
@@ -58459,13 +58459,13 @@
       },
       {
         "Key": "DelayReduction",
-        "Value": "0.6075",
-        "Bits": 4603647093092531569
+        "Value": "0.5775",
+        "Bits": 4603376877114889339
       },
       {
         "Key": "StoreTP",
-        "Value": "87",
-        "Bits": 4635822497680326656
+        "Value": "100",
+        "Bits": 4636737291354636288
       },
       {
         "Key": "DoubleAttack",
@@ -58509,8 +58509,8 @@
       },
       {
         "Key": "PDL",
-        "Value": "0",
-        "Bits": 0
+        "Value": "5",
+        "Bits": 4617315517961601024
       },
       {
         "Key": "DamageLimitTrait",
@@ -58519,23 +58519,23 @@
       },
       {
         "Key": "DamageTaken",
-        "Value": "-18",
-        "Bits": -4597612269591855104
+        "Value": "-30",
+        "Bits": -4594234569871327232
       },
       {
         "Key": "PhysicalDamageTaken",
-        "Value": "-18",
-        "Bits": -4597612269591855104
+        "Value": "-30",
+        "Bits": -4594234569871327232
       },
       {
         "Key": "MagicDamageTaken",
-        "Value": "-18",
-        "Bits": -4597612269591855104
+        "Value": "-30",
+        "Bits": -4594234569871327232
       },
       {
         "Key": "BreathDamageTaken",
-        "Value": "-18",
-        "Bits": -4597612269591855104
+        "Value": "-30",
+        "Bits": -4594234569871327232
       },
       {
         "Key": "SubtleBlow",
@@ -58554,8 +58554,8 @@
       },
       {
         "Key": "Enmity",
-        "Value": "-6",
-        "Bits": -4604930618986332160
+        "Value": "-7",
+        "Bits": -4603804719079489536
       },
       {
         "Key": "FastCast",
@@ -58834,8 +58834,8 @@
       },
       {
         "Key": "Refresh",
-        "Value": "3",
-        "Bits": 4613937818241073152
+        "Value": "0",
+        "Bits": 0
       },
       {
         "Key": "Regen",
@@ -70740,7 +70740,7 @@
     ]
   },
   {
-    "Id": "RDM/NIN|set0|none|main=Acclimator,sub=Aluh Jambiya,ranged=Raetic Bow,ammo=Pemphredo Tathlum,neck=Chocobo Pullus Torque,ear1=Brutal Earring,ear2=Chaotic Earring,body=Merlinic Jubbah,ring1=Dhanurveda Ring,ring2=Ebullient Ring,back=Jaeger Mantle,waist=Lance Belt,feet=Ayanmo Gambieras \u002B2",
+    "Id": "RDM/NIN|set0|none|main=Acclimator,sub=Aluh Jambiya,ranged=Raetic Bow,ammo=Pemphredo Tathlum,neck=Chocobo Pullus Torque,ear1=Brutal Earring,ear2=Chaotic Earring,body=Merlinic Jubbah,ring1=Dhanurveda Ring,ring2=Ebullient Ring,back=Jaeger Mantle,waist=Lance Belt,feet=Ayanmo Gambieras \u002B1",
     "Stats": [
       {
         "Key": "STR",
@@ -70749,8 +70749,8 @@
       },
       {
         "Key": "DEX",
-        "Value": "224",
-        "Bits": 4642085315912138752
+        "Value": "220",
+        "Bits": 4641944578423783424
       },
       {
         "Key": "VIT",
@@ -70769,8 +70769,8 @@
       },
       {
         "Key": "MND",
-        "Value": "219",
-        "Bits": 4641909394051694592
+        "Value": "215",
+        "Bits": 4641768656563339264
       },
       {
         "Key": "CHR",
@@ -70779,13 +70779,13 @@
       },
       {
         "Key": "HP",
-        "Value": "610",
-        "Bits": 4648576832562528256
+        "Value": "662",
+        "Bits": 4649034229399683072
       },
       {
         "Key": "MP",
-        "Value": "290",
-        "Bits": 4643809350144491520
+        "Value": "371",
+        "Bits": 4645234317214089216
       },
       {
         "Key": "HPPercent",
@@ -70799,13 +70799,13 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "708",
-        "Bits": 4649438849678704640
+        "Value": "699",
+        "Bits": 4649359684841504768
       },
       {
         "Key": "AccuracyOffHand",
-        "Value": "708",
-        "Bits": 4649438849678704640
+        "Value": "699",
+        "Bits": 4649359684841504768
       },
       {
         "Key": "RangedAccuracy",
@@ -70834,8 +70834,8 @@
       },
       {
         "Key": "Defense",
-        "Value": "400",
-        "Bits": 4645744490609377280
+        "Value": "612",
+        "Bits": 4648594424748572672
       },
       {
         "Key": "MagicAttackBonus",
@@ -70844,8 +70844,8 @@
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "200",
-        "Bits": 4641240890982006784
+        "Value": "194",
+        "Bits": 4641029784749473792
       },
       {
         "Key": "MagicEvasion",
@@ -70934,13 +70934,13 @@
       },
       {
         "Key": "CritRate",
-        "Value": "16",
-        "Bits": 4625196817309499392
+        "Value": "15",
+        "Bits": 4624633867356078080
       },
       {
         "Key": "CritRateOffHand",
-        "Value": "16",
-        "Bits": 4625196817309499392
+        "Value": "15",
+        "Bits": 4624633867356078080
       },
       {
         "Key": "CritDamage",
@@ -70964,23 +70964,23 @@
       },
       {
         "Key": "DamageTaken",
-        "Value": "-5",
-        "Bits": -4606056518893174784
+        "Value": "-4",
+        "Bits": -4607182418800017408
       },
       {
         "Key": "PhysicalDamageTaken",
-        "Value": "-7",
-        "Bits": -4603804719079489536
+        "Value": "-6",
+        "Bits": -4604930618986332160
       },
       {
         "Key": "MagicDamageTaken",
-        "Value": "-5",
-        "Bits": -4606056518893174784
+        "Value": "-4",
+        "Bits": -4607182418800017408
       },
       {
         "Key": "BreathDamageTaken",
-        "Value": "-5",
-        "Bits": -4606056518893174784
+        "Value": "-4",
+        "Bits": -4607182418800017408
       },
       {
         "Key": "SubtleBlow",
@@ -71395,7 +71395,7 @@
     ]
   },
   {
-    "Id": "RDM/NIN|set0|melee|main=Acclimator,sub=Aluh Jambiya,ranged=Raetic Bow,ammo=Pemphredo Tathlum,neck=Chocobo Pullus Torque,ear1=Brutal Earring,ear2=Chaotic Earring,body=Merlinic Jubbah,ring1=Dhanurveda Ring,ring2=Ebullient Ring,back=Jaeger Mantle,waist=Lance Belt,feet=Ayanmo Gambieras \u002B2",
+    "Id": "RDM/NIN|set0|melee|main=Acclimator,sub=Aluh Jambiya,ranged=Raetic Bow,ammo=Pemphredo Tathlum,neck=Chocobo Pullus Torque,ear1=Brutal Earring,ear2=Chaotic Earring,body=Merlinic Jubbah,ring1=Dhanurveda Ring,ring2=Ebullient Ring,back=Jaeger Mantle,waist=Lance Belt,feet=Ayanmo Gambieras \u002B1",
     "Stats": [
       {
         "Key": "STR",
@@ -71404,8 +71404,8 @@
       },
       {
         "Key": "DEX",
-        "Value": "224",
-        "Bits": 4642085315912138752
+        "Value": "220",
+        "Bits": 4641944578423783424
       },
       {
         "Key": "VIT",
@@ -71424,8 +71424,8 @@
       },
       {
         "Key": "MND",
-        "Value": "219",
-        "Bits": 4641909394051694592
+        "Value": "215",
+        "Bits": 4641768656563339264
       },
       {
         "Key": "CHR",
@@ -71434,13 +71434,13 @@
       },
       {
         "Key": "HP",
-        "Value": "610",
-        "Bits": 4648576832562528256
+        "Value": "662",
+        "Bits": 4649034229399683072
       },
       {
         "Key": "MP",
-        "Value": "290",
-        "Bits": 4643809350144491520
+        "Value": "371",
+        "Bits": 4645234317214089216
       },
       {
         "Key": "HPPercent",
@@ -71454,13 +71454,13 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "766",
-        "Bits": 4649949023073992704
+        "Value": "757",
+        "Bits": 4649869858236792832
       },
       {
         "Key": "AccuracyOffHand",
-        "Value": "766",
-        "Bits": 4649949023073992704
+        "Value": "757",
+        "Bits": 4649869858236792832
       },
       {
         "Key": "RangedAccuracy",
@@ -71489,8 +71489,8 @@
       },
       {
         "Key": "Defense",
-        "Value": "400",
-        "Bits": 4645744490609377280
+        "Value": "612",
+        "Bits": 4648594424748572672
       },
       {
         "Key": "MagicAttackBonus",
@@ -71499,8 +71499,8 @@
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "200",
-        "Bits": 4641240890982006784
+        "Value": "194",
+        "Bits": 4641029784749473792
       },
       {
         "Key": "MagicEvasion",
@@ -71589,13 +71589,13 @@
       },
       {
         "Key": "CritRate",
-        "Value": "16",
-        "Bits": 4625196817309499392
+        "Value": "15",
+        "Bits": 4624633867356078080
       },
       {
         "Key": "CritRateOffHand",
-        "Value": "16",
-        "Bits": 4625196817309499392
+        "Value": "15",
+        "Bits": 4624633867356078080
       },
       {
         "Key": "CritDamage",
@@ -71619,23 +71619,23 @@
       },
       {
         "Key": "DamageTaken",
-        "Value": "-5",
-        "Bits": -4606056518893174784
+        "Value": "-4",
+        "Bits": -4607182418800017408
       },
       {
         "Key": "PhysicalDamageTaken",
-        "Value": "-7",
-        "Bits": -4603804719079489536
+        "Value": "-6",
+        "Bits": -4604930618986332160
       },
       {
         "Key": "MagicDamageTaken",
-        "Value": "-5",
-        "Bits": -4606056518893174784
+        "Value": "-4",
+        "Bits": -4607182418800017408
       },
       {
         "Key": "BreathDamageTaken",
-        "Value": "-5",
-        "Bits": -4606056518893174784
+        "Value": "-4",
+        "Bits": -4607182418800017408
       },
       {
         "Key": "SubtleBlow",
@@ -72050,7 +72050,7 @@
     ]
   },
   {
-    "Id": "RDM/NIN|set0|support|main=Acclimator,sub=Aluh Jambiya,ranged=Raetic Bow,ammo=Pemphredo Tathlum,neck=Chocobo Pullus Torque,ear1=Brutal Earring,ear2=Chaotic Earring,body=Merlinic Jubbah,ring1=Dhanurveda Ring,ring2=Ebullient Ring,back=Jaeger Mantle,waist=Lance Belt,feet=Ayanmo Gambieras \u002B2",
+    "Id": "RDM/NIN|set0|support|main=Acclimator,sub=Aluh Jambiya,ranged=Raetic Bow,ammo=Pemphredo Tathlum,neck=Chocobo Pullus Torque,ear1=Brutal Earring,ear2=Chaotic Earring,body=Merlinic Jubbah,ring1=Dhanurveda Ring,ring2=Ebullient Ring,back=Jaeger Mantle,waist=Lance Belt,feet=Ayanmo Gambieras \u002B1",
     "Stats": [
       {
         "Key": "STR",
@@ -72059,8 +72059,8 @@
       },
       {
         "Key": "DEX",
-        "Value": "224",
-        "Bits": 4642085315912138752
+        "Value": "220",
+        "Bits": 4641944578423783424
       },
       {
         "Key": "VIT",
@@ -72079,8 +72079,8 @@
       },
       {
         "Key": "MND",
-        "Value": "219",
-        "Bits": 4641909394051694592
+        "Value": "215",
+        "Bits": 4641768656563339264
       },
       {
         "Key": "CHR",
@@ -72089,13 +72089,13 @@
       },
       {
         "Key": "HP",
-        "Value": "610",
-        "Bits": 4648576832562528256
+        "Value": "662",
+        "Bits": 4649034229399683072
       },
       {
         "Key": "MP",
-        "Value": "290",
-        "Bits": 4643809350144491520
+        "Value": "371",
+        "Bits": 4645234317214089216
       },
       {
         "Key": "HPPercent",
@@ -72109,13 +72109,13 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "1097",
-        "Bits": 4652539472469032960
+        "Value": "1088",
+        "Bits": 4652499890050433024
       },
       {
         "Key": "AccuracyOffHand",
-        "Value": "1097",
-        "Bits": 4652539472469032960
+        "Value": "1088",
+        "Bits": 4652499890050433024
       },
       {
         "Key": "RangedAccuracy",
@@ -72144,8 +72144,8 @@
       },
       {
         "Key": "Defense",
-        "Value": "400",
-        "Bits": 4645744490609377280
+        "Value": "612",
+        "Bits": 4648594424748572672
       },
       {
         "Key": "MagicAttackBonus",
@@ -72154,8 +72154,8 @@
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "200",
-        "Bits": 4641240890982006784
+        "Value": "194",
+        "Bits": 4641029784749473792
       },
       {
         "Key": "MagicEvasion",
@@ -72244,13 +72244,13 @@
       },
       {
         "Key": "CritRate",
-        "Value": "16",
-        "Bits": 4625196817309499392
+        "Value": "15",
+        "Bits": 4624633867356078080
       },
       {
         "Key": "CritRateOffHand",
-        "Value": "16",
-        "Bits": 4625196817309499392
+        "Value": "15",
+        "Bits": 4624633867356078080
       },
       {
         "Key": "CritDamage",
@@ -72274,23 +72274,23 @@
       },
       {
         "Key": "DamageTaken",
-        "Value": "-5",
-        "Bits": -4606056518893174784
+        "Value": "-4",
+        "Bits": -4607182418800017408
       },
       {
         "Key": "PhysicalDamageTaken",
-        "Value": "-7",
-        "Bits": -4603804719079489536
+        "Value": "-6",
+        "Bits": -4604930618986332160
       },
       {
         "Key": "MagicDamageTaken",
-        "Value": "-5",
-        "Bits": -4606056518893174784
+        "Value": "-4",
+        "Bits": -4607182418800017408
       },
       {
         "Key": "BreathDamageTaken",
-        "Value": "-5",
-        "Bits": -4606056518893174784
+        "Value": "-4",
+        "Bits": -4607182418800017408
       },
       {
         "Key": "SubtleBlow",
@@ -72705,22 +72705,22 @@
     ]
   },
   {
-    "Id": "RDM/NIN|set1|none|main=Blurred Knife \u002B1,sub=Blurred Knife \u002B1,ranged=Halakaala,head=Jinxed Coif,neck=Ensnaring Torque,ear1=Delta Earring,ear2=Duchy Earring,hands=Vitiation Gloves \u002B4,ring1=Fire Ring,ring2=Garuda Ring \u002B1,back=Ogapepo Cape \u002B1,legs=Ea Slops \u002B1,feet=Jhakri Pigaches \u002B1",
+    "Id": "RDM/NIN|set1|none|main=Blurred Knife \u002B1,sub=Blurred Knife \u002B1,ranged=Halakaala,head=Jinxed Coif,neck=Ensnaring Torque,ear1=Delta Earring,ear2=Duchy Earring,hands=Vitiation Gloves \u002B3,ring1=Fire Ring,ring2=Garuda Ring \u002B1,back=Ogapepo Cape \u002B1,legs=Ea Slops \u002B1,feet=Jhakri Pigaches",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "237",
-        "Bits": 4642542712749293568
+        "Value": "229",
+        "Bits": 4642261237772582912
       },
       {
         "Key": "DEX",
-        "Value": "233",
-        "Bits": 4642401975260938240
+        "Value": "228",
+        "Bits": 4642226053400494080
       },
       {
         "Key": "VIT",
-        "Value": "224",
-        "Bits": 4642085315912138752
+        "Value": "219",
+        "Bits": 4641909394051694592
       },
       {
         "Key": "AGI",
@@ -72729,8 +72729,8 @@
       },
       {
         "Key": "INT",
-        "Value": "283",
-        "Bits": 4643686204842180608
+        "Value": "273",
+        "Bits": 4643510282981736448
       },
       {
         "Key": "MND",
@@ -72764,13 +72764,13 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "980",
-        "Bits": 4651831386980745216
+        "Value": "960",
+        "Bits": 4651655465120301056
       },
       {
         "Key": "AccuracyOffHand",
-        "Value": "980",
-        "Bits": 4651831386980745216
+        "Value": "960",
+        "Bits": 4651655465120301056
       },
       {
         "Key": "RangedAccuracy",
@@ -72779,48 +72779,48 @@
       },
       {
         "Key": "Attack",
-        "Value": "1060",
-        "Bits": 4652376744748122112
+        "Value": "1030",
+        "Bits": 4652244803352788992
       },
       {
         "Key": "AttackOffHand",
-        "Value": "941",
-        "Bits": 4651488339352879104
+        "Value": "915",
+        "Bits": 4651259640934301696
       },
       {
         "Key": "RangedAttack",
-        "Value": "576",
-        "Bits": 4648277765399773184
+        "Value": "568",
+        "Bits": 4648207396655595520
       },
       {
         "Key": "Evasion",
-        "Value": "700",
-        "Bits": 4649368480934526976
+        "Value": "675",
+        "Bits": 4649148578608971776
       },
       {
         "Key": "Defense",
-        "Value": "537",
-        "Bits": 4647934717771907072
+        "Value": "524",
+        "Bits": 4647820368562618368
       },
       {
         "Key": "MagicAttackBonus",
-        "Value": "153",
-        "Bits": 4639587225493831680
+        "Value": "141",
+        "Bits": 4639165013028765696
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "256",
-        "Bits": 4643211215818981376
+        "Value": "239",
+        "Bits": 4642613081493471232
       },
       {
         "Key": "MagicEvasion",
-        "Value": "369",
-        "Bits": 4645199132842000384
+        "Value": "329",
+        "Bits": 4644495445400223744
       },
       {
         "Key": "MagicDefenseBonus",
-        "Value": "63",
-        "Bits": 4634063279075885056
+        "Value": "62",
+        "Bits": 4633922541587529728
       },
       {
         "Key": "MagicDamage",
@@ -72829,8 +72829,8 @@
       },
       {
         "Key": "GearHaste",
-        "Value": "9",
-        "Bits": 4621256167635550208
+        "Value": "8",
+        "Bits": 4620693217682128896
       },
       {
         "Key": "MagicHaste",
@@ -72844,8 +72844,8 @@
       },
       {
         "Key": "HasteTotal",
-        "Value": "9",
-        "Bits": 4621256167635550208
+        "Value": "8",
+        "Bits": 4620693217682128896
       },
       {
         "Key": "DualWield",
@@ -72854,13 +72854,13 @@
       },
       {
         "Key": "DelayMain",
-        "Value": "128.9925",
-        "Bits": 4638742536680909046
+        "Value": "130.41",
+        "Bits": 4638792410528344965
       },
       {
         "Key": "DelayOffHand",
-        "Value": "128.9925",
-        "Bits": 4638742536680909046
+        "Value": "130.41",
+        "Bits": 4638792410528344965
       },
       {
         "Key": "DelayRanged",
@@ -72869,8 +72869,8 @@
       },
       {
         "Key": "DelayReduction",
-        "Value": "0.3175",
-        "Bits": 4599391191444666450
+        "Value": "0.31000000000000005",
+        "Bits": 4599256083455845336
       },
       {
         "Key": "StoreTP",
@@ -73360,22 +73360,22 @@
     ]
   },
   {
-    "Id": "RDM/NIN|set1|melee|main=Blurred Knife \u002B1,sub=Blurred Knife \u002B1,ranged=Halakaala,head=Jinxed Coif,neck=Ensnaring Torque,ear1=Delta Earring,ear2=Duchy Earring,hands=Vitiation Gloves \u002B4,ring1=Fire Ring,ring2=Garuda Ring \u002B1,back=Ogapepo Cape \u002B1,legs=Ea Slops \u002B1,feet=Jhakri Pigaches \u002B1",
+    "Id": "RDM/NIN|set1|melee|main=Blurred Knife \u002B1,sub=Blurred Knife \u002B1,ranged=Halakaala,head=Jinxed Coif,neck=Ensnaring Torque,ear1=Delta Earring,ear2=Duchy Earring,hands=Vitiation Gloves \u002B3,ring1=Fire Ring,ring2=Garuda Ring \u002B1,back=Ogapepo Cape \u002B1,legs=Ea Slops \u002B1,feet=Jhakri Pigaches",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "237",
-        "Bits": 4642542712749293568
+        "Value": "229",
+        "Bits": 4642261237772582912
       },
       {
         "Key": "DEX",
-        "Value": "233",
-        "Bits": 4642401975260938240
+        "Value": "228",
+        "Bits": 4642226053400494080
       },
       {
         "Key": "VIT",
-        "Value": "224",
-        "Bits": 4642085315912138752
+        "Value": "219",
+        "Bits": 4641909394051694592
       },
       {
         "Key": "AGI",
@@ -73384,8 +73384,8 @@
       },
       {
         "Key": "INT",
-        "Value": "283",
-        "Bits": 4643686204842180608
+        "Value": "273",
+        "Bits": 4643510282981736448
       },
       {
         "Key": "MND",
@@ -73419,13 +73419,13 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "1038",
-        "Bits": 4652279987724877824
+        "Value": "1018",
+        "Bits": 4652165638515589120
       },
       {
         "Key": "AccuracyOffHand",
-        "Value": "1038",
-        "Bits": 4652279987724877824
+        "Value": "1018",
+        "Bits": 4652165638515589120
       },
       {
         "Key": "RangedAccuracy",
@@ -73434,48 +73434,48 @@
       },
       {
         "Key": "Attack",
-        "Value": "3668",
-        "Bits": 4660284432375087104
+        "Value": "3599",
+        "Bits": 4660132699770454016
       },
       {
         "Key": "AttackOffHand",
-        "Value": "3395",
-        "Bits": 4659684099026321408
+        "Value": "3335",
+        "Bits": 4659552157630988288
       },
       {
         "Key": "RangedAttack",
-        "Value": "2421",
-        "Bits": 4657542250375413760
+        "Value": "2402",
+        "Bits": 4657500468933558272
       },
       {
         "Key": "Evasion",
-        "Value": "700",
-        "Bits": 4649368480934526976
+        "Value": "675",
+        "Bits": 4649148578608971776
       },
       {
         "Key": "Defense",
-        "Value": "537",
-        "Bits": 4647934717771907072
+        "Value": "524",
+        "Bits": 4647820368562618368
       },
       {
         "Key": "MagicAttackBonus",
-        "Value": "153",
-        "Bits": 4639587225493831680
+        "Value": "141",
+        "Bits": 4639165013028765696
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "256",
-        "Bits": 4643211215818981376
+        "Value": "239",
+        "Bits": 4642613081493471232
       },
       {
         "Key": "MagicEvasion",
-        "Value": "369",
-        "Bits": 4645199132842000384
+        "Value": "329",
+        "Bits": 4644495445400223744
       },
       {
         "Key": "MagicDefenseBonus",
-        "Value": "63",
-        "Bits": 4634063279075885056
+        "Value": "62",
+        "Bits": 4633922541587529728
       },
       {
         "Key": "MagicDamage",
@@ -73484,8 +73484,8 @@
       },
       {
         "Key": "GearHaste",
-        "Value": "9",
-        "Bits": 4621256167635550208
+        "Value": "8",
+        "Bits": 4620693217682128896
       },
       {
         "Key": "MagicHaste",
@@ -73499,8 +73499,8 @@
       },
       {
         "Key": "HasteTotal",
-        "Value": "52.75",
-        "Bits": 4632620719820242944
+        "Value": "51.75",
+        "Bits": 4632479982331887616
       },
       {
         "Key": "DualWield",
@@ -73509,13 +73509,13 @@
       },
       {
         "Key": "DelayMain",
-        "Value": "66.976875",
-        "Bits": 4634413495519564268
+        "Value": "68.39437500000001",
+        "Bits": 4634513243214436107
       },
       {
         "Key": "DelayOffHand",
-        "Value": "66.976875",
-        "Bits": 4634413495519564268
+        "Value": "68.39437500000001",
+        "Bits": 4634513243214436107
       },
       {
         "Key": "DelayRanged",
@@ -73524,8 +73524,8 @@
       },
       {
         "Key": "DelayReduction",
-        "Value": "0.6456249999999999",
-        "Bits": 4603990492564118568
+        "Value": "0.6381249999999999",
+        "Bits": 4603922938569708011
       },
       {
         "Key": "StoreTP",
@@ -74015,22 +74015,22 @@
     ]
   },
   {
-    "Id": "RDM/NIN|set1|support|main=Blurred Knife \u002B1,sub=Blurred Knife \u002B1,ranged=Halakaala,head=Jinxed Coif,neck=Ensnaring Torque,ear1=Delta Earring,ear2=Duchy Earring,hands=Vitiation Gloves \u002B4,ring1=Fire Ring,ring2=Garuda Ring \u002B1,back=Ogapepo Cape \u002B1,legs=Ea Slops \u002B1,feet=Jhakri Pigaches \u002B1",
+    "Id": "RDM/NIN|set1|support|main=Blurred Knife \u002B1,sub=Blurred Knife \u002B1,ranged=Halakaala,head=Jinxed Coif,neck=Ensnaring Torque,ear1=Delta Earring,ear2=Duchy Earring,hands=Vitiation Gloves \u002B3,ring1=Fire Ring,ring2=Garuda Ring \u002B1,back=Ogapepo Cape \u002B1,legs=Ea Slops \u002B1,feet=Jhakri Pigaches",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "262",
-        "Bits": 4643316768935247872
+        "Value": "254",
+        "Bits": 4643140847074803712
       },
       {
         "Key": "DEX",
-        "Value": "233",
-        "Bits": 4642401975260938240
+        "Value": "228",
+        "Bits": 4642226053400494080
       },
       {
         "Key": "VIT",
-        "Value": "224",
-        "Bits": 4642085315912138752
+        "Value": "219",
+        "Bits": 4641909394051694592
       },
       {
         "Key": "AGI",
@@ -74039,8 +74039,8 @@
       },
       {
         "Key": "INT",
-        "Value": "283",
-        "Bits": 4643686204842180608
+        "Value": "273",
+        "Bits": 4643510282981736448
       },
       {
         "Key": "MND",
@@ -74074,13 +74074,13 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "1369",
-        "Bits": 4653735741120053248
+        "Value": "1349",
+        "Bits": 4653647780189831168
       },
       {
         "Key": "AccuracyOffHand",
-        "Value": "1369",
-        "Bits": 4653735741120053248
+        "Value": "1349",
+        "Bits": 4653647780189831168
       },
       {
         "Key": "RangedAccuracy",
@@ -74089,48 +74089,48 @@
       },
       {
         "Key": "Attack",
-        "Value": "1311",
-        "Bits": 4653480654422409216
+        "Value": "1281",
+        "Bits": 4653348713027076096
       },
       {
         "Key": "AttackOffHand",
-        "Value": "1180",
-        "Bits": 4652904510329454592
+        "Value": "1154",
+        "Bits": 4652790161120165888
       },
       {
         "Key": "RangedAttack",
-        "Value": "827",
-        "Bits": 4650485584748347392
+        "Value": "819",
+        "Bits": 4650415216004169728
       },
       {
         "Key": "Evasion",
-        "Value": "700",
-        "Bits": 4649368480934526976
+        "Value": "675",
+        "Bits": 4649148578608971776
       },
       {
         "Key": "Defense",
-        "Value": "537",
-        "Bits": 4647934717771907072
+        "Value": "524",
+        "Bits": 4647820368562618368
       },
       {
         "Key": "MagicAttackBonus",
-        "Value": "153",
-        "Bits": 4639587225493831680
+        "Value": "141",
+        "Bits": 4639165013028765696
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "256",
-        "Bits": 4643211215818981376
+        "Value": "239",
+        "Bits": 4642613081493471232
       },
       {
         "Key": "MagicEvasion",
-        "Value": "369",
-        "Bits": 4645199132842000384
+        "Value": "329",
+        "Bits": 4644495445400223744
       },
       {
         "Key": "MagicDefenseBonus",
-        "Value": "63",
-        "Bits": 4634063279075885056
+        "Value": "62",
+        "Bits": 4633922541587529728
       },
       {
         "Key": "MagicDamage",
@@ -74139,8 +74139,8 @@
       },
       {
         "Key": "GearHaste",
-        "Value": "9",
-        "Bits": 4621256167635550208
+        "Value": "8",
+        "Bits": 4620693217682128896
       },
       {
         "Key": "MagicHaste",
@@ -74154,8 +74154,8 @@
       },
       {
         "Key": "HasteTotal",
-        "Value": "52.75",
-        "Bits": 4632620719820242944
+        "Value": "51.75",
+        "Bits": 4632479982331887616
       },
       {
         "Key": "DualWield",
@@ -74164,13 +74164,13 @@
       },
       {
         "Key": "DelayMain",
-        "Value": "66.976875",
-        "Bits": 4634413495519564268
+        "Value": "68.39437500000001",
+        "Bits": 4634513243214436107
       },
       {
         "Key": "DelayOffHand",
-        "Value": "66.976875",
-        "Bits": 4634413495519564268
+        "Value": "68.39437500000001",
+        "Bits": 4634513243214436107
       },
       {
         "Key": "DelayRanged",
@@ -74179,8 +74179,8 @@
       },
       {
         "Key": "DelayReduction",
-        "Value": "0.6456249999999999",
-        "Bits": 4603990492564118568
+        "Value": "0.6381249999999999",
+        "Bits": 4603922938569708011
       },
       {
         "Key": "StoreTP",
@@ -74670,52 +74670,52 @@
     ]
   },
   {
-    "Id": "RDM/NIN|set2|none|main=Demersal Degen \u002B1,sub=Contemplator \u002B1,ammo=Brigantia Pebble,head=Prestige Crown,neck=Hope Torque,ear1=Evergreen Earring,body=Agony Jerkin,hands=CSF Gloves \u002B1,ring1=Heavens Ring,ring2=Ice Ring,waist=Sailfi Belt,legs=Nyame Flanchard R25B,feet=Psycloth Boots (Path D)",
+    "Id": "RDM/NIN|set2|none|main=Demersal Degen \u002B1,sub=Contemplator \u002B1,ammo=Brigantia Pebble,head=Prestige Crown,neck=Hope Torque,ear1=Evergreen Earring,body=Aetosaur Jerkin \u002B1,hands=Buremte Gloves,ring1=Heavens Ring,ring2=Ice Ring,waist=Sailfi Belt,legs=Nyame Flanchard R25B,feet=Psycloth Boots (Path B)",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "319",
-        "Bits": 4644319523539779584
+        "Value": "294",
+        "Bits": 4643879718888669184
       },
       {
         "Key": "DEX",
-        "Value": "272",
-        "Bits": 4643492690795692032
+        "Value": "269",
+        "Bits": 4643439914237558784
       },
       {
         "Key": "VIT",
-        "Value": "306",
-        "Bits": 4644090825121202176
+        "Value": "304",
+        "Bits": 4644055640749113344
       },
       {
         "Key": "AGI",
-        "Value": "315",
-        "Bits": 4644249154795601920
+        "Value": "296",
+        "Bits": 4643914903260758016
       },
       {
         "Key": "INT",
-        "Value": "302",
-        "Bits": 4644020456377024512
+        "Value": "283",
+        "Bits": 4643686204842180608
       },
       {
         "Key": "MND",
-        "Value": "296",
-        "Bits": 4643914903260758016
+        "Value": "299",
+        "Bits": 4643967679818891264
       },
       {
         "Key": "CHR",
-        "Value": "296",
-        "Bits": 4643914903260758016
+        "Value": "281",
+        "Bits": 4643651020470091776
       },
       {
         "Key": "HP",
-        "Value": "944",
-        "Bits": 4651514727631945728
+        "Value": "928",
+        "Bits": 4651373990143590400
       },
       {
         "Key": "MP",
-        "Value": "579",
-        "Bits": 4648304153678839808
+        "Value": "582",
+        "Bits": 4648330541957906432
       },
       {
         "Key": "HPPercent",
@@ -74729,8 +74729,8 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "1025",
-        "Bits": 4652222813120233472
+        "Value": "1002",
+        "Bits": 4652024901027233792
       },
       {
         "Key": "AccuracyOffHand",
@@ -74744,8 +74744,8 @@
       },
       {
         "Key": "Attack",
-        "Value": "1212",
-        "Bits": 4653045247817809920
+        "Value": "1124",
+        "Bits": 4652658219724832768
       },
       {
         "Key": "AttackOffHand",
@@ -74759,33 +74759,33 @@
       },
       {
         "Key": "Evasion",
-        "Value": "881",
-        "Bits": 4650960573771546624
+        "Value": "810",
+        "Bits": 4650336051166969856
       },
       {
         "Key": "Defense",
-        "Value": "1219",
-        "Bits": 4653076034143387648
+        "Value": "1165",
+        "Bits": 4652838539631788032
       },
       {
         "Key": "MagicAttackBonus",
-        "Value": "176",
-        "Bits": 4640396466051874816
+        "Value": "141",
+        "Bits": 4639165013028765696
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "236",
-        "Bits": 4642507528377204736
+        "Value": "206",
+        "Bits": 4641451997214539776
       },
       {
         "Key": "MagicEvasion",
-        "Value": "584",
-        "Bits": 4648348134143950848
+        "Value": "536",
+        "Bits": 4647925921678884864
       },
       {
         "Key": "MagicDefenseBonus",
-        "Value": "67",
-        "Bits": 4634415122796773376
+        "Value": "64",
+        "Bits": 4634204016564240384
       },
       {
         "Key": "MagicDamage",
@@ -74894,23 +74894,23 @@
       },
       {
         "Key": "DamageTaken",
-        "Value": "-20",
-        "Bits": -4597049319638433792
+        "Value": "-14",
+        "Bits": -4599301119452119040
       },
       {
         "Key": "PhysicalDamageTaken",
-        "Value": "-20",
-        "Bits": -4597049319638433792
+        "Value": "-14",
+        "Bits": -4599301119452119040
       },
       {
         "Key": "MagicDamageTaken",
-        "Value": "-20",
-        "Bits": -4597049319638433792
+        "Value": "-14",
+        "Bits": -4599301119452119040
       },
       {
         "Key": "BreathDamageTaken",
-        "Value": "-20",
-        "Bits": -4597049319638433792
+        "Value": "-14",
+        "Bits": -4599301119452119040
       },
       {
         "Key": "SubtleBlow",
@@ -75289,8 +75289,8 @@
       },
       {
         "Key": "SpellInterruptionRate",
-        "Value": "0",
-        "Bits": 0
+        "Value": "15",
+        "Bits": 4624633867356078080
       },
       {
         "Key": "MartialArts",
@@ -75325,52 +75325,52 @@
     ]
   },
   {
-    "Id": "RDM/NIN|set2|melee|main=Demersal Degen \u002B1,sub=Contemplator \u002B1,ammo=Brigantia Pebble,head=Prestige Crown,neck=Hope Torque,ear1=Evergreen Earring,body=Agony Jerkin,hands=CSF Gloves \u002B1,ring1=Heavens Ring,ring2=Ice Ring,waist=Sailfi Belt,legs=Nyame Flanchard R25B,feet=Psycloth Boots (Path D)",
+    "Id": "RDM/NIN|set2|melee|main=Demersal Degen \u002B1,sub=Contemplator \u002B1,ammo=Brigantia Pebble,head=Prestige Crown,neck=Hope Torque,ear1=Evergreen Earring,body=Aetosaur Jerkin \u002B1,hands=Buremte Gloves,ring1=Heavens Ring,ring2=Ice Ring,waist=Sailfi Belt,legs=Nyame Flanchard R25B,feet=Psycloth Boots (Path B)",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "319",
-        "Bits": 4644319523539779584
+        "Value": "294",
+        "Bits": 4643879718888669184
       },
       {
         "Key": "DEX",
-        "Value": "272",
-        "Bits": 4643492690795692032
+        "Value": "269",
+        "Bits": 4643439914237558784
       },
       {
         "Key": "VIT",
-        "Value": "306",
-        "Bits": 4644090825121202176
+        "Value": "304",
+        "Bits": 4644055640749113344
       },
       {
         "Key": "AGI",
-        "Value": "315",
-        "Bits": 4644249154795601920
+        "Value": "296",
+        "Bits": 4643914903260758016
       },
       {
         "Key": "INT",
-        "Value": "302",
-        "Bits": 4644020456377024512
+        "Value": "283",
+        "Bits": 4643686204842180608
       },
       {
         "Key": "MND",
-        "Value": "296",
-        "Bits": 4643914903260758016
+        "Value": "299",
+        "Bits": 4643967679818891264
       },
       {
         "Key": "CHR",
-        "Value": "296",
-        "Bits": 4643914903260758016
+        "Value": "281",
+        "Bits": 4643651020470091776
       },
       {
         "Key": "HP",
-        "Value": "944",
-        "Bits": 4651514727631945728
+        "Value": "928",
+        "Bits": 4651373990143590400
       },
       {
         "Key": "MP",
-        "Value": "579",
-        "Bits": 4648304153678839808
+        "Value": "582",
+        "Bits": 4648330541957906432
       },
       {
         "Key": "HPPercent",
@@ -75384,8 +75384,8 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "1083",
-        "Bits": 4652477899817877504
+        "Value": "1060",
+        "Bits": 4652376744748122112
       },
       {
         "Key": "AccuracyOffHand",
@@ -75399,8 +75399,8 @@
       },
       {
         "Key": "Attack",
-        "Value": "4016",
-        "Bits": 4661049692468019200
+        "Value": "3815",
+        "Bits": 4660607688793653248
       },
       {
         "Key": "AttackOffHand",
@@ -75414,33 +75414,33 @@
       },
       {
         "Key": "Evasion",
-        "Value": "881",
-        "Bits": 4650960573771546624
+        "Value": "810",
+        "Bits": 4650336051166969856
       },
       {
         "Key": "Defense",
-        "Value": "1219",
-        "Bits": 4653076034143387648
+        "Value": "1165",
+        "Bits": 4652838539631788032
       },
       {
         "Key": "MagicAttackBonus",
-        "Value": "176",
-        "Bits": 4640396466051874816
+        "Value": "141",
+        "Bits": 4639165013028765696
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "236",
-        "Bits": 4642507528377204736
+        "Value": "206",
+        "Bits": 4641451997214539776
       },
       {
         "Key": "MagicEvasion",
-        "Value": "584",
-        "Bits": 4648348134143950848
+        "Value": "536",
+        "Bits": 4647925921678884864
       },
       {
         "Key": "MagicDefenseBonus",
-        "Value": "67",
-        "Bits": 4634415122796773376
+        "Value": "64",
+        "Bits": 4634204016564240384
       },
       {
         "Key": "MagicDamage",
@@ -75549,23 +75549,23 @@
       },
       {
         "Key": "DamageTaken",
-        "Value": "-20",
-        "Bits": -4597049319638433792
+        "Value": "-14",
+        "Bits": -4599301119452119040
       },
       {
         "Key": "PhysicalDamageTaken",
-        "Value": "-20",
-        "Bits": -4597049319638433792
+        "Value": "-14",
+        "Bits": -4599301119452119040
       },
       {
         "Key": "MagicDamageTaken",
-        "Value": "-20",
-        "Bits": -4597049319638433792
+        "Value": "-14",
+        "Bits": -4599301119452119040
       },
       {
         "Key": "BreathDamageTaken",
-        "Value": "-20",
-        "Bits": -4597049319638433792
+        "Value": "-14",
+        "Bits": -4599301119452119040
       },
       {
         "Key": "SubtleBlow",
@@ -75944,8 +75944,8 @@
       },
       {
         "Key": "SpellInterruptionRate",
-        "Value": "0",
-        "Bits": 0
+        "Value": "15",
+        "Bits": 4624633867356078080
       },
       {
         "Key": "MartialArts",
@@ -75980,52 +75980,52 @@
     ]
   },
   {
-    "Id": "RDM/NIN|set2|support|main=Demersal Degen \u002B1,sub=Contemplator \u002B1,ammo=Brigantia Pebble,head=Prestige Crown,neck=Hope Torque,ear1=Evergreen Earring,body=Agony Jerkin,hands=CSF Gloves \u002B1,ring1=Heavens Ring,ring2=Ice Ring,waist=Sailfi Belt,legs=Nyame Flanchard R25B,feet=Psycloth Boots (Path D)",
+    "Id": "RDM/NIN|set2|support|main=Demersal Degen \u002B1,sub=Contemplator \u002B1,ammo=Brigantia Pebble,head=Prestige Crown,neck=Hope Torque,ear1=Evergreen Earring,body=Aetosaur Jerkin \u002B1,hands=Buremte Gloves,ring1=Heavens Ring,ring2=Ice Ring,waist=Sailfi Belt,legs=Nyame Flanchard R25B,feet=Psycloth Boots (Path B)",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "344",
-        "Bits": 4644759328190889984
+        "Value": "319",
+        "Bits": 4644319523539779584
       },
       {
         "Key": "DEX",
-        "Value": "272",
-        "Bits": 4643492690795692032
+        "Value": "269",
+        "Bits": 4643439914237558784
       },
       {
         "Key": "VIT",
-        "Value": "306",
-        "Bits": 4644090825121202176
+        "Value": "304",
+        "Bits": 4644055640749113344
       },
       {
         "Key": "AGI",
-        "Value": "315",
-        "Bits": 4644249154795601920
+        "Value": "296",
+        "Bits": 4643914903260758016
       },
       {
         "Key": "INT",
-        "Value": "302",
-        "Bits": 4644020456377024512
+        "Value": "283",
+        "Bits": 4643686204842180608
       },
       {
         "Key": "MND",
-        "Value": "296",
-        "Bits": 4643914903260758016
+        "Value": "299",
+        "Bits": 4643967679818891264
       },
       {
         "Key": "CHR",
-        "Value": "296",
-        "Bits": 4643914903260758016
+        "Value": "281",
+        "Bits": 4643651020470091776
       },
       {
         "Key": "HP",
-        "Value": "944",
-        "Bits": 4651514727631945728
+        "Value": "928",
+        "Bits": 4651373990143590400
       },
       {
         "Key": "MP",
-        "Value": "579",
-        "Bits": 4648304153678839808
+        "Value": "582",
+        "Bits": 4648330541957906432
       },
       {
         "Key": "HPPercent",
@@ -76039,8 +76039,8 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "1414",
-        "Bits": 4653933653213052928
+        "Value": "1391",
+        "Bits": 4653832498143297536
       },
       {
         "Key": "AccuracyOffHand",
@@ -76054,8 +76054,8 @@
       },
       {
         "Key": "Attack",
-        "Value": "1463",
-        "Bits": 4654149157492097024
+        "Value": "1375",
+        "Bits": 4653762129399119872
       },
       {
         "Key": "AttackOffHand",
@@ -76069,33 +76069,33 @@
       },
       {
         "Key": "Evasion",
-        "Value": "881",
-        "Bits": 4650960573771546624
+        "Value": "810",
+        "Bits": 4650336051166969856
       },
       {
         "Key": "Defense",
-        "Value": "1219",
-        "Bits": 4653076034143387648
+        "Value": "1165",
+        "Bits": 4652838539631788032
       },
       {
         "Key": "MagicAttackBonus",
-        "Value": "176",
-        "Bits": 4640396466051874816
+        "Value": "141",
+        "Bits": 4639165013028765696
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "236",
-        "Bits": 4642507528377204736
+        "Value": "206",
+        "Bits": 4641451997214539776
       },
       {
         "Key": "MagicEvasion",
-        "Value": "584",
-        "Bits": 4648348134143950848
+        "Value": "536",
+        "Bits": 4647925921678884864
       },
       {
         "Key": "MagicDefenseBonus",
-        "Value": "67",
-        "Bits": 4634415122796773376
+        "Value": "64",
+        "Bits": 4634204016564240384
       },
       {
         "Key": "MagicDamage",
@@ -76204,23 +76204,23 @@
       },
       {
         "Key": "DamageTaken",
-        "Value": "-20",
-        "Bits": -4597049319638433792
+        "Value": "-14",
+        "Bits": -4599301119452119040
       },
       {
         "Key": "PhysicalDamageTaken",
-        "Value": "-20",
-        "Bits": -4597049319638433792
+        "Value": "-14",
+        "Bits": -4599301119452119040
       },
       {
         "Key": "MagicDamageTaken",
-        "Value": "-20",
-        "Bits": -4597049319638433792
+        "Value": "-14",
+        "Bits": -4599301119452119040
       },
       {
         "Key": "BreathDamageTaken",
-        "Value": "-20",
-        "Bits": -4597049319638433792
+        "Value": "-14",
+        "Bits": -4599301119452119040
       },
       {
         "Key": "SubtleBlow",
@@ -76599,8 +76599,8 @@
       },
       {
         "Key": "SpellInterruptionRate",
-        "Value": "0",
-        "Bits": 0
+        "Value": "15",
+        "Bits": 4624633867356078080
       },
       {
         "Key": "MartialArts",
@@ -76635,52 +76635,52 @@
     ]
   },
   {
-    "Id": "RDM/NIN|set3|none|main=Halachuinic Sword,ranged=Mengado \u002B1,ammo=Regal Gem,head=Voodoo Mask,neck=Magoraga Bead Necklace,ear2=Hermodr Earring,body=Chelona Blazer,hands=Kaykaus Cuffs \u002B1 (Path A),ring1=Krousis Ring \u002B1,back=Trepidity Mantle,waist=Sveltesse Gouriz,legs=WN Braccae \u002B1,feet=Amalric Nails (Path D)",
+    "Id": "RDM/NIN|set3|none|main=Halachuinic Sword,ranged=Mengado \u002B1,ammo=Regal Gem,head=Voodoo Mask,neck=Magoraga Bead Necklace,ear2=Hermodr Earring,body=Carmine Scale Mail \u002B1 (Path D),hands=Kaykaus Cuffs \u002B1,ring1=Krousis Ring \u002B1,back=Trepidity Mantle,waist=Sveltesse Gouriz,legs=WN Braccae \u002B1,feet=Amalric Nails (Path B)",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "203",
-        "Bits": 4641346444098273280
+        "Value": "243",
+        "Bits": 4642753818981826560
       },
       {
         "Key": "DEX",
-        "Value": "213",
-        "Bits": 4641698287819161600
+        "Value": "252",
+        "Bits": 4643070478330626048
       },
       {
         "Key": "VIT",
-        "Value": "213",
-        "Bits": 4641698287819161600
+        "Value": "249",
+        "Bits": 4642964925214359552
       },
       {
         "Key": "AGI",
-        "Value": "219",
-        "Bits": 4641909394051694592
+        "Value": "253",
+        "Bits": 4643105662702714880
       },
       {
         "Key": "INT",
-        "Value": "244",
-        "Bits": 4642789003353915392
+        "Value": "269",
+        "Bits": 4643439914237558784
       },
       {
         "Key": "MND",
-        "Value": "278",
-        "Bits": 4643598243911958528
+        "Value": "281",
+        "Bits": 4643651020470091776
       },
       {
         "Key": "CHR",
-        "Value": "247",
-        "Bits": 4642894556470181888
+        "Value": "262",
+        "Bits": 4643316768935247872
       },
       {
         "Key": "HP",
-        "Value": "827",
-        "Bits": 4650485584748347392
+        "Value": "923",
+        "Bits": 4651330009678479360
       },
       {
         "Key": "MP",
-        "Value": "470",
-        "Bits": 4646975943632486400
+        "Value": "435",
+        "Bits": 4646360217120931840
       },
       {
         "Key": "HPPercent",
@@ -76694,8 +76694,8 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "683",
-        "Bits": 4649218947353149440
+        "Value": "713",
+        "Bits": 4649482830143815680
       },
       {
         "Key": "AccuracyOffHand",
@@ -76704,13 +76704,13 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "653",
-        "Bits": 4648955064562483200
+        "Value": "678",
+        "Bits": 4649174966888038400
       },
       {
         "Key": "Attack",
-        "Value": "712",
-        "Bits": 4649474034050793472
+        "Value": "772",
+        "Bits": 4650001799632125952
       },
       {
         "Key": "AttackOffHand",
@@ -76719,38 +76719,38 @@
       },
       {
         "Key": "RangedAttack",
-        "Value": "651",
-        "Bits": 4648937472376438784
+        "Value": "691",
+        "Bits": 4649289316097327104
       },
       {
         "Key": "Evasion",
-        "Value": "655",
-        "Bits": 4648972656748527616
+        "Value": "716",
+        "Bits": 4649509218422882304
       },
       {
         "Key": "Defense",
-        "Value": "840",
-        "Bits": 4650599933957636096
+        "Value": "978",
+        "Bits": 4651813794794700800
       },
       {
         "Key": "MagicAttackBonus",
-        "Value": "148",
-        "Bits": 4639411303633387520
+        "Value": "175",
+        "Bits": 4640361281679785984
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "238",
-        "Bits": 4642577897121382400
+        "Value": "241",
+        "Bits": 4642683450237648896
       },
       {
         "Key": "MagicEvasion",
-        "Value": "353",
-        "Bits": 4644917657865289728
+        "Value": "417",
+        "Bits": 4646043557772132352
       },
       {
         "Key": "MagicDefenseBonus",
-        "Value": "56",
-        "Bits": 4633078116657397760
+        "Value": "61",
+        "Bits": 4633781804099174400
       },
       {
         "Key": "MagicDamage",
@@ -76759,8 +76759,8 @@
       },
       {
         "Key": "GearHaste",
-        "Value": "15",
-        "Bits": 4624633867356078080
+        "Value": "19",
+        "Bits": 4626041242239631360
       },
       {
         "Key": "MagicHaste",
@@ -76774,8 +76774,8 @@
       },
       {
         "Key": "HasteTotal",
-        "Value": "15",
-        "Bits": 4624633867356078080
+        "Value": "19",
+        "Bits": 4626041242239631360
       },
       {
         "Key": "DualWield",
@@ -76784,8 +76784,8 @@
       },
       {
         "Key": "DelayMain",
-        "Value": "193.79999999999998",
-        "Bits": 4641022747875056025
+        "Value": "184.68",
+        "Bits": 4640701866401605878
       },
       {
         "Key": "DelayOffHand",
@@ -76799,8 +76799,8 @@
       },
       {
         "Key": "DelayReduction",
-        "Value": "0.15000000000000002",
-        "Bits": 4594572339843380020
+        "Value": "0.18999999999999995",
+        "Bits": 4596013491724138576
       },
       {
         "Key": "StoreTP",
@@ -76809,8 +76809,8 @@
       },
       {
         "Key": "DoubleAttack",
-        "Value": "0",
-        "Bits": 0
+        "Value": "4",
+        "Bits": 4616189618054758400
       },
       {
         "Key": "TripleAttack",
@@ -76869,8 +76869,8 @@
       },
       {
         "Key": "MagicDamageTaken",
-        "Value": "-7",
-        "Bits": -4603804719079489536
+        "Value": "-11",
+        "Bits": -4600989969312382976
       },
       {
         "Key": "BreathDamageTaken",
@@ -76894,8 +76894,8 @@
       },
       {
         "Key": "Enmity",
-        "Value": "-6",
-        "Bits": -4604930618986332160
+        "Value": "-11",
+        "Bits": -4600989969312382976
       },
       {
         "Key": "FastCast",
@@ -77044,8 +77044,8 @@
       },
       {
         "Key": "ElementalMagicSkill",
-        "Value": "444",
-        "Bits": 4646518546795331584
+        "Value": "460",
+        "Bits": 4646800021772042240
       },
       {
         "Key": "DarkMagicSkill",
@@ -77124,8 +77124,8 @@
       },
       {
         "Key": "ConserveMP",
-        "Value": "6",
-        "Bits": 4618441417868443648
+        "Value": "0",
+        "Bits": 0
       },
       {
         "Key": "ConserveTP",
@@ -77244,8 +77244,8 @@
       },
       {
         "Key": "CurePotency",
-        "Value": "16",
-        "Bits": 4625196817309499392
+        "Value": "11",
+        "Bits": 4622382067542392832
       },
       {
         "Key": "CurePotencyII",
@@ -77290,52 +77290,52 @@
     ]
   },
   {
-    "Id": "RDM/NIN|set3|melee|main=Halachuinic Sword,ranged=Mengado \u002B1,ammo=Regal Gem,head=Voodoo Mask,neck=Magoraga Bead Necklace,ear2=Hermodr Earring,body=Chelona Blazer,hands=Kaykaus Cuffs \u002B1 (Path A),ring1=Krousis Ring \u002B1,back=Trepidity Mantle,waist=Sveltesse Gouriz,legs=WN Braccae \u002B1,feet=Amalric Nails (Path D)",
+    "Id": "RDM/NIN|set3|melee|main=Halachuinic Sword,ranged=Mengado \u002B1,ammo=Regal Gem,head=Voodoo Mask,neck=Magoraga Bead Necklace,ear2=Hermodr Earring,body=Carmine Scale Mail \u002B1 (Path D),hands=Kaykaus Cuffs \u002B1,ring1=Krousis Ring \u002B1,back=Trepidity Mantle,waist=Sveltesse Gouriz,legs=WN Braccae \u002B1,feet=Amalric Nails (Path B)",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "203",
-        "Bits": 4641346444098273280
+        "Value": "243",
+        "Bits": 4642753818981826560
       },
       {
         "Key": "DEX",
-        "Value": "213",
-        "Bits": 4641698287819161600
+        "Value": "252",
+        "Bits": 4643070478330626048
       },
       {
         "Key": "VIT",
-        "Value": "213",
-        "Bits": 4641698287819161600
+        "Value": "249",
+        "Bits": 4642964925214359552
       },
       {
         "Key": "AGI",
-        "Value": "219",
-        "Bits": 4641909394051694592
+        "Value": "253",
+        "Bits": 4643105662702714880
       },
       {
         "Key": "INT",
-        "Value": "244",
-        "Bits": 4642789003353915392
+        "Value": "269",
+        "Bits": 4643439914237558784
       },
       {
         "Key": "MND",
-        "Value": "278",
-        "Bits": 4643598243911958528
+        "Value": "281",
+        "Bits": 4643651020470091776
       },
       {
         "Key": "CHR",
-        "Value": "247",
-        "Bits": 4642894556470181888
+        "Value": "262",
+        "Bits": 4643316768935247872
       },
       {
         "Key": "HP",
-        "Value": "827",
-        "Bits": 4650485584748347392
+        "Value": "923",
+        "Bits": 4651330009678479360
       },
       {
         "Key": "MP",
-        "Value": "470",
-        "Bits": 4646975943632486400
+        "Value": "435",
+        "Bits": 4646360217120931840
       },
       {
         "Key": "HPPercent",
@@ -77349,8 +77349,8 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "741",
-        "Bits": 4649729120748437504
+        "Value": "771",
+        "Bits": 4649993003539103744
       },
       {
         "Key": "AccuracyOffHand",
@@ -77359,13 +77359,13 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "711",
-        "Bits": 4649465237957771264
+        "Value": "736",
+        "Bits": 4649685140283326464
       },
       {
         "Key": "Attack",
-        "Value": "2870",
-        "Bits": 4658529611817156608
+        "Value": "3008",
+        "Bits": 4658833077026422784
       },
       {
         "Key": "AttackOffHand",
@@ -77374,38 +77374,38 @@
       },
       {
         "Key": "RangedAttack",
-        "Value": "2593",
-        "Bits": 4657920482375368704
+        "Value": "2684",
+        "Bits": 4658120593491623936
       },
       {
         "Key": "Evasion",
-        "Value": "655",
-        "Bits": 4648972656748527616
+        "Value": "716",
+        "Bits": 4649509218422882304
       },
       {
         "Key": "Defense",
-        "Value": "840",
-        "Bits": 4650599933957636096
+        "Value": "978",
+        "Bits": 4651813794794700800
       },
       {
         "Key": "MagicAttackBonus",
-        "Value": "148",
-        "Bits": 4639411303633387520
+        "Value": "175",
+        "Bits": 4640361281679785984
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "238",
-        "Bits": 4642577897121382400
+        "Value": "241",
+        "Bits": 4642683450237648896
       },
       {
         "Key": "MagicEvasion",
-        "Value": "353",
-        "Bits": 4644917657865289728
+        "Value": "417",
+        "Bits": 4646043557772132352
       },
       {
         "Key": "MagicDefenseBonus",
-        "Value": "56",
-        "Bits": 4633078116657397760
+        "Value": "61",
+        "Bits": 4633781804099174400
       },
       {
         "Key": "MagicDamage",
@@ -77414,8 +77414,8 @@
       },
       {
         "Key": "GearHaste",
-        "Value": "15",
-        "Bits": 4624633867356078080
+        "Value": "19",
+        "Bits": 4626041242239631360
       },
       {
         "Key": "MagicHaste",
@@ -77429,8 +77429,8 @@
       },
       {
         "Key": "HasteTotal",
-        "Value": "58.75",
-        "Bits": 4633465144750374912
+        "Value": "62.75",
+        "Bits": 4634028094703796224
       },
       {
         "Key": "DualWield",
@@ -77439,8 +77439,8 @@
       },
       {
         "Key": "DelayMain",
-        "Value": "94.05",
-        "Bits": 4636318597326779187
+        "Value": "84.93",
+        "Bits": 4635676834379878892
       },
       {
         "Key": "DelayOffHand",
@@ -77454,8 +77454,8 @@
       },
       {
         "Key": "DelayReduction",
-        "Value": "0.5875",
-        "Bits": 4603466949107436749
+        "Value": "0.6275",
+        "Bits": 4603827237077626388
       },
       {
         "Key": "StoreTP",
@@ -77464,8 +77464,8 @@
       },
       {
         "Key": "DoubleAttack",
-        "Value": "0",
-        "Bits": 0
+        "Value": "4",
+        "Bits": 4616189618054758400
       },
       {
         "Key": "TripleAttack",
@@ -77524,8 +77524,8 @@
       },
       {
         "Key": "MagicDamageTaken",
-        "Value": "-7",
-        "Bits": -4603804719079489536
+        "Value": "-11",
+        "Bits": -4600989969312382976
       },
       {
         "Key": "BreathDamageTaken",
@@ -77549,8 +77549,8 @@
       },
       {
         "Key": "Enmity",
-        "Value": "-6",
-        "Bits": -4604930618986332160
+        "Value": "-11",
+        "Bits": -4600989969312382976
       },
       {
         "Key": "FastCast",
@@ -77699,8 +77699,8 @@
       },
       {
         "Key": "ElementalMagicSkill",
-        "Value": "444",
-        "Bits": 4646518546795331584
+        "Value": "460",
+        "Bits": 4646800021772042240
       },
       {
         "Key": "DarkMagicSkill",
@@ -77779,8 +77779,8 @@
       },
       {
         "Key": "ConserveMP",
-        "Value": "6",
-        "Bits": 4618441417868443648
+        "Value": "0",
+        "Bits": 0
       },
       {
         "Key": "ConserveTP",
@@ -77899,8 +77899,8 @@
       },
       {
         "Key": "CurePotency",
-        "Value": "16",
-        "Bits": 4625196817309499392
+        "Value": "11",
+        "Bits": 4622382067542392832
       },
       {
         "Key": "CurePotencyII",
@@ -77945,52 +77945,52 @@
     ]
   },
   {
-    "Id": "RDM/NIN|set3|support|main=Halachuinic Sword,ranged=Mengado \u002B1,ammo=Regal Gem,head=Voodoo Mask,neck=Magoraga Bead Necklace,ear2=Hermodr Earring,body=Chelona Blazer,hands=Kaykaus Cuffs \u002B1 (Path A),ring1=Krousis Ring \u002B1,back=Trepidity Mantle,waist=Sveltesse Gouriz,legs=WN Braccae \u002B1,feet=Amalric Nails (Path D)",
+    "Id": "RDM/NIN|set3|support|main=Halachuinic Sword,ranged=Mengado \u002B1,ammo=Regal Gem,head=Voodoo Mask,neck=Magoraga Bead Necklace,ear2=Hermodr Earring,body=Carmine Scale Mail \u002B1 (Path D),hands=Kaykaus Cuffs \u002B1,ring1=Krousis Ring \u002B1,back=Trepidity Mantle,waist=Sveltesse Gouriz,legs=WN Braccae \u002B1,feet=Amalric Nails (Path B)",
     "Stats": [
       {
         "Key": "STR",
-        "Value": "228",
-        "Bits": 4642226053400494080
+        "Value": "268",
+        "Bits": 4643422322051514368
       },
       {
         "Key": "DEX",
-        "Value": "213",
-        "Bits": 4641698287819161600
+        "Value": "252",
+        "Bits": 4643070478330626048
       },
       {
         "Key": "VIT",
-        "Value": "213",
-        "Bits": 4641698287819161600
+        "Value": "249",
+        "Bits": 4642964925214359552
       },
       {
         "Key": "AGI",
-        "Value": "219",
-        "Bits": 4641909394051694592
+        "Value": "253",
+        "Bits": 4643105662702714880
       },
       {
         "Key": "INT",
-        "Value": "244",
-        "Bits": 4642789003353915392
+        "Value": "269",
+        "Bits": 4643439914237558784
       },
       {
         "Key": "MND",
-        "Value": "278",
-        "Bits": 4643598243911958528
+        "Value": "281",
+        "Bits": 4643651020470091776
       },
       {
         "Key": "CHR",
-        "Value": "247",
-        "Bits": 4642894556470181888
+        "Value": "262",
+        "Bits": 4643316768935247872
       },
       {
         "Key": "HP",
-        "Value": "827",
-        "Bits": 4650485584748347392
+        "Value": "923",
+        "Bits": 4651330009678479360
       },
       {
         "Key": "MP",
-        "Value": "470",
-        "Bits": 4646975943632486400
+        "Value": "435",
+        "Bits": 4646360217120931840
       },
       {
         "Key": "HPPercent",
@@ -78004,8 +78004,8 @@
       },
       {
         "Key": "Accuracy",
-        "Value": "1072",
-        "Bits": 4652429521306255360
+        "Value": "1102",
+        "Bits": 4652561462701588480
       },
       {
         "Key": "AccuracyOffHand",
@@ -78014,13 +78014,13 @@
       },
       {
         "Key": "RangedAccuracy",
-        "Value": "853",
-        "Bits": 4650714283166924800
+        "Value": "878",
+        "Bits": 4650934185492480000
       },
       {
         "Key": "Attack",
-        "Value": "963",
-        "Bits": 4651681853399367680
+        "Value": "1023",
+        "Bits": 4652209618980700160
       },
       {
         "Key": "AttackOffHand",
@@ -78029,38 +78029,38 @@
       },
       {
         "Key": "RangedAttack",
-        "Value": "902",
-        "Bits": 4651145291725012992
+        "Value": "942",
+        "Bits": 4651497135445901312
       },
       {
         "Key": "Evasion",
-        "Value": "655",
-        "Bits": 4648972656748527616
+        "Value": "716",
+        "Bits": 4649509218422882304
       },
       {
         "Key": "Defense",
-        "Value": "840",
-        "Bits": 4650599933957636096
+        "Value": "978",
+        "Bits": 4651813794794700800
       },
       {
         "Key": "MagicAttackBonus",
-        "Value": "148",
-        "Bits": 4639411303633387520
+        "Value": "175",
+        "Bits": 4640361281679785984
       },
       {
         "Key": "MagicAccuracy",
-        "Value": "238",
-        "Bits": 4642577897121382400
+        "Value": "241",
+        "Bits": 4642683450237648896
       },
       {
         "Key": "MagicEvasion",
-        "Value": "353",
-        "Bits": 4644917657865289728
+        "Value": "417",
+        "Bits": 4646043557772132352
       },
       {
         "Key": "MagicDefenseBonus",
-        "Value": "56",
-        "Bits": 4633078116657397760
+        "Value": "61",
+        "Bits": 4633781804099174400
       },
       {
         "Key": "MagicDamage",
@@ -78069,8 +78069,8 @@
       },
       {
         "Key": "GearHaste",
-        "Value": "15",
-        "Bits": 4624633867356078080
+        "Value": "19",
+        "Bits": 4626041242239631360
       },
       {
         "Key": "MagicHaste",
@@ -78084,8 +78084,8 @@
       },
       {
         "Key": "HasteTotal",
-        "Value": "58.75",
-        "Bits": 4633465144750374912
+        "Value": "62.75",
+        "Bits": 4634028094703796224
       },
       {
         "Key": "DualWield",
@@ -78094,8 +78094,8 @@
       },
       {
         "Key": "DelayMain",
-        "Value": "94.05",
-        "Bits": 4636318597326779187
+        "Value": "84.93",
+        "Bits": 4635676834379878892
       },
       {
         "Key": "DelayOffHand",
@@ -78109,8 +78109,8 @@
       },
       {
         "Key": "DelayReduction",
-        "Value": "0.5875",
-        "Bits": 4603466949107436749
+        "Value": "0.6275",
+        "Bits": 4603827237077626388
       },
       {
         "Key": "StoreTP",
@@ -78119,8 +78119,8 @@
       },
       {
         "Key": "DoubleAttack",
-        "Value": "18",
-        "Bits": 4625759767262920704
+        "Value": "22",
+        "Bits": 4626885667169763328
       },
       {
         "Key": "TripleAttack",
@@ -78179,8 +78179,8 @@
       },
       {
         "Key": "MagicDamageTaken",
-        "Value": "-7",
-        "Bits": -4603804719079489536
+        "Value": "-11",
+        "Bits": -4600989969312382976
       },
       {
         "Key": "BreathDamageTaken",
@@ -78204,8 +78204,8 @@
       },
       {
         "Key": "Enmity",
-        "Value": "-6",
-        "Bits": -4604930618986332160
+        "Value": "-11",
+        "Bits": -4600989969312382976
       },
       {
         "Key": "FastCast",
@@ -78354,8 +78354,8 @@
       },
       {
         "Key": "ElementalMagicSkill",
-        "Value": "444",
-        "Bits": 4646518546795331584
+        "Value": "460",
+        "Bits": 4646800021772042240
       },
       {
         "Key": "DarkMagicSkill",
@@ -78434,8 +78434,8 @@
       },
       {
         "Key": "ConserveMP",
-        "Value": "6",
-        "Bits": 4618441417868443648
+        "Value": "0",
+        "Bits": 0
       },
       {
         "Key": "ConserveTP",
@@ -78554,8 +78554,8 @@
       },
       {
         "Key": "CurePotency",
-        "Value": "16",
-        "Bits": 4625196817309499392
+        "Value": "11",
+        "Bits": 4622382067542392832
       },
       {
         "Key": "CurePotencyII",

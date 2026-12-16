@@ -2057,7 +2057,9 @@
     ],
     "Name2": "Herculean Vest",
     "IconId": 25718,
-    "Enmity": -4
+    "Enmity": -4,
+    "Defense": 133,
+    "HP": 61
   },
   {
     "Name": "Hizamaru Haramaki +2",
@@ -23433,5 +23435,37 @@
     "Name2": "Royal Redingote",
     "Aliases": [],
     "Rare": true
+  },
+  {
+    "Name": "Merlinic Jubbah",
+    "Name2": "Merlinic Jubbah",
+    "STR": 16,
+    "DEX": 19,
+    "VIT": 16,
+    "AGI": 16,
+    "INT": 40,
+    "MND": 33,
+    "CHR": 32,
+    "Evasion": 38,
+    "Magic Evasion": 91,
+    "Magic Accuracy": 20,
+    "Magic Attack": 20,
+    "Magic Defense": 7,
+    "Gear Haste": 3,
+    "PDT": -2,
+    "Jobs": [
+      "blm",
+      "rdm",
+      "smn",
+      "sch",
+      "geo"
+    ],
+    "IconId": 25719,
+    "Fast Cast": 6,
+    "Enmity": -5,
+    "Aliases": [],
+    "Defense": 124,
+    "HP": 41,
+    "MP": 67
   }
 ]

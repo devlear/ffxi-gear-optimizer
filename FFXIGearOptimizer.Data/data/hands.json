@@ -1824,7 +1824,10 @@
       "run"
     ],
     "Name2": "Herculean Gloves",
-    "IconId": 27140
+    "IconId": 27140,
+    "Defense": 97,
+    "HP": 20,
+    "Subtle Blow": 5
   },
   {
     "Name": "Hizamaru Kote +2",
@@ -21830,5 +21833,33 @@
     "IconId": 27135,
     "Fast Cast": 8,
     "Magic Attack": 30
+  },
+  {
+    "Name": "Merlinic Dastanas",
+    "Name2": "Merlinic Dastanas",
+    "STR": 3,
+    "DEX": 23,
+    "VIT": 20,
+    "AGI": 2,
+    "INT": 26,
+    "MND": 37,
+    "CHR": 21,
+    "Evasion": 19,
+    "Magic Evasion": 48,
+    "Magic Defense": 3,
+    "Gear Haste": 3,
+    "Jobs": [
+      "blm",
+      "rdm",
+      "smn",
+      "sch",
+      "geo"
+    ],
+    "IconId": 27141,
+    "Aliases": [],
+    "Defense": 84,
+    "HP": 9,
+    "MP": 20,
+    "Enmity": 5
   }
 ]
