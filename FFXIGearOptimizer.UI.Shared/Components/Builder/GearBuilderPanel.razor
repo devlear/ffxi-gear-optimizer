@@ -434,6 +434,7 @@
         _stats = BuilderStatCatalog.All.ToList();
         _rows = _stats.Select(s => new GoalRow(s)).ToList();
         OptimizerState.StateChanged += HandleOptimizerChanged;
+        CharacterState.OnChanged += HandleOptimizerChanged;
     }
 
     private void HandleOptimizerChanged() => _ = InvokeAsync(StateHasChanged);
@@ -712,6 +713,7 @@
     public void Dispose()
     {
         OptimizerState.StateChanged -= HandleOptimizerChanged;
+        CharacterState.OnChanged -= HandleOptimizerChanged;
         try { _cts?.Cancel(); } catch (ObjectDisposedException) { }
     }
 }

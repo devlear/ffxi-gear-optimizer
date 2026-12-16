@@ -526,6 +526,38 @@ public class OptimizationExclusionTests
     }
 
     [Fact]
+    public async Task OptimizeGoals_ExcludedItemInCurrentGear_IsReplaced_WhenSlotNotLocked()
+    {
+        var gearServiceMock = new Mock<IGearService>();
+        var traitServiceMock = new Mock<ITraitService>();
+        traitServiceMock.Setup(m => m.GetActiveTraitsAsync(It.IsAny<string>(), It.IsAny<int>()))
+            .ReturnsAsync(Enumerable.Empty<JobTrait>());
+
+        var ignored = new GearItem { Name = "Nyame Helm", Jobs = new List<string> { "All" }, STR = 50 };
+        var other = new GearItem { Name = "Adhemar Bonnet +1", Jobs = new List<string> { "All" }, STR = 30 };
+        gearServiceMock.Setup(m => m.GetEquipmentBySlot("head")).ReturnsAsync(new List<GearItem> { ignored, other });
+        gearServiceMock.Setup(m => m.GetEquipmentBySlot(It.Is<string>(s => s != "head"))).ReturnsAsync(new List<GearItem>());
+
+        var service = new OptimizationService(
+            gearServiceMock.Object, traitServiceMock.Object,
+            new OptimizerState(), new PlayerState(TestStaticData.JobData()), StrAsWsDamage(),
+            new Mock<IRepository<Enemy>>().Object, weaponSkills: TestWeaponSkills.Access);
+
+        var request = new OptimizationRequest(
+            new List<OptimizationObjective>(),
+            new List<string>(),
+            "WAR", "NONE", 99, 0, 0,
+            new Dictionary<string, GearItem?> { ["head"] = ignored },
+            ExcludedItemNames: new List<string> { "nyame helm" },
+            Goals: StrGoalsWithEngine
+        );
+
+        var result = await service.OptimizeGoalsAsync(request);
+
+        result.BestSet["head"]!.Name.Should().Be("Adhemar Bonnet +1");
+    }
+
+    [Fact]
     public async Task OptimizeGoals_NullExcludedItemNames_DoesNotFilter()
     {
         var gearServiceMock = new Mock<IGearService>();

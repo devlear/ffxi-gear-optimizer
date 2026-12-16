@@ -16,8 +16,6 @@ public class CharacterStateTests
         return new CharacterState(repo, playerState);
     }
 
-    // ── SetActiveCharacter ──────────────────────────────────────────────
-
     [Fact]
     public void SetActiveCharacter_WithJob_SetsPlayerStateFields()
     {
@@ -31,7 +29,6 @@ public class CharacterStateTests
         state.SetActiveCharacter(character);
 
         state.ActiveCharacter.Should().Be(character);
-        // PlayerState normalises job IDs to lowercase internally
         player.MainJob.Should().BeEquivalentTo("WAR");
         player.MainJobLevel.Should().Be(99);
         player.JobPoints.Should().Be(2100);
@@ -54,7 +51,6 @@ public class CharacterStateTests
 
         state.SetActiveCharacter(character, "BLM");
 
-        // PlayerState normalises job IDs to lowercase internally
         player.MainJob.Should().BeEquivalentTo("BLM");
         player.MainJobLevel.Should().Be(90);
         player.JobPoints.Should().Be(500);
@@ -97,8 +93,6 @@ public class CharacterStateTests
         state.SetActiveCharacter(null);
         called.Should().BeTrue();
     }
-
-    // ── ApplyScanResults ─────────────────────────────────────────────────
 
     private static List<GearSetDefinition> MakeSetDefs() => new()
     {
@@ -313,8 +307,6 @@ public class CharacterStateTests
         character.GearOwnership.Count(o => o.ItemName.StartsWith("Clemency Kote") && o.Status == GearOwnershipStatus.Owned)
             .Should().Be(1);
     }
-
-    // ── Saved data ──────────────────────────────────────────────────────
 
     private sealed class FailingStore : IUserDataStore
     {
