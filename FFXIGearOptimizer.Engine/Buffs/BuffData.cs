@@ -20,8 +20,9 @@ internal readonly record struct TargetStat(BuffTarget Target, BuffStat Stat)
 /// <summary>One stat of a song. <c>Table[n]</c> is the potency at Song+ n (capped skill), in /1024 for haste.</summary>
 internal sealed record SongEffectDef(TargetStat Target, int CapPotency, int[] Table);
 
+/// <summary><c>ExactPotency</c>: potency kept exact, no floors (erratum B9, Aria of Passion; B7).</summary>
 internal sealed record SongDef(SongId Id, string Family, SongEffectDef[] Effects, int SongPlusMax, bool PercentRule,
-                               int MeritPerLevel, int JobPointPerLevel);
+                               int MeritPerLevel, int JobPointPerLevel, bool ExactPotency = false);
 
 /// <summary>One stat of a roll. <c>Values[1..11]</c>, <c>Values[0]</c> = bust; fractions are numerators over 1024.</summary>
 internal sealed record RollStatDef(TargetStat Target, int[] Values, int RollPlus, int JobBonus);
@@ -95,13 +96,17 @@ public sealed class BuffData
             {
                 var target = TargetStat.Parse(e.GetProperty("stat").GetString()!, id.ToString());
                 int cap = Number1024(e.GetProperty("capPotency"));
-                JsonElement rows = table.ValueKind == JsonValueKind.Object
-                    ? table.GetProperty(HonorTableKey(target, id))
-                    : table;
-                effects.Add(new(target, cap, rows.EnumerateArray().Select(Number1024).ToArray()));
+                int[] rows = table.ValueKind switch
+                {
+                    JsonValueKind.Object => table.GetProperty(HonorTableKey(target, id)).EnumerateArray().Select(Number1024).ToArray(),
+                    JsonValueKind.Array => table.EnumerateArray().Select(Number1024).ToArray(),
+                    _ => [], // no Song+ table on BG Wiki: §3.1 step 1 rule for every Song+ (Aria of Passion, erratum B9)
+                };
+                effects.Add(new(target, cap, rows));
             }
             Songs[id] = new(id, family, effects.ToArray(), max, percentRule,
-                IntOrZero(s, "meritPerLevel"), IntOrZero(s, "jobPointPerLevel"));
+                IntOrZero(s, "meritPerLevel"), IntOrZero(s, "jobPointPerLevel"),
+                s.TryGetProperty("exactPotency", out var exact) && exact.ValueKind == JsonValueKind.True);
         }
     }
 

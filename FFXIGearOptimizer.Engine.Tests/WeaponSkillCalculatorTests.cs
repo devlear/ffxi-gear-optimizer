@@ -1303,4 +1303,64 @@ public class WeaponSkillCalculatorTests
         a.ExpectedDamage.Should().Be(b.ExpectedDamage);
         a.FirstHitBaseTimesPdif.Should().Be(b.FirstHitBaseTimesPdif);
     }
+
+    // ================================================================ erratum P14 — WsHitGroup.AttackCapped
+
+    private static EnemyStats Def1000 => Enemy("Def 1000", 135, 1000, 1000, 280, 260);
+
+    private static WsResult SavageBladeAt(int attack, int pdl) =>
+        Ok(Calc.Physical(Ex1Attacker with { Attack = attack, Pdl = pdl, DamageLimitTrait = 0 }, Def1000, Ws("Savage Blade"), 1000));
+
+    [Theory]
+    [InlineData(3625, 0, "3.625", true)]   // LL 3.25 ≥ 3.25 and LL(4.625) 4.25 ≥ 4.25
+    [InlineData(3600, 0, "3.6", false)]    // LL 3.225 < 3.25
+    [InlineData(4000, 10, "4.0", false)]   // LL 3.625 ≥ 3.575, but LL(5.0) 4.625 < 4.675
+    [InlineData(4050, 10, "4.05", true)]   // LL(5.05) 4.675 ≥ 4.675
+    public void P14_WorkedCheck_Melee1H_AttackCapped(int attack, int pdl, string cRatio, bool capped)
+    {
+        decimal w = decimal.Parse(cRatio, System.Globalization.CultureInfo.InvariantCulture);
+        decimal capN = Calc.PdifCap(Calc.CapClass.OneHanded, false, 0, pdl), capC = Calc.PdifCap(Calc.CapClass.OneHanded, true, 0, pdl);
+        capN.Should().Be(pdl == 0 ? 3.25m : 3.575m);
+        capC.Should().Be(pdl == 0 ? 4.25m : 4.675m);
+        Calc.MeleeAttackCapped(w, capN, capC).Should().Be(capped);
+
+        var r = SavageBladeAt(attack, pdl);
+        foreach (var g in r.HitGroups)
+        {
+            g.Ratio.Should().Be(w);
+            g.AttackCapped.Should().Be(capped, $"{g.Kind} at cRatio {w}");
+        }
+    }
+
+    [Fact]
+    public void P14_AttackCapped_ChangesNoDamage()
+    {
+        var r = SavageBladeAt(3625, 0);
+        var g = G(r, WsHitGroupKind.MainFirst);
+        g.PdifNonCrit.Should().Be(3.25m);
+        g.PdifCrit.Should().Be(4.25m);
+    }
+
+    [Fact]
+    public void P14_Ranged_AttackCapped_WhenMinOfLimitsReachesCap()
+    {
+        // Marksmanship, DL 77, PDL 0: cap = 3.5 + 77/256 = 3.80078125. Above cRatio 3 min(LL, UL) = UL = cRatio.
+        Calc.RangedAttackCapped(3.9m, 3.80078125m).Should().BeTrue();
+        Calc.RangedAttackCapped(3.7m, 3.80078125m).Should().BeFalse();
+
+        var high = Ok(Calc.Physical(Ex5Attacker with { RangedAttack = 3900 }, Def1000, Ws("Last Stand"), 1300));
+        high.HitGroups.Should().OnlyContain(g => g.AttackCapped);
+        var low = Ok(Calc.Physical(Ex5Attacker with { RangedAttack = 3700 }, Def1000, Ws("Last Stand"), 1300));
+        low.HitGroups.Should().OnlyContain(g => !g.AttackCapped);
+        Ok(Calc.Physical(Ex5Attacker, TargetA, Ws("Last Stand"), 1300)).HitGroups.Should().OnlyContain(g => !g.AttackCapped); // cRatio 1.4
+    }
+
+    [Fact]
+    public void P14_DefenseZeroOrLess_AttackCapped()
+    {
+        var r = Ok(Calc.Physical(Ex1Attacker, Enemy("No defense", 135, 0, 1000, 280, 260), Ws("Savage Blade"), 1000));
+        r.HitGroups.Should().NotBeEmpty().And.OnlyContain(g => g.AttackCapped);
+        var rr = Ok(Calc.Physical(Ex5Attacker, Enemy("No defense", 135, 0, 1000, 280, 260), Ws("Last Stand"), 1300));
+        rr.HitGroups.Should().NotBeEmpty().And.OnlyContain(g => g.AttackCapped);
+    }
 }

@@ -17,6 +17,11 @@ public enum WsHitGroupKind { MainFirst, MainOther, OffHandFirst, OffHandOther, R
 /// <param name="DamagePerLandedHit">§4.11 "landed".</param>
 /// <param name="DamagePerSwing">Landed × hit rate.</param>
 /// <param name="ExpectedDamage">ExpectedCount × DamagePerSwing.</param>
+/// <param name="AttackCapped">
+/// Erratum P14: true when more attack (a higher cRatio) cannot raise this group's expected damage, because every pDIF draw is
+/// already at its cap (melee: no spike, LL(cRatio) ≥ capNonCrit and LL(cRatio + 1) ≥ capCrit; ranged: min(LL, UL) ≥ cap;
+/// defense' ≤ 0: true). It changes no damage value.
+/// </param>
 public sealed record WsHitGroup(
     WsHitGroupKind Kind,
     decimal ExpectedCount,
@@ -29,7 +34,8 @@ public sealed record WsHitGroup(
     decimal PdifCrit,
     decimal DamagePerLandedHit,
     decimal DamagePerSwing,
-    decimal ExpectedDamage);
+    decimal ExpectedDamage,
+    bool AttackCapped);
 
 /// <summary>The expected result of one weapon skill (spec 04 §7). Numbers are 0 / empty unless <see cref="Status"/> is Ok.</summary>
 public sealed record WsResult(

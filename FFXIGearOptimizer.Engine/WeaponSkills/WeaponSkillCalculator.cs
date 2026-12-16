@@ -365,13 +365,28 @@ public static partial class WeaponSkillCalculator
                    : w < 1.2m ? w + 0.3m
                    : w < 1.5m ? 1.25m * w
                    : w + 0.375m;
-        decimal ll = w < 1.25m ? w * 1176m / 1024m - 448m / 1024m
-                   : w < 1.51m ? 1m
-                   : w < 2.44m ? w * 1176m / 1024m - 755m / 1024m
-                   : w - 0.375m;
-        decimal s = Math.Clamp((0.5m - Math.Abs(w - 1m)) * 1.2m, 0m, 0.333m);
+        decimal ll = MeleeLL(w);
+        decimal s = MeleeSpike(w);
         return s + (1 - s) * ClampedMean(ll, ul, cap);
     }
+
+    /// <summary>§4.9.4 S3 LL table.</summary>
+    private static decimal MeleeLL(decimal w) =>
+        w < 1.25m ? w * 1176m / 1024m - 448m / 1024m
+        : w < 1.51m ? 1m
+        : w < 2.44m ? w * 1176m / 1024m - 755m / 1024m
+        : w - 0.375m;
+
+    /// <summary>§4.9.4 S3 sRatio.</summary>
+    private static decimal MeleeSpike(decimal w) => Math.Clamp((0.5m - Math.Abs(w - 1m)) * 1.2m, 0m, 0.333m);
+
+    /// <summary>
+    /// Erratum P14 (melee): more attack cannot raise the group's damage when the spike is 0 and both draws sit at their caps:
+    /// LL(cRatio) ≥ capNonCrit and LL(cRatio + 1) ≥ capCrit.
+    /// </summary>
+    internal static bool MeleeAttackCapped(decimal cRatio, decimal capNonCrit, decimal capCrit) =>
+        MeleeSpike(cRatio) == 0 && MeleeSpike(cRatio + 1) == 0
+        && MeleeLL(cRatio) >= capNonCrit && MeleeLL(cRatio + 1) >= capCrit;
 
     /// <summary>§4.9.5 ranged expected qRatio (non-crit).</summary>
     internal static decimal RangedQ(decimal c, decimal cap)
@@ -381,6 +396,16 @@ public static partial class WeaponSkillCalculator
         else if (c < 1.1m) { ul = 1m; ll = 1m; }
         else { ul = c; ll = c * 20m / 19m - 3m / 19m; }
         return ClampedMean(Math.Min(ll, ul), Math.Max(ll, ul), cap);
+    }
+
+    /// <summary>Erratum P14 (ranged): min(LL, UL) ≥ cap (§4.9.5). Crits are Qn × 1.25, so they cap with Qn.</summary>
+    internal static bool RangedAttackCapped(decimal c, decimal cap)
+    {
+        decimal ul, ll;
+        if (c < 0.9m) { ul = c * 10m / 9m; ll = c; }
+        else if (c < 1.1m) { ul = 1m; ll = 1m; }
+        else { ul = c; ll = c * 20m / 19m - 3m / 19m; }
+        return Math.Min(ll, ul) >= cap;
     }
 
     /// <summary>§4.12 / S13 base TP for a delay, before the floor.</summary>
@@ -505,17 +530,24 @@ public static partial class WeaponSkillCalculator
         // §4.9 pDIF per hand.
         decimal capN = PdifCap(mainCls, false, a.DamageLimitTrait, a.Pdl), capC = PdifCap(mainCls, true, a.DamageLimitTrait, a.Pdl);
         decimal mainRatio, mainQn, mainQc;
+        bool mainCapped, offCapped = false;
         if (CRatio(a.Attack, c.AtkMult, enemy.Defense, c.DefIgn, dLvl, 0.05m, out mainRatio))
-        { mainQn = MeleeQ(mainRatio, capN); mainQc = MeleeQ(mainRatio + 1, capC); }
-        else { mainQn = capN; mainQc = capC; }
+        {
+            mainQn = MeleeQ(mainRatio, capN); mainQc = MeleeQ(mainRatio + 1, capC);
+            mainCapped = MeleeAttackCapped(mainRatio, capN, capC);
+        }
+        else { mainQn = capN; mainQc = capC; mainCapped = true; } // P14: defense' ≤ 0
 
         decimal offRatio = 0, offQn = 0, offQc = 0;
         if (hasOff)
         {
             decimal offCapN = PdifCap(offCls, false, a.DamageLimitTrait, a.Pdl), offCapC = PdifCap(offCls, true, a.DamageLimitTrait, a.Pdl);
             if (CRatio(offAtk, c.AtkMult, enemy.Defense, c.DefIgn, dLvl, 0.05m, out offRatio))
-            { offQn = MeleeQ(offRatio, offCapN); offQc = MeleeQ(offRatio + 1, offCapC); }
-            else { offQn = offCapN; offQc = offCapC; }
+            {
+                offQn = MeleeQ(offRatio, offCapN); offQc = MeleeQ(offRatio + 1, offCapC);
+                offCapped = MeleeAttackCapped(offRatio, offCapN, offCapC);
+            }
+            else { offQn = offCapN; offQc = offCapC; offCapped = true; }
         }
 
         // §4.10–4.12 damage and TP.
@@ -527,15 +559,15 @@ public static partial class WeaponSkillCalculator
 
         var groups = new List<WsHitGroup>(4);
         decimal total = 0, swings = 0, tpReturn = 0;
-        Add(groups, WsHitGroupKind.MainFirst, 1, c.FtpFirst, baseMainFirst, hitMainFirst, critMainFirst, mainRatio, mainQn, mainQc,
+        Add(groups, WsHitGroupKind.MainFirst, 1, c.FtpFirst, baseMainFirst, hitMainFirst, critMainFirst, mainRatio, mainQn, mainQc, mainCapped,
             cdf, env, wsd, pot, tpFirst, ref total, ref swings, ref tpReturn);
-        Add(groups, WsHitGroupKind.MainOther, countMainOther, c.FtpOther, baseMainOther, hitMainOther, critMain, mainRatio, mainQn, mainQc,
+        Add(groups, WsHitGroupKind.MainOther, countMainOther, c.FtpOther, baseMainOther, hitMainOther, critMain, mainRatio, mainQn, mainQc, mainCapped,
             cdf, env, 1, pot, tpOther, ref total, ref swings, ref tpReturn);
         if (hasOff)
         {
-            Add(groups, WsHitGroupKind.OffHandFirst, offAdmitted, c.FtpOther, baseOff, hitOffFirst, critOff, offRatio, offQn, offQc,
+            Add(groups, WsHitGroupKind.OffHandFirst, offAdmitted, c.FtpOther, baseOff, hitOffFirst, critOff, offRatio, offQn, offQc, offCapped,
                 cdf, env, 1, pot, tpFirst, ref total, ref swings, ref tpReturn);
-            Add(groups, WsHitGroupKind.OffHandOther, offExtras, c.FtpOther, baseOff, hitOff, critOff, offRatio, offQn, offQc,
+            Add(groups, WsHitGroupKind.OffHandOther, offExtras, c.FtpOther, baseOff, hitOff, critOff, offRatio, offQn, offQc, offCapped,
                 cdf, env, 1, pot, tpOther, ref total, ref swings, ref tpReturn);
         }
 
@@ -592,7 +624,9 @@ public static partial class WeaponSkillCalculator
 
         var cls = ClassOf(rw.SkillType);
         decimal cap = PdifCap(cls, false, a.DamageLimitTrait, a.Pdl);
-        decimal qn = CRatio(a.RangedAttack, c.AtkMult, enemy.Defense, c.DefIgn, dLvl, 0.025m, out var ratio) ? RangedQ(ratio, cap) : cap;
+        bool defensePositive = CRatio(a.RangedAttack, c.AtkMult, enemy.Defense, c.DefIgn, dLvl, 0.025m, out var ratio);
+        decimal qn = defensePositive ? RangedQ(ratio, cap) : cap;
+        bool capped = !defensePositive || RangedAttackCapped(ratio, cap); // P14
         decimal qc = qn * 1.25m;
 
         decimal env = 1 + a.TrueShot / 100m;
@@ -604,9 +638,9 @@ public static partial class WeaponSkillCalculator
 
         var groups = new List<WsHitGroup>(2);
         decimal total = 0, swings = 0, tpReturn = 0;
-        Add(groups, WsHitGroupKind.RangedFirst, 1, c.FtpFirst, baseFirst, hit, crit, ratio, qn, qc, cdf, env, wsd, pot, tpFirst,
+        Add(groups, WsHitGroupKind.RangedFirst, 1, c.FtpFirst, baseFirst, hit, crit, ratio, qn, qc, capped, cdf, env, wsd, pot, tpFirst,
             ref total, ref swings, ref tpReturn);
-        Add(groups, WsHitGroupKind.RangedOther, ws.Hits!.Value - 1, c.FtpOther, baseOther, hit, crit, ratio, qn, qc, cdf, env, 1, pot, tpOther,
+        Add(groups, WsHitGroupKind.RangedOther, ws.Hits!.Value - 1, c.FtpOther, baseOther, hit, crit, ratio, qn, qc, capped, cdf, env, 1, pot, tpOther,
             ref total, ref swings, ref tpReturn);
 
         return new WsResult(WsStatus.Ok, null, NoFields, c.T, c.FtpFirst, c.FtpOther, wsc, groups, swings, total, tpReturn,
@@ -642,7 +676,7 @@ public static partial class WeaponSkillCalculator
     // ================================================================ §4.11 one group
 
     private static void Add(List<WsHitGroup> groups, WsHitGroupKind kind, decimal count, decimal ftp, int baseDamage, int hitRate,
-        int critRate, decimal ratio, decimal qn, decimal qc, decimal cdf, decimal env, decimal wsd, decimal pot, int tpPerSwing,
+        int critRate, decimal ratio, decimal qn, decimal qc, bool attackCapped, decimal cdf, decimal env, decimal wsd, decimal pot, int tpPerSwing,
         ref decimal total, ref decimal swings, ref decimal tpReturn)
     {
         if (count <= 0) return;
@@ -651,7 +685,7 @@ public static partial class WeaponSkillCalculator
         decimal landed = baseDamage * critMix * env * wsd * pot;
         decimal perSwing = landed * hitRate / 100m;
         decimal expected = count * perSwing;
-        groups.Add(new WsHitGroup(kind, count, ftp, baseDamage, hitRate, critRate, ratio, qn, qc, landed, perSwing, expected));
+        groups.Add(new WsHitGroup(kind, count, ftp, baseDamage, hitRate, critRate, ratio, qn, qc, landed, perSwing, expected, attackCapped));
         total += expected;
         swings += count;
         tpReturn += count * hitRate / 100m * tpPerSwing;

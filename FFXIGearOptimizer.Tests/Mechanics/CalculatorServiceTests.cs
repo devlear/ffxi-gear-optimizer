@@ -99,6 +99,33 @@ public class CalculatorServiceTests
         stormed.Damage.Should().BeGreaterThan(calm.Damage, "a Dark storm is weather of the weapon skill's element");
     }
 
+    private static EnemyDto SoftTarget() => ApexBat() with { Name = "Soft Target", Defense = 100 };
+
+    [Fact]
+    public async Task PhysicalWs_AttackCapped_OnlyWhenMoreAttackCannotHelp()
+    {
+        var bat = await Service().CalculateWsAsync(new WsCalculationRequest("WAR", "SAM", SavageSet, ApexBat(), "Savage Blade", 2000));
+        var soft = await Service().CalculateWsAsync(new WsCalculationRequest("WAR", "SAM", SavageSet, SoftTarget(), "Savage Blade", 2000));
+
+        bat.AttackCapped.Should().BeFalse();
+        soft.Status.Should().Be(CalculationStatus.Ok, soft.Reason);
+        soft.AttackCapped.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task AttackCapped_WarcryAddsNothing_AriaOfPassionStillAdds()
+    {
+        var plain = await Service().CalculateWsAsync(new WsCalculationRequest("WAR", "SAM", SavageSet, SoftTarget(), "Savage Blade", 2000));
+        var warcry = await Service().CalculateWsAsync(new WsCalculationRequest("WAR", "SAM", SavageSet, SoftTarget(), "Savage Blade", 2000,
+            new BuffState { Warcry = true }));
+        var aria = await Service().CalculateWsAsync(new WsCalculationRequest("WAR", "SAM", SavageSet, SoftTarget(), "Savage Blade", 2000,
+            new BuffState { Song1 = "Aria of Passion", SongPlus = 9 }));
+
+        warcry.Damage.Should().Be(plain.Damage, "the attack ratio is already past the cap");
+        aria.Damage.Should().BeGreaterThan(plain.Damage, "Physical Damage Limit raises the cap");
+        aria.Warnings.Should().BeEmpty();
+    }
+
     [Fact]
     public async Task MightyStrikes_ReachesTheWeaponSkill()
     {

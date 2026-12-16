@@ -64,6 +64,11 @@
     <div class="cc-chips">
         <span class="cc-chip @(dr.PhysicalCapped ? "ok" : "")">@(dr.PhysicalCapped ? "Physical DT capped 50%" : $"Physical DT {dr.Physical}% of 50%")</span>
         <span class="cc-chip @(dr.MagicCapped ? "ok" : "")">@(dr.MagicCapped ? "Magic DT capped 50%" : $"Magic DT {dr.Magic}% of 50%")</span>
+        @if (Estimates.Ws is { AttackCapped: true })
+        {
+            <span class="cc-chip ok cc-ws-capped"
+                  title="Your attack is past this weapon skill's damage cap on this target. Attack buffs and defense-down debuffs won't raise WS Damage; Physical Damage Limit, WS damage, TP Bonus and stat buffs still can.">WS attack capped</span>
+        }
     </div>
 
     <EngineWarningList Warnings="State.EngineWarnings" Title="The stats leave out:" Class="mt-2" />
