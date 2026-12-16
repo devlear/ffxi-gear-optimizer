@@ -1,92 +1,82 @@
 using AwesomeAssertions;
-using FFXIGearOptimizer.Core.GearSets;
 using FFXIGearOptimizer.Core.PlayerConfig;
 
 namespace FFXIGearOptimizer.Tests.Player;
 
 public class GearExclusionsTests
 {
-    private static readonly List<GearSetDefinition> Defs = new()
-    {
-        new GearSetDefinition
-        {
-            SetName = "Clemency",
-            OneRankOwned = true,
-            Pieces = new()
-            {
-                new GearPieceDefinition { Slot = "hands", Variants = new() { "Clemency Kote", "Clemency Kote (R30)" } }
-            }
-        }
-    };
-
     private static readonly IReadOnlySet<GearOwnershipStatus> OwnedOnly = new HashSet<GearOwnershipStatus> { GearOwnershipStatus.Owned };
 
-    private static Character OwnsR0() => new()
+    private static Character With(params (string Name, GearOwnershipStatus Status)[] items) => new()
     {
         Name = "Test",
-        GearOwnership = new() { new() { ItemName = "Clemency Kote", Status = GearOwnershipStatus.Owned } }
+        GearOwnership = items.Select(i => new GearPieceOwnership { ItemName = i.Name, Status = i.Status }).ToList()
     };
 
-    [Fact]
-    public void Build_IncludesIgnored_WithFilterOff()
-    {
-        var excluded = GearExclusions.Build(OwnsR0(), useInventoryFilter: false, OwnedOnly, Defs, ["Moonshade Earring"]);
+    private static Character OwnsR0() => With(("Clemency Kote", GearOwnershipStatus.Owned));
 
-        excluded.Should().BeEquivalentTo("Moonshade Earring");
+    [Fact]
+    public void Build_FilterOff_IncludedNull_ExcludedIsIgnored()
+    {
+        var filter = GearExclusions.Build(OwnsR0(), useInventoryFilter: false, OwnedOnly, ["Moonshade Earring"]);
+
+        filter.Included.Should().BeNull();
+        filter.Excluded.Should().BeEquivalentTo("Moonshade Earring");
     }
 
     [Fact]
-    public void Build_IncludesIgnored_WithFilterOn()
+    public void Build_FilterOn_IncludedIsMarkedWithChosenStatus()
     {
-        var excluded = GearExclusions.Build(OwnsR0(), useInventoryFilter: true, OwnedOnly, Defs, ["Moonshade Earring"]);
+        var character = With(("Clemency Kote", GearOwnershipStatus.Owned), ("Nyame Helm", GearOwnershipStatus.Wanted));
 
-        excluded.Should().BeEquivalentTo("Moonshade Earring", "Clemency Kote (R30)");
+        var filter = GearExclusions.Build(character, useInventoryFilter: true, OwnedOnly, []);
+
+        filter.Included.Should().BeEquivalentTo("Clemency Kote");
     }
 
     [Fact]
-    public void Build_FilterOn_ExcludesTrackedUnowned()
+    public void Build_FilterOn_ExcludedIsOnlyIgnored()
     {
-        var excluded = GearExclusions.Build(OwnsR0(), useInventoryFilter: true, OwnedOnly, Defs, []);
+        var filter = GearExclusions.Build(OwnsR0(), useInventoryFilter: true, OwnedOnly, []);
 
-        excluded.Should().BeEquivalentTo("Clemency Kote (R30)");
+        filter.Excluded.Should().BeNull();
     }
 
     [Fact]
-    public void Build_FilterOn_NoCharacter_OnlyIgnored()
+    public void Build_FilterOn_NoCharacter_IncludedNull()
     {
-        var excluded = GearExclusions.Build(null, useInventoryFilter: true, OwnedOnly, Defs, ["Moonshade Earring"]);
+        var filter = GearExclusions.Build(null, useInventoryFilter: true, OwnedOnly, ["X"]);
 
-        excluded.Should().BeEquivalentTo("Moonshade Earring");
+        filter.Included.Should().BeNull();
+        filter.Excluded.Should().BeEquivalentTo("X");
     }
 
     [Fact]
-    public void Build_ReturnsNull_WhenNothingExcluded()
+    public void Build_FilterOn_NothingMarked_IncludedEmpty()
     {
-        GearExclusions.Build(OwnsR0(), useInventoryFilter: false, OwnedOnly, Defs, []).Should().BeNull();
+        var filter = GearExclusions.Build(With(), useInventoryFilter: true, OwnedOnly, []);
+
+        filter.Included.Should().NotBeNull().And.BeEmpty();
     }
 
     [Fact]
-    public void IgnoredFor_NoCharacter_UsesSessionSet()
+    public void Build_IgnoredAndOwned_StaysExcluded()
     {
+        var filter = GearExclusions.Build(OwnsR0(), useInventoryFilter: true, OwnedOnly, ["Clemency Kote"]);
+
+        filter.Excluded.Should().Contain("Clemency Kote");
+        filter.Included.Should().Contain("Clemency Kote");
+    }
+
+    [Fact]
+    public void IgnoredFor_UsesCharacterList_OrSessionSet()
+    {
+        var character = With();
+        character.IgnoredItems.Add("A");
         var state = new OptimizerState();
+        state.SessionIgnoredItems.Add("B");
 
-        GearExclusions.IgnoredFor(null, state).Add("Moonshade Earring");
-
-        state.SessionIgnoredItems.Should().Contain("moonshade earring");
-    }
-
-    [Fact]
-    public void IgnoredFor_Character_UsesCharacterList_NotSession()
-    {
-        var state = new OptimizerState();
-        state.SessionIgnoredItems.Add("Session Item");
-        var a = new Character { Name = "A" };
-        var b = new Character { Name = "B" };
-
-        GearExclusions.IgnoredFor(a, state).Add("Clemency Kote (R30)");
-
-        GearExclusions.IgnoredFor(a, state).Should().Equal("Clemency Kote (R30)");
-        GearExclusions.IgnoredFor(b, state).Should().BeEmpty();
-        state.SessionIgnoredItems.Should().Equal("Session Item");
+        GearExclusions.IgnoredFor(character, state).Should().BeEquivalentTo("A");
+        GearExclusions.IgnoredFor(null, state).Should().BeEquivalentTo("B");
     }
 }

@@ -117,6 +117,8 @@
             </MudExpansionPanel>
         }
     </MudExpansionPanels>
+
+    <AllItemsList @ref="_allItems" Character="Character" SetDefs="_setDefs" Changed="StateHasChanged" />
 </div>
 
 @code {
@@ -142,15 +144,7 @@
         await Task.Delay(1);
         try
         {
-            var lookup = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-            foreach (var item in await GearService.GetAllEquipment())
-            {
-                if (item.IconId <= 0) continue;
-                lookup.TryAdd(item.Name, item.IconId);
-                foreach (var alias in item.Aliases ?? [])
-                    lookup.TryAdd(alias, item.IconId);
-            }
-            _iconLookup = lookup;
+            await LoadEquipmentAsync();
         }
         catch
         {
@@ -163,6 +157,26 @@
     {
         if (open) _openSets.Add(setName);
         else _openSets.Remove(setName);
+    }
+
+    private Dictionary<string, string> _canonicalNames = new(StringComparer.OrdinalIgnoreCase);
+
+    private async Task LoadEquipmentAsync()
+    {
+        var lookup = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        var canonical = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var item in await GearService.GetAllEquipment())
+        {
+            canonical.TryAdd(item.Name, item.Name);
+            foreach (var alias in item.Aliases ?? [])
+                canonical.TryAdd(alias, item.Name);
+            if (item.IconId <= 0) continue;
+            lookup.TryAdd(item.Name, item.IconId);
+            foreach (var alias in item.Aliases ?? [])
+                lookup.TryAdd(alias, item.IconId);
+        }
+        _iconLookup = lookup;
+        _canonicalNames = canonical;
     }
 
     private int GetIconId(string itemName) =>
@@ -228,7 +242,10 @@
     {
         CharacterState.CycleOwnership(Character, itemName, _setDefs);
         await CharacterState.SaveAsync();
+        _allItems?.Refresh();
     }
+
+    private AllItemsList? _allItems;
 
     private bool PickedFilesMode => GearSwapSource.Mode == GearSwapSourceMode.PickedFiles;
 
@@ -295,7 +312,11 @@
                             foundNames.Add(slot.ItemName);
             }
 
-            var added = CharacterState.ApplyScanResults(Character, foundNames, _setDefs);
+            if (_canonicalNames.Count == 0) await LoadEquipmentAsync();
+            var canonicalFound = foundNames.Select(n => _canonicalNames.TryGetValue(n, out var c) ? c : n);
+            var known = _canonicalNames.Values.ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var added = CharacterState.ApplyScanResults(Character, canonicalFound, _setDefs, known);
+            _allItems?.Refresh();
             await CharacterState.SaveAsync();
             _scanMessage = $"Scan complete — {added} item{(added == 1 ? "" : "s")} marked Owned.";
             if (unreadable.Count > 0)

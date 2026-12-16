@@ -51,6 +51,40 @@ public class GearBuilderSearchTests
     private static string? NameIn(BuilderResult r, string slot) => r.BestSet.GetValueOrDefault(slot)?.Name;
 
     [Fact]
+    public async Task Build_IncludedItemNames_LimitsCandidates()
+    {
+        var items = new Dictionary<string, List<GearItem>>
+        {
+            ["head"] = [Item("H1", "Head", meva: 50), Item("H2", "Head", meva: 80)],
+            ["body"] = [Item("B1", "Body", meva: 60), Item("B2", "Body", meva: 120)],
+        };
+        var request = Request([new("Magic Evasion", StatGoalKind.Maximize)]) with { IncludedItemNames = ["H1", "B1"] };
+
+        var result = await Run(Service(items), request);
+
+        NameIn(result, "head").Should().Be("H1");
+        NameIn(result, "body").Should().Be("B1");
+    }
+
+    [Fact]
+    public async Task Build_IncludedItemNames_WarnsEmptyUnlockedSlots_NotLocked()
+    {
+        var items = new Dictionary<string, List<GearItem>>
+        {
+            ["main"] = [Item("M1", "Weapon", meva: 5)],
+            ["ammo"] = [Item("A1", "Ammo", meva: 5)],
+            ["head"] = [Item("H1", "Head", meva: 50)],
+        };
+        var locked = new Dictionary<string, GearItem?> { ["main"] = null, ["sub"] = null };
+        var request = Request([new("Magic Evasion", StatGoalKind.Maximize)], locked) with { IncludedItemNames = ["H1"] };
+
+        var result = await Run(Service(items), request);
+
+        result.Warnings.Should().Contain("No marked items for: Ammo");
+        result.Warnings.Should().NotContain(w => w.Contains("Main") || w.Contains("Sub"));
+    }
+
+    [Fact]
     public async Task Build_HitsCapsThenMaximizesMeva()
     {
         var items = new Dictionary<string, List<GearItem>>

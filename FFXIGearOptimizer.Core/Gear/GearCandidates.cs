@@ -15,10 +15,15 @@ public static class GearCandidates
     public static HashSet<string>? Excluded(IReadOnlyCollection<string>? names) =>
         names is { Count: > 0 } ? new HashSet<string>(names, StringComparer.OrdinalIgnoreCase) : null;
 
-    public static List<GearItem> For(IEnumerable<GearItem?> items, string slot, string job, HashSet<string>? excluded, GearAvailability? availability) =>
+    public static HashSet<string>? Included(IReadOnlyCollection<string>? names) =>
+        names == null ? null : new HashSet<string>(names, StringComparer.OrdinalIgnoreCase);
+
+    public static List<GearItem> For(IEnumerable<GearItem?> items, string slot, string job, HashSet<string>? excluded, GearAvailability? availability,
+        HashSet<string>? included = null) =>
         items.OfType<GearItem>()
             .Where(i => IsWearable(i, slot, job))
             .Where(i => excluded == null || !excluded.Contains(i.Name))
+            .Where(i => included == null || included.Contains(i.Name))
             .Where(i => availability?.Allows(i) ?? true)
             .ToList();
 }

@@ -118,6 +118,7 @@ public class OptimizationService : IOptimizationService
         public HillClimbRun? Run { get; set; }
         public Dictionary<string, List<GearItem>>? Candidates { get; set; }
         public Dictionary<string, int>? CandidatesBefore { get; set; }
+        public string? FilterWarning { get; set; }
     }
 
     private Task CountEvaluation()
@@ -162,6 +163,7 @@ public class OptimizationService : IOptimizationService
         var totals = scorer.Evaluator.Totals(raw).ToList();
         var met = scorer.Evaluator.IsFeasible(raw);
         var warnings = runStats.Explain(search.BestSet).Select(w => w.ToString()).ToList();
+        if (search.FilterWarning is { } filterWarning) warnings.Add(filterWarning);
         if (!met)
             warnings.Add("No set found that meets: "
                 + string.Join(", ", totals.Where(t => !t.Met).Select(t => BuilderResultSummary.DisplayName(t.StatId))));
@@ -209,11 +211,13 @@ public class OptimizationService : IOptimizationService
         bool hasDualWield = await _traitService.HasDualWieldAsync(mainJob, request.MainJobLevel + request.MasterLevel, subJob, subJobLevel);
 
         var seedExcluded = GearCandidates.Excluded(request.ExcludedItemNames);
+        var included = GearCandidates.Included(request.IncludedItemNames);
         foreach (var slot in AllSlots)
         {
             if (bestSet[slot] is not { } seeded || request.LockedSlots.Contains(slot, StringComparer.OrdinalIgnoreCase)) continue;
             if ((request.Availability is { } availability && !availability.Allows(seeded))
-                || (seedExcluded?.Contains(seeded.Name) ?? false))
+                || (seedExcluded?.Contains(seeded.Name) ?? false)
+                || (included != null && !included.Contains(seeded.Name)))
                 bestSet[slot] = null;
         }
 
@@ -229,13 +233,20 @@ public class OptimizationService : IOptimizationService
         var excluded = GearCandidates.Excluded(request.ExcludedItemNames);
 
         var candidates = new Dictionary<string, List<GearItem>>();
+        var filteredBefore = new Dictionary<string, int>();
+        var filteredAfter = new Dictionary<string, int>();
         foreach (var slot in AllSlots)
         {
             if (request.LockedSlots.Contains(slot, StringComparer.OrdinalIgnoreCase)) continue;
 
             if (pacer != null) await pacer.YieldAsync();
             var items = await _gearService.GetEquipmentBySlot(slot);
-            candidates[slot] = GearCandidates.For(items, slot, mainJob, excluded, request.Availability);
+            candidates[slot] = GearCandidates.For(items, slot, mainJob, excluded, request.Availability, included);
+            if (included != null)
+            {
+                filteredBefore[slot] = GearCandidates.For(items, slot, mainJob, excluded, request.Availability).Count;
+                filteredAfter[slot] = candidates[slot].Count;
+            }
 
             candidates[slot].Add(null!);
         }
@@ -244,6 +255,7 @@ public class OptimizationService : IOptimizationService
 
         var candidatesBefore = candidates.ToDictionary(kv => kv.Key, kv => kv.Value.Count);
         search.CandidatesBefore = candidatesBefore;
+        search.FilterWarning = GearFilterWarnings.EmptySlots(filteredBefore, filteredAfter);
         search.Candidates = candidates;
 
         var context = baseContext with { Candidates = SearchOrder(candidates) };

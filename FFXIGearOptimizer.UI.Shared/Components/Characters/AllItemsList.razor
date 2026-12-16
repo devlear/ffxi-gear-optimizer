@@ -1,0 +1,227 @@
+@using FFXIGearOptimizer.Core.GearSets
+@using FFXIGearOptimizer.Core.PlayerConfig
+@using FFXIGearOptimizer.Core.Gear.Services
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+@implements IDisposable
+@inject CharacterState CharacterState
+@inject IGearService GearService
+
+<section class="cc-all-items">
+    <button type="button" class="cc-all-head" @onclick="ToggleOpen" aria-expanded="@_open">
+        <span class="cc-all-caret">@(_open ? "▾" : "▸")</span>
+        <span class="cc-all-title">All items</span>
+        @if (_rows != null)
+        {
+            <span class="cc-all-count">Showing @_filtered.Count.ToString("N0") of @_rows.Count.ToString("N0")</span>
+        }
+    </button>
+
+    @if (_open)
+    {
+        @if (_rows == null)
+        {
+            <div class="cc-all-loading">Loading items…</div>
+        }
+        else
+        {
+            <div class="cc-all-controls">
+                <input type="search" class="cc-all-search" placeholder="Search items or versions (e.g. R20B)"
+                       value="@_search" @oninput="OnSearchInput" aria-label="Search all items" />
+                <select class="cc-all-status" value="@_status" @onchange="OnStatusChanged" aria-label="Status filter">
+                    <option value="@StatusFilter.All">All</option>
+                    <option value="@StatusFilter.Owned">Owned</option>
+                    <option value="@StatusFilter.WorkingOn">Working On</option>
+                    <option value="@StatusFilter.Wanted">Wanted</option>
+                    <option value="@StatusFilter.Untracked">Untracked</option>
+                </select>
+            </div>
+            <div class="cc-all-slots">
+                @foreach (var slot in SlotLabels)
+                {
+                    var on = _slots.Contains(slot);
+                    <button type="button" class="cc-all-slot @(on ? "on" : "")" aria-pressed="@on" @onclick="() => ToggleSlot(slot)">@slot</button>
+                }
+            </div>
+            <div class="cc-all-list">
+                <Virtualize Items="_filtered" ItemSize="40" Context="row" OverscanCount="10">
+                    <div class="cc-all-row" @key="row">
+                        @if (row.IconId > 0)
+                        {
+                            <img class="cc-all-icon" src="_content/FFXIGearOptimizer.UI.Shared/icon/@(row.IconId).png" alt="" loading="lazy" />
+                        }
+                        else
+                        {
+                            <span class="cc-all-icon"></span>
+                        }
+                        <span class="cc-all-name" title="@row.BaseName">@row.BaseName</span>
+                        <span class="cc-all-slot-label">@row.Slot</span>
+                        <span class="cc-all-chips">
+                            @foreach (var variant in row.Variants)
+                            {
+                                var status = StatusOf(variant);
+                                <button type="button" class="cc-own-chip @ChipClass(status)" title="@($"{variant} | {StatusLabel(status)} (click to cycle)")"
+                                        @onclick="() => Cycle(variant)">@AllItemsIndex.VariantLabel(row.BaseName, variant)</button>
+                            }
+                        </span>
+                    </div>
+                </Virtualize>
+                @if (_filtered.Count == 0)
+                {
+                    <div class="cc-all-empty">No items match.</div>
+                }
+            </div>
+        }
+    }
+</section>
+
+<style>
+    .cc-all-items { margin-top: 16px; border: 1px solid #d9dee8; border-radius: 8px; background: #fff; }
+    .cc-all-head { display: flex; align-items: center; gap: 8px; width: 100%; padding: 12px 16px; background: none; border: 0; cursor: pointer; text-align: left; font: inherit; }
+    .cc-all-title { font-weight: 600; font-size: 15px; color: #1b2230; }
+    .cc-all-count { margin-left: auto; font-size: 12px; color: #5a6576; }
+    .cc-all-caret { width: 12px; color: #5a6576; }
+    .cc-all-loading, .cc-all-empty { padding: 12px 16px; color: #5a6576; font-size: 13px; }
+    .cc-all-controls { display: flex; gap: 8px; padding: 0 16px 8px; }
+    .cc-all-search { flex: 1; min-width: 0; padding: 6px 10px; border: 1px solid #c8cfdb; border-radius: 6px; font: inherit; font-size: 14px; }
+    .cc-all-status { padding: 6px 8px; border: 1px solid #c8cfdb; border-radius: 6px; font: inherit; font-size: 14px; background: #fff; }
+    .cc-all-slots { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 16px 8px; }
+    .cc-all-slot { padding: 2px 10px; border: 1px solid #c8cfdb; border-radius: 999px; background: #fff; font-size: 12px; cursor: pointer; color: #1b2230; }
+    .cc-all-slot.on { background: #3f51b5; border-color: #3f51b5; color: #fff; }
+    .cc-all-list { height: 480px; overflow-y: auto; border-top: 1px solid #eef1f6; }
+    .cc-all-row { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-bottom: 1px solid #f2f4f8; box-sizing: border-box; }
+    .cc-all-icon { width: 24px; height: 24px; flex-shrink: 0; image-rendering: pixelated; }
+    .cc-all-name { width: 220px; flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+    .cc-all-slot-label { width: 70px; flex-shrink: 0; font-size: 11px; color: #5a6576; }
+    .cc-all-chips { display: flex; gap: 4px; overflow-x: auto; white-space: nowrap; flex: 1 1 0; width: 0; min-width: 0; scrollbar-width: thin; }
+    .cc-own-chip { padding: 2px 8px; border-radius: 999px; border: 1px solid #c8cfdb; background: #eef0f4; color: #1b2230; font-size: 12px; cursor: pointer; flex-shrink: 0; }
+    .cc-own-chip.wanted { background: #ff9800; border-color: #ff9800; color: #fff; }
+    .cc-own-chip.workingon { background: #2196f3; border-color: #2196f3; color: #fff; }
+    .cc-own-chip.owned { background: #4caf50; border-color: #4caf50; color: #fff; }
+</style>
+
+@code {
+    [Parameter, EditorRequired] public Character Character { get; set; } = default!;
+    [Parameter] public List<GearSetDefinition> SetDefs { get; set; } = new();
+    [Parameter] public EventCallback Changed { get; set; }
+
+    private static readonly string[] SlotLabels =
+        ["Head", "Body", "Hands", "Legs", "Feet", "Neck", "Waist", "Ear", "Ring", "Back", "Ammo", "Ranged", "Weapons", "Shield/Grip"];
+
+    private static readonly (string Label, string Slot)[] Sources =
+    [
+        ("Head", "head"), ("Body", "body"), ("Hands", "hands"), ("Legs", "legs"), ("Feet", "feet"), ("Neck", "neck"),
+        ("Waist", "waist"), ("Ear", "ear1"), ("Ring", "ring1"), ("Back", "back"), ("Ammo", "ammo"), ("Ranged", "ranged"),
+        ("Weapons", "main"), ("Shield/Grip", "sub"),
+    ];
+
+    private bool _open;
+    private IReadOnlyList<AllItemsRow>? _rows;
+    private List<AllItemsRow> _filtered = new();
+    private readonly HashSet<string> _slots = new();
+    private string _search = "";
+    private StatusFilter _status = StatusFilter.All;
+    private Dictionary<string, GearOwnershipStatus> _statusByName = new(StringComparer.OrdinalIgnoreCase);
+    private CancellationTokenSource? _debounce;
+
+    private Character? _shownCharacter;
+
+    protected override void OnParametersSet()
+    {
+        if (ReferenceEquals(_shownCharacter, Character))
+        {
+            RefreshStatuses();
+            return;
+        }
+        _shownCharacter = Character;
+        ApplyFilter();
+    }
+
+    private async Task ToggleOpen()
+    {
+        _open = !_open;
+        if (_open && _rows == null) await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        var items = new List<(string, FFXIGearOptimizer.Core.Models.GearItem)>();
+        var mainNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (label, slot) in Sources)
+        {
+            var slotItems = (await GearService.GetEquipmentBySlot(slot)).ToList();
+            if (slot == "main") mainNames.UnionWith(slotItems.Select(i => i.Name));
+            if (slot == "sub") slotItems = slotItems.Where(i => !mainNames.Contains(i.Name)).ToList();
+            items.AddRange(slotItems.Select(i => (label, i)));
+        }
+        _rows = AllItemsIndex.Build(items);
+        ApplyFilter();
+    }
+
+    private void RefreshStatuses() =>
+        _statusByName = Character.GearOwnership
+            .GroupBy(o => o.ItemName, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.First().Status, StringComparer.OrdinalIgnoreCase);
+
+    private GearOwnershipStatus? StatusOf(string name) =>
+        _statusByName.TryGetValue(name, out var s) ? s : null;
+
+    private void ApplyFilter()
+    {
+        RefreshStatuses();
+        _filtered = _rows == null ? new() : AllItemsIndex.Filter(_rows, _search, _slots, _status, StatusOf);
+    }
+
+    private async Task OnSearchInput(ChangeEventArgs e)
+    {
+        _search = e.Value?.ToString() ?? "";
+        _debounce?.Cancel();
+        var cts = _debounce = new CancellationTokenSource();
+        try { await Task.Delay(250, cts.Token); }
+        catch (TaskCanceledException) { return; }
+        ApplyFilter();
+    }
+
+    private void OnStatusChanged(ChangeEventArgs e)
+    {
+        if (Enum.TryParse<StatusFilter>(e.Value?.ToString(), out var s)) _status = s;
+        ApplyFilter();
+    }
+
+    private void ToggleSlot(string slot)
+    {
+        if (!_slots.Remove(slot)) _slots.Add(slot);
+        ApplyFilter();
+    }
+
+    private async Task Cycle(string name)
+    {
+        CharacterState.CycleOwnership(Character, name, SetDefs);
+        await CharacterState.SaveAsync();
+        RefreshStatuses();
+        await Changed.InvokeAsync();
+    }
+
+    public void Refresh()
+    {
+        RefreshStatuses();
+        StateHasChanged();
+    }
+
+    private static string ChipClass(GearOwnershipStatus? status) => status switch
+    {
+        GearOwnershipStatus.Wanted => "wanted",
+        GearOwnershipStatus.WorkingOn => "workingon",
+        GearOwnershipStatus.Owned => "owned",
+        _ => ""
+    };
+
+    private static string StatusLabel(GearOwnershipStatus? status) => status switch
+    {
+        GearOwnershipStatus.Wanted => "Wanted",
+        GearOwnershipStatus.WorkingOn => "Working On",
+        GearOwnershipStatus.Owned => "Owned",
+        _ => "Untracked"
+    };
+
+    public void Dispose() => _debounce?.Cancel();
+}

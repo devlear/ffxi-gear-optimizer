@@ -235,11 +235,12 @@ public class CharacterState
     }
 
     public int ApplyScanResults(Character character, IEnumerable<string> foundItemNames,
-                                List<GearSetDefinition> setDefinitions)
+                                List<GearSetDefinition> setDefinitions, IReadOnlySet<string>? knownItemNames = null)
     {
         var knownVariants = new HashSet<string>(
             setDefinitions.SelectMany(s => s.Pieces).SelectMany(p => p.Variants),
             StringComparer.OrdinalIgnoreCase);
+        if (knownItemNames != null) knownVariants.UnionWith(knownItemNames);
 
         var existingNames = new HashSet<string>(
             character.GearOwnership.Select(o => o.ItemName),

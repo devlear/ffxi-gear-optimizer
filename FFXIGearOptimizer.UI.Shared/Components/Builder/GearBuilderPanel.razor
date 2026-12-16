@@ -181,6 +181,15 @@
         }
     </div>
 
+    @if (FilterNothingMarked is { } nothingMarked)
+    {
+        <MudAlert Severity="Severity.Warning" Dense="true" Class="mb-3 cc-filter-notice">@nothingMarked</MudAlert>
+    }
+    else if (FilterOnlySetPieces is { } onlySets)
+    {
+        <MudAlert Severity="Severity.Info" Dense="true" Class="mb-3 cc-filter-notice">@onlySets</MudAlert>
+    }
+
     @if (IgnoredItems.Count > 0)
     {
         <div class="cc-ignored mb-3">
@@ -429,6 +438,24 @@
     private bool _ignoreRangedSlots = true;
     private string? _error;
 
+    private List<GearSetDefinition> _setDefs = new();
+
+    private string? FilterNothingMarked =>
+        OptimizerState.UseCharacterGearFilter && CharacterState.ActiveCharacter is { } c
+            ? GearFilterNotice.NothingMarked(c, OptimizerState.GearFilterStatuses)
+            : null;
+
+    private string? FilterOnlySetPieces =>
+        OptimizerState.UseCharacterGearFilter && CharacterState.ActiveCharacter is { } c && _setDefs.Count > 0
+            ? GearFilterNotice.OnlySetPieces(c, OptimizerState.GearFilterStatuses, _setDefs)
+            : null;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try { _setDefs = await GearSetRepo.GetAllAsync(); }
+        catch { _setDefs = new(); }
+    }
+
     protected override void OnInitialized()
     {
         _stats = BuilderStatCatalog.All.ToList();
@@ -545,13 +572,9 @@
         return false;
     }
 
-    private async Task<List<string>?> BuildExcludedItemNames()
-    {
-        var character = CharacterState.ActiveCharacter;
-        var setDefs = OptimizerState.UseCharacterGearFilter && character != null ? await GearSetRepo.GetAllAsync() : [];
-        return GearExclusions.Build(character, OptimizerState.UseCharacterGearFilter, OptimizerState.GearFilterStatuses,
-            setDefs, IgnoredItems);
-    }
+    private GearFilter BuildGearFilter() =>
+        GearExclusions.Build(CharacterState.ActiveCharacter, OptimizerState.UseCharacterGearFilter, OptimizerState.GearFilterStatuses,
+            IgnoredItems);
 
     private ICollection<string> IgnoredItems => GearExclusions.IgnoredFor(CharacterState.ActiveCharacter, OptimizerState);
 
@@ -602,6 +625,11 @@
                 _error = "Every 'At least' / 'At most' goal needs a value.";
                 return;
             }
+            if (FilterNothingMarked is { } nothingMarked)
+            {
+                _error = nothingMarked;
+                return;
+            }
 
             _result = null;
             _resultApplied = false;
@@ -620,15 +648,15 @@
             var setup = EngineCalculator.CreateSetup(PlayerState.MainJob, PlayerState.SubJob, buffs, BuildInputs.From(PlayerState));
             var statBase = BuilderStatBase.Compute(EngineCalculator, setup);
             var availability = _resultAvailability = CharacterState.CurrentAvailability;
-            var excluded = await BuildExcludedItemNames();
+            var filter = BuildGearFilter();
             var engineGoal = active.Any(r => r.Def.EngineGoal);
             var request = new BuilderRequest(
                 PlayerState.MainJob, PlayerState.SubJob, PlayerState.MainJobLevel, PlayerState.MasterLevel,
-                goals, locked, excluded, TimeBudgetMs: null,
+                goals, locked, filter.Excluded, TimeBudgetMs: null,
                 StormElement: FFXIGearOptimizer.Core.Gear.GearWeather.ActiveElement(buffs),
                 Availability: availability,
                 Spell: spell, Buffs: buffs,
-                StatBase: statBase.Base);
+                StatBase: statBase.Base, IncludedItemNames: filter.Included);
 
             var progress = new Progress<BuilderProgress>(p =>
             {
@@ -645,7 +673,7 @@
             {
                 var goalRequest = OptimizationRequestFactory.Create(
                     PlayerState, OptimizerState, CharacterState, lockedSlots.Distinct(StringComparer.OrdinalIgnoreCase).ToList(),
-                    excluded, goals, statBase.Base);
+                    filter.Excluded, goals, statBase.Base, filter.Included);
                 result = await OptimizationService.OptimizeGoalsAsync(goalRequest, progress, cts.Token);
             }
             else
