@@ -182,7 +182,26 @@ public class OptimizerState
         Buffs.Indi = ActivePartyMembers.Select(m => m.GetValue<string>("Indi", "None")).FirstOrDefault(s => s != "None") ?? "None";
         Buffs.Geo = ActivePartyMembers.Select(m => m.GetValue<string>("Geo", "None")).FirstOrDefault(s => s != "None") ?? "None";
         Buffs.Entrust = ActivePartyMembers.Select(m => m.GetValue<string>("Entrust", "None")).FirstOrDefault(s => s != "None") ?? "None";
+
+        foreach (var prop in _enhancerProps)
+            prop.SetValue(Buffs, ActivePartyMembers.Any(m => m.GetValue<bool>(prop.Name, false)));
+
+        Buffs.SongPlus = CasterPlus("SongPlus", 9, "Song1", "Song2", "Song3", "Song4", "Song5");
+        Buffs.RollPlus = CasterPlus("RollPlus", 8, "Roll1", "Roll2");
+        Buffs.GeoPlus = CasterPlus("GeoPlus", 10, "Indi", "Geo", "Entrust");
     }
+
+    private static readonly PropertyInfo[] _enhancerProps =
+        new[] { nameof(BuffState.SoulVoice), nameof(BuffState.Marcato), nameof(BuffState.CrookedCards), nameof(BuffState.Bolster), nameof(BuffState.BlazeOfGlory) }
+            .Select(n => typeof(BuffState).GetProperty(n)!)
+            .ToArray();
+
+    private int CasterPlus(string plusKey, int panelDefault, params string[] spellKeys) =>
+        ActivePartyMembers
+            .Where(m => spellKeys.Any(k => m.GetValue<string>(k, "None") != "None"))
+            .Select(m => m.GetValue(plusKey, panelDefault))
+            .DefaultIfEmpty(panelDefault)
+            .Max();
 
     public event Action? StateChanged;
     public void NotifyChanged() => StateChanged?.Invoke();
