@@ -225,6 +225,7 @@ public class InvDumpImportTests(WebApplicationFactory<Program> factory) : IClass
         var plan = PlanRows(With(), shipped, ("Sakpata's Gauntlets", "Path: A"));
 
         plan.Uncounted.Should().BeEmpty();
+        plan.ToOwn.Should().ContainSingle(o => o.Name.StartsWith("Sakpata's Gauntlets"));
     }
 
     [Fact]
@@ -236,6 +237,7 @@ public class InvDumpImportTests(WebApplicationFactory<Program> factory) : IClass
             ("Kasuga Earring +2", "System: 1 ID: 1676 Val: 0;Accuracy+20"));
 
         plan.Uncounted.Should().BeEmpty();
+        plan.ToOwn.Select(o => o.Name).Should().Contain("Lanun Gants").And.Contain(n => n.StartsWith("Kasuga Earring"));
     }
 
     [Fact]
@@ -261,5 +263,57 @@ public class InvDumpImportTests(WebApplicationFactory<Program> factory) : IClass
 
         c.CustomItems.Should().ContainSingle().Which.Should().BeSameAs(custom);
         c.GearOwnership.Should().ContainSingle(o => o.ItemName == "Herculean Boots (custom 1)" && o.Status == GearOwnershipStatus.Owned);
+    }
+
+    [Fact]
+    public async Task PetOnlyRow_DoesNotMatchHandMadeEmptyCustom()
+    {
+        var shipped = await Shipped();
+        var c = With();
+        c.CustomItems.Add(new CustomItem { Name = "Taeon Boots (custom 1)", BaseItem = "Taeon Boots" });
+
+        var plan = PlanRows(c, shipped, ("Taeon Boots", "Pet: Accuracy+20 Rng.Acc.+20;Pet: \"Dbl.Atk.\"+5"));
+
+        plan.ToOwn.Should().BeEmpty();
+        var custom = plan.NewCustom.Should().ContainSingle().Subject.Item;
+        custom.Name.Should().Be("Taeon Boots (custom 2)");
+        custom.Unread.Should().HaveCount(2);
+    }
+
+    [Fact]
+    public async Task TwoPetOnlyRows_DifferentText_TwoCustoms()
+    {
+        var shipped = await Shipped();
+
+        var plan = PlanRows(With(), shipped, ("Taeon Boots", "Pet: Accuracy+20"), ("Taeon Boots", "Pet: Haste+5"));
+
+        plan.NewCustom.Should().HaveCount(2);
+    }
+
+    [Fact]
+    public async Task SameLinesDifferentOrder_OneCustom()
+    {
+        var shipped = await Shipped();
+
+        var plan = PlanRows(With(), shipped, ("Herculean Boots", "INT+10;\"Store TP\"+7"), ("Herculean Boots", "\"Store TP\"+7;INT+10"));
+
+        plan.NewCustom.Should().ContainSingle();
+    }
+
+    [Fact]
+    public void Apply_NewCustomNameTaken_GetsNextFreeName()
+    {
+        var state = new CharacterState(new CharacterRepository(new InMemoryUserDataStore()), new PlayerState(TestStaticData.JobData()));
+        var c = With(("Herculean Boots (custom 1)", GearOwnershipStatus.Wanted));
+        var existing = new CustomItem { Name = "Herculean Boots (custom 1)", BaseItem = "Herculean Boots", Augments = new() { ["STR"] = 5 } };
+        c.CustomItems.Add(existing);
+        var incoming = new CustomItem { Name = "Herculean Boots (custom 1)", BaseItem = "Herculean Boots", Augments = new() { ["INT"] = 10 } };
+
+        state.ApplyInvDumpImport(c, [], [], [incoming], []);
+
+        c.CustomItems.Should().HaveCount(2);
+        incoming.Name.Should().Be("Herculean Boots (custom 2)");
+        c.GearOwnership.Should().ContainSingle(o => o.ItemName == "Herculean Boots (custom 1)" && o.Status == GearOwnershipStatus.Wanted);
+        c.GearOwnership.Should().ContainSingle(o => o.ItemName == "Herculean Boots (custom 2)" && o.Status == GearOwnershipStatus.Owned);
     }
 }

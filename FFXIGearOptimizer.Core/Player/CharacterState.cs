@@ -319,8 +319,9 @@ public class CharacterState
         var added = new List<string>();
         foreach (var item in newCustom)
         {
-            if (!character.CustomItems.Any(c => string.Equals(c.Name, item.Name, StringComparison.OrdinalIgnoreCase)))
-                character.CustomItems.Add(item);
+            if (character.CustomItems.Any(c => string.Equals(c.Name, item.Name, StringComparison.OrdinalIgnoreCase)))
+                item.Name = CustomItems.NextName(character, item.BaseItem);
+            character.CustomItems.Add(item);
             added.Add(item.Name);
         }
 

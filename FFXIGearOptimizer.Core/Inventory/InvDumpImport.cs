@@ -54,12 +54,13 @@ public static partial class InvDumpImport
                 continue;
             }
 
-            if (newCustom.Any(n => SameBase(n.Item, name) && string.Equals(n.Item.Source, row.Augments, StringComparison.Ordinal)))
+            var (stats, unread) = AugmentParser.Parse(row.Augments);
+            if (newCustom.Any(n => SameBase(n.Item, name)
+                                   && (string.Equals(n.Item.Source, row.Augments, StringComparison.Ordinal) || SameLines(n.Item, stats, unread))))
                 continue;
 
-            var (stats, unread) = AugmentParser.Parse(row.Augments);
             var existing = character.CustomItems.FirstOrDefault(c => SameBase(c, name) && string.Equals(c.Source, row.Augments, StringComparison.Ordinal))
-                           ?? character.CustomItems.FirstOrDefault(c => SameBase(c, name) && CustomItems.StatsEqual(c.Augments, stats));
+                           ?? character.CustomItems.FirstOrDefault(c => SameBase(c, name) && SameLines(c, stats, unread));
             if (existing != null)
             {
                 names.Add(existing.Name);
@@ -67,7 +68,7 @@ public static partial class InvDumpImport
             }
 
             var candidate = new CustomItem { BaseItem = name, Augments = stats, Unread = unread, Source = row.Augments };
-            if (MatchingPreset(shipped, name, candidate) is { } preset)
+            if (unread.Count == 0 && MatchingPreset(shipped, name, candidate) is { } preset)
             {
                 names.Add(preset);
                 continue;
@@ -111,6 +112,9 @@ public static partial class InvDumpImport
 
     private static bool SameBase(CustomItem item, string baseName) =>
         string.Equals(item.BaseItem, baseName, StringComparison.OrdinalIgnoreCase);
+
+    private static bool SameLines(CustomItem item, IReadOnlyDictionary<string, double> stats, IReadOnlyList<string> unread) =>
+        CustomItems.StatsEqual(item.Augments, stats) && item.Unread.SequenceEqual(unread, StringComparer.Ordinal);
 
     private static string? MatchingPreset(IReadOnlyList<GearItem> shipped, string baseName, CustomItem candidate)
     {
