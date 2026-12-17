@@ -28,7 +28,8 @@ public sealed partial class EngineMapping(EngineHost host)
     public GearMapping MapGear(IEnumerable<KeyValuePair<string, GearItem?>> slots)
     {
         ArgumentNullException.ThrowIfNull(slots);
-        var gear = new GearSet(Host.Data);
+        var data = Host.Data;
+        var gear = new GearSet(data);
         List<GearSlot>? emptied = null;
         List<EngineWarning>? warnings = null;
 
@@ -42,7 +43,7 @@ public sealed partial class EngineMapping(EngineHost host)
                 continue;
             }
 
-            var found = Host.FindItem(string.IsNullOrWhiteSpace(item.Name2) ? item.Name : item.Name2, slot);
+            var found = Host.FindItem(data, string.IsNullOrWhiteSpace(item.Name2) ? item.Name : item.Name2, slot);
             if (found is null)
             {
                 (emptied ??= []).Add(slot);

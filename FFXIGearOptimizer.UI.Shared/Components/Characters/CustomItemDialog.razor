@@ -1,0 +1,147 @@
+@using FFXIGearOptimizer.Core.Gear.Custom
+@using FFXIGearOptimizer.Core.PlayerConfig
+
+<MudDialog>
+    <TitleContent>
+        <div class="d-flex align-items-center gap-2">
+            <MudIcon Icon="@Icons.Material.Filled.AutoFixHigh" />
+            <MudText Typo="Typo.h6">@(IsNew ? "New custom item" : "Edit custom item")</MudText>
+        </div>
+    </TitleContent>
+    <DialogContent>
+        <MudAutocomplete T="string" Label="Base item" Value="_base" ValueChanged="OnBaseChanged"
+                         SearchFunc="SearchBases" MaxItems="50" ResetValueOnEmptyText="true" CoerceText="true"
+                         Dense="true" Margin="Margin.Dense" Variant="Variant.Outlined" Class="mb-3" />
+
+        <MudTextField T="string" Label="Name" @bind-Value="_name" Immediate="true"
+                      Margin="Margin.Dense" Variant="Variant.Outlined" Class="mb-3" />
+
+        <div class="d-flex align-items-center justify-content-between mb-1">
+            <MudText Typo="Typo.subtitle2">Augments</MudText>
+            <MudButton Size="Size.Small" Variant="Variant.Text" StartIcon="@Icons.Material.Filled.Add" OnClick="AddLine">Add stat</MudButton>
+        </div>
+        @if (_lines.Count == 0)
+        {
+            <MudText Typo="Typo.body2" Class="mud-text-secondary mb-2">No augment stats.</MudText>
+        }
+        @foreach (var line in _lines)
+        {
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <MudSelect T="string" @bind-Value="line.Key" Placeholder="Stat" Dense="true" Margin="Margin.Dense"
+                           Variant="Variant.Outlined" Style="min-width: 220px;">
+                    @foreach (var key in KeysFor(line))
+                    {
+                        <MudSelectItem T="string" Value="@key">@key</MudSelectItem>
+                    }
+                </MudSelect>
+                <MudNumericField T="int?" @bind-Value="line.Value" Placeholder="Value" Margin="Margin.Dense"
+                                 Variant="Variant.Outlined" HideSpinButtons="true" Style="max-width: 110px;" />
+                <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" aria-label="Remove stat"
+                               OnClick="() => _lines.Remove(line)" />
+            </div>
+        }
+
+        @if (_unread.Count > 0)
+        {
+            <MudText Typo="Typo.subtitle2" Class="mt-3 mb-1">Not read (@_unread.Count)</MudText>
+            <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mb-1">
+                These augment lines don't count toward any stat. Dismiss any you don't need to see.
+            </MudText>
+            @foreach (var text in _unread.ToList())
+            {
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                    <MudText Typo="Typo.body2" Class="mud-warning-text">@text</MudText>
+                    <MudIconButton Icon="@Icons.Material.Filled.Close" Size="Size.Small" aria-label="Dismiss"
+                                   OnClick="() => _unread.Remove(text)" />
+                </div>
+            }
+        }
+
+        @if (_error != null)
+        {
+            <MudAlert Severity="Severity.Error" Dense="true" Class="mt-3">@_error</MudAlert>
+        }
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Cancel</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Save">Save</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] IMudDialogInstance MudDialog { get; set; } = default!;
+    [Parameter, EditorRequired] public CustomItem Item { get; set; } = default!;
+    [Parameter, EditorRequired] public Character Character { get; set; } = default!;
+    [Parameter, EditorRequired] public IReadOnlyList<string> BaseNames { get; set; } = [];
+    [Parameter, EditorRequired] public IReadOnlySet<string> ShippedNames { get; set; } = default!;
+    [Parameter] public bool IsNew { get; set; }
+
+    private sealed class StatLine
+    {
+        public string? Key { get; set; }
+        public int? Value { get; set; }
+    }
+
+    private string? _base;
+    private string? _name;
+    private string? _defaultName;
+    private List<StatLine> _lines = new();
+    private List<string> _unread = new();
+    private string? _error;
+
+    protected override void OnInitialized()
+    {
+        _base = string.IsNullOrEmpty(Item.BaseItem) ? null : Item.BaseItem;
+        _name = Item.Name;
+        _lines = Item.Augments.Select(a => new StatLine { Key = a.Key, Value = (int)Math.Round(a.Value, MidpointRounding.AwayFromZero) }).ToList();
+        _unread = [.. Item.Unread];
+    }
+
+    private Task<IEnumerable<string>> SearchBases(string? text, CancellationToken token)
+    {
+        IEnumerable<string> found = string.IsNullOrWhiteSpace(text)
+            ? BaseNames
+            : BaseNames.Where(n => n.Contains(text.Trim(), StringComparison.OrdinalIgnoreCase));
+        return Task.FromResult(found);
+    }
+
+    private void OnBaseChanged(string? value)
+    {
+        _base = value;
+        if (string.IsNullOrEmpty(value)) return;
+        if (string.IsNullOrWhiteSpace(_name) || _name == _defaultName)
+            _name = _defaultName = CustomItems.NextName(Character, value);
+    }
+
+    private IEnumerable<string> KeysFor(StatLine line) =>
+        line.Key == null || CustomItemForm.StatKeys.Contains(line.Key)
+            ? CustomItemForm.StatKeys
+            : CustomItemForm.StatKeys.Append(line.Key);
+
+    private void AddLine() => _lines.Add(new StatLine());
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private void Save()
+    {
+        if (string.IsNullOrEmpty(_base) || !BaseNames.Contains(_base, StringComparer.OrdinalIgnoreCase))
+        {
+            _error = "Pick a base item from the list.";
+            return;
+        }
+
+        var item = CustomItemForm.Copy(Item);
+        item.BaseItem = _base;
+        item.Name = (_name ?? "").Trim();
+        item.Augments = CustomItemForm.ToAugments(_lines.Select(l => (l.Key, (double?)l.Value)));
+        item.Unread = [.. _unread];
+
+        var check = CharacterState.ValidateCustomItem(Character, item, ShippedNames);
+        if (!check.IsOk)
+        {
+            _error = check.Message;
+            return;
+        }
+        MudDialog.Close(DialogResult.Ok(item));
+    }
+}

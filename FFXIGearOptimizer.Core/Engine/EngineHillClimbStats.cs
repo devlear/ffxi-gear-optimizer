@@ -282,7 +282,7 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
         private Item? Lookup(GearItem item, GearSlot slot)
         {
             Interlocked.Increment(ref _lookups);
-            return Shown(item) is { Length: > 0 } name && !string.IsNullOrWhiteSpace(name) ? _calculator.Mapping.Host.FindItem(name, slot) : null;
+            return Shown(item) is { Length: > 0 } name && !string.IsNullOrWhiteSpace(name) ? _calculator.Mapping.Host.FindItem(_data, name, slot) : null;
         }
 
         private static string Shown(GearItem item) => string.IsNullOrWhiteSpace(item.Name2) ? item.Name : item.Name2;

@@ -59,7 +59,7 @@
     public string? SelectedSlot { get; set; }
 
     [Inject]
-    IGearService GearService { get; set; } = default!;
+    CharacterGearCatalog GearCatalog { get; set; } = default!;
 
     [Inject]
     PlayerState PlayerState { get; set; } = default!;
@@ -74,18 +74,15 @@
 
     protected override async Task OnInitializedAsync()
     {
-        // initialize from current state
         var abbr = PlayerState.MainJobAbbreviation ?? "All";
         var slot = SelectedSlot ?? "All";
         await LoadItemsAsync(abbr, slot);
 
-        // subscribe to job changes
         PlayerState.MainJobChanged += OnMainJobChanged;
     }
 
     protected override async Task OnParametersSetAsync()
     {
-        // when selected slot changes, refetch
         var abbr = PlayerState.MainJobAbbreviation ?? "All";
         var slot = SelectedSlot ?? "All";
         await LoadItemsAsync(abbr, slot);
@@ -118,11 +115,7 @@
         try
         {
             ErrorMessage = null;
-            
-            // Only clear AllItems if it's a new request to avoid flicker
-            // but for simplicity here we clear it or just let it be replaced
-            
-            var items = await GearService.GetEquipmentBySlot(slot, abbr);
+            var items = await GearCatalog.BySlotAsync(slot, abbr);
             AllItems = items.ToList();
 
             await InvokeAsync(StateHasChanged);
@@ -138,7 +131,6 @@
     {
         if (string.IsNullOrWhiteSpace(SelectedSlot))
         {
-            // no slot selected - no where to place item
             return;
         }
 
@@ -147,7 +139,6 @@
             slotState.EquippedItem = item;
         }
 
-        // Optionally close the slot selection or provide feedback
         await InvokeAsync(StateHasChanged);
     }
 }

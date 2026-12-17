@@ -28,6 +28,7 @@ public class OptimizationService : IOptimizationService
     private readonly IHillClimbEvaluator? _remote;
     private readonly IRepository<Spell>? _spellRepository;
     private readonly WeaponSkillAccess? _weaponSkills;
+    private readonly EngineHost? _engineHost;
 
     private static readonly string[] AllSlots = {
         "main", "sub", "ranged", "ammo", "head", "neck", "ear1", "ear2",
@@ -44,7 +45,8 @@ public class OptimizationService : IOptimizationService
         HillClimbEvaluatorCore? evaluatorCore = null,
         IHillClimbEvaluator? remote = null,
         IRepository<Spell>? spellRepository = null,
-        WeaponSkillAccess? weaponSkills = null)
+        WeaponSkillAccess? weaponSkills = null,
+        EngineHost? engineHost = null)
     {
         _gearService = gearService;
         _traitService = traitService;
@@ -55,6 +57,7 @@ public class OptimizationService : IOptimizationService
         _remote = remote;
         _spellRepository = spellRepository;
         _weaponSkills = weaponSkills;
+        _engineHost = engineHost;
     }
 
     internal const int DefaultCooperativeBatchSize = 32;
@@ -191,6 +194,7 @@ public class OptimizationService : IOptimizationService
     private async Task SearchAsync(HillClimbSearch search, BuffSnapshot buffs, CooperativePacer? pacer, CancellationToken ct)
     {
         var request = search.Request;
+        _engineHost?.UseCustomItems(CustomGearEntry.ForEngine(request.CustomItems));
         string mainJob = request.MainJob;
         string subJob = request.SubJob;
 
@@ -240,7 +244,8 @@ public class OptimizationService : IOptimizationService
             if (request.LockedSlots.Contains(slot, StringComparer.OrdinalIgnoreCase)) continue;
 
             if (pacer != null) await pacer.YieldAsync();
-            var items = await _gearService.GetEquipmentBySlot(slot);
+            var items = (await _gearService.GetEquipmentBySlot(slot))
+                .Concat(request.CustomItems?.Where(c => c.Fits(slot)).Select(c => c.Item) ?? []).ToList();
             candidates[slot] = GearCandidates.For(items, slot, mainJob, excluded, request.Availability, included);
             if (included != null)
             {

@@ -23,7 +23,8 @@ public sealed record BuilderRequest(string MainJob, string SubJob, int MainJobLe
     List<StatGoal> Goals, Dictionary<string, GearItem?> LockedGear,
     List<string>? ExcludedItemNames = null, int? TimeBudgetMs = null, string? StormElement = null,
     GearAvailability? Availability = null, Spell? Spell = null, BuffState? Buffs = null,
-    IReadOnlyDictionary<string, double>? StatBase = null, List<string>? IncludedItemNames = null)
+    IReadOnlyDictionary<string, double>? StatBase = null, List<string>? IncludedItemNames = null,
+    List<Mechanics.Models.CustomGearEntry>? CustomItems = null)
 {
     public const int MinTimeBudgetMs = 1;
     public const int MaxTimeBudgetMs = 60_000;

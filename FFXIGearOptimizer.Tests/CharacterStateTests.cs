@@ -414,4 +414,60 @@ public class CharacterStateTests
 
         reloaded.Characters.Single().IgnoredItems.Should().NotBeNull().And.BeEmpty();
     }
+
+    [Fact]
+    public async Task CustomItems_AreSavedWithTheCharacter()
+    {
+        var store = new InMemoryUserDataStore();
+        var state = MakeState(out _, store);
+        await state.LoadAsync();
+        var id = Guid.NewGuid();
+        state.Characters.Add(new Character
+        {
+            Name = "Saved",
+            CustomItems = { new FFXIGearOptimizer.Core.Gear.Custom.CustomItem
+            {
+                Id = id, Name = "Herculean Boots (custom 1)", BaseItem = "Herculean Boots",
+                Augments = new() { ["Accuracy"] = 10 }, Unread = ["Pet: Accuracy+1"], Source = "invdump",
+            } },
+        });
+        await state.SaveAsync();
+
+        var reloaded = MakeState(out _, store);
+        await reloaded.LoadAsync();
+
+        var c = reloaded.Characters.Single().CustomItems.Should().ContainSingle().Which;
+        c.Id.Should().Be(id);
+        c.Name.Should().Be("Herculean Boots (custom 1)");
+        c.BaseItem.Should().Be("Herculean Boots");
+        c.Augments.Should().Equal(new Dictionary<string, double> { ["Accuracy"] = 10 });
+        c.Unread.Should().Equal("Pet: Accuracy+1");
+        c.Source.Should().Be("invdump");
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("remove")]
+    public async Task Load_OldCharacterWithoutCustomItems_HasEmptyList(string? mode)
+    {
+        var store = new InMemoryUserDataStore();
+        var state = MakeState(out _, store);
+        await state.LoadAsync();
+        state.Characters.Add(new Character { Name = "Old" });
+        await state.SaveAsync();
+
+        foreach (var key in await store.ListKeysAsync(""))
+        {
+            var json = await store.GetAsync(key);
+            if (json == null || !json.Contains("ustomItems")) continue;
+            var replaced = System.Text.RegularExpressions.Regex.Replace(json, "\"[cC]ustomItems\"\\s*:\\s*\\[\\s*\\]",
+                mode == null ? "\"CustomItems\":null" : "\"Unused\":0");
+            await store.SetAsync(key, replaced);
+        }
+
+        var reloaded = MakeState(out _, store);
+        await reloaded.LoadAsync();
+
+        reloaded.Characters.Single().CustomItems.Should().NotBeNull().And.BeEmpty();
+    }
 }

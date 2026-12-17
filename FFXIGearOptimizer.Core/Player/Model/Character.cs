@@ -10,6 +10,7 @@ public class Character
     public List<CharacterJob> Jobs { get; set; } = new();
     public List<GearPieceOwnership> GearOwnership { get; set; } = new();
     public List<string> IgnoredItems { get; set; } = new();
+    public List<Gear.Custom.CustomItem> CustomItems { get; set; } = new();
 
     public Dictionary<string, int> GeneralMerits { get; set; } = new();
 

@@ -56,5 +56,21 @@ public class SavedGearSetRepository
         return removed;
     }
 
+    /// <summary>Renames an item in every saved set of one character, any job, and saves if anything changed.</summary>
+    public async Task<int> RenameItemForAsync(Guid characterId, string from, string to)
+    {
+        var sets = await GetAllAsync();
+        var changed = SavedGearSet.RenameItem(sets.Where(s => s.CharacterId == characterId), from, to);
+        if (changed > 0) await WriteAsync(sets);
+        return changed;
+    }
+
+    /// <summary>How many of one character's saved sets, any job, hold the item.</summary>
+    public async Task<int> SetsUsingAsync(Guid characterId, string name)
+    {
+        var sets = await GetAllAsync();
+        return sets.Count(s => s.CharacterId == characterId && SavedGearSet.CountUses([s], name) > 0);
+    }
+
     private Task WriteAsync(List<SavedGearSet> sets) => _store.SetAsync(Key, JsonSerializer.Serialize(sets, _options));
 }

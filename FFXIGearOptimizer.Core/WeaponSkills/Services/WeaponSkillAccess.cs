@@ -71,7 +71,6 @@ public sealed class WeaponSkillAccess
         weaponType.Equals("Archery", StringComparison.OrdinalIgnoreCase) || weaponType.Equals("Marksmanship", StringComparison.OrdinalIgnoreCase)
             ? "ranged" : "main";
 
-    // "Kusanagi" on BG Wiki is the item "Kusanagi-no-Tsurugi"; a longer name only matches at a word break ("Caliburn" is not "Caliburnus").
     private static bool IsNamed(GearItem weapon, string baseName) => Matches(weapon.Name, baseName) || Matches(weapon.Name2, baseName);
 
     private static bool Matches(string? name, string baseName) =>
@@ -113,15 +112,17 @@ public sealed class WeaponSkillAccess
 
     private Index Get()
     {
-        if (_index is { } index) return index;
+        var catalog = _catalog();
+        if (_index is { } index && ReferenceEquals(index.Catalog, catalog)) return index;
         lock (_gate)
         {
-            // Not Lazy<T>: it would cache the exception of a read before the store has loaded.
-            return _index ??= Index.Build(_catalog());
+            if (_index is { } built && ReferenceEquals(built.Catalog, catalog)) return built;
+            return _index = Index.Build(catalog);
         }
     }
 
     private sealed record Index(
+        WeaponSkillCatalog? Catalog,
         IReadOnlyList<string> Names,
         Dictionary<string, WeaponSkill> ByName,
         Dictionary<string, List<string>> ByType,
@@ -142,7 +143,7 @@ public sealed class WeaponSkillAccess
                 var weapons = ParseAccessWeapons(ws.Notes);
                 if (weapons.Count > 0) access[ws.Name] = weapons;
             }
-            return new Index(names, byName, byType, access);
+            return new Index(catalog, names, byName, byType, access);
         }
     }
 }

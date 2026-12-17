@@ -9,7 +9,7 @@
 @inject PlayerState State
 @inject CharacterState CharacterState
 @inject SavedGearSetRepository SavedSets
-@inject IGearService GearService
+@inject CharacterGearCatalog GearCatalog
 @inject IDialogService DialogService
 @inject ISnackbar Snackbar
 
@@ -207,7 +207,7 @@
             var result = await dialog.Result;
             if (result is not { Canceled: false, Data: SavedGearSet set }) return;
 
-            var catalog = await GearService.GetAllEquipment();
+            var catalog = await GearCatalog.AllAsync();
             var missing = SavedGearSets.Apply(set, State, catalog);
             if (missing.Count == 0)
                 Snackbar.Add($"Loaded the set \"{set.Name}\".", Severity.Success);

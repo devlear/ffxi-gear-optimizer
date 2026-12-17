@@ -115,7 +115,8 @@ public sealed class GearBuilderService : IGearBuilderService
                 if (!NeedsItems(slot, locked)) continue;
                 await YieldIfCooperative();
                 ct.ThrowIfCancellationRequested();
-                var items = await _gearService.GetEquipmentBySlot(slot).WaitAsync(ct);
+                var items = (await _gearService.GetEquipmentBySlot(slot).WaitAsync(ct))
+                    .Concat(request.CustomItems?.Where(c => c.Fits(slot)).Select(c => c.Item) ?? []).ToList();
                 itemsBySlot[slot] = GearCandidates.For(items, slot, mainJob, excluded, request.Availability, included);
                 if (included != null) countsBefore[slot] = GearCandidates.For(items, slot, mainJob, excluded, request.Availability).Count;
             }

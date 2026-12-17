@@ -14,12 +14,13 @@ public static partial class AllItemsIndex
     [GeneratedRegex(@" R\d{1,2}[A-D]?$")]
     private static partial Regex RankSuffix();
 
-    public static IReadOnlyList<AllItemsRow> Build(IEnumerable<(string Slot, GearItem Item)> items)
+    /// <summary>Rows of variants grouped under their base item; <paramref name="baseOf"/> names an item's base item when its name does not (a custom item).</summary>
+    public static IReadOnlyList<AllItemsRow> Build(IEnumerable<(string Slot, GearItem Item)> items, Func<GearItem, string?>? baseOf = null)
     {
         var list = items.ToList();
         var names = list.Select(x => x.Item.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
         return list
-            .GroupBy(x => (x.Slot, Base: BaseOf(x.Item.Name, names)))
+            .GroupBy(x => (x.Slot, Base: BaseOf(baseOf?.Invoke(x.Item) ?? x.Item.Name, names)))
             .Select(g =>
             {
                 var variants = g.Select(x => x.Item.Name).Distinct(StringComparer.OrdinalIgnoreCase)

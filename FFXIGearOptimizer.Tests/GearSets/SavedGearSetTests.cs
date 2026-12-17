@@ -153,6 +153,43 @@ public class SavedGearSetTests
         (await repo.GetAllAsync()).Should().HaveCount(3);
     }
 
+    [Fact]
+    public async Task Repository_RenameItemFor_RenamesOnlyThatCharactersSets_EveryJob_AndSaves()
+    {
+        var store = new InMemoryUserDataStore();
+        var repo = new SavedGearSetRepository(store);
+        foreach (var set in new[] { Set("TP", Alice), Set("Nuke", Alice, "blm"), Set("Bob TP", Bob) })
+        {
+            set.Slots["back"] = "Cape (custom 1)";
+            await repo.SaveAsync(set);
+        }
+
+        (await repo.RenameItemForAsync(Alice, "cape (custom 1)", "Cape TP")).Should().Be(2);
+
+        var reloaded = new SavedGearSetRepository(store);
+        (await reloaded.GetForAsync(Alice, "war"))[0].Slots["back"].Should().Be("Cape TP");
+        (await reloaded.GetForAsync(Alice, "blm"))[0].Slots["back"].Should().Be("Cape TP");
+        (await reloaded.GetForAsync(Bob, "war"))[0].Slots["back"].Should().Be("Cape (custom 1)");
+    }
+
+    [Fact]
+    public async Task Repository_SetsUsing_CountsThatCharactersSetsHoldingTheItem()
+    {
+        var repo = new SavedGearSetRepository(new InMemoryUserDataStore());
+        var both = Set("Both rings", Alice);
+        both.Slots["ring1"] = "My Ring";
+        both.Slots["ring2"] = "my ring";
+        var one = Set("One", Alice, "blm");
+        one.Slots["ring1"] = "My Ring";
+        var bob = Set("Bob", Bob);
+        bob.Slots["ring1"] = "My Ring";
+        foreach (var set in new[] { both, one, bob, Set("None", Alice, "drk") })
+            await repo.SaveAsync(set);
+
+        (await repo.SetsUsingAsync(Alice, "My Ring")).Should().Be(2);
+        (await repo.SetsUsingAsync(Alice, "Other")).Should().Be(0);
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData("   ")]

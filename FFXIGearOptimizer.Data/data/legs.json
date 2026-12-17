@@ -1781,7 +1781,9 @@
     ],
     "Name2": "Herculean Trousers",
     "IconId": 25842,
-    "Enmity": -4
+    "Enmity": -4,
+    "Defense": 114,
+    "HP": 38
   },
   {
     "Name": "Hizamaru Hizayoroi +2",
