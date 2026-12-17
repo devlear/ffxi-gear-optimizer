@@ -1,6 +1,7 @@
 using AwesomeAssertions;
 using FFXIGearOptimizer.Core.Data;
 using FFXIGearOptimizer.Core.Data.UserData;
+using FFXIGearOptimizer.Core.Gear;
 using FFXIGearOptimizer.Core.Gear.Custom;
 using FFXIGearOptimizer.Core.Gear.Services;
 using FFXIGearOptimizer.Core.GearSets;
@@ -181,6 +182,77 @@ public class InvDumpImportTests(WebApplicationFactory<Program> factory) : IClass
 
         plan.NewCustom.Should().BeEmpty();
         plan.ToOwn.Should().Equal(new InvDumpOwn("Rosmerta's Cape (TP)", null));
+    }
+
+    [Theory]
+    [InlineData("Visucius's Mantle", "STR+20;Accuracy+20 Attack+20;STR+10;\"Dbl.Atk.\"+10;Phys. dmg. taken-10%",
+        "Visucius's Mantle (WS STR DA, Howling Fist/Shijin Spiral)")]
+    [InlineData("Camulus's Mantle", "AGI+20;Rng.Acc.+20 Rng.Atk.+20;Rng.Acc.+10;\"Store TP\"+10;Phys. dmg. taken-10%",
+        "Camulus's Mantle (RA TP)")]
+    [InlineData("Camulus's Mantle", "AGI+20;Eva.+20 /Mag. Eva.+20;AGI+10;\"Snapshot\"+10;Phys. dmg. taken-10%",
+        "Camulus's Mantle (Snapshot)")]
+    [InlineData("Lugh's Cape", "MND+20;Eva.+20 /Mag. Eva.+20;MND+10;\"Cure\" potency +10%;Phys. dmg. taken-10%",
+        "Lugh's Cape (Cure)")]
+    [InlineData("Lugh's Cape", "HP+60;Eva.+20 /Mag. Eva.+20;HP+20;Enmity-10;Phys. dmg. taken-10%",
+        "Lugh's Cape (Idle)")]
+    public async Task PdtCapeRow_OwnsShippedPreset(string baseName, string augments, string preset)
+    {
+        var shipped = await Shipped();
+
+        var plan = PlanRows(With(), shipped, (baseName, augments));
+
+        plan.NewCustom.Should().BeEmpty();
+        plan.ToOwn.Should().Equal(new InvDumpOwn(preset, null));
+    }
+
+    private static readonly Dictionary<string, string> Wording = new()
+    {
+        ["HP"] = "HP+{0}", ["MP"] = "MP+{0}", ["STR"] = "STR+{0}", ["DEX"] = "DEX+{0}", ["VIT"] = "VIT+{0}",
+        ["AGI"] = "AGI+{0}", ["INT"] = "INT+{0}", ["MND"] = "MND+{0}", ["CHR"] = "CHR+{0}",
+        ["Accuracy"] = "Accuracy+{0}", ["Attack"] = "Attack+{0}", ["Evasion"] = "Eva.+{0}", ["Magic Evasion"] = "Mag. Eva.+{0}",
+        ["Ranged Accuracy"] = "Rng.Acc.+{0}", ["Ranged Attack"] = "Rng.Atk.+{0}",
+        ["Magic Accuracy"] = "Mag. Acc+{0}", ["Magic Damage"] = "Mag. Dmg.+{0}", ["Magic Attack"] = "\"Mag.Atk.Bns.\"+{0}",
+        ["DA"] = "\"Dbl.Atk.\"+{0}", ["Store TP"] = "\"Store TP\"+{0}", ["Weapon Skill Damage"] = "Weapon skill damage +{0}%",
+        ["Crit Rate"] = "Crit.hit rate+{0}", ["Fast Cast"] = "\"Fast Cast\"+{0}", ["Snapshot"] = "\"Snapshot\"+{0}",
+        ["Cure Potency"] = "\"Cure\" potency +{0}%", ["Regen"] = "\"Regen\"+{0}", ["Dual Wield"] = "\"Dual Wield\"+{0}",
+        ["Subtle Blow"] = "\"Subtle Blow\"+{0}", ["Gear Haste"] = "Haste+{0}%", ["Enmity"] = "Enmity{1}{0}",
+        ["PDT"] = "Phys. dmg. taken{1}{0}%", ["MDT"] = "Magic dmg. taken{1}{0}%", ["DT"] = "Damage taken{1}{0}%",
+    };
+
+    [Fact]
+    public async Task EveryShippedAmbuscadeCapePreset_MatchesItsStandardAugmentText()
+    {
+        var shipped = await Shipped();
+        var capes = CustomizableFamilies.Pieces.Where(p => p.EndsWith("Cape") || p.EndsWith("Mantle")).ToList();
+        var checkedCount = 0;
+        var failures = new List<string>();
+
+        foreach (var baseName in capes)
+        {
+            var plain = CustomItems.FindBase(shipped, baseName)!;
+            var plainStats = CustomItems.StatsOf(plain);
+            foreach (var preset in shipped.Where(i => i.Name.StartsWith(plain.Name + " (", StringComparison.OrdinalIgnoreCase)))
+            {
+                var diff = CustomItems.StatsOf(preset)
+                    .Select(kv => (kv.Key, Value: kv.Value - plainStats.GetValueOrDefault(kv.Key)))
+                    .Where(kv => kv.Value != 0)
+                    .ToList();
+                if (diff.Any(kv => !Wording.ContainsKey(kv.Key))) continue;
+
+                var text = string.Join(";", diff.Select(kv => string.Format(
+                    System.Globalization.CultureInfo.InvariantCulture, Wording[kv.Key], Math.Abs(kv.Value), kv.Value < 0 ? "-" : "+")));
+                var plan = PlanRows(With(), shipped, (baseName, text));
+                checkedCount++;
+
+                var owned = plan.ToOwn.SingleOrDefault()?.Name;
+                if (plan.NewCustom.Count > 0 || owned == null
+                    || !CustomItems.StatsEqual(CustomItems.StatsOf(shipped.First(i => i.Name == owned)), CustomItems.StatsOf(preset)))
+                    failures.Add($"{preset.Name}: {text}");
+            }
+        }
+
+        failures.Should().BeEmpty();
+        checkedCount.Should().BeGreaterThan(100);
     }
 
     [Fact]

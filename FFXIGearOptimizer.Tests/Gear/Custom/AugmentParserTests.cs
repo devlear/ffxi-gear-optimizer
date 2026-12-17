@@ -22,7 +22,32 @@ public class AugmentParserTests
         { "Enh. Mag. eff. dur. +10", new() { ["Enhancing Magic Duration"] = 10 } },
         { "STR+8;DEX+9;\"Dbl.Atk.\"+3;\"Triple Atk.\"+2",
             new() { ["STR"] = 8, ["DEX"] = 9, ["DA"] = 3, ["TA"] = 2 } },
+        { "Phys. dmg. taken-10%", new() { ["PDT"] = -10 } },
+        { "Magic dmg. taken-4%", new() { ["MDT"] = -4 } },
+        { "AGI+20;Rng.Acc.+20 Rng.Atk.+20;Rng.Acc.+10;\"Store TP\"+10;Phys. dmg. taken-10%",
+            new() { ["AGI"] = 20, ["Ranged Accuracy"] = 30, ["Ranged Attack"] = 20, ["Store TP"] = 10, ["PDT"] = -10 } },
+        { "Rng. Acc.+15 Rng. Atk.+10", new() { ["Ranged Accuracy"] = 15, ["Ranged Attack"] = 10 } },
+        { "HP+60;Eva.+20 /Mag. Eva.+20;Enmity-10;Phys. dmg. taken-10%",
+            new() { ["HP"] = 60, ["Evasion"] = 20, ["Magic Evasion"] = 20, ["Enmity"] = -10, ["PDT"] = -10 } },
+        { "Enmity+7", new() { ["Enmity"] = 7 } },
+        { "\"Snapshot\"+5", new() { ["Snapshot"] = 5 } },
+        { "\"Rapid Shot\"+4", new() { ["Rapid Shot"] = 4 } },
+        { "\"Regen\"+3", new() { ["Regen"] = 3 } },
+        { "Mag. Evasion+15", new() { ["Magic Evasion"] = 15 } },
+        { "MND+20;Eva.+20 /Mag. Eva.+20;MND+10;\"Cure\" potency +10%;Phys. dmg. taken-10%",
+            new() { ["MND"] = 30, ["Evasion"] = 20, ["Magic Evasion"] = 20, ["Cure Potency"] = 10, ["PDT"] = -10 } },
     };
+
+    [Theory]
+    [InlineData("Pet: Phys. dmg. taken-10%")]
+    [InlineData("Pet: Rng.Acc.+20 Rng.Atk.+20")]
+    [InlineData("Pet: \"Regen\"+3")]
+    public void Parse_PetLinesWithNewLabels_StayUnread(string line)
+    {
+        var (stats, unread) = AugmentParser.Parse(line);
+        stats.Should().BeEmpty();
+        unread.Should().Equal(line);
+    }
 
     [Theory]
     [MemberData(nameof(Cases))]

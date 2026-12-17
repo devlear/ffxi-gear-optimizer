@@ -2,7 +2,6 @@ using System.Text.RegularExpressions;
 
 namespace FFXIGearOptimizer.Core.Gear.Custom;
 
-/// <summary>Reads the augment text of an //invdump line into gear stats; lines it cannot map are returned unread.</summary>
 public static partial class AugmentParser
 {
     private static readonly Dictionary<string, string> Labels = Build(new Dictionary<string, string>
@@ -25,6 +24,11 @@ public static partial class AugmentParser
         ["Haste"] = "Gear Haste", ["Dual Wield"] = "Dual Wield", ["Skillchain Bonus"] = "Skillchain Bonus",
         ["Magic burst dmg."] = "Magic Burst Damage", ["Magic burst damage"] = "Magic Burst Damage",
         ["TP Bonus"] = "TP Bonus",
+        ["Phys. dmg. taken"] = "PDT", ["Magic dmg. taken"] = "MDT", ["Mag. Evasion"] = "Magic Evasion",
+        ["Rng. Acc."] = "Ranged Accuracy", ["Ranged Accuracy"] = "Ranged Accuracy",
+        ["Rng. Atk."] = "Ranged Attack", ["Ranged Attack"] = "Ranged Attack",
+        ["Enmity"] = "Enmity", ["Snapshot"] = "Snapshot", ["Rapid Shot"] = "Rapid Shot", ["Regen"] = "Regen",
+        ["Cure potency"] = "Cure Potency",
     });
 
     internal static IEnumerable<string> StatKeys => Labels.Values.Distinct();
@@ -65,6 +69,6 @@ public static partial class AugmentParser
     [GeneratedRegex(@"[\s/,]+")]
     private static partial Regex Leftover();
 
-    [GeneratedRegex("""(?<label>"[^"]+"|[A-Za-z][A-Za-z. ]*?)\s*(?<num>[+-]\s?\d+(?:\.\d+)?)%?""")]
+    [GeneratedRegex("""(?<label>"[^"]+"(?:\s*[A-Za-z][A-Za-z. ]*?)?|[A-Za-z][A-Za-z. ]*?)\s*(?<num>[+-]\s?\d+(?:\.\d+)?)%?""")]
     private static partial Regex Token();
 }
