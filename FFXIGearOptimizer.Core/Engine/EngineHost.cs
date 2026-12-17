@@ -1,6 +1,9 @@
 using System.Collections.Concurrent;
+using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using FFXIGearOptimizer.Core.Data.StaticData;
+using FFXIGearOptimizer.Core.Models;
 using FFXIGearOptimizer.Engine;
 using FFXIGearOptimizer.Engine.Buffs;
 
@@ -20,17 +23,12 @@ public sealed class EngineHost
     /// <summary>Store path prefix of the engine's rebuilt set (traits, skill caps, buffs, weapon skills, ...).</summary>
     public const string RebuiltPrefix = "engine/";
 
+    private static readonly JsonSerializerOptions ItemJson = new() { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault };
+
     private readonly StaticDataStore _store;
     private readonly object _gate = new();
     private volatile Loaded? _loaded;
     private int _builds;
-
-    // Item lookups by slot, then name (the engine's own lookup is case-insensitive, so the cache is too). Misses are cached
-    // as null so an unknown saved item costs one catalog search per run, not one per evaluation.
-    private readonly ConcurrentDictionary<string, Item?>[] _items =
-        Enumerable.Range(0, Enum.GetValues<GearSlot>().Length)
-            .Select(_ => new ConcurrentDictionary<string, Item?>(StringComparer.OrdinalIgnoreCase))
-            .ToArray();
 
     public EngineHost(StaticDataStore store) => _store = store ?? throw new ArgumentNullException(nameof(store));
 
@@ -44,23 +42,95 @@ public sealed class EngineHost
     public static GameData Build(StaticDataStore store)
     {
         ArgumentNullException.ThrowIfNull(store);
-        return GameData.Load(Source(store, GearPrefix), Source(store, RebuiltPrefix));
+        return Build(store, new Dictionary<string, List<string>>());
     }
+
+    private static GameData Build(StaticDataStore store, Dictionary<string, List<string>> appended) =>
+        GameData.Load(GearSource(store, appended), Source(store, RebuiltPrefix));
 
     private static Func<string, string?> Source(StaticDataStore store, string prefix) =>
         name => store.TryGetText(prefix + name, out var text) ? text : null;
+
+    private static Func<string, string?> GearSource(StaticDataStore store, Dictionary<string, List<string>> appended)
+    {
+        var source = Source(store, GearPrefix);
+        return name =>
+        {
+            var text = source(name);
+            return text is not null && appended.TryGetValue(name, out var items) ? Append(name, text, items) : text;
+        };
+    }
+
+    private static string Append(string file, string arrayText, List<string> items)
+    {
+        int close = arrayText.LastIndexOf(']');
+        if (close < 0) throw new InvalidDataException($"{file} is not a JSON array.");
+        var head = arrayText.AsSpan(0, close).TrimEnd();
+        var separator = head.Length > 0 && head[^1] == '[' ? "\n" : ",\n";
+        return string.Concat(head, separator, string.Join(",\n", items), "\n]");
+    }
+
+    /// <summary>
+    /// Rebuilds <see cref="Data"/> with each custom item appended to the item file holding its base (<c>BaseItem</c>, a shipped
+    /// item name); an empty list means the shipped data. An unchanged list does not rebuild; an item whose base is unknown is left out.
+    /// Reads already in progress keep the data they started with.
+    /// </summary>
+    public void UseCustomItems(IReadOnlyList<(GearItem Item, string BaseItem)> items)
+    {
+        ArgumentNullException.ThrowIfNull(items);
+        var serialized = items.Select(i => (Json: JsonSerializer.Serialize(i.Item, ItemJson), i.BaseItem)).ToList();
+        var fingerprint = new StringBuilder();
+        foreach (var (json, baseItem) in serialized) fingerprint.Append(baseItem).Append('\u0001').Append(json).Append('\u0002');
+        var key = fingerprint.ToString();
+
+        lock (_gate)
+        {
+            if (key.Length == 0 && _loaded is null) return;
+            var current = Load();
+            if (string.Equals(current.Fingerprint, key, StringComparison.Ordinal)) return;
+
+            var appended = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+            foreach (var (json, baseItem) in serialized)
+            {
+                if (string.IsNullOrWhiteSpace(baseItem) || current.Data.Items.Find(baseItem)?.SourceFile is not { } file) continue;
+                if (!appended.TryGetValue(file, out var list)) appended[file] = list = [];
+                list.Add(json);
+            }
+            Interlocked.Increment(ref _builds);
+            _loaded = current with { Data = Build(_store, appended), Fingerprint = key, Items = NewItemCache() };
+        }
+    }
 
     /// <summary>
     /// The catalog item called <paramref name="name"/> (Name2, Name or an alias, as <see cref="ItemCatalog.Find(string, GearSlot)"/>)
     /// that may go in <paramref name="slot"/>, or null. Cached.
     /// </summary>
-    public Item? FindItem(string name, GearSlot slot)
+    public Item? FindItem(string name, GearSlot slot) => Find(Load(), name, slot);
+
+    /// <summary>
+    /// As <see cref="FindItem(string, GearSlot)"/>, from <paramref name="data"/>: a caller that built a <see cref="GearSet"/> over
+    /// <paramref name="data"/> gets items of that same build even if <see cref="UseCustomItems"/> has rebuilt since.
+    /// </summary>
+    internal Item? FindItem(GameData data, string name, GearSlot slot)
+    {
+        ArgumentNullException.ThrowIfNull(data);
+        var loaded = Load();
+        if (ReferenceEquals(loaded.Data, data)) return Find(loaded, name, slot);
+        return string.IsNullOrWhiteSpace(name) ? null : data.Items.Find(name, slot);
+    }
+
+    private static Item? Find(Loaded loaded, string name, GearSlot slot)
     {
         if (string.IsNullOrWhiteSpace(name)) return null;
-        var byName = _items[(int)slot];
+        var byName = loaded.Items[(int)slot];
         if (byName.TryGetValue(name, out var item)) return item;
-        return byName.GetOrAdd(name, n => Data.Items.Find(n, slot));
+        return byName.GetOrAdd(name, n => loaded.Data.Items.Find(n, slot));
     }
+
+    private static ConcurrentDictionary<string, Item?>[] NewItemCache() =>
+        Enumerable.Range(0, Enum.GetValues<GearSlot>().Length)
+            .Select(_ => new ConcurrentDictionary<string, Item?>(StringComparer.OrdinalIgnoreCase))
+            .ToArray();
 
     /// <summary>The highest Song+ bonus <paramref name="song"/> takes (buffs.json <c>songPlusMax</c>), or 0 if the song is unknown.</summary>
     public int SongPlusMax(SongId song) => Load().SongPlusMax.GetValueOrDefault(song);
@@ -97,15 +167,12 @@ public sealed class EngineHost
         if (_loaded is { } loaded) return loaded;
         lock (_gate)
         {
-            // Not Lazy<T>: it would cache the exception of a read before the store has loaded.
             if (_loaded is { } built) return built;
             Interlocked.Increment(ref _builds);
             return _loaded = new Loaded(Build(_store), ReadBuffTables(_store), ReadJobPointCategories(_store));
         }
     }
 
-    // The engine keeps songPlusMax, the food names and the job abilities' levels internal (BuffResolver rejects a Song+ above the song's maximum and an
-    // unknown food), so the adapter reads them from the same buffs.json text to clamp and check before resolving.
     private static BuffTables ReadBuffTables(StaticDataStore store)
     {
         var songs = new Dictionary<SongId, int>();
@@ -160,5 +227,9 @@ public sealed class EngineHost
     {
         public Loaded(GameData data, BuffTables tables, Dictionary<(Job, string), (int, int)> jobPoints)
             : this(data, tables.SongPlusMax, tables.Foods, tables.Abilities, jobPoints) { }
+
+        public string Fingerprint { get; init; } = "";
+
+        public ConcurrentDictionary<string, Item?>[] Items { get; init; } = NewItemCache();
     }
 }

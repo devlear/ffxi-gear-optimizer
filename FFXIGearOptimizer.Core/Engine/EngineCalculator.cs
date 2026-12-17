@@ -506,7 +506,7 @@ public sealed class EngineCalculator(EngineMapping mapping)
     internal static EffectContext PlayerContext(EnginePlayerSetup setup) => new(Weather: Weather(setup));
 
     internal ItemEffectTotals Totals(GearSet gear, EffectContext context) =>
-        Data.ItemEffects is { } catalog ? ItemEffectResolver.Resolve(catalog, gear, context) : ItemEffectTotals.None;
+        gear.Data.ItemEffects is { } catalog ? ItemEffectResolver.Resolve(catalog, gear, context) : ItemEffectTotals.None;
 
     private static WeatherCondition? Weather(EnginePlayerSetup setup) =>
         setup.Storm is { } storm ? new WeatherCondition(storm, false) : null;
