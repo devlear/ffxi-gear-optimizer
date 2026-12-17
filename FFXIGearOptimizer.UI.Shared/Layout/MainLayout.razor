@@ -1,5 +1,6 @@
 ﻿@inherits LayoutComponentBase
 @inject IJSRuntime JS
+@inject CharacterGearCatalog GearCatalog
 
 <MudThemeProvider />
 <MudDialogProvider />
@@ -30,7 +31,6 @@
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (!firstRender) return;
-        // The loading galka shrinks from the middle of the page to its place beside the title. Decoration only.
         try
         {
             await using var module = await JS.InvokeAsync<IJSObjectReference>("import", ModulePath);

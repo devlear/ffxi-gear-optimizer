@@ -10,6 +10,7 @@
 @inject CharacterState CharacterState
 @inject GearSetDefinitionRepository GearSetRepo
 @inject IGearService GearService
+@inject CharacterGearCatalog GearCatalog
 @inject IGearSwapSource GearSwapSource
 @inject IDialogService DialogService
 
@@ -184,6 +185,8 @@
             foreach (var alias in item.Aliases ?? [])
                 lookup.TryAdd(alias, item.IconId);
         }
+        foreach (var entry in await GearCatalog.CustomEntriesAsync(Character))
+            if (entry.Item.IconId > 0) lookup.TryAdd(entry.Item.Name, entry.Item.IconId);
         _iconLookup = lookup;
         _canonicalNames = canonical;
     }

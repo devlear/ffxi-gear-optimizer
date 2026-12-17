@@ -4,7 +4,7 @@
 @using MudBlazor
 @using FFXIGearOptimizer.UI.Shared.Components.CommandCenter
 @implements IDisposable
-@inject IGearService GearService
+@inject CharacterGearCatalog GearCatalog
 @inject PlayerState PlayerState
 
 <div class="ffxi-browser-host">
@@ -46,7 +46,6 @@
             @if (_selectedItem != null)
             {
                 var disabledInfo = GetDisabledInfo(_selectedItem);
-                @* The same item card as the Calculator's, so item stats look the same everywhere. *@
                 <ItemCard Item="_selectedItem"
                           SlotLabel="@(SlotName == "BROWSE_ALL" ? null : EquipmentSlots.CardLabel(SlotName))"
                           ShowEquipButton="@(SlotName != "BROWSE_ALL")"
@@ -185,7 +184,7 @@
             try 
             {
                 var jobAbbr = PlayerState.MainJobAbbreviation ?? "All";
-                var allItems = await GearService.GetEquipmentBySlot(SlotName == "BROWSE_ALL" ? "All" : SlotName, jobAbbr, PlayerState);
+                var allItems = await GearCatalog.BySlotAsync(SlotName == "BROWSE_ALL" ? "All" : SlotName, jobAbbr, PlayerState);
                 
                 if (token.IsCancellationRequested) return;
 
@@ -236,10 +235,9 @@
     {
         if (SlotName == "BROWSE_ALL") return (false, "");
 
-        // Check if item is already equipped in another slot and is Rare
         foreach (var kvp in PlayerState.Equipment)
         {
-            if (kvp.Key == SlotName) continue; // Ignore current slot
+            if (kvp.Key == SlotName) continue;
             
             var equipped = kvp.Value.EquippedItem;
             if (equipped != null && equipped.Name == item.Name && IsRare(item))

@@ -5,11 +5,10 @@
 @using FFXIGearOptimizer.UI.Shared.Services
 @using FFXIGearOptimizer.Core.Builder
 @using System.Text.Json
-@inject IGearService GearService
+@inject CharacterGearCatalog GearCatalog
 @inject ISetBonusService SetBonusService
 @inject PlayerState PlayerState
 
-@* The item card in the game's tooltip style, with pages: 1 stats, then augments (variants only), then set bonus (set pieces only). *@
 <div class="cc-card-wrap">
     <section class="cc-card" aria-label="@(Item != null ? $"Item card: {ItemCardContent.DisplayName(Item)}" : "Item card")">
         @if (Item == null)
@@ -50,8 +49,6 @@
                 }
             </div>
 
-            @* Every page is rendered in the same grid cell and only the open one is visible, so the card is as tall as its
-               tallest page on every page and the page buttons below never move. *@
             <div class="cc-card-pagestack">
                 @foreach (var p in pages)
                 {
@@ -225,6 +222,7 @@
     private CardPage _page = CardPage.Stats;
     private GearItem? _shownItem;
     private List<GearItem>? _all;
+    private Dictionary<string, GearItem> _customBases = new(StringComparer.OrdinalIgnoreCase);
     private GearItem? _base;
     private IReadOnlyList<string> _augments = [];
     private IReadOnlyList<SetPageEntry> _setPage = [];
@@ -233,8 +231,11 @@
     {
         try
         {
-            // The full list finds a variant's base item (the repositories cache it).
-            _all = (await GearService.GetAllEquipment()).ToList();
+            _all = (await GearCatalog.AllAsync()).ToList();
+            _customBases = new(StringComparer.OrdinalIgnoreCase);
+            foreach (var entry in await GearCatalog.CustomEntriesAsync())
+                if (FFXIGearOptimizer.Core.Gear.Custom.CustomItems.FindBase(_all, entry.BaseItem) is { } baseItem)
+                    _customBases.TryAdd(entry.Item.Name, baseItem);
         }
         catch
         {
@@ -252,12 +253,12 @@
             _page = CardPage.Stats;
             ComputeItem();
         }
-        ComputeSet(); // the equipped piece count changes with the gear
+        ComputeSet();
     }
 
     private void ComputeItem()
     {
-        _base = Item != null && _all != null ? ItemCardContent.FindBase(Item, _all) : null;
+        _base = Item == null ? null : _customBases.GetValueOrDefault(Item.Name) ?? (_all != null ? ItemCardContent.FindBase(Item, _all) : null);
         _augments = Item != null ? ItemCardContent.Augments(Item, _base) : [];
     }
 

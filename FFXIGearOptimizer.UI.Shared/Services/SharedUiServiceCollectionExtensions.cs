@@ -31,6 +31,7 @@ public static class SharedUiServiceCollectionExtensions
         services.AddScoped<CharacterState>(sp => new CharacterState(
             sp.GetRequiredService<CharacterRepository>(),
             sp.GetRequiredService<PlayerState>()));
+        services.AddScoped<CharacterGearCatalog>();
 
         services.AddSingleton<GearSetDefinitionRepository>();
         services.AddSingleton<SavedGearSetRepository>();

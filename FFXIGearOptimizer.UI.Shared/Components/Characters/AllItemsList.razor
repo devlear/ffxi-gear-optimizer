@@ -1,10 +1,10 @@
 @using FFXIGearOptimizer.Core.GearSets
 @using FFXIGearOptimizer.Core.PlayerConfig
-@using FFXIGearOptimizer.Core.Gear.Services
+@using FFXIGearOptimizer.Core.Gear.Custom
 @using Microsoft.AspNetCore.Components.Web.Virtualization
 @implements IDisposable
 @inject CharacterState CharacterState
-@inject IGearService GearService
+@inject CharacterGearCatalog GearCatalog
 
 <section class="cc-all-items">
     <button type="button" class="cc-all-head" @onclick="ToggleOpen" aria-expanded="@_open">
@@ -125,15 +125,32 @@
 
     private Character? _shownCharacter;
 
-    protected override void OnParametersSet()
+    protected override void OnInitialized() => GearCatalog.Changed += OnCatalogChanged;
+
+    protected override async Task OnParametersSetAsync()
     {
         if (ReferenceEquals(_shownCharacter, Character))
         {
             RefreshStatuses();
             return;
         }
+        var reload = _shownCharacter != null && _rows != null;
         _shownCharacter = Character;
-        ApplyFilter();
+        if (reload) await ReloadAsync();
+        else ApplyFilter();
+    }
+
+    private void OnCatalogChanged() => _ = InvokeAsync(async () =>
+    {
+        await ReloadAsync();
+        StateHasChanged();
+    });
+
+    /// <summary>Rebuilds the rows, so the character's custom items as they are now show.</summary>
+    public async Task ReloadAsync()
+    {
+        _rows = null;
+        if (_open) await LoadAsync();
     }
 
     private async Task ToggleOpen()
@@ -144,16 +161,23 @@
 
     private async Task LoadAsync()
     {
+        var character = Character;
         var items = new List<(string, FFXIGearOptimizer.Core.Models.GearItem)>();
         var mainNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var baseNames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        var customs = await GearCatalog.CustomEntriesAsync(character);
         foreach (var (label, slot) in Sources)
         {
-            var slotItems = (await GearService.GetEquipmentBySlot(slot)).ToList();
+            var slotItems = (await GearCatalog.BySlotForAsync(character, slot)).ToList();
             if (slot == "main") mainNames.UnionWith(slotItems.Select(i => i.Name));
             if (slot == "sub") slotItems = slotItems.Where(i => !mainNames.Contains(i.Name)).ToList();
             items.AddRange(slotItems.Select(i => (label, i)));
+            foreach (var entry in customs)
+                if (CustomItems.FindBase(slotItems, entry.BaseItem) is { } baseItem)
+                    baseNames.TryAdd(entry.Item.Name, baseItem.Name);
         }
-        _rows = AllItemsIndex.Build(items);
+        if (!ReferenceEquals(character, Character)) return;
+        _rows = AllItemsIndex.Build(items, i => baseNames.GetValueOrDefault(i.Name));
         ApplyFilter();
     }
 
@@ -223,5 +247,9 @@
         _ => "Untracked"
     };
 
-    public void Dispose() => _debounce?.Cancel();
+    public void Dispose()
+    {
+        GearCatalog.Changed -= OnCatalogChanged;
+        _debounce?.Cancel();
+    }
 }
