@@ -80,6 +80,16 @@ public class CustomizableFamilyDataTests(WebApplicationFactory<Program> factory)
         string.Join("\n", problems).Should().BeEmpty();
     }
 
+    [Fact]
+    [Trait("Category", "Data")]
+    public async Task MerlinicDastanas_PlainEntry_HasNoAvatarEnmity()
+    {
+        var all = await AllGear();
+        var item = all.Single(i => string.Equals(i.Name2, "Merlinic Dastanas", StringComparison.OrdinalIgnoreCase));
+
+        GearStatReader.Get(item, "Enmity").Should().Be(0);
+    }
+
     private static string RepoRoot()
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir != null; dir = dir.Parent)
