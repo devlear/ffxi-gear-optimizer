@@ -4,6 +4,7 @@ using AwesomeAssertions;
 using FFXIGearOptimizer.Core.Builder;
 using FFXIGearOptimizer.Core.Combat.Models;
 using FFXIGearOptimizer.Core.Enemies.Models;
+using FFXIGearOptimizer.Core.Gear.Custom;
 using FFXIGearOptimizer.Core.Gear.Services;
 using FFXIGearOptimizer.Core.Mechanics.Interfaces;
 using FFXIGearOptimizer.Core.Mechanics.Models;
@@ -113,6 +114,27 @@ public class HillClimbWireTests(WebApplicationFactory<Program> factory) : IClass
         Json(roundTripped).Should().Be(Json(wscSword));
         var augmentedRoundTrip = JsonSerializer.Deserialize<GearItem>(JsonSerializer.Serialize(augmented[0], HillClimbWire.Options), HillClimbWire.Options)!;
         Json(augmentedRoundTrip).Should().Be(Json(augmented[0]));
+    }
+
+    [Fact]
+    [Trait("Category", "Data")]
+    public async Task Wire_StartMessage_RoundTripsCustomItems()
+    {
+        var boots = (await factory.Services.GetRequiredService<IGearService>().GetEquipmentBySlot("feet")).First(i => i.Name2 == "Herculean Boots");
+        var custom = new CustomItem { Name = "Herculean Boots (custom 1)", BaseItem = "Herculean Boots", Augments = { ["Weapon Skill Damage"] = 7 } };
+        var item = CustomItems.ToGearItem(custom, boots);
+        var request = new OptimizationRequest([], [], "WAR", "SAM", 99, 0, 0, new Dictionary<string, GearItem?>(),
+            Goals: [new("HP", StatGoalKind.Maximize)], CustomItems: [new CustomGearEntry(item, "Herculean Boots", "feet")]);
+        var ctx = new HillClimbRunContext(request, new BuffState(), new DebuffState(), "WAR", "SAM", null, 1000, null, false,
+            new Dictionary<string, IReadOnlyList<GearItem?>>());
+
+        var start = HillClimbWire.DeserializeStart(HillClimbWire.SerializeStart(Guid.NewGuid(), ctx));
+
+        var entry = start.Context.Request.CustomItems.Should().ContainSingle().Subject;
+        entry.BaseItem.Should().Be("Herculean Boots");
+        entry.Slot.Should().Be("feet");
+        entry.Item.Name.Should().Be(custom.Name);
+        Json(entry.Item).Should().Be(Json(item));
     }
 
     [Fact]

@@ -1,18 +1,20 @@
 using System.Text.Json;
 using FFXIGearOptimizer.Core.Data.StaticData;
 using FFXIGearOptimizer.Core.Engine;
+using FFXIGearOptimizer.Core.Mechanics.Models;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace FFXIGearOptimizer.Core.Mechanics.Services.HillClimb;
 
-public sealed class HillClimbWorkerHost(HillClimbEvaluatorCore core)
+public sealed class HillClimbWorkerHost(HillClimbEvaluatorCore core, EngineHost? engineHost = null)
 {
     public static async Task<HillClimbWorkerHost> CreateAsync(IServiceProvider services, CancellationToken ct = default)
     {
         ArgumentNullException.ThrowIfNull(services);
         await services.LoadStaticDataAsync(ct);
-        _ = services.GetRequiredService<EngineHost>().Data;
-        return new HillClimbWorkerHost(services.GetRequiredService<HillClimbEvaluatorCore>());
+        var engineHost = services.GetRequiredService<EngineHost>();
+        _ = engineHost.Data;
+        return new HillClimbWorkerHost(services.GetRequiredService<HillClimbEvaluatorCore>(), engineHost);
     }
 
     private CurrentRun? _run;
@@ -24,7 +26,9 @@ public sealed class HillClimbWorkerHost(HillClimbEvaluatorCore core)
     public void Start(string startJson)
     {
         var start = HillClimbWire.DeserializeStart(startJson);
-        _run = new CurrentRun(start.RunId, HillClimbWire.ContextOf(start));
+        var context = HillClimbWire.ContextOf(start);
+        engineHost?.UseCustomItems(CustomGearEntry.ForEngine(context.Request.CustomItems));
+        _run = new CurrentRun(start.RunId, context);
     }
 
     public Task<string> EvaluateCandidatesAsync(string batchJson) =>
