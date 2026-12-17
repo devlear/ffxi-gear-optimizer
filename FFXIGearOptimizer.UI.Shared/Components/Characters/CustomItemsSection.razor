@@ -5,6 +5,7 @@
 @inject IGearService GearService
 @inject CharacterGearCatalog GearCatalog
 @inject SavedGearSetRepository SavedSets
+@inject CustomItemEditor Editor
 @inject IDialogService DialogService
 
 <div class="mt-3 mb-3">
@@ -19,6 +20,11 @@
         <MudAlert Severity="Severity.Warning" Dense="true" Class="mb-2">
             The calculator could not take your custom items: @engineError
         </MudAlert>
+    }
+
+    @if (_error != null)
+    {
+        <MudAlert Severity="Severity.Error" Dense="true" Class="mb-2" ShowCloseIcon="true" CloseIconClicked="() => _error = null">@_error</MudAlert>
     }
 
     @if (Character.CustomItems.Count == 0)
@@ -67,6 +73,7 @@
     private IReadOnlyList<string>? _baseNames;
     private IReadOnlySet<string>? _shippedNames;
     private bool _busy;
+    private string? _error;
 
     private async Task LoadShippedAsync()
     {
@@ -102,13 +109,15 @@
         if (result is not { Canceled: false, Data: CustomItem saved }) return;
 
         _busy = true;
+        _error = null;
         try
         {
-            var oldName = Character.CustomItems.FirstOrDefault(c => c.Id == saved.Id)?.Name;
-            CharacterState.SaveCustomItem(Character, saved);
-            if (oldName != null && !string.Equals(oldName, saved.Name, StringComparison.Ordinal))
-                await SavedSets.RenameItemForAsync(Character.Id, oldName, saved.Name);
+            _error = await Editor.SaveAsync(Character, saved);
             await Changed.InvokeAsync();
+        }
+        catch (Exception ex)
+        {
+            _error = $"Could not save \"{saved.Name}\": {ex.Message}";
         }
         finally
         {
@@ -118,7 +127,17 @@
 
     private async Task DeleteAsync(CustomItem item)
     {
-        var uses = await SavedSets.SetsUsingAsync(Character.Id, item.Name);
+        _error = null;
+        int uses;
+        try
+        {
+            uses = await SavedSets.SetsUsingAsync(Character.Id, item.Name);
+        }
+        catch (Exception ex)
+        {
+            _error = $"Could not delete \"{item.Name}\": {ex.Message}";
+            return;
+        }
         var confirmed = await DialogService.ShowMessageBoxAsync(
             "Delete custom item", CustomItemForm.DeleteConfirm(item.Name, uses),
             yesText: "Delete", cancelText: "Cancel");
@@ -127,8 +146,12 @@
         _busy = true;
         try
         {
-            CharacterState.DeleteCustomItem(Character, item.Id);
+            _error = await Editor.DeleteAsync(Character, item.Id);
             await Changed.InvokeAsync();
+        }
+        catch (Exception ex)
+        {
+            _error = $"Could not delete \"{item.Name}\": {ex.Message}";
         }
         finally
         {

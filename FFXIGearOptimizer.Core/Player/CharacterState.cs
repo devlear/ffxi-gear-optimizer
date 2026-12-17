@@ -6,7 +6,7 @@ using FFXIGearOptimizer.Core.Missions;
 
 namespace FFXIGearOptimizer.Core.PlayerConfig;
 
-public enum CustomItemValidationResult { Ok, NameEmpty, NameTaken, NameIsShipped }
+public enum CustomItemValidationResult { Ok, NameEmpty, NameTaken, NameIsShipped, ValueNotWhole }
 
 public record CustomItemValidation(CustomItemValidationResult Result, string Message)
 {
@@ -278,6 +278,8 @@ public class CharacterState
             return new(CustomItemValidationResult.NameIsShipped, $"\"{name}\" is already a shipped item name.");
         if (c.CustomItems.Any(o => o.Id != item.Id && string.Equals(o.Name?.Trim(), name, StringComparison.OrdinalIgnoreCase)))
             return new(CustomItemValidationResult.NameTaken, $"You already have a custom item named \"{name}\".");
+        if (item.Augments.FirstOrDefault(a => a.Value != Math.Round(a.Value)) is { Key: { } fractional })
+            return new(CustomItemValidationResult.ValueNotWhole, $"{fractional} must be a whole number.");
         return new(CustomItemValidationResult.Ok, "");
     }
 

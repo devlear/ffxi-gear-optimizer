@@ -8,10 +8,6 @@ using FFXIGearOptimizer.Core.PlayerConfig;
 
 namespace FFXIGearOptimizer.UI.Shared.Services;
 
-/// <summary>
-/// The character gear catalog: shipped gear plus the active character's custom items. It keeps the engine's item data in step
-/// with those custom items, so a custom item equipped by hand evaluates like any other.
-/// </summary>
 public sealed class CharacterGearCatalog : IDisposable
 {
     private static readonly string[] BaseSlots =
@@ -39,28 +35,23 @@ public sealed class CharacterGearCatalog : IDisposable
         _characters.OnChanged += Refresh;
     }
 
-    /// <summary>Raised when the active character changes or its custom items do.</summary>
     public event Action? Changed;
 
-    /// <summary>Why the engine could not take the active character's custom items on the last try; null once it has.</summary>
     public string? LastEngineError { get; private set; }
 
     public Task<IReadOnlyList<GearItem>> AllAsync() => AllAsync(_characters.ActiveCharacter);
 
-    /// <summary>Shipped gear plus <paramref name="character"/>'s custom items (the Characters page shows any character).</summary>
     public async Task<IReadOnlyList<GearItem>> AllAsync(Character? character) =>
         [.. await _gear.GetAllEquipment(), .. (await CustomEntriesAsync(character)).Select(e => e.Item)];
 
     public Task<IReadOnlyList<GearItem>> BySlotAsync(string slot) => BySlotAsync(slot, "All");
 
-    /// <summary>As <see cref="IGearService.GetEquipmentBySlot(string, string, PlayerState?)"/>, plus each custom item whose base item is listed.</summary>
     public async Task<IReadOnlyList<GearItem>> BySlotAsync(string slot, string jobAbbr, PlayerState? playerState = null)
     {
         var shipped = (await _gear.GetEquipmentBySlot(slot, jobAbbr, playerState)).ToList();
         return WithCustomItems(shipped, await CustomEntriesAsync());
     }
 
-    /// <summary>The slot's shipped gear plus <paramref name="character"/>'s custom items whose base item is listed.</summary>
     public async Task<IReadOnlyList<GearItem>> BySlotForAsync(Character? character, string slot)
     {
         var shipped = (await _gear.GetEquipmentBySlot(slot)).ToList();
@@ -74,13 +65,8 @@ public sealed class CharacterGearCatalog : IDisposable
         return [.. shipped, .. entries.Where(e => listed.Contains(e.BaseItem)).Select(e => e.Item)];
     }
 
-    /// <summary>
-    /// The active character's custom items with a known base item, each with its base item's slot key. Each call also hands them
-    /// to the engine; a failure there is kept in <see cref="LastEngineError"/> (and retried next call), never thrown.
-    /// </summary>
     public Task<IReadOnlyList<CustomGearEntry>> CustomEntriesAsync() => CustomEntriesAsync(_characters.ActiveCharacter);
 
-    /// <summary>As <see cref="CustomEntriesAsync()"/>, for <paramref name="character"/>; only the active character's reach the engine.</summary>
     public async Task<IReadOnlyList<CustomGearEntry>> CustomEntriesAsync(Character? character)
     {
         if (!ReferenceEquals(character, _characters.ActiveCharacter)) return await BuildAsync(character);
@@ -93,7 +79,6 @@ public sealed class CharacterGearCatalog : IDisposable
         return entries;
     }
 
-    /// <summary>Checks the active character's custom items again and raises <see cref="Changed"/> if they changed.</summary>
     public void Refresh()
     {
         var key = KeyOf(_characters.ActiveCharacter);
@@ -134,10 +119,17 @@ public sealed class CharacterGearCatalog : IDisposable
             foreach (var (slot, items) in bySlot)
                 if (CustomItems.FindBase(items, custom.BaseItem) is { } baseItem)
                 {
-                    entries.Add(new CustomGearEntry(CustomItems.ToGearItem(custom, baseItem), custom.BaseItem, slot));
+                    if (TryToGearItem(custom, baseItem) is { } item)
+                        entries.Add(new CustomGearEntry(item, custom.BaseItem, slot));
                     break;
                 }
         return entries;
+    }
+
+    private static GearItem? TryToGearItem(CustomItem custom, GearItem baseItem)
+    {
+        try { return CustomItems.ToGearItem(custom, baseItem); }
+        catch (Exception) { return null; }
     }
 
     private static string BaseKey(GearItem item) => string.IsNullOrEmpty(item.Name2) ? item.Name : item.Name2;

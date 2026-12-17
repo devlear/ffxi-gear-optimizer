@@ -34,7 +34,7 @@
                         <MudSelectItem T="string" Value="@key">@key</MudSelectItem>
                     }
                 </MudSelect>
-                <MudNumericField T="double?" @bind-Value="line.Value" Placeholder="Value" Margin="Margin.Dense"
+                <MudNumericField T="int?" @bind-Value="line.Value" Placeholder="Value" Margin="Margin.Dense"
                                  Variant="Variant.Outlined" HideSpinButtons="true" Style="max-width: 110px;" />
                 <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" aria-label="Remove stat"
                                OnClick="() => _lines.Remove(line)" />
@@ -79,7 +79,7 @@
     private sealed class StatLine
     {
         public string? Key { get; set; }
-        public double? Value { get; set; }
+        public int? Value { get; set; }
     }
 
     private string? _base;
@@ -93,7 +93,7 @@
     {
         _base = string.IsNullOrEmpty(Item.BaseItem) ? null : Item.BaseItem;
         _name = Item.Name;
-        _lines = Item.Augments.Select(a => new StatLine { Key = a.Key, Value = a.Value }).ToList();
+        _lines = Item.Augments.Select(a => new StatLine { Key = a.Key, Value = (int)Math.Round(a.Value, MidpointRounding.AwayFromZero) }).ToList();
         _unread = [.. Item.Unread];
     }
 
@@ -133,7 +133,7 @@
         var item = CustomItemForm.Copy(Item);
         item.BaseItem = _base;
         item.Name = (_name ?? "").Trim();
-        item.Augments = CustomItemForm.ToAugments(_lines.Select(l => (l.Key, l.Value)));
+        item.Augments = CustomItemForm.ToAugments(_lines.Select(l => (l.Key, (double?)l.Value)));
         item.Unread = [.. _unread];
 
         var check = CharacterState.ValidateCustomItem(Character, item, ShippedNames);

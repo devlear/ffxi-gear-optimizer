@@ -289,4 +289,16 @@ public class CharacterGearCatalogTests
         player.Warnings.Should().NotContain(w => w.ToString().Contains("item catalog"));
         host.FindItem("My Boots", FFXIGearOptimizer.Engine.GearSlot.Feet).Should().NotBeNull();
     }
+
+    [Fact]
+    public async Task FractionalStoredValue_DoesNotBreakTheLists()
+    {
+        var (catalog, _) = Make(WithCustom(Custom("My Boots", "Herculean Boots", "DA", 1.5)));
+
+        var all = await catalog.AllAsync();
+        var feet = await catalog.BySlotAsync("feet");
+
+        all.Single(i => i.Name == "My Boots").DoubleAttack.Should().Be(2);
+        feet.Select(i => i.Name).Should().Contain("My Boots");
+    }
 }

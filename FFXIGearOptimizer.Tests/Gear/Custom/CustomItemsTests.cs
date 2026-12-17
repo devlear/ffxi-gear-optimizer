@@ -65,4 +65,43 @@ public class CustomItemsTests
         var stats = CustomItems.StatsOf(Plain() with { Id = 7, IconId = 26261 });
         stats.Should().NotContainKey("Id").And.NotContainKey("IconId");
     }
+
+    [Fact]
+    public void ToGearItem_FractionalValueForIntStat_RoundsInsteadOfThrowing()
+    {
+        var custom = new CustomItem
+        {
+            Name = "My Boots", BaseItem = "Herculean Boots",
+            Augments = new() { ["DA"] = 1.5, ["Accuracy"] = 2.4, ["Store TP"] = -2.5 },
+        };
+
+        var item = CustomItems.ToGearItem(custom, Plain());
+
+        item.DoubleAttack.Should().Be(2);
+        item.Accuracy.Should().Be(12);
+        item.StoreTP.Should().Be(-3);
+    }
+
+    [Theory]
+    [InlineData(1.5)]
+    [InlineData(-0.25)]
+    public void ValidateCustomItem_RejectsFractionalValue(double value)
+    {
+        var c = new Character { Name = "Zandrik" };
+        var item = new CustomItem { Name = "My Boots", BaseItem = "Herculean Boots", Augments = new() { ["STR"] = 5, ["DA"] = value } };
+
+        var check = CharacterState.ValidateCustomItem(c, item, new HashSet<string>());
+
+        check.Result.Should().Be(CustomItemValidationResult.ValueNotWhole);
+        check.Message.Should().Contain("DA").And.Contain("whole number");
+    }
+
+    [Fact]
+    public void ValidateCustomItem_WholeValues_Ok()
+    {
+        var c = new Character { Name = "Zandrik" };
+        var item = new CustomItem { Name = "My Boots", BaseItem = "Herculean Boots", Augments = new() { ["STR"] = 5, ["DT"] = -3 } };
+
+        CharacterState.ValidateCustomItem(c, item, new HashSet<string>()).IsOk.Should().BeTrue();
+    }
 }

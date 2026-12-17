@@ -32,6 +32,7 @@ public static class SharedUiServiceCollectionExtensions
             sp.GetRequiredService<CharacterRepository>(),
             sp.GetRequiredService<PlayerState>()));
         services.AddScoped<CharacterGearCatalog>();
+        services.AddScoped<CustomItemEditor>();
 
         services.AddSingleton<GearSetDefinitionRepository>();
         services.AddSingleton<SavedGearSetRepository>();

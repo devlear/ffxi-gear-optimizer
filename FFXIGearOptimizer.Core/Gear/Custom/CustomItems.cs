@@ -13,7 +13,7 @@ public static class CustomItems
         foreach (var (key, value) in custom.Augments)
         {
             var current = node[key] is JsonValue v && v.TryGetValue<double>(out var d) ? d : 0;
-            node[key] = current + value;
+            node[key] = current + Math.Round(value, MidpointRounding.AwayFromZero);
         }
         node["Name"] = custom.Name;
         node["Name2"] = custom.Name;
