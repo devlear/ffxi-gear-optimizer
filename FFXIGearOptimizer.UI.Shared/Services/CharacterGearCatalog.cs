@@ -74,7 +74,10 @@ public sealed class CharacterGearCatalog : IDisposable
         return [.. shipped, .. entries.Where(e => listed.Contains(e.BaseItem)).Select(e => e.Item)];
     }
 
-    /// <summary>The active character's custom items with a known base item, each with its base item's slot key.</summary>
+    /// <summary>
+    /// The active character's custom items with a known base item, each with its base item's slot key. Each call also hands them
+    /// to the engine; a failure there is kept in <see cref="LastEngineError"/> (and retried next call), never thrown.
+    /// </summary>
     public Task<IReadOnlyList<CustomGearEntry>> CustomEntriesAsync() => CustomEntriesAsync(_characters.ActiveCharacter);
 
     /// <summary>As <see cref="CustomEntriesAsync()"/>, for <paramref name="character"/>; only the active character's reach the engine.</summary>
@@ -110,7 +113,6 @@ public sealed class CharacterGearCatalog : IDisposable
         catch (Exception ex)
         {
             LastEngineError = ex.Message;
-            throw;
         }
     }
 

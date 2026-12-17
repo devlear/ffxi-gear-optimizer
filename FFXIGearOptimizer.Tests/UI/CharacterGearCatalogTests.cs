@@ -173,13 +173,42 @@ public class CharacterGearCatalogTests
             pushed.Add(items.Count);
         });
 
-        var act = () => catalog.CustomEntriesAsync();
-        await act.Should().ThrowAsync<InvalidDataException>();
+        (await catalog.CustomEntriesAsync()).Should().ContainSingle();
         catalog.LastEngineError.Should().Contain("boom");
 
         fail = false;
         (await catalog.CustomEntriesAsync()).Should().ContainSingle();
         pushed.Should().Equal(1);
+        catalog.LastEngineError.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task EngineFailure_ListingsStillReturnShippedAndCustomItems()
+    {
+        var state = State();
+        state.SetActiveCharacter(WithCustom(Custom("My Boots", "Herculean Boots")));
+        var catalog = new CharacterGearCatalog(Gear(Shipped()).Object, state, _ => throw new InvalidDataException("boom"));
+
+        (await catalog.AllAsync()).Select(i => i.Name).Should().Contain(["Herculean Boots", "My Boots"]);
+        (await catalog.BySlotAsync("feet")).Select(i => i.Name).Should().Equal("Herculean Boots", "My Boots");
+        (await catalog.BySlotAsync("feet", "WAR", null)).Select(i => i.Name).Should().Equal("Herculean Boots", "My Boots");
+        catalog.LastEngineError.Should().Contain("boom");
+    }
+
+    [Fact]
+    [Trait("Category", "Data")]
+    public async Task UnknownBase_DoesNotStopAnotherCustomItemReachingTheEngine()
+    {
+        var realBoots = JsonSerializer.Deserialize<List<GearItem>>(TestStaticData.Real().GetText("data/feet.json"),
+            new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!.Single(i => i.Name2 == "Herculean Boots");
+        var host = new EngineHost(TestStaticData.Real());
+        var state = State();
+        var catalog = new CharacterGearCatalog(Gear(new() { ["feet"] = [realBoots] }).Object, state, host);
+        state.SetActiveCharacter(WithCustom(Custom("Lost", "No Such Item"), Custom("My Boots", "Herculean Boots", "DA", 3)));
+
+        (await catalog.CustomEntriesAsync()).Select(e => e.Item.Name).Should().Equal("My Boots");
+
+        host.FindItem("My Boots", FFXIGearOptimizer.Engine.GearSlot.Feet).Should().NotBeNull();
         catalog.LastEngineError.Should().BeNull();
     }
 
