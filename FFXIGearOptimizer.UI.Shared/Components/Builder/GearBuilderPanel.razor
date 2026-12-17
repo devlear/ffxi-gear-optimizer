@@ -33,6 +33,7 @@
             <MudSwitch T="bool" @bind-Value="_showActiveOnly" Label="Show active only" Color="Color.Primary" />
             <MudSwitch T="bool" @bind-Value="_ignoreWeaponSlots" Label="Ignore Main/Sub" Color="Color.Primary" />
             <MudSwitch T="bool" @bind-Value="_ignoreRangedSlots" Label="Ignore Ranged" Color="Color.Primary" />
+            <MudSwitch T="bool" @bind-Value="_showAlternatives" Label="Show alternatives" Color="Color.Primary" />
             <div class="cc-run-pin">
                 <MudButton Variant="Variant.Filled" Color="@(_isRunning ? Color.Error : Color.Primary)" OnClick="OnBuildOrStop" Disabled="@(_stopping || _stats.Count == 0)">
                     @if (_isRunning) { <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="me-2" /> }
@@ -126,6 +127,43 @@
             @foreach (var w in r.Warnings)
             {
                 <MudAlert Severity="Severity.Warning" Dense="true">@w</MudAlert>
+            }
+
+            @if (r.Alternatives is { Count: > 0 } alternatives)
+            {
+                <div class="cc-bres-sub mt-2 mb-1">Alternatives <span class="cc-bres-hint">· up to @SlotAlternatives.PerSlot per slot, compared with the chosen item</span></div>
+                <ul class="cc-bres-alts">
+                    @foreach (var slot in SlotOrder)
+                    {
+                        if (!alternatives.TryGetValue(slot, out var options) || options.Count == 0) continue;
+                        <li>
+                            <div>
+                                <span class="cc-bres-slot">@SlotLabel(slot)</span>
+                                <span class="cc-bres-alt-worn">@(r.BestSet.GetValueOrDefault(slot)?.Name ?? "Empty")</span>
+                            </div>
+                            <ol>
+                                @foreach (var option in options)
+                                {
+                                    <li>
+                                        <span class="cc-bres-alt-name">@option.ItemName</span>
+                                        @if (option.Deltas.Count == 0)
+                                        {
+                                            <span class="cc-bres-delta same">Same goal stats</span>
+                                        }
+                                        @foreach (var d in option.Deltas)
+                                        {
+                                            <span class="cc-bres-delta @(d.Better ? "up" : "down")">@d.Name @d.Text</span>
+                                        }
+                                        @if (option.Misses.Count > 0)
+                                        {
+                                            <span class="cc-bres-delta miss">Misses @string.Join(", ", option.Misses)</span>
+                                        }
+                                    </li>
+                                }
+                            </ol>
+                        </li>
+                    }
+                </ul>
             }
 
             <details class="cc-bres-more">
@@ -355,6 +393,17 @@
     .cc-ignored { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
     .cc-ignored-label { font-size: 13px; font-weight: 600; color: #1b2230; margin-right: 4px; }
     .cc-bres-reward { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; color: #5b3a8c; background: #f2ecfb; border: 1px solid #d4c4ee; white-space: nowrap; }
+    .cc-bres-alts { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 6px; }
+    .cc-bres-alts > li { padding: 6px 10px; border: 1px solid #c9d0dc; border-radius: 6px; background: #f7f9fc; min-width: 0; }
+    .cc-bres-alts ol { margin: 4px 0 0; padding-left: 18px; font-size: 13px; }
+    .cc-bres-alts ol li + li { margin-top: 3px; }
+    .cc-bres-alt-worn { margin-left: 6px; font-size: 13px; font-weight: 600; color: #143f8c; overflow-wrap: anywhere; }
+    .cc-bres-alt-name { margin-right: 6px; overflow-wrap: anywhere; }
+    .cc-bres-delta { display: inline-block; margin: 1px 4px 1px 0; padding: 0 6px; border-radius: 999px; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .cc-bres-delta.up { color: #1d6b39; background: #e8f5ed; }
+    .cc-bres-delta.down { color: #a12a2a; background: #fdf0f0; }
+    .cc-bres-delta.same { color: #5a6576; background: #eef1f6; }
+    .cc-bres-delta.miss { color: #fff; background: #b42318; }
     .cc-bres-more summary { cursor: pointer; font-size: 13px; color: #143f8c; }
     .cc-engine-line { font-size: 13px; color: #5a6576; }
     @@media (max-width: 700px) {
@@ -437,6 +486,7 @@
     private const string TimeToTpDescription = "Seconds of melee to reach the Command Center's TP from 0, against the selected target.";
     private bool _ignoreWeaponSlots = true;
     private bool _ignoreRangedSlots = true;
+    private bool _showAlternatives;
     private string? _error;
 
     private List<GearSetDefinition> _setDefs = new();
@@ -658,7 +708,8 @@
                 StormElement: FFXIGearOptimizer.Core.Gear.GearWeather.ActiveElement(buffs),
                 Availability: availability,
                 Spell: spell, Buffs: buffs,
-                StatBase: statBase.Base, IncludedItemNames: filter.Included, CustomItems: customItems);
+                StatBase: statBase.Base, IncludedItemNames: filter.Included, CustomItems: customItems,
+                FindAlternatives: _showAlternatives);
 
             var progress = new Progress<BuilderProgress>(p =>
             {
@@ -675,7 +726,7 @@
             {
                 var goalRequest = OptimizationRequestFactory.Create(
                     PlayerState, OptimizerState, CharacterState, lockedSlots.Distinct(StringComparer.OrdinalIgnoreCase).ToList(),
-                    filter.Excluded, goals, statBase.Base, filter.Included, customItems);
+                    filter.Excluded, goals, statBase.Base, filter.Included, customItems) with { FindAlternatives = _showAlternatives };
                 result = await OptimizationService.OptimizeGoalsAsync(goalRequest, progress, cts.Token);
             }
             else

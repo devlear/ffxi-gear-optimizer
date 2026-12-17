@@ -120,6 +120,7 @@ public class OptimizationService : IOptimizationService
         public HillClimbRunContext? Context { get; set; }
         public HillClimbRun? Run { get; set; }
         public Dictionary<string, List<GearItem>>? Candidates { get; set; }
+        public Dictionary<string, List<GearItem>>? AllCandidates { get; set; }
         public Dictionary<string, int>? CandidatesBefore { get; set; }
         public string? FilterWarning { get; set; }
     }
@@ -171,8 +172,22 @@ public class OptimizationService : IOptimizationService
             warnings.Add("No set found that meets: "
                 + string.Join(", ", totals.Where(t => !t.Met).Select(t => BuilderResultSummary.DisplayName(t.StatId))));
 
+        Dictionary<string, List<SlotAlternative>>? alternatives = null;
+        if (request.FindAlternatives && !stopped && search.AllCandidates is { } all)
+        {
+            try
+            {
+                alternatives = await SlotAlternatives.FindAsync(search.BestSet,
+                    slot => all.GetValueOrDefault(slot) ?? [], set => scorer.Raw(set, runStats), scorer.Evaluator,
+                    pacer == null ? null : pacer.YieldAsync, ct);
+            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested)
+            {
+            }
+        }
+
         return new BuilderResult(search.BestSet, totals, met, false, warnings, new Dictionary<string, List<string>>(),
-            Stats(search, clock), BuilderSearch.HillClimb, stopped);
+            Stats(search, clock), BuilderSearch.HillClimb, stopped, alternatives);
     }
 
     private BuilderStats Stats(HillClimbSearch? search, Stopwatch clock) =>
@@ -262,6 +277,7 @@ public class OptimizationService : IOptimizationService
         search.CandidatesBefore = candidatesBefore;
         search.FilterWarning = GearFilterWarnings.EmptySlots(filteredBefore, filteredAfter);
         search.Candidates = candidates;
+        search.AllCandidates = candidates.ToDictionary(kv => kv.Key, kv => kv.Value.ToList());
 
         var context = baseContext with { Candidates = SearchOrder(candidates) };
         search.Context = context;

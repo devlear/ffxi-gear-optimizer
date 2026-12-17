@@ -92,6 +92,32 @@ public class GoalHillClimbTests
     }
 
     [Fact]
+    public async Task Alternatives_RankTheOtherItemsOfASlot_ByTheGoals()
+    {
+        var midHat = Item("Mid Hat", "Head", damage: 1_000);
+        var gear = Gear();
+        gear["head"].Add(midHat);
+        var request = Request([new(WsDamage, StatGoalKind.Maximize)]) with { FindAlternatives = true };
+
+        var result = await Service(gear).OptimizeGoalsAsync(request, ct: TestContext.Current.CancellationToken);
+
+        result.BestSet["head"].Should().BeSameAs(GlassHat);
+        var head = result.Alternatives!["head"];
+        head.Select(a => a.ItemName).Should().Equal("Mid Hat", "Tank Hat");
+        head[0].Deltas.Single().Should().Match<StatDelta>(d => d.StatId == WsDamage && d.Delta == -4_000);
+        result.Alternatives["body"].Single().ItemName.Should().Be("Tank Body");
+    }
+
+    [Fact]
+    public async Task Alternatives_OffByDefault()
+    {
+        var result = await Service(Gear()).OptimizeGoalsAsync(Request([new(WsDamage, StatGoalKind.Maximize)]),
+            ct: TestContext.Current.CancellationToken);
+
+        result.Alternatives.Should().BeNull();
+    }
+
+    [Fact]
     public async Task UnmeetableRequirement_SaysSo_AndKeepsTheClosestSet()
     {
         var result = await Service(Gear()).OptimizeGoalsAsync(Request(TankGoals(90)), ct: TestContext.Current.CancellationToken);
