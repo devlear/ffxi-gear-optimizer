@@ -1,3 +1,4 @@
+@using FFXIGearOptimizer.Core.Gear.Custom
 @using FFXIGearOptimizer.Core.Inventory
 @using FFXIGearOptimizer.Core.PlayerConfig
 
@@ -38,6 +39,38 @@
             </div>
         }
 
+        @if (Plan.NewCustom.Count > 0)
+        {
+            <MudText Typo="Typo.subtitle2" Class="mb-1">New custom items (@Plan.NewCustom.Count)</MudText>
+            <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mb-1">
+                Augmented pieces. Ticked ones are added to your custom items and marked Owned.
+            </MudText>
+            <div class="d-flex gap-2 mb-1">
+                <MudButton Size="Size.Small" Variant="Variant.Text" OnClick="() => _keep.UnionWith(Plan.NewCustom.Select(n => n.Item.Id))">Tick all</MudButton>
+                <MudButton Size="Size.Small" Variant="Variant.Text" OnClick="() => _keep.Clear()">Untick all</MudButton>
+            </div>
+            <div class="invdump-list mb-3">
+                @foreach (var entry in Plan.NewCustom)
+                {
+                    var item = entry.Item;
+                    <label class="invdump-row invdump-check invdump-custom">
+                        <input type="checkbox" checked="@_keep.Contains(item.Id)" @onchange="e => ToggleCustom(item.Id, e)" />
+                        <span class="invdump-custom-text">
+                            <span><strong>@item.Name</strong> <span class="mud-text-secondary">(@item.BaseItem)</span></span>
+                            @if (item.Augments.Count > 0)
+                            {
+                                <span class="d-block">@CustomItemForm.Summary(item.Augments)</span>
+                            }
+                            @foreach (var line in item.Unread)
+                            {
+                                <span class="d-block mud-warning-text">Not read: @line</span>
+                            }
+                        </span>
+                    </label>
+                }
+            </div>
+        }
+
         <MudText Typo="Typo.subtitle2" Class="mb-1">No longer in the file (@Plan.Missing.Count)</MudText>
         @if (Plan.Missing.Count == 0)
         {
@@ -52,7 +85,7 @@
                 </MudAlert>
             }
             <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mb-1">
-                Ticked items stop being Owned. Gear on Storage Slips or on another character isn't in the file, so untick anything you still have.
+                Ticked items stop being Owned. Gear on Storage Slips or on another character isn't in the file, so untick anything you still have. Custom items you made by hand start unticked.
             </MudText>
             <div class="d-flex gap-2 mb-1">
                 <MudButton Size="Size.Small" Variant="Variant.Text" OnClick="() => _remove.UnionWith(Plan.Missing)">Tick all</MudButton>
@@ -68,6 +101,23 @@
                 }
             </div>
         }
+
+        @if (Plan.Uncounted.Count > 0)
+        {
+            <MudText Typo="Typo.subtitle2" Class="mt-3 mb-1">Augments not counted (@Plan.Uncounted.Count)</MudText>
+            <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mb-1">
+                These pieces are marked Owned with their standard stats; their augments aren't counted.
+            </MudText>
+            <div class="invdump-list">
+                @foreach (var u in Plan.Uncounted)
+                {
+                    <div class="invdump-row">
+                        <span>@u.ItemName</span>
+                        <span class="mud-text-secondary invdump-augments">@u.Augments</span>
+                    </div>
+                }
+            </div>
+        }
     </DialogContent>
     <DialogActions>
         <MudButton OnClick="Cancel">Cancel</MudButton>
@@ -80,6 +130,9 @@
     .invdump-row { display: flex; justify-content: space-between; gap: 8px; padding: 4px 8px; font-size: 0.875rem; }
     .invdump-row + .invdump-row { border-top: 1px solid var(--mud-palette-lines-default); }
     .invdump-check { justify-content: flex-start; align-items: center; cursor: pointer; }
+    .invdump-custom { align-items: flex-start; }
+    .invdump-custom input { margin-top: 3px; }
+    .invdump-augments { text-align: right; }
 </style>
 
 @code {
@@ -88,12 +141,21 @@
     [Parameter] public string? FileCharacter { get; set; }
     [Parameter] public string CharacterName { get; set; } = "";
     [Parameter] public bool EquipOnly { get; set; }
+    [Parameter, EditorRequired] public Character Character { get; set; } = default!;
 
-    private readonly HashSet<string> _remove = new(StringComparer.OrdinalIgnoreCase);
+    private HashSet<string> _remove = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<Guid> _keep = new();
 
     protected override void OnInitialized()
     {
-        if (!EquipOnly) _remove.UnionWith(Plan.Missing);
+        _remove = InvDumpReview.InitialRemovals(Plan.Missing, Character, EquipOnly);
+        _keep.UnionWith(Plan.NewCustom.Select(n => n.Item.Id));
+    }
+
+    private void ToggleCustom(Guid id, ChangeEventArgs e)
+    {
+        if (e.Value is true) _keep.Add(id);
+        else _keep.Remove(id);
     }
 
     private void Toggle(string name, ChangeEventArgs e)
@@ -111,5 +173,5 @@
 
     private void Cancel() => MudDialog.Cancel();
 
-    private void Apply() => MudDialog.Close(DialogResult.Ok<IReadOnlyList<string>>(Plan.Missing.Where(_remove.Contains).ToList()));
+    private void Apply() => MudDialog.Close(DialogResult.Ok(InvDumpReviewResult.From(Plan, _remove, _keep)));
 }

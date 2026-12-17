@@ -128,6 +128,8 @@
         }
     </MudExpansionPanels>
 
+    <CustomItemsSection Character="Character" Changed="OnCustomItemsChangedAsync" />
+
     <AllItemsList @ref="_allItems" Character="Character" SetDefs="_setDefs" Changed="StateHasChanged" />
 </div>
 
@@ -277,11 +279,16 @@
                 text = await reader.ReadToEndAsync();
 
             var rows = InvDumpFile.Parse(text);
-            var equipment = await GearService.GetAllEquipment();
+            var equipment = (await GearService.GetAllEquipment()).ToList();
             var matcher = new InvDumpMatcher(equipment);
-            var matched = rows.Select(matcher.Match).OfType<string>().ToList();
+            var matched = rows
+                .Select(r => (Row: r, Matched: matcher.Match(r)))
+                .Where(m => m.Matched != null)
+                .Select(m => (m.Row, m.Matched!))
+                .ToList();
             var known = equipment.Select(i => i.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
-            var plan = InvDumpImport.Plan(Character, matched, known);
+            known.UnionWith(Character.CustomItems.Select(c => c.Name));
+            var plan = InvDumpImport.Plan(Character, matched, equipment, known);
 
             if (plan.IsEmpty)
             {
@@ -295,16 +302,16 @@
                 { d => d.FileCharacter, InvDumpFile.CharacterFromFileName(e.File.Name) },
                 { d => d.CharacterName, Character.Name },
                 { d => d.EquipOnly, InvDumpFile.IsEquipOnly(rows) },
+                { d => d.Character, Character },
             };
             var dialog = await DialogService.ShowAsync<InvDumpImportDialog>("Import from InvDump", parameters,
-                new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true, CloseButton = true });
+                new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true });
             var result = await dialog.Result;
-            if (result is not { Canceled: false, Data: IReadOnlyList<string> toRemove }) return;
+            if (result is not { Canceled: false, Data: InvDumpReviewResult review }) return;
 
-            CharacterState.ApplyInvDumpImport(Character, plan.ToOwn.Select(o => o.Name), toRemove, [], _setDefs);
-            await CharacterState.SaveAsync();
-            _allItems?.Refresh();
-            _scanMessage = $"Imported: {plan.ToOwn.Count} marked Owned, {toRemove.Count} removed.";
+            CharacterState.ApplyInvDumpImport(Character, plan.ToOwn.Select(o => o.Name), review.ToRemove, review.NewCustom, _setDefs);
+            await OnCustomItemsChangedAsync();
+            _scanMessage = $"Imported: {plan.ToOwn.Count} marked Owned, {review.NewCustom.Count} custom items added, {review.ToRemove.Count} removed.";
         }
         catch (FormatException ex)
         {
@@ -320,6 +327,17 @@
             _invDumpInputKey++;
             StateHasChanged();
         }
+    }
+
+    private async Task OnCustomItemsChangedAsync()
+    {
+        await CharacterState.SaveAsync();
+        GearCatalog.Refresh();
+        if (!ReferenceEquals(Character, CharacterState.ActiveCharacter) && _allItems != null)
+            await _allItems.ReloadAsync();
+        _allItems?.Refresh();
+        await LoadEquipmentAsync();
+        StateHasChanged();
     }
 
     private bool PickedFilesMode => GearSwapSource.Mode == GearSwapSourceMode.PickedFiles;
