@@ -123,4 +123,62 @@ public class OptimizerStateTests
 
         Assert.Empty(state.ActivePartyMembers[0].Selections);
     }
+
+    [Theory]
+    [InlineData("BRD", "SoulVoice")]
+    [InlineData("BRD", "Marcato")]
+    [InlineData("COR", "CrookedCards")]
+    [InlineData("GEO", "Bolster")]
+    [InlineData("GEO", "BlazeOfGlory")]
+    public void UpdateConsolidatedBuffs_MergesSupportEnhancers(string job, string enhancer)
+    {
+        var state = new OptimizerState();
+        state.AddPartyMember("WAR");
+        state.AddPartyMember(job);
+        var member = state.ActivePartyMembers[1];
+        var prop = typeof(BuffState).GetProperty(enhancer)!;
+
+        member.SetValue(enhancer, true);
+        state.UpdateConsolidatedBuffs();
+        Assert.True((bool)prop.GetValue(state.Buffs)!);
+
+        member.SetValue(enhancer, false);
+        state.UpdateConsolidatedBuffs();
+        Assert.False((bool)prop.GetValue(state.Buffs)!);
+    }
+
+    [Theory]
+    [InlineData("BRD", "Song1", "Honor March", "SongPlus", 5)]
+    [InlineData("COR", "Roll1", "Chaos Roll", "RollPlus", 3)]
+    [InlineData("GEO", "Geo", "Geo-Fury", "GeoPlus", 4)]
+    public void UpdateConsolidatedBuffs_TakesThePlusFromTheCaster(string job, string spellKey, string spell, string plusKey, int plus)
+    {
+        var state = new OptimizerState();
+        state.AddPartyMember("WAR");
+        state.AddPartyMember(job);
+        var caster = state.ActivePartyMembers[1];
+        caster.SetValue(spellKey, spell);
+        caster.SetValue(plusKey, plus);
+
+        state.UpdateConsolidatedBuffs();
+
+        Assert.Equal(plus, (int)typeof(BuffState).GetProperty(plusKey)!.GetValue(state.Buffs)!);
+    }
+
+    [Theory]
+    [InlineData("BRD", "Song1", "Honor March", "SongPlus", 9)]
+    [InlineData("COR", "Roll1", "Chaos Roll", "RollPlus", 8)]
+    [InlineData("GEO", "Geo", "Geo-Fury", "GeoPlus", 10)]
+    public void UpdateConsolidatedBuffs_UsesThePanelDefaultPlus_WhenTheCasterNeverChangedIt(
+        string job, string spellKey, string spell, string plusKey, int expected)
+    {
+        var state = new OptimizerState();
+        state.AddPartyMember(job);
+        state.ActivePartyMembers[0].SetValue(spellKey, spell);
+        typeof(BuffState).GetProperty(plusKey)!.SetValue(state.Buffs, 0);
+
+        state.UpdateConsolidatedBuffs();
+
+        Assert.Equal(expected, (int)typeof(BuffState).GetProperty(plusKey)!.GetValue(state.Buffs)!);
+    }
 }
