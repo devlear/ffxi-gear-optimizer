@@ -38,7 +38,8 @@ public record OptimizationRequest(
     List<StatGoal>? Goals = null,
     IReadOnlyDictionary<string, double>? StatBase = null,
     List<string>? IncludedItemNames = null,
-    List<CustomGearEntry>? CustomItems = null
+    List<CustomGearEntry>? CustomItems = null,
+    bool FindAlternatives = false
 );
 
 /// <summary>A character's custom item as a run candidate: <paramref name="Slot"/> is the gear slot key of its base item.</summary>

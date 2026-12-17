@@ -158,8 +158,23 @@ public sealed class GearBuilderService : IGearBuilderService
             return ReportFinal(LockedOrEmpty(locked, clock, provenOptimal: false), progress);
         result = result with { Stats = result.Stats with { ElapsedMs = clock.ElapsedMilliseconds } };
         var emptied = GearFilterWarnings.EmptySlots(countsBefore, itemsBySlot.ToDictionary(kv => kv.Key, kv => kv.Value.Count));
-        return emptied == null ? result : result with { Warnings = [.. result.Warnings, emptied] };
+        if (emptied != null) result = result with { Warnings = [.. result.Warnings, emptied] };
+        if (!request.FindAlternatives || ct.IsCancellationRequested) return result;
+        try
+        {
+            var alternatives = await SlotAlternatives.FindAsync(result.BestSet,
+                slot => locked.ContainsKey(slot) ? [] : itemsBySlot.GetValueOrDefault(LoadSlotOf(slot)) ?? [],
+                set => SlotAlternatives.StatRaw(evaluator, set, weather), evaluator,
+                cooperative ? CooperativeYieldAsync : null, ct);
+            return result with { Alternatives = alternatives };
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            return result;
+        }
     }
+
+    private static string LoadSlotOf(string slot) => slot switch { "ear2" => "ear1", "ring2" => "ring1", _ => slot };
 
     public static BuilderResult Search(IReadOnlyList<Pool> pools, GoalEvaluator evaluator, TimeSpan budget, CancellationToken ct,
         IProgress<BuilderProgress>? progress = null)

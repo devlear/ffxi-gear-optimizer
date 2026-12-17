@@ -24,7 +24,7 @@ public sealed record BuilderRequest(string MainJob, string SubJob, int MainJobLe
     List<string>? ExcludedItemNames = null, int? TimeBudgetMs = null, string? StormElement = null,
     GearAvailability? Availability = null, Spell? Spell = null, BuffState? Buffs = null,
     IReadOnlyDictionary<string, double>? StatBase = null, List<string>? IncludedItemNames = null,
-    List<Mechanics.Models.CustomGearEntry>? CustomItems = null)
+    List<Mechanics.Models.CustomGearEntry>? CustomItems = null, bool FindAlternatives = false)
 {
     public const int MinTimeBudgetMs = 1;
     public const int MaxTimeBudgetMs = 60_000;
@@ -38,4 +38,9 @@ public enum BuilderSearch { Exact, HillClimb }
 public sealed record BuilderResult(Dictionary<string, GearItem?> BestSet, List<StatTotal> Totals,
     bool RequirementsMet, bool ProvenOptimal, List<string> Warnings,
     Dictionary<string, List<string>> EquivalentOptions, BuilderStats Stats,
-    BuilderSearch Search = BuilderSearch.Exact, bool Stopped = false);
+    BuilderSearch Search = BuilderSearch.Exact, bool Stopped = false,
+    Dictionary<string, List<SlotAlternative>>? Alternatives = null);
+
+public sealed record StatDelta(string StatId, string Name, double Delta, string Text, bool Better);
+
+public sealed record SlotAlternative(string ItemName, IReadOnlyList<StatDelta> Deltas, IReadOnlyList<string> Misses);
