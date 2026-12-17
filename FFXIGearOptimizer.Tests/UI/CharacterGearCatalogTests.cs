@@ -161,6 +161,60 @@ public class CharacterGearCatalogTests
     }
 
     [Fact]
+    public async Task EngineFailure_IsSurfaced_AndTheNextCallRetries()
+    {
+        var state = State();
+        state.SetActiveCharacter(WithCustom(Custom("My Boots", "Herculean Boots")));
+        var fail = true;
+        var pushed = new List<int>();
+        var catalog = new CharacterGearCatalog(Gear(Shipped()).Object, state, items =>
+        {
+            if (fail) throw new InvalidDataException("boom");
+            pushed.Add(items.Count);
+        });
+
+        var act = () => catalog.CustomEntriesAsync();
+        await act.Should().ThrowAsync<InvalidDataException>();
+        catalog.LastEngineError.Should().Contain("boom");
+
+        fail = false;
+        (await catalog.CustomEntriesAsync()).Should().ContainSingle();
+        pushed.Should().Equal(1);
+        catalog.LastEngineError.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task Refresh_EngineFailure_IsSurfaced_NotThrown()
+    {
+        var state = State();
+        var catalog = new CharacterGearCatalog(Gear(Shipped()).Object, state, _ => throw new InvalidDataException("boom"));
+
+        state.SetActiveCharacter(WithCustom(Custom("My Boots", "Herculean Boots")));
+        await Task.Yield();
+
+        catalog.LastEngineError.Should().Contain("boom");
+    }
+
+    [Fact]
+    [Trait("Category", "Data")]
+    public async Task CustomEntries_RestoresTheEngine_AfterAnotherWriterClearedIt()
+    {
+        var realBoots = JsonSerializer.Deserialize<List<GearItem>>(TestStaticData.Real().GetText("data/feet.json"),
+            new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!.Single(i => i.Name2 == "Herculean Boots");
+        var host = new EngineHost(TestStaticData.Real());
+        var state = State();
+        var catalog = new CharacterGearCatalog(Gear(new() { ["feet"] = [realBoots] }).Object, state, host);
+        state.SetActiveCharacter(WithCustom(Custom("My Boots", "Herculean Boots", "DA", 3)));
+        await catalog.CustomEntriesAsync();
+
+        host.UseCustomItems([]);
+        host.FindItem("My Boots", FFXIGearOptimizer.Engine.GearSlot.Feet).Should().BeNull();
+        await catalog.CustomEntriesAsync();
+
+        host.FindItem("My Boots", FFXIGearOptimizer.Engine.GearSlot.Feet).Should().NotBeNull();
+    }
+
+    [Fact]
     public void AllItemsIndex_CustomItem_InBaseRow()
     {
         var custom = CustomItems.ToGearItem(Custom("My Boots", "Herculean Boots"), Boots);

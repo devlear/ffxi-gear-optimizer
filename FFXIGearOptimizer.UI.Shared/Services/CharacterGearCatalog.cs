@@ -19,22 +19,31 @@ public sealed class CharacterGearCatalog : IDisposable
 
     private readonly IGearService _gear;
     private readonly CharacterState _characters;
-    private readonly EngineHost? _engine;
+    private readonly Action<IReadOnlyList<(GearItem Item, string BaseItem)>>? _useCustomItems;
     private string _key;
     private IReadOnlyList<CustomGearEntry>? _entries;
     private string? _entriesKey;
 
     public CharacterGearCatalog(IGearService gear, CharacterState characters, EngineHost? engine = null)
+        : this(gear, characters, engine == null ? null : engine.UseCustomItems)
+    {
+    }
+
+    internal CharacterGearCatalog(IGearService gear, CharacterState characters,
+        Action<IReadOnlyList<(GearItem Item, string BaseItem)>>? useCustomItems)
     {
         _gear = gear;
         _characters = characters;
-        _engine = engine;
+        _useCustomItems = useCustomItems;
         _key = KeyOf(characters.ActiveCharacter);
         _characters.OnChanged += Refresh;
     }
 
     /// <summary>Raised when the active character changes or its custom items do.</summary>
     public event Action? Changed;
+
+    /// <summary>Why the engine could not take the active character's custom items on the last try; null once it has.</summary>
+    public string? LastEngineError { get; private set; }
 
     public Task<IReadOnlyList<GearItem>> AllAsync() => AllAsync(_characters.ActiveCharacter);
 
@@ -73,13 +82,11 @@ public sealed class CharacterGearCatalog : IDisposable
     {
         if (!ReferenceEquals(character, _characters.ActiveCharacter)) return await BuildAsync(character);
         var key = KeyOf(character);
-        if (_entries is { } cached && _entriesKey == key) return cached;
-
-        var entries = await BuildAsync(character);
+        var entries = _entries is { } cached && _entriesKey == key ? cached : await BuildAsync(character);
         if (key != KeyOf(_characters.ActiveCharacter)) return entries;
         _entries = entries;
         _entriesKey = key;
-        _engine?.UseCustomItems(CustomGearEntry.ForEngine(entries));
+        PushToEngine(entries);
         return entries;
     }
 
@@ -93,10 +100,24 @@ public sealed class CharacterGearCatalog : IDisposable
         _ = SyncEngineAsync();
     }
 
+    private void PushToEngine(IReadOnlyList<CustomGearEntry> entries)
+    {
+        try
+        {
+            _useCustomItems?.Invoke(CustomGearEntry.ForEngine(entries));
+            LastEngineError = null;
+        }
+        catch (Exception ex)
+        {
+            LastEngineError = ex.Message;
+            throw;
+        }
+    }
+
     private async Task SyncEngineAsync()
     {
         try { await CustomEntriesAsync(); }
-        catch (Exception) { }
+        catch (Exception ex) { LastEngineError = ex.Message; }
     }
 
     private async Task<IReadOnlyList<CustomGearEntry>> BuildAsync(Character? character)
