@@ -16,21 +16,24 @@ public sealed class CharacterGearCatalog : IDisposable
     private readonly IGearService _gear;
     private readonly CharacterState _characters;
     private readonly Action<IReadOnlyList<(GearItem Item, string BaseItem)>>? _useCustomItems;
+    private readonly Action? _engineItemsChanged;
     private string _key;
     private IReadOnlyList<CustomGearEntry>? _entries;
     private string? _entriesKey;
 
-    public CharacterGearCatalog(IGearService gear, CharacterState characters, EngineHost? engine = null)
-        : this(gear, characters, engine == null ? null : engine.UseCustomItems)
+    public CharacterGearCatalog(IGearService gear, CharacterState characters, EngineHost? engine = null,
+        OptimizerState? optimizer = null)
+        : this(gear, characters, engine == null ? null : engine.UseCustomItems, optimizer == null ? null : optimizer.NotifyChanged)
     {
     }
 
     internal CharacterGearCatalog(IGearService gear, CharacterState characters,
-        Action<IReadOnlyList<(GearItem Item, string BaseItem)>>? useCustomItems)
+        Action<IReadOnlyList<(GearItem Item, string BaseItem)>>? useCustomItems, Action? engineItemsChanged = null)
     {
         _gear = gear;
         _characters = characters;
         _useCustomItems = useCustomItems;
+        _engineItemsChanged = engineItemsChanged;
         _key = KeyOf(characters.ActiveCharacter);
         _characters.OnChanged += Refresh;
     }
@@ -105,6 +108,7 @@ public sealed class CharacterGearCatalog : IDisposable
     {
         try { await CustomEntriesAsync(); }
         catch (Exception ex) { LastEngineError = ex.Message; }
+        _engineItemsChanged?.Invoke();
     }
 
     private async Task<IReadOnlyList<CustomGearEntry>> BuildAsync(Character? character)
