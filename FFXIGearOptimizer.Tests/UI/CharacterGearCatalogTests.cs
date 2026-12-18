@@ -291,6 +291,47 @@ public class CharacterGearCatalogTests
     }
 
     [Fact]
+    public async Task SwitchingCharacter_RecalculatesAfterTheNewCharactersItemsReachTheEngine()
+    {
+        var state = State();
+        state.SetActiveCharacter(WithCustom(Custom("Main Boots", "Herculean Boots")));
+        var events = new List<string>();
+        var optimizer = new OptimizerState();
+        optimizer.StateChanged += () => events.Add("recalculate");
+        var catalog = new CharacterGearCatalog(Gear(Shipped()).Object, state,
+            items => events.Add("push " + string.Join(",", items.Select(i => i.Item.Name))), optimizer.NotifyChanged);
+        await catalog.CustomEntriesAsync();
+        events.Clear();
+
+        state.SetActiveCharacter(new Character { Name = "Alt" });
+        await WaitFor(() => events.Contains("recalculate"));
+
+        events.Should().Equal("push ", "recalculate");
+    }
+
+    [Fact]
+    [Trait("Category", "Data")]
+    public async Task PublicConstructor_RecalculatesTheOptimizerStateOnASwitch()
+    {
+        var state = State();
+        state.SetActiveCharacter(WithCustom(Custom("Main Boots", "Herculean Boots")));
+        var optimizer = new OptimizerState();
+        var recalculated = 0;
+        optimizer.StateChanged += () => recalculated++;
+        _ = new CharacterGearCatalog(Gear(Shipped()).Object, state, new EngineHost(TestStaticData.Real()), optimizer);
+
+        state.SetActiveCharacter(new Character { Name = "Alt" });
+        await WaitFor(() => recalculated > 0);
+
+        recalculated.Should().Be(1);
+    }
+
+    private static async Task WaitFor(Func<bool> done)
+    {
+        for (var i = 0; i < 100 && !done(); i++) await Task.Delay(10);
+    }
+
+    [Fact]
     public async Task FractionalStoredValue_DoesNotBreakTheLists()
     {
         var (catalog, _) = Make(WithCustom(Custom("My Boots", "Herculean Boots", "DA", 1.5)));
