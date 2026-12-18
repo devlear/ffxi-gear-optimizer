@@ -19,8 +19,8 @@ public sealed partial class EngineMapping
     /// <item>Slot stats (<see cref="GearItem.SlotStats"/>): the engine reads the "ear2" block itself (an earring in the right
     /// ear); any other slot's stats, with the item in that slot, are warned.</item>
     /// <item>Ability stats (<see cref="GearItem.AbilityStats"/>): the engine has no input for them. Arts and Grimoire
-    /// "Spellcasting Time%" are read by the app (<c>SpellTiming</c>), so they are not warned; every other one is (jumps,
-    /// flourishes, Parry, Grimoire magic accuracy).</item>
+    /// "Spellcasting Time%" are read by the app (<c>SpellTiming</c>), and Climactic Flourish's by the weapon skill (its forced
+    /// first hit), so they are not warned; every other one is (jumps, Striking Flourish, Parry, Grimoire magic accuracy).</item>
     /// </list>
     /// The checks read the app item, so an item the catalog does not know is checked too (<see cref="MapGear"/> warns that it
     /// counts as empty).
@@ -68,8 +68,9 @@ public sealed partial class EngineMapping
     };
 
     private static bool ReadByApp(string ability, string stat) =>
-        (ability == GearAbilityStats.Arts || ability == GearAbilityStats.Grimoire)
-        && string.Equals(stat, "Spellcasting Time%", StringComparison.OrdinalIgnoreCase);
+        ((ability == GearAbilityStats.Arts || ability == GearAbilityStats.Grimoire)
+         && string.Equals(stat, "Spellcasting Time%", StringComparison.OrdinalIgnoreCase))
+        || ability == EngineCalculator.ClimacticFlourishAbility;
 
     private static string Describe(IEnumerable<KeyValuePair<string, double>> stats) =>
         string.Join(", ", stats.Select(s => $"{s.Key} {(s.Value >= 0 ? "+" : "")}{s.Value.ToString("0.##", CultureInfo.InvariantCulture)}"));

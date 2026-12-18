@@ -164,7 +164,8 @@ public sealed class EngineHillClimbStats(EngineCalculator calculator, ISetBonusS
                 switch (_kinds[i])
                 {
                     case GoalKind.WeaponSkill:
-                        ws ??= Figure(_calculator.WsCore(_setup, _enemy!.Stats!, _ws!, _context.Tp, gear, null, null));
+                        ws ??= Figure(_calculator.WsCore(_setup, _enemy!.Stats!, _ws!, _context.Tp, gear, null, null,
+                            EngineCalculator.ClimacticDamagePercent(set)));
                         values[i] = ws.Value;
                         break;
                     case GoalKind.Spell:

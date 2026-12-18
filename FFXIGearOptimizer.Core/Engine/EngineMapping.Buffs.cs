@@ -271,7 +271,7 @@ public sealed partial class EngineMapping
         foreach (var p in new[]
                  {
                      nameof(BuffState.Klimaform), nameof(BuffState.Ebullience), nameof(BuffState.Futae),
-                     nameof(BuffState.SneakAttack), nameof(BuffState.TrickAttack),
+                     nameof(BuffState.SneakAttack), nameof(BuffState.TrickAttack), nameof(BuffState.ClimacticFlourish),
                  })
             c[p] = "condition";
         foreach (var p in new[] { nameof(BuffState.Celerity), nameof(BuffState.Alacrity), nameof(BuffState.LightArts), nameof(BuffState.DarkArts) })

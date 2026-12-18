@@ -104,6 +104,7 @@ public class BuffState
     public bool TripleShot { get; set; }
     public bool BuildingFlourish { get; set; }
     public bool ClosedPosition { get; set; }
+    public bool ClimacticFlourish { get; set; }
     public bool Ebullience { get; set; }
     public bool Enlightenment { get; set; }
     public bool Klimaform { get; set; }

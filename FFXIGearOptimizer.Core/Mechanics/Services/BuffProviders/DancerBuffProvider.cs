@@ -18,6 +18,7 @@ public class DancerBuffProvider : IJobBuffProvider
         if (isMain)
         {
             if (level >= 40) buffs.Add(new("Building Flourish", "BuildingFlourish", 40, "Ability"));
+            if (level >= 80) buffs.Add(new("Climactic Flourish", "ClimacticFlourish", 80, "Ability"));
             if (level >= 83) buffs.Add(new("Closed Position", "ClosedPosition", 83, "Ability"));
         }
 
