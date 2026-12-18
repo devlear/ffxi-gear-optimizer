@@ -109,27 +109,20 @@ public static class BuilderResultSummary
     /// skipping <paramref name="keptSlots"/> (locked or ignored slots, which the builder does not change).
     /// </summary>
     public static IReadOnlyList<BuilderSlotChange> ChangedSlots(IReadOnlyDictionary<string, GearItem?> before,
-        BuilderResult result, IEnumerable<string> keptSlots) =>
-        CompareSlots(before, result, keptSlots).Where(c => !string.Equals(c.Before, c.After, StringComparison.Ordinal)).ToList();
-
-    /// <summary>
-    /// The slots, in <see cref="SlotOrder"/>, where the result kept the item already equipped, skipping empty slots
-    /// and <paramref name="keptSlots"/>; these are the run's other picks the user can still ignore.
-    /// </summary>
-    public static IReadOnlyList<BuilderSlotChange> UnchangedSlots(IReadOnlyDictionary<string, GearItem?> before,
-        BuilderResult result, IEnumerable<string> keptSlots) =>
-        CompareSlots(before, result, keptSlots)
-            .Where(c => c.After != null && string.Equals(c.Before, c.After, StringComparison.Ordinal)).ToList();
-
-    private static IEnumerable<BuilderSlotChange> CompareSlots(IReadOnlyDictionary<string, GearItem?> before,
         BuilderResult result, IEnumerable<string> keptSlots)
     {
         ArgumentNullException.ThrowIfNull(before);
         ArgumentNullException.ThrowIfNull(result);
         var kept = new HashSet<string>(keptSlots, StringComparer.OrdinalIgnoreCase);
-        return SlotOrder.Where(slot => !kept.Contains(slot))
-            .Select(slot => new BuilderSlotChange(slot, before.GetValueOrDefault(slot)?.Name, result.BestSet.GetValueOrDefault(slot)?.Name))
-            .ToList();
+        var changes = new List<BuilderSlotChange>();
+        foreach (var slot in SlotOrder)
+        {
+            if (kept.Contains(slot)) continue;
+            var old = before.GetValueOrDefault(slot)?.Name;
+            var now = result.BestSet.GetValueOrDefault(slot)?.Name;
+            if (!string.Equals(old, now, StringComparison.Ordinal)) changes.Add(new BuilderSlotChange(slot, old, now));
+        }
+        return changes;
     }
 
     /// <summary>The label for an exclusive reward the optimizer chose in no-character mode.</summary>

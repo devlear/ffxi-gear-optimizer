@@ -62,7 +62,6 @@
     {
         var r = _result;
         var changes = BuilderResultSummary.ChangedSlots(_equippedBefore, r, _keptSlots);
-        var unchanged = BuilderResultSummary.UnchangedSlots(_equippedBefore, r, _keptSlots);
         <section class="cc-bres mb-3" aria-label="Optimize result">
             <div class="cc-bres-head">
                 <h3 class="cc-bres-title">Result</h3>
@@ -105,24 +104,6 @@
                             {
                                 @IgnoreButton(afterName)
                             }
-                        </li>
-                    }
-                </ul>
-            }
-            @if (unchanged.Count > 0)
-            {
-                <div class="cc-bres-sub">Unchanged slots (@unchanged.Count)</div>
-                <ul class="cc-bres-changes">
-                    @foreach (var u in unchanged)
-                    {
-                        <li>
-                            <span class="cc-bres-slot">@SlotLabel(u.Slot)</span>
-                            <span class="cc-bres-new">@u.After</span>
-                            @if (RewardLabel(r, u.Slot) is { } keptLabel)
-                            {
-                                <span class="cc-bres-reward">@keptLabel</span>
-                            }
-                            @IgnoreButton(u.After!)
                         </li>
                     }
                 </ul>
@@ -198,6 +179,7 @@
                             {
                                 <MudChip T="string" Size="Size.Small" Color="Color.Warning" Class="ms-1">unknown value</MudChip>
                             }
+                            <span class="ms-1">@IgnoreButton(item.Name)</span>
                         </div>
                     }
                 </div>

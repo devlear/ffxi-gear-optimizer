@@ -137,27 +137,6 @@ public class BuilderResultSummaryTests
             new BuilderSlotChange("feet", "Old Boots", null));
     }
 
-    [Fact]
-    public void UnchangedSlots_ListsItemsTheRunKept_InSlotOrder_AndSkipsLockedAndEmptySlots()
-    {
-        var before = new Dictionary<string, GearItem?>
-        {
-            ["main"] = Gear("Yagrush"), ["head"] = Gear("Old Hat"), ["body"] = Gear("Same Robe"),
-            ["ring2"] = Gear("Same Ring"), ["feet"] = null
-        };
-        var result = Result([], new Dictionary<string, GearItem?>
-        {
-            ["main"] = Gear("Yagrush"), ["head"] = Gear("New Hat"), ["body"] = Gear("Same Robe"),
-            ["ring2"] = Gear("Same Ring"), ["feet"] = null
-        });
-
-        var unchanged = BuilderResultSummary.UnchangedSlots(before, result, ["main"]);
-
-        unchanged.Should().Equal(
-            new BuilderSlotChange("body", "Same Robe", "Same Robe"),
-            new BuilderSlotChange("ring2", "Same Ring", "Same Ring"));
-    }
-
     [Theory]
     [InlineData(true, false, false, "Proven best")]
     [InlineData(false, true, false, "Best found (stopped)")]
