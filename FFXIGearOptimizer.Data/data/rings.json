@@ -279,7 +279,6 @@
       "geo",
       "run"
     ],
-    "Rare": true,
     "IconId": 26182,
     "Regen": 2
   },
@@ -313,7 +312,6 @@
       "geo",
       "run"
     ],
-    "Rare": true,
     "IconId": 26182
   },
   {
@@ -865,7 +863,6 @@
       "geo",
       "run"
     ],
-    "Rare": true,
     "IconId": 27575,
     "Ice Resist": 16
   },
@@ -898,7 +895,6 @@
       "geo",
       "run"
     ],
-    "Rare": true,
     "IconId": 27575
   },
   {
@@ -931,7 +927,6 @@
       "geo",
       "run"
     ],
-    "Rare": true,
     "IconId": 27579,
     "Dark Resist": 16
   },
@@ -965,7 +960,6 @@
       "geo",
       "run"
     ],
-    "Rare": true,
     "IconId": 27579
   },
   {
@@ -1110,7 +1104,6 @@
       "run"
     ],
     "Name2": "Stikini Ring +1",
-    "Rare": true,
     "IconId": 26184,
     "Refresh": 1
   },
@@ -1146,7 +1139,6 @@
       "run"
     ],
     "Name2": "Stikini Ring +1",
-    "Rare": true,
     "IconId": 26184
   },
   {
@@ -1229,7 +1221,6 @@
       "geo",
       "run"
     ],
-    "Rare": true,
     "IconId": 27569,
     "Lightning Resist": 16
   },
@@ -1262,7 +1253,6 @@
       "geo",
       "run"
     ],
-    "Rare": true,
     "IconId": 27565,
     "Fire Resist": 16
   },
@@ -1326,7 +1316,6 @@
       "geo",
       "run"
     ],
-    "Rare": true,
     "IconId": 27571,
     "Earth Resist": 16
   },
@@ -1391,7 +1380,6 @@
       "geo",
       "run"
     ],
-    "Rare": true,
     "IconId": 27573,
     "Wind Resist": 16
   },
@@ -1424,7 +1412,6 @@
       "geo",
       "run"
     ],
-    "Rare": true,
     "IconId": 27569
   },
   {
@@ -1456,7 +1443,6 @@
       "geo",
       "run"
     ],
-    "Rare": true,
     "IconId": 27565
   },
   {
@@ -1518,7 +1504,6 @@
       "geo",
       "run"
     ],
-    "Rare": true,
     "IconId": 27571
   },
   {
@@ -1581,7 +1566,6 @@
       "geo",
       "run"
     ],
-    "Rare": true,
     "IconId": 27573
   },
   {
@@ -1636,7 +1620,6 @@
       "dnc",
       "run"
     ],
-    "Rare": true,
     "IconId": 26190
   },
   {
@@ -1657,7 +1640,6 @@
       "dnc",
       "run"
     ],
-    "Rare": true,
     "IconId": 26190
   },
   {
@@ -1981,7 +1963,8 @@
     ],
     "Name2": "Tyrant's Ring",
     "Aliases": [],
-    "IconId": 10750
+    "IconId": 10750,
+    "Rare": true
   },
   {
     "Name": "Valseur's Ring",
@@ -2012,7 +1995,8 @@
     ],
     "Name2": "Valseur's Ring",
     "Aliases": [],
-    "IconId": 10751
+    "IconId": 10751,
+    "Rare": true
   },
   {
     "Name": "Prolix Ring",
@@ -2045,7 +2029,8 @@
     "Aliases": [],
     "IconId": 10752,
     "Enmity": -3,
-    "Fast Cast": 2
+    "Fast Cast": 2,
+    "Rare": true
   },
   {
     "Name": "Paguroidea Ring",
@@ -2077,7 +2062,8 @@
     "Name2": "Paguroidea Ring",
     "Aliases": [],
     "IconId": 10753,
-    "Regen": 1
+    "Regen": 1,
+    "Rare": true
   },
   {
     "Name": "Moepapa Ring",
@@ -2108,7 +2094,8 @@
     ],
     "Name2": "Moepapa Ring",
     "Aliases": [],
-    "IconId": 10754
+    "IconId": 10754,
+    "Rare": true
   },
   {
     "Name": "Moepapa Annulet",
@@ -2139,7 +2126,8 @@
     ],
     "Name2": "Moepapa Annulet",
     "Aliases": [],
-    "IconId": 10755
+    "IconId": 10755,
+    "Rare": true
   },
   {
     "Name": "Tjukurrpa Ring",
@@ -2170,7 +2158,8 @@
     ],
     "Name2": "Tjukurrpa Ring",
     "Aliases": [],
-    "IconId": 10756
+    "IconId": 10756,
+    "Rare": true
   },
   {
     "Name": "Tjukurrpa Annulet",
@@ -2201,7 +2190,8 @@
     ],
     "Name2": "Tjukurrpa Annulet",
     "Aliases": [],
-    "IconId": 10757
+    "IconId": 10757,
+    "Rare": true
   },
   {
     "Name": "Aife's Ring",
@@ -2232,7 +2222,8 @@
     ],
     "Name2": "Aife's Ring",
     "Aliases": [],
-    "IconId": 10758
+    "IconId": 10758,
+    "Rare": true
   },
   {
     "Name": "Aife's Annulet",
@@ -2263,7 +2254,8 @@
     ],
     "Name2": "Aife's Annulet",
     "Aliases": [],
-    "IconId": 10759
+    "IconId": 10759,
+    "Rare": true
   },
   {
     "Name": "Portus Ring",
@@ -2294,7 +2286,8 @@
     ],
     "Name2": "Portus Ring",
     "Aliases": [],
-    "IconId": 10760
+    "IconId": 10760,
+    "Rare": true
   },
   {
     "Name": "Portus Annulet",
@@ -2325,7 +2318,8 @@
     ],
     "Name2": "Portus Annulet",
     "Aliases": [],
-    "IconId": 10761
+    "IconId": 10761,
+    "Rare": true
   },
   {
     "Name": "Angha Ring",
@@ -2356,7 +2350,8 @@
     ],
     "Name2": "Angha Ring",
     "Aliases": [],
-    "IconId": 10762
+    "IconId": 10762,
+    "Rare": true
   },
   {
     "Name": "Poeas' Ring",
@@ -2388,7 +2383,8 @@
     ],
     "Name2": "Poeas' Ring",
     "Aliases": [],
-    "IconId": 10763
+    "IconId": 10763,
+    "Rare": true
   },
   {
     "Name": "Sheltered Ring",
@@ -2419,7 +2415,8 @@
     "Name2": "Sheltered Ring",
     "Aliases": [],
     "IconId": 10764,
-    "Regen": 1
+    "Regen": 1,
+    "Rare": true
   },
   {
     "Name": "Arvina Ringlet",
@@ -2451,7 +2448,8 @@
     ],
     "Name2": "Arvina Ringlet",
     "Aliases": [],
-    "IconId": 10765
+    "IconId": 10765,
+    "Rare": true
   },
   {
     "Name": "Lunette Ring",
@@ -2482,7 +2480,8 @@
     ],
     "Name2": "Lunette Ring",
     "Aliases": [],
-    "IconId": 10766
+    "IconId": 10766,
+    "Rare": true
   },
   {
     "Name": "Pernicious Ring",
@@ -2516,7 +2515,8 @@
     "Name2": "Pernicious Ring",
     "Aliases": [],
     "IconId": 10767,
-    "Enmity": 5
+    "Enmity": 5,
+    "Rare": true
   },
   {
     "Name": "Gelatinous Ring",
@@ -2549,7 +2549,8 @@
     "Name2": "Gelatinous Ring",
     "Aliases": [],
     "IconId": 10768,
-    "MDT": 2
+    "MDT": 2,
+    "Rare": true
   },
   {
     "Name": "Cacoethic Ring",
@@ -2582,7 +2583,8 @@
     "Name2": "Cacoethic Ring",
     "Aliases": [],
     "IconId": 10770,
-    "Enmity": -5
+    "Enmity": -5,
+    "Rare": true
   },
   {
     "Name": "Fortified Ring",
@@ -2615,7 +2617,8 @@
     ],
     "Name2": "Fortified Ring",
     "Aliases": [],
-    "IconId": 10773
+    "IconId": 10773,
+    "Rare": true
   },
   {
     "Name": "Vertigo Ring",
@@ -2649,7 +2652,8 @@
     ],
     "Name2": "Vertigo Ring",
     "Aliases": [],
-    "IconId": 10774
+    "IconId": 10774,
+    "Rare": true
   },
   {
     "Name": "Gaiardas Ring",
@@ -2680,7 +2684,8 @@
     ],
     "Name2": "Gaiardas Ring",
     "Aliases": [],
-    "IconId": 10775
+    "IconId": 10775,
+    "Rare": true
   },
   {
     "Name": "Gaubious Ring",
@@ -2711,7 +2716,8 @@
     ],
     "Name2": "Gaubious Ring",
     "Aliases": [],
-    "IconId": 10776
+    "IconId": 10776,
+    "Rare": true
   },
   {
     "Name": "Caloussu Ring",
@@ -2742,7 +2748,8 @@
     ],
     "Name2": "Caloussu Ring",
     "Aliases": [],
-    "IconId": 10777
+    "IconId": 10777,
+    "Rare": true
   },
   {
     "Name": "Nanger Ring",
@@ -2773,7 +2780,8 @@
     ],
     "Name2": "Nanger Ring",
     "Aliases": [],
-    "IconId": 10778
+    "IconId": 10778,
+    "Rare": true
   },
   {
     "Name": "Sophia Ring",
@@ -2804,7 +2812,8 @@
     ],
     "Name2": "Sophia Ring",
     "Aliases": [],
-    "IconId": 10779
+    "IconId": 10779,
+    "Rare": true
   },
   {
     "Name": "Quies Ring",
@@ -2835,7 +2844,8 @@
     ],
     "Name2": "Quies Ring",
     "Aliases": [],
-    "IconId": 10780
+    "IconId": 10780,
+    "Rare": true
   },
   {
     "Name": "Cynosure Ring",
@@ -2866,7 +2876,8 @@
     ],
     "Name2": "Cynosure Ring",
     "Aliases": [],
-    "IconId": 10781
+    "IconId": 10781,
+    "Rare": true
   },
   {
     "Name": "Ambuscade Ring",
@@ -2897,7 +2908,8 @@
     ],
     "Name2": "Ambuscade Ring",
     "Aliases": [],
-    "IconId": 10782
+    "IconId": 10782,
+    "Rare": true
   },
   {
     "Name": "Veneficium Ring",
@@ -2928,7 +2940,8 @@
     "Name2": "Veneficium Ring",
     "Aliases": [],
     "IconId": 10783,
-    "Quick Cast%": 1
+    "Quick Cast%": 1,
+    "Rare": true
   },
   {
     "Name": "Dhanurveda Ring",
@@ -2961,7 +2974,8 @@
     ],
     "Name2": "Dhanurveda Ring",
     "Aliases": [],
-    "IconId": 10784
+    "IconId": 10784,
+    "Rare": true
   },
   {
     "Name": "Provocare Ring",
@@ -2994,7 +3008,8 @@
     "Name2": "Provocare Ring",
     "Aliases": [],
     "IconId": 10785,
-    "Enmity": 5
+    "Enmity": 5,
+    "Rare": true
   },
   {
     "Name": "Mediator's Ring",
@@ -3027,7 +3042,8 @@
     "Name2": "Mediator's Ring",
     "Aliases": [],
     "IconId": 10786,
-    "Enmity": -5
+    "Enmity": -5,
+    "Rare": true
   },
   {
     "Name": "Asklepian Ring",
@@ -3057,7 +3073,8 @@
     ],
     "Name2": "Asklepian Ring",
     "Aliases": [],
-    "IconId": 10787
+    "IconId": 10787,
+    "Rare": true
   },
   {
     "Name": "Maquette Ring",
@@ -3073,7 +3090,8 @@
     ],
     "Name2": "Maquette Ring",
     "Aliases": [],
-    "IconId": 10788
+    "IconId": 10788,
+    "Rare": true
   },
   {
     "Name": "Folhardi Ring",
@@ -3105,7 +3123,8 @@
     ],
     "Name2": "Folhardi Ring",
     "Aliases": [],
-    "IconId": 10789
+    "IconId": 10789,
+    "Rare": true
   },
   {
     "Name": "Ephedra Ring",
@@ -3321,7 +3340,8 @@
     ],
     "Name2": "Decennial Ring",
     "Aliases": [],
-    "IconId": 10796
+    "IconId": 10796,
+    "Rare": true
   },
   {
     "Name": "Dagaz Ring",
@@ -3354,7 +3374,8 @@
     "Name2": "Dagaz Ring",
     "Aliases": [],
     "IconId": 10797,
-    "Enmity": -1
+    "Enmity": -1,
+    "Rare": true
   },
   {
     "Name": "Eihwaz Ring",
@@ -3386,7 +3407,8 @@
     "Name2": "Eihwaz Ring",
     "Aliases": [],
     "IconId": 10798,
-    "Enmity": 5
+    "Enmity": 5,
+    "Rare": true
   },
   {
     "Name": "Sljor Ring",
@@ -3418,7 +3440,8 @@
     ],
     "Name2": "Sljor Ring",
     "Aliases": [],
-    "IconId": 10799
+    "IconId": 10799,
+    "Rare": true
   },
   {
     "Name": "Hajduk Ring",
@@ -3514,7 +3537,8 @@
     ],
     "Name2": "Fountain Ring",
     "Aliases": [],
-    "IconId": 11062
+    "IconId": 11062,
+    "Rare": true
   },
   {
     "Name": "Praan Ring",
@@ -3546,7 +3570,8 @@
     ],
     "Name2": "Praan Ring",
     "Aliases": [],
-    "IconId": 11063
+    "IconId": 11063,
+    "Rare": true
   },
   {
     "Name": "Strigoi Ring",
@@ -3578,7 +3603,8 @@
     ],
     "Name2": "Strigoi Ring",
     "Aliases": [],
-    "IconId": 11628
+    "IconId": 11628,
+    "Rare": true
   },
   {
     "Name": "Zilant Ring",
@@ -3610,7 +3636,8 @@
     ],
     "Name2": "Zilant Ring",
     "Aliases": [],
-    "IconId": 11629
+    "IconId": 11629,
+    "Rare": true
   },
   {
     "Name": "Corneus Ring",
@@ -3642,7 +3669,8 @@
     "Name2": "Corneus Ring",
     "Aliases": [],
     "IconId": 11630,
-    "Enmity": 2
+    "Enmity": 2,
+    "Rare": true
   },
   {
     "Name": "Blobnag Ring",
@@ -3674,7 +3702,8 @@
     ],
     "Name2": "Blobnag Ring",
     "Aliases": [],
-    "IconId": 11631
+    "IconId": 11631,
+    "Rare": true
   },
   {
     "Name": "Karka Ring",
@@ -3706,7 +3735,8 @@
     ],
     "Name2": "Karka Ring",
     "Aliases": [],
-    "IconId": 11632
+    "IconId": 11632,
+    "Rare": true
   },
   {
     "Name": "Galdr Ring",
@@ -3738,7 +3768,8 @@
     "Name2": "Galdr Ring",
     "Aliases": [],
     "IconId": 11633,
-    "Magic Attack": 1
+    "Magic Attack": 1,
+    "Rare": true
   },
   {
     "Name": "Veela Ring",
@@ -3770,7 +3801,8 @@
     "Name2": "Veela Ring",
     "Aliases": [],
     "IconId": 11634,
-    "Enmity": -2
+    "Enmity": -2,
+    "Rare": true
   },
   {
     "Name": "Alert Ring",
@@ -3802,7 +3834,8 @@
     ],
     "Name2": "Alert Ring",
     "Aliases": [],
-    "IconId": 11635
+    "IconId": 11635,
+    "Rare": true
   },
   {
     "Name": "Royal Knight Sigil Ring",
@@ -3835,7 +3868,8 @@
     "Aliases": [
       "R.K. Sigil Ring"
     ],
-    "IconId": 11636
+    "IconId": 11636,
+    "Rare": true
   },
   {
     "Name": "Meridian Ring",
@@ -3867,7 +3901,8 @@
     "Name2": "Meridian Ring",
     "Aliases": [],
     "IconId": 11637,
-    "Dark Resist": -20
+    "Dark Resist": -20,
+    "Rare": true
   },
   {
     "Name": "Adler Ring",
@@ -3899,7 +3934,8 @@
     ],
     "Name2": "Adler Ring",
     "Aliases": [],
-    "IconId": 11638
+    "IconId": 11638,
+    "Rare": true
   },
   {
     "Name": "Blason Ring",
@@ -3931,7 +3967,8 @@
     ],
     "Name2": "Blason Ring",
     "Aliases": [],
-    "IconId": 11639
+    "IconId": 11639,
+    "Rare": true
   },
   {
     "Name": "Bifrost Ring",
@@ -3961,7 +3998,8 @@
     ],
     "Name2": "Bifrost Ring",
     "Aliases": [],
-    "IconId": 11640
+    "IconId": 11640,
+    "Rare": true
   },
   {
     "Name": "Metanoia Ring",
@@ -3995,7 +4033,8 @@
     "Name2": "Metanoia Ring",
     "Aliases": [],
     "IconId": 11641,
-    "Enmity": -5
+    "Enmity": -5,
+    "Rare": true
   },
   {
     "Name": "Hoard Ring",
@@ -4028,7 +4067,8 @@
     ],
     "Name2": "Hoard Ring",
     "Aliases": [],
-    "IconId": 11642
+    "IconId": 11642,
+    "Rare": true
   },
   {
     "Name": "Odium Ring",
@@ -4060,7 +4100,8 @@
     "Name2": "Odium Ring",
     "Aliases": [],
     "IconId": 11643,
-    "Enmity": 4
+    "Enmity": 4,
+    "Rare": true
   },
   {
     "Name": "Arewe Ring",
@@ -4159,7 +4200,8 @@
     "Name2": "Sirona's Ring",
     "Aliases": [],
     "IconId": 11646,
-    "Healing Magic Skill": 10
+    "Healing Magic Skill": 10,
+    "Rare": true
   },
   {
     "Name": "Airy Ring",
@@ -4192,7 +4234,8 @@
     ],
     "Name2": "Airy Ring",
     "Aliases": [],
-    "IconId": 11647
+    "IconId": 11647,
+    "Rare": true
   },
   {
     "Name": "Spiral Ring",
@@ -4226,7 +4269,8 @@
     ],
     "Name2": "Spiral Ring",
     "Aliases": [],
-    "IconId": 11648
+    "IconId": 11648,
+    "Rare": true
   },
   {
     "Name": "Solemn Ring",
@@ -4259,7 +4303,8 @@
     ],
     "Name2": "Solemn Ring",
     "Aliases": [],
-    "IconId": 11649
+    "IconId": 11649,
+    "Rare": true
   },
   {
     "Name": "Heed Ring",
@@ -4292,7 +4337,8 @@
     ],
     "Name2": "Heed Ring",
     "Aliases": [],
-    "IconId": 11650
+    "IconId": 11650,
+    "Rare": true
   },
   {
     "Name": "Miseria Ring",
@@ -4324,7 +4370,8 @@
     ],
     "Name2": "Miseria Ring",
     "Aliases": [],
-    "IconId": 11652
+    "IconId": 11652,
+    "Rare": true
   },
   {
     "Name": "Keen Ring",
@@ -4356,7 +4403,8 @@
     ],
     "Name2": "Keen Ring",
     "Aliases": [],
-    "IconId": 11653
+    "IconId": 11653,
+    "Rare": true
   },
   {
     "Name": "Puffin Ring",
@@ -4386,7 +4434,8 @@
     ],
     "Name2": "Puffin Ring",
     "Aliases": [],
-    "IconId": 11654
+    "IconId": 11654,
+    "Rare": true
   },
   {
     "Name": "Noddy Ring",
@@ -4416,7 +4465,8 @@
     ],
     "Name2": "Noddy Ring",
     "Aliases": [],
-    "IconId": 11655
+    "IconId": 11655,
+    "Rare": true
   },
   {
     "Name": "Pyrosoul Ring",
@@ -4790,7 +4840,8 @@
     ],
     "Name2": "Novennial Ring",
     "Aliases": [],
-    "IconId": 11666
+    "IconId": 11666,
+    "Rare": true
   },
   {
     "Name": "Roller's Ring",
@@ -4821,7 +4872,8 @@
     ],
     "Name2": "Roller's Ring",
     "Aliases": [],
-    "IconId": 11667
+    "IconId": 11667,
+    "Rare": true
   },
   {
     "Name": "Irrwisch Ring",
@@ -4852,7 +4904,8 @@
     ],
     "Name2": "Irrwisch Ring",
     "Aliases": [],
-    "IconId": 11668
+    "IconId": 11668,
+    "Rare": true
   },
   {
     "Name": "Strendu Ring",
@@ -4870,7 +4923,8 @@
     "Name2": "Strendu Ring",
     "Aliases": [],
     "IconId": 11669,
-    "Magic Attack": 4
+    "Magic Attack": 4,
+    "Rare": true
   },
   {
     "Name": "Oneiros Annulet",
@@ -4902,7 +4956,8 @@
     ],
     "Name2": "Oneiros Annulet",
     "Aliases": [],
-    "IconId": 11670
+    "IconId": 11670,
+    "Rare": true
   },
   {
     "Name": "Oneiros Ring",
@@ -4924,7 +4979,8 @@
     ],
     "Name2": "Oneiros Ring",
     "Aliases": [],
-    "IconId": 11671
+    "IconId": 11671,
+    "Rare": true
   },
   {
     "Name": "Demonry Ring",
@@ -4941,7 +4997,8 @@
     ],
     "Name2": "Demonry Ring",
     "Aliases": [],
-    "IconId": 11673
+    "IconId": 11673,
+    "Rare": true
   },
   {
     "Name": "Fervor Ring",
@@ -4971,7 +5028,8 @@
     ],
     "Name2": "Fervor Ring",
     "Aliases": [],
-    "IconId": 11675
+    "IconId": 11675,
+    "Rare": true
   },
   {
     "Name": "Flock Ring",
@@ -5002,7 +5060,8 @@
     ],
     "Name2": "Flock Ring",
     "Aliases": [],
-    "IconId": 11676
+    "IconId": 11676,
+    "Rare": true
   },
   {
     "Name": "Prouesse Ring",
@@ -5034,7 +5093,8 @@
     ],
     "Name2": "Prouesse Ring",
     "Aliases": [],
-    "IconId": 11677
+    "IconId": 11677,
+    "Rare": true
   },
   {
     "Name": "Sniper's Ring",
@@ -5234,7 +5294,8 @@
     ],
     "Name2": "Soldier's Ring",
     "Aliases": [],
-    "IconId": 13286
+    "IconId": 13286,
+    "Rare": true
   },
   {
     "Name": "Kampfer Ring",
@@ -5243,7 +5304,8 @@
     ],
     "Name2": "Kampfer Ring",
     "Aliases": [],
-    "IconId": 13287
+    "IconId": 13287,
+    "Rare": true
   },
   {
     "Name": "Medicine Ring",
@@ -5252,7 +5314,8 @@
     ],
     "Name2": "Medicine Ring",
     "Aliases": [],
-    "IconId": 13288
+    "IconId": 13288,
+    "Rare": true
   },
   {
     "Name": "Sorcerer's Ring",
@@ -5261,7 +5324,8 @@
     ],
     "Name2": "Sorcerer's Ring",
     "Aliases": [],
-    "IconId": 13289
+    "IconId": 13289,
+    "Rare": true
   },
   {
     "Name": "Fencer's Ring",
@@ -5270,7 +5334,8 @@
     ],
     "Name2": "Fencer's Ring",
     "Aliases": [],
-    "IconId": 13290
+    "IconId": 13290,
+    "Rare": true
   },
   {
     "Name": "Rogue's Ring",
@@ -5279,7 +5344,8 @@
     ],
     "Name2": "Rogue's Ring",
     "Aliases": [],
-    "IconId": 13291
+    "IconId": 13291,
+    "Rare": true
   },
   {
     "Name": "Guardian's Ring",
@@ -5288,7 +5354,8 @@
     ],
     "Name2": "Guardian's Ring",
     "Aliases": [],
-    "IconId": 13292
+    "IconId": 13292,
+    "Rare": true
   },
   {
     "Name": "Slayer's Ring",
@@ -5297,7 +5364,8 @@
     ],
     "Name2": "Slayer's Ring",
     "Aliases": [],
-    "IconId": 13293
+    "IconId": 13293,
+    "Rare": true
   },
   {
     "Name": "Tamer's Ring",
@@ -5306,7 +5374,8 @@
     ],
     "Name2": "Tamer's Ring",
     "Aliases": [],
-    "IconId": 13294
+    "IconId": 13294,
+    "Rare": true
   },
   {
     "Name": "Minstrel's Ring",
@@ -5315,7 +5384,8 @@
     ],
     "Name2": "Minstrel's Ring",
     "Aliases": [],
-    "IconId": 13295
+    "IconId": 13295,
+    "Rare": true
   },
   {
     "Name": "Tracker's Ring",
@@ -5324,7 +5394,8 @@
     ],
     "Name2": "Tracker's Ring",
     "Aliases": [],
-    "IconId": 13296
+    "IconId": 13296,
+    "Rare": true
   },
   {
     "Name": "Ronin Ring",
@@ -5334,7 +5405,8 @@
     ],
     "Name2": "Ronin Ring",
     "Aliases": [],
-    "IconId": 13297
+    "IconId": 13297,
+    "Rare": true
   },
   {
     "Name": "Shinobi Ring",
@@ -5344,7 +5416,8 @@
     ],
     "Name2": "Shinobi Ring",
     "Aliases": [],
-    "IconId": 13298
+    "IconId": 13298,
+    "Rare": true
   },
   {
     "Name": "Drake Ring",
@@ -5353,7 +5426,8 @@
     ],
     "Name2": "Drake Ring",
     "Aliases": [],
-    "IconId": 13299
+    "IconId": 13299,
+    "Rare": true
   },
   {
     "Name": "Conjurer's Ring",
@@ -5362,7 +5436,8 @@
     ],
     "Name2": "Conjurer's Ring",
     "Aliases": [],
-    "IconId": 13300
+    "IconId": 13300,
+    "Rare": true
   },
   {
     "Name": "Vivian Ring",
@@ -5395,7 +5470,8 @@
     ],
     "Name2": "Vivian Ring",
     "Aliases": [],
-    "IconId": 13301
+    "IconId": 13301,
+    "Rare": true
   },
   {
     "Name": "Bloodbead Ring",
@@ -5428,7 +5504,8 @@
     ],
     "Name2": "Bloodbead Ring",
     "Aliases": [],
-    "IconId": 13302
+    "IconId": 13302,
+    "Rare": true
   },
   {
     "Name": "Jelly Ring",
@@ -5460,7 +5537,8 @@
     "Name2": "Jelly Ring",
     "Aliases": [],
     "IconId": 13303,
-    "MDT": 5
+    "MDT": 5,
+    "Rare": true
   },
   {
     "Name": "Nimble Ring",
@@ -7514,7 +7592,8 @@
     ],
     "Name2": "San D'orian Ring",
     "Aliases": [],
-    "IconId": 13495
+    "IconId": 13495,
+    "Rare": true
   },
   {
     "Name": "Windurstian Ring",
@@ -7547,7 +7626,8 @@
     ],
     "Name2": "Windurstian Ring",
     "Aliases": [],
-    "IconId": 13496
+    "IconId": 13496,
+    "Rare": true
   },
   {
     "Name": "Bastokan Ring",
@@ -7580,7 +7660,8 @@
     ],
     "Name2": "Bastokan Ring",
     "Aliases": [],
-    "IconId": 13497
+    "IconId": 13497,
+    "Rare": true
   },
   {
     "Name": "Platinum Ring +1",
@@ -7868,7 +7949,8 @@
     "Name2": "Bomb Ring",
     "Aliases": [],
     "IconId": 13506,
-    "Fire Resist": -5
+    "Fire Resist": -5,
+    "Rare": true
   },
   {
     "Name": "Malflood Ring",
@@ -7901,7 +7983,8 @@
     "Name2": "Malflood Ring",
     "Aliases": [],
     "IconId": 13507,
-    "Water Resist": 10
+    "Water Resist": 10,
+    "Rare": true
   },
   {
     "Name": "Maldust Ring",
@@ -7934,7 +8017,8 @@
     "Name2": "Maldust Ring",
     "Aliases": [],
     "IconId": 13508,
-    "Earth Resist": 10
+    "Earth Resist": 10,
+    "Rare": true
   },
   {
     "Name": "Malfrost Ring",
@@ -7967,7 +8051,8 @@
     "Name2": "Malfrost Ring",
     "Aliases": [],
     "IconId": 13509,
-    "Ice Resist": 10
+    "Ice Resist": 10,
+    "Rare": true
   },
   {
     "Name": "Malflame Ring",
@@ -8000,7 +8085,8 @@
     "Name2": "Malflame Ring",
     "Aliases": [],
     "IconId": 13510,
-    "Fire Resist": 10
+    "Fire Resist": 10,
+    "Rare": true
   },
   {
     "Name": "Malflash Ring",
@@ -8033,7 +8119,8 @@
     "Name2": "Malflash Ring",
     "Aliases": [],
     "IconId": 13511,
-    "Lightning Resist": 10
+    "Lightning Resist": 10,
+    "Rare": true
   },
   {
     "Name": "Malgust Ring",
@@ -8066,7 +8153,8 @@
     "Name2": "Malgust Ring",
     "Aliases": [],
     "IconId": 13512,
-    "Wind Resist": 10
+    "Wind Resist": 10,
+    "Rare": true
   },
   {
     "Name": "Scorpion Ring +1",
@@ -8223,7 +8311,8 @@
     ],
     "Name2": "Wedding Ring",
     "Aliases": [],
-    "IconId": 13517
+    "IconId": 13517,
+    "Rare": true
   },
   {
     "Name": "Silver Ring +1",
@@ -9247,7 +9336,8 @@
     ],
     "Name2": "Ether Ring",
     "Aliases": [],
-    "IconId": 13549
+    "IconId": 13549,
+    "Rare": true
   },
   {
     "Name": "Crossbowman's Ring",
@@ -9280,7 +9370,8 @@
     "Aliases": [
       "Crossbowman Ring"
     ],
-    "IconId": 13550
+    "IconId": 13550,
+    "Rare": true
   },
   {
     "Name": "Kshama Ring No.8",
@@ -9312,7 +9403,8 @@
     ],
     "Name2": "Kshama Ring No.8",
     "Aliases": [],
-    "IconId": 13551
+    "IconId": 13551,
+    "Rare": true
   },
   {
     "Name": "Serket Ring",
@@ -9343,7 +9435,8 @@
     ],
     "Name2": "Serket Ring",
     "Aliases": [],
-    "IconId": 13552
+    "IconId": 13552,
+    "Rare": true
   },
   {
     "Name": "Blitz Ring",
@@ -9357,7 +9450,8 @@
     ],
     "Name2": "Blitz Ring",
     "Aliases": [],
-    "IconId": 13553
+    "IconId": 13553,
+    "Rare": true
   },
   {
     "Name": "Aegis Ring",
@@ -9379,7 +9473,8 @@
     ],
     "Name2": "Aegis Ring",
     "Aliases": [],
-    "IconId": 13554
+    "IconId": 13554,
+    "Rare": true
   },
   {
     "Name": "Peace Ring",
@@ -9399,7 +9494,8 @@
     "Name2": "Peace Ring",
     "Aliases": [],
     "IconId": 13555,
-    "Enmity": -1
+    "Enmity": -1,
+    "Rare": true
   },
   {
     "Name": "Behemoth Ring +1",
@@ -9465,7 +9561,8 @@
     "Aliases": [
       "Gnd.Kgt. Ring"
     ],
-    "IconId": 13557
+    "IconId": 13557,
+    "Rare": true
   },
   {
     "Name": "Gold Musketeer's Ring",
@@ -9497,7 +9594,8 @@
     "Aliases": [
       "Gld.Msk. Ring"
     ],
-    "IconId": 13558
+    "IconId": 13558,
+    "Rare": true
   },
   {
     "Name": "Patriarch Protector's Ring",
@@ -9529,7 +9627,8 @@
     "Aliases": [
       "Ptr.Prt. Ring"
     ],
-    "IconId": 13559
+    "IconId": 13559,
+    "Rare": true
   },
   {
     "Name": "Fire Ring",
@@ -9560,7 +9659,8 @@
     ],
     "Name2": "Fire Ring",
     "Aliases": [],
-    "IconId": 13560
+    "IconId": 13560,
+    "Rare": true
   },
   {
     "Name": "Ice Ring",
@@ -9591,7 +9691,8 @@
     ],
     "Name2": "Ice Ring",
     "Aliases": [],
-    "IconId": 13561
+    "IconId": 13561,
+    "Rare": true
   },
   {
     "Name": "Wind Ring",
@@ -9622,7 +9723,8 @@
     ],
     "Name2": "Wind Ring",
     "Aliases": [],
-    "IconId": 13562
+    "IconId": 13562,
+    "Rare": true
   },
   {
     "Name": "Earth Ring",
@@ -9653,7 +9755,8 @@
     ],
     "Name2": "Earth Ring",
     "Aliases": [],
-    "IconId": 13563
+    "IconId": 13563,
+    "Rare": true
   },
   {
     "Name": "Lightning Ring",
@@ -9684,7 +9787,8 @@
     ],
     "Name2": "Lightning Ring",
     "Aliases": [],
-    "IconId": 13564
+    "IconId": 13564,
+    "Rare": true
   },
   {
     "Name": "Water Ring",
@@ -9715,7 +9819,8 @@
     ],
     "Name2": "Water Ring",
     "Aliases": [],
-    "IconId": 13565
+    "IconId": 13565,
+    "Rare": true
   },
   {
     "Name": "Bomb Queen Ring",
@@ -9747,7 +9852,8 @@
     "Name2": "Bomb Queen Ring",
     "Aliases": [],
     "IconId": 13567,
-    "Fire Resist": -75
+    "Fire Resist": -75,
+    "Rare": true
   },
   {
     "Name": "Reflex Ring +1",
@@ -10853,7 +10959,8 @@
     ],
     "Name2": "Evoker's Ring",
     "Aliases": [],
-    "IconId": 14625
+    "IconId": 14625,
+    "Rare": true
   },
   {
     "Name": "Mermaid's Ring",
@@ -10887,7 +10994,8 @@
     ],
     "IconId": 14626,
     "Enmity": 2,
-    "Water Resist": 3
+    "Water Resist": 3,
+    "Rare": true
   },
   {
     "Name": "Dragon Ring +1",
@@ -11552,7 +11660,8 @@
     "Name2": "Shadow Ring",
     "Aliases": [],
     "IconId": 14646,
-    "Annul Magic Chance": 12
+    "Annul Magic Chance": 12,
+    "Rare": true
   },
   {
     "Name": "Telluric Ring",
@@ -11615,7 +11724,8 @@
     ],
     "Name2": "Marksman's Ring",
     "Aliases": [],
-    "IconId": 14650
+    "IconId": 14650,
+    "Rare": true
   },
   {
     "Name": "Mana Ring",
@@ -11646,7 +11756,8 @@
     ],
     "Name2": "Mana Ring",
     "Aliases": [],
-    "IconId": 14651
+    "IconId": 14651,
+    "Rare": true
   },
   {
     "Name": "Protean Ring",
@@ -11770,7 +11881,8 @@
     ],
     "Name2": "Venerer Ring",
     "Aliases": [],
-    "IconId": 14655
+    "IconId": 14655,
+    "Rare": true
   },
   {
     "Name": "Poseidon's Ring",
@@ -11834,7 +11946,8 @@
     "Aliases": [
       "Dcl.Grd. Ring"
     ],
-    "IconId": 14657
+    "IconId": 14657,
+    "Rare": true
   },
   {
     "Name": "Atlaua's Ring",
@@ -11843,7 +11956,8 @@
     ],
     "Name2": "Atlaua's Ring",
     "Aliases": [],
-    "IconId": 14658
+    "IconId": 14658,
+    "Rare": true
   },
   {
     "Name": "Hercules' Ring",
@@ -11854,7 +11968,8 @@
     "Name2": "Hercules' Ring",
     "Aliases": [],
     "IconId": 14659,
-    "Enmity": 3
+    "Enmity": 3,
+    "Rare": true
   },
   {
     "Name": "Bowyer Ring",
@@ -11886,7 +12001,8 @@
     ],
     "Name2": "Bowyer Ring",
     "Aliases": [],
-    "IconId": 14660
+    "IconId": 14660,
+    "Rare": true
   },
   {
     "Name": "Teleport Ring: Holla",
@@ -12110,7 +12226,8 @@
     ],
     "Name2": "Carect Ring",
     "Aliases": [],
-    "IconId": 14667
+    "IconId": 14667,
+    "Rare": true
   },
   {
     "Name": "Zoredonite Ring",
@@ -12142,7 +12259,8 @@
     ],
     "Name2": "Zoredonite Ring",
     "Aliases": [],
-    "IconId": 14668
+    "IconId": 14668,
+    "Rare": true
   },
   {
     "Name": "Jaeger Ring",
@@ -12174,7 +12292,8 @@
     ],
     "Name2": "Jaeger Ring",
     "Aliases": [],
-    "IconId": 14669
+    "IconId": 14669,
+    "Rare": true
   },
   {
     "Name": "Safeguard Ring",
@@ -12235,7 +12354,8 @@
     ],
     "Name2": "Allied Ring",
     "Aliases": [],
-    "IconId": 14671
+    "IconId": 14671,
+    "Rare": true
   },
   {
     "Name": "Tavnazian Ring",
@@ -12265,7 +12385,8 @@
     ],
     "Name2": "Tavnazian Ring",
     "Aliases": [],
-    "IconId": 14672
+    "IconId": 14672,
+    "Rare": true
   },
   {
     "Name": "Serene Ring",
@@ -12381,7 +12502,8 @@
     ],
     "Name2": "Assailant's Ring",
     "Aliases": [],
-    "IconId": 14676
+    "IconId": 14676,
+    "Rare": true
   },
   {
     "Name": "Sanation Ring",
@@ -12390,7 +12512,8 @@
     ],
     "Name2": "Sanation Ring",
     "Aliases": [],
-    "IconId": 14677
+    "IconId": 14677,
+    "Rare": true
   },
   {
     "Name": "Assassin's Ring",
@@ -12399,7 +12522,8 @@
     ],
     "Name2": "Assassin's Ring",
     "Aliases": [],
-    "IconId": 14678
+    "IconId": 14678,
+    "Rare": true
   },
   {
     "Name": "Tactical Ring",
@@ -12408,7 +12532,8 @@
     ],
     "Name2": "Tactical Ring",
     "Aliases": [],
-    "IconId": 14679
+    "IconId": 14679,
+    "Rare": true
   },
   {
     "Name": "Pacifist Ring",
@@ -12417,7 +12542,8 @@
     ],
     "Name2": "Pacifist Ring",
     "Aliases": [],
-    "IconId": 14680
+    "IconId": 14680,
+    "Rare": true
   },
   {
     "Name": "Getsul Ring",
@@ -12426,7 +12552,8 @@
     ],
     "Name2": "Getsul Ring",
     "Aliases": [],
-    "IconId": 14681
+    "IconId": 14681,
+    "Rare": true
   },
   {
     "Name": "Kshama Ring No.2",
@@ -12458,7 +12585,8 @@
     ],
     "Name2": "Kshama Ring No.2",
     "Aliases": [],
-    "IconId": 14682
+    "IconId": 14682,
+    "Rare": true
   },
   {
     "Name": "Kshama Ring No.4",
@@ -12490,7 +12618,8 @@
     ],
     "Name2": "Kshama Ring No.4",
     "Aliases": [],
-    "IconId": 14683
+    "IconId": 14683,
+    "Rare": true
   },
   {
     "Name": "Kshama Ring No.3",
@@ -12522,7 +12651,8 @@
     ],
     "Name2": "Kshama Ring No.3",
     "Aliases": [],
-    "IconId": 14684
+    "IconId": 14684,
+    "Rare": true
   },
   {
     "Name": "Kshama Ring No.5",
@@ -12554,7 +12684,8 @@
     ],
     "Name2": "Kshama Ring No.5",
     "Aliases": [],
-    "IconId": 14685
+    "IconId": 14685,
+    "Rare": true
   },
   {
     "Name": "Kshama Ring No.9",
@@ -12586,7 +12717,8 @@
     ],
     "Name2": "Kshama Ring No.9",
     "Aliases": [],
-    "IconId": 14686
+    "IconId": 14686,
+    "Rare": true
   },
   {
     "Name": "Kshama Ring No.6",
@@ -12618,7 +12750,8 @@
     ],
     "Name2": "Kshama Ring No.6",
     "Aliases": [],
-    "IconId": 14687
+    "IconId": 14687,
+    "Rare": true
   },
   {
     "Name": "Homing Ring",
@@ -12648,7 +12781,8 @@
     ],
     "Name2": "Homing Ring",
     "Aliases": [],
-    "IconId": 15541
+    "IconId": 15541,
+    "Rare": true
   },
   {
     "Name": "Return Ring",
@@ -12678,7 +12812,8 @@
     ],
     "Name2": "Return Ring",
     "Aliases": [],
-    "IconId": 15542
+    "IconId": 15542,
+    "Rare": true
   },
   {
     "Name": "Rajas Ring",
@@ -12712,7 +12847,8 @@
     ],
     "Name2": "Rajas Ring",
     "Aliases": [],
-    "IconId": 15543
+    "IconId": 15543,
+    "Rare": true
   },
   {
     "Name": "Sattva Ring",
@@ -12746,7 +12882,8 @@
     "Name2": "Sattva Ring",
     "Aliases": [],
     "IconId": 15544,
-    "Enmity": 3
+    "Enmity": 3,
+    "Rare": true
   },
   {
     "Name": "Tamas Ring",
@@ -12780,7 +12917,8 @@
     "Name2": "Tamas Ring",
     "Aliases": [],
     "IconId": 15545,
-    "Enmity": -3
+    "Enmity": -3,
+    "Rare": true
   },
   {
     "Name": "Fasting Ring",
@@ -12813,7 +12951,8 @@
     ],
     "Name2": "Fasting Ring",
     "Aliases": [],
-    "IconId": 15546
+    "IconId": 15546,
+    "Rare": true
   },
   {
     "Name": "Vilma's Ring",
@@ -12846,7 +12985,8 @@
     ],
     "Name2": "Vilma's Ring",
     "Aliases": [],
-    "IconId": 15547
+    "IconId": 15547,
+    "Rare": true
   },
   {
     "Name": "Mars's Ring",
@@ -12879,7 +13019,8 @@
     ],
     "Name2": "Mars's Ring",
     "Aliases": [],
-    "IconId": 15548
+    "IconId": 15548,
+    "Rare": true
   },
   {
     "Name": "Bellona's Ring",
@@ -12912,7 +13053,8 @@
     ],
     "Name2": "Bellona's Ring",
     "Aliases": [],
-    "IconId": 15549
+    "IconId": 15549,
+    "Rare": true
   },
   {
     "Name": "Minerva's Ring",
@@ -12944,7 +13086,8 @@
     "Name2": "Minerva's Ring",
     "Aliases": [],
     "IconId": 15550,
-    "PDT": 8
+    "PDT": 8,
+    "Rare": true
   },
   {
     "Name": "Shikaree Ring",
@@ -13096,7 +13239,8 @@
     ],
     "Name2": "Diabolos's Ring",
     "Aliases": [],
-    "IconId": 15557
+    "IconId": 15557,
+    "Rare": true
   },
   {
     "Name": "Mighty Ring",
@@ -13192,7 +13336,8 @@
     "Name2": "Trooper's Ring",
     "Aliases": [],
     "IconId": 15560,
-    "Enmity": -4
+    "Enmity": -4,
+    "Rare": true
   },
   {
     "Name": "Chariot Band",
@@ -13222,7 +13367,8 @@
     ],
     "Name2": "Chariot Band",
     "Aliases": [],
-    "IconId": 15761
+    "IconId": 15761,
+    "Rare": true
   },
   {
     "Name": "Empress Band",
@@ -13252,7 +13398,8 @@
     ],
     "Name2": "Empress Band",
     "Aliases": [],
-    "IconId": 15762
+    "IconId": 15762,
+    "Rare": true
   },
   {
     "Name": "Emperor Band",
@@ -13282,7 +13429,8 @@
     ],
     "Name2": "Emperor Band",
     "Aliases": [],
-    "IconId": 15763
+    "IconId": 15763,
+    "Rare": true
   },
   {
     "Name": "Olduum Ring",
@@ -13312,7 +13460,8 @@
     ],
     "Name2": "Olduum Ring",
     "Aliases": [],
-    "IconId": 15769
+    "IconId": 15769,
+    "Rare": true
   },
   {
     "Name": "Random Ring",
@@ -13342,7 +13491,8 @@
     ],
     "Name2": "Random Ring",
     "Aliases": [],
-    "IconId": 15770
+    "IconId": 15770,
+    "Rare": true
   },
   {
     "Name": "Shining Ring",
@@ -13452,7 +13602,8 @@
     ],
     "Name2": "Imperial Ring",
     "Aliases": [],
-    "IconId": 15773
+    "IconId": 15773,
+    "Rare": true
   },
   {
     "Name": "Storm Ring",
@@ -13482,7 +13633,8 @@
     ],
     "Name2": "Storm Ring",
     "Aliases": [],
-    "IconId": 15774
+    "IconId": 15774,
+    "Rare": true
   },
   {
     "Name": "Unfettered Ring",
@@ -13517,7 +13669,8 @@
     "IconId": 15775,
     "Unquantified": [
       "Resist Petrify"
-    ]
+    ],
+    "Rare": true
   },
   {
     "Name": "Ebullient Ring",
@@ -13552,7 +13705,8 @@
     "IconId": 15776,
     "Unquantified": [
       "Resist Paralyze"
-    ]
+    ],
+    "Rare": true
   },
   {
     "Name": "Hale Ring",
@@ -13587,7 +13741,8 @@
     "IconId": 15777,
     "Unquantified": [
       "Resist Virus"
-    ]
+    ],
+    "Rare": true
   },
   {
     "Name": "Unyielding Ring",
@@ -13623,7 +13778,8 @@
     "IconId": 15778,
     "Unquantified": [
       "Resist Charm"
-    ]
+    ],
+    "Rare": true
   },
   {
     "Name": "Garrulous Ring",
@@ -13658,7 +13814,8 @@
     "IconId": 15779,
     "Unquantified": [
       "Resist Silence"
-    ]
+    ],
+    "Rare": true
   },
   {
     "Name": "Cerberus Ring",
@@ -13880,7 +14037,8 @@
     ],
     "Name2": "Divisor Ring",
     "Aliases": [],
-    "IconId": 15786
+    "IconId": 15786,
+    "Rare": true
   },
   {
     "Name": "Horizon Ring",
@@ -13913,7 +14071,8 @@
     ],
     "Name2": "Horizon Ring",
     "Aliases": [],
-    "IconId": 15787
+    "IconId": 15787,
+    "Rare": true
   },
   {
     "Name": "Marid Ring",
@@ -14011,7 +14170,8 @@
     ],
     "Name2": "Multiple Ring",
     "Aliases": [],
-    "IconId": 15790
+    "IconId": 15790,
+    "Rare": true
   },
   {
     "Name": "Volunteer's Ring",
@@ -14042,7 +14202,8 @@
     ],
     "Name2": "Volunteer's Ring",
     "Aliases": [],
-    "IconId": 15791
+    "IconId": 15791,
+    "Rare": true
   },
   {
     "Name": "Mercenary's Ring",
@@ -14073,7 +14234,8 @@
     ],
     "Name2": "Mercenary's Ring",
     "Aliases": [],
-    "IconId": 15792
+    "IconId": 15792,
+    "Rare": true
   },
   {
     "Name": "Anniversary Ring",
@@ -14103,7 +14265,8 @@
     ],
     "Name2": "Anniversary Ring",
     "Aliases": [],
-    "IconId": 15793
+    "IconId": 15793,
+    "Rare": true
   },
   {
     "Name": "Omicron Ring",
@@ -14134,7 +14297,8 @@
     ],
     "Name2": "Omicron Ring",
     "Aliases": [],
-    "IconId": 15794
+    "IconId": 15794,
+    "Rare": true
   },
   {
     "Name": "Tau Ring",
@@ -14165,7 +14329,8 @@
     ],
     "Name2": "Tau Ring",
     "Aliases": [],
-    "IconId": 15795
+    "IconId": 15795,
+    "Rare": true
   },
   {
     "Name": "Psi Ring",
@@ -14196,7 +14361,8 @@
     ],
     "Name2": "Psi Ring",
     "Aliases": [],
-    "IconId": 15796
+    "IconId": 15796,
+    "Rare": true
   },
   {
     "Name": "Pi Ring",
@@ -14227,7 +14393,8 @@
     ],
     "Name2": "Pi Ring",
     "Aliases": [],
-    "IconId": 15797
+    "IconId": 15797,
+    "Rare": true
   },
   {
     "Name": "Epsilon Ring",
@@ -14258,7 +14425,8 @@
     ],
     "Name2": "Epsilon Ring",
     "Aliases": [],
-    "IconId": 15798
+    "IconId": 15798,
+    "Rare": true
   },
   {
     "Name": "Iota Ring",
@@ -14292,7 +14460,8 @@
     ],
     "Name2": "Iota Ring",
     "Aliases": [],
-    "IconId": 15799
+    "IconId": 15799,
+    "Rare": true
   },
   {
     "Name": "Omega Ring",
@@ -14326,7 +14495,8 @@
     ],
     "Name2": "Omega Ring",
     "Aliases": [],
-    "IconId": 15800
+    "IconId": 15800,
+    "Rare": true
   },
   {
     "Name": "Tigereye Ring",
@@ -14551,7 +14721,8 @@
     ],
     "Name2": "Balrahn's Ring",
     "Aliases": [],
-    "IconId": 15807
+    "IconId": 15807,
+    "Rare": true
   },
   {
     "Name": "Ulthalam's Ring",
@@ -14583,7 +14754,8 @@
     ],
     "Name2": "Ulthalam's Ring",
     "Aliases": [],
-    "IconId": 15808
+    "IconId": 15808,
+    "Rare": true
   },
   {
     "Name": "Jalzahn's Ring",
@@ -14615,7 +14787,8 @@
     ],
     "Name2": "Jalzahn's Ring",
     "Aliases": [],
-    "IconId": 15809
+    "IconId": 15809,
+    "Rare": true
   },
   {
     "Name": "Luzaf's Ring",
@@ -14645,7 +14818,8 @@
     ],
     "Name2": "Luzaf's Ring",
     "Aliases": [],
-    "IconId": 15810
+    "IconId": 15810,
+    "Rare": true
   },
   {
     "Name": "Wivre Ring",
@@ -14861,7 +15035,8 @@
     ],
     "Name2": "Ecphoria Ring",
     "Aliases": [],
-    "IconId": 15817
+    "IconId": 15817,
+    "Rare": true
   },
   {
     "Name": "Moliones's Ring",
@@ -14892,7 +15067,8 @@
     ],
     "Name2": "Moliones's Ring",
     "Aliases": [],
-    "IconId": 15818
+    "IconId": 15818,
+    "Rare": true
   },
   {
     "Name": "Carpenter's Ring",
@@ -14922,7 +15098,8 @@
     ],
     "Name2": "Carpenter's Ring",
     "Aliases": [],
-    "IconId": 15819
+    "IconId": 15819,
+    "Rare": true
   },
   {
     "Name": "Smith's Ring",
@@ -14952,7 +15129,8 @@
     ],
     "Name2": "Smith's Ring",
     "Aliases": [],
-    "IconId": 15820
+    "IconId": 15820,
+    "Rare": true
   },
   {
     "Name": "Goldsmith's Ring",
@@ -14982,7 +15160,8 @@
     ],
     "Name2": "Goldsmith's Ring",
     "Aliases": [],
-    "IconId": 15821
+    "IconId": 15821,
+    "Rare": true
   },
   {
     "Name": "Tailor's Ring",
@@ -15012,7 +15191,8 @@
     ],
     "Name2": "Tailor's Ring",
     "Aliases": [],
-    "IconId": 15822
+    "IconId": 15822,
+    "Rare": true
   },
   {
     "Name": "Tanner's Ring",
@@ -15042,7 +15222,8 @@
     ],
     "Name2": "Tanner's Ring",
     "Aliases": [],
-    "IconId": 15823
+    "IconId": 15823,
+    "Rare": true
   },
   {
     "Name": "Bonecrafter's Ring",
@@ -15072,7 +15253,8 @@
     ],
     "Name2": "Bonecrafter's Ring",
     "Aliases": [],
-    "IconId": 15824
+    "IconId": 15824,
+    "Rare": true
   },
   {
     "Name": "Alchemist's Ring",
@@ -15102,7 +15284,8 @@
     ],
     "Name2": "Alchemist's Ring",
     "Aliases": [],
-    "IconId": 15825
+    "IconId": 15825,
+    "Rare": true
   },
   {
     "Name": "Chef's Ring",
@@ -15132,7 +15315,8 @@
     ],
     "Name2": "Chef's Ring",
     "Aliases": [],
-    "IconId": 15826
+    "IconId": 15826,
+    "Rare": true
   },
   {
     "Name": "Insect Ring",
@@ -15168,7 +15352,8 @@
       "Resist Poison",
       "Resist Silence",
       "Resist Virus"
-    ]
+    ],
+    "Rare": true
   },
   {
     "Name": "Blood Ring",
@@ -15204,7 +15389,8 @@
       "Resist Blind",
       "Resist Paralyze",
       "Resist Curse"
-    ]
+    ],
+    "Rare": true
   },
   {
     "Name": "Skirmisher's Ring",
@@ -15235,7 +15421,8 @@
     "Name2": "Skirmisher's Ring",
     "Aliases": [],
     "IconId": 15829,
-    "HP%": 1
+    "HP%": 1,
+    "Rare": true
   },
   {
     "Name": "Patriot's Ring",
@@ -15266,7 +15453,8 @@
     "Name2": "Patriot's Ring",
     "Aliases": [],
     "IconId": 15830,
-    "MP%": 1
+    "MP%": 1,
+    "Rare": true
   },
   {
     "Name": "Fenian Ring",
@@ -15296,7 +15484,8 @@
     ],
     "Name2": "Fenian Ring",
     "Aliases": [],
-    "IconId": 15831
+    "IconId": 15831,
+    "Rare": true
   },
   {
     "Name": "Headsman's Ring",
@@ -15326,7 +15515,8 @@
     ],
     "Name2": "Headsman's Ring",
     "Aliases": [],
-    "IconId": 15832
+    "IconId": 15832,
+    "Rare": true
   },
   {
     "Name": "Diverter's Ring",
@@ -15357,7 +15547,8 @@
     ],
     "Name2": "Diverter's Ring",
     "Aliases": [],
-    "IconId": 15833
+    "IconId": 15833,
+    "Rare": true
   },
   {
     "Name": "Blind Ring",
@@ -15387,7 +15578,8 @@
     ],
     "Name2": "Blind Ring",
     "Aliases": [],
-    "IconId": 15834
+    "IconId": 15834,
+    "Rare": true
   },
   {
     "Name": "Desperado Ring",
@@ -15406,7 +15598,8 @@
     ],
     "Name2": "Desperado Ring",
     "Aliases": [],
-    "IconId": 15835
+    "IconId": 15835,
+    "Rare": true
   },
   {
     "Name": "Smilodon Ring",
@@ -15530,7 +15723,8 @@
     ],
     "Name2": "Antica Ring",
     "Aliases": [],
-    "IconId": 15839
+    "IconId": 15839,
+    "Rare": true
   },
   {
     "Name": "Kupofried's Ring",
@@ -15560,7 +15754,8 @@
     ],
     "Name2": "Kupofried's Ring",
     "Aliases": [],
-    "IconId": 15840
+    "IconId": 15840,
+    "Rare": true
   },
   {
     "Name": "Recall Ring: Jugner",
@@ -15687,7 +15882,8 @@
     ],
     "Name2": "Patronus Ring",
     "Aliases": [],
-    "IconId": 15844
+    "IconId": 15844,
+    "Rare": true
   },
   {
     "Name": "Seagull Ring",
@@ -15717,7 +15913,8 @@
     ],
     "Name2": "Seagull Ring",
     "Aliases": [],
-    "IconId": 15845
+    "IconId": 15845,
+    "Rare": true
   },
   {
     "Name": "Heron Ring",
@@ -15747,7 +15944,8 @@
     ],
     "Name2": "Heron Ring",
     "Aliases": [],
-    "IconId": 15846
+    "IconId": 15846,
+    "Rare": true
   },
   {
     "Name": "Matrimony Ring",
@@ -15874,7 +16072,8 @@
     "Fire Resist": 5,
     "Wind Resist": 5,
     "Lightning Resist": 5,
-    "Light Resist": 5
+    "Light Resist": 5,
+    "Rare": true
   },
   {
     "Name": "Kusha's Ring",
@@ -15910,7 +16109,8 @@
     "Water Resist": 5,
     "Earth Resist": 5,
     "Ice Resist": 5,
-    "Dark Resist": 5
+    "Dark Resist": 5,
+    "Rare": true
   },
   {
     "Name": "Nasatya's Ring",
@@ -15943,7 +16143,8 @@
     ],
     "Name2": "Nasatya's Ring",
     "Aliases": [],
-    "IconId": 15852
+    "IconId": 15852,
+    "Rare": true
   },
   {
     "Name": "Dasra's Ring",
@@ -15976,7 +16177,8 @@
     ],
     "Name2": "Dasra's Ring",
     "Aliases": [],
-    "IconId": 15853
+    "IconId": 15853,
+    "Rare": true
   },
   {
     "Name": "Sortie Ring",
@@ -15993,7 +16195,8 @@
     "Name2": "Sortie Ring",
     "Aliases": [],
     "IconId": 15854,
-    "Enmity": -1
+    "Enmity": -1,
+    "Rare": true
   },
   {
     "Name": "Krousis Ring +1",
@@ -16055,7 +16258,8 @@
     ],
     "Name2": "Griffon Ring",
     "Aliases": [],
-    "IconId": 15856
+    "IconId": 15856,
+    "Rare": true
   },
   {
     "Name": "Excelsis Ring",
@@ -16086,7 +16290,8 @@
     ],
     "Name2": "Excelsis Ring",
     "Aliases": [],
-    "IconId": 15857
+    "IconId": 15857,
+    "Rare": true
   },
   {
     "Name": "Zodiac Ring",
@@ -16117,7 +16322,8 @@
     ],
     "Name2": "Zodiac Ring",
     "Aliases": [],
-    "IconId": 15858
+    "IconId": 15858,
+    "Rare": true
   },
   {
     "Name": "Succor Ring",
@@ -16149,7 +16355,8 @@
     "Name2": "Succor Ring",
     "Aliases": [],
     "IconId": 15859,
-    "DT": -3
+    "DT": -3,
+    "Rare": true
   },
   {
     "Name": "Evanescence Ring",
@@ -16265,9 +16472,11 @@
   {
     "Name": "Varar Ring",
     "IconId": 26179,
-    "Ranged Accuracy": 7,
+    "Pet Accuracy": 7,
+    "Pet Ranged Accuracy": 7,
     "Accuracy": 7,
-    "Store TP": 5,
+    "Pet Store TP": 5,
+    "Blood Pact Damage": 3,
     "Jobs": [
       "all"
     ],
@@ -16277,9 +16486,11 @@
   {
     "Name": "Varar Ring +1",
     "IconId": 26180,
-    "Ranged Accuracy": 10,
+    "Pet Accuracy": 10,
+    "Pet Ranged Accuracy": 10,
     "Accuracy": 10,
-    "Store TP": 6,
+    "Pet Store TP": 6,
+    "Blood Pact Damage": 4,
     "Jobs": [
       "all"
     ],

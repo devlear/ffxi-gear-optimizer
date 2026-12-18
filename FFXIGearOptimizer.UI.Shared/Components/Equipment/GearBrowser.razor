@@ -1,6 +1,7 @@
 @using FFXIGearOptimizer.Core.Models
 @using FFXIGearOptimizer.Core.PlayerConfig
 @using FFXIGearOptimizer.Core.Gear.Services
+@using FFXIGearOptimizer.Core.Gear
 @using MudBlazor
 @using FFXIGearOptimizer.UI.Shared.Components.CommandCenter
 @implements IDisposable
@@ -240,20 +241,13 @@
             if (kvp.Key == SlotName) continue;
             
             var equipped = kvp.Value.EquippedItem;
-            if (equipped != null && equipped.Name == item.Name && IsRare(item))
+            if (equipped != null && GearCompatibility.SameItemClash(equipped, item))
             {
                 return (true, "ALREADY EQUIPPED");
             }
         }
 
         return (false, "");
-    }
-
-    private bool IsRare(FFXIGearOptimizer.Core.Models.GearItem item)
-    {
-        if (item.Rare) return true;
-        string type = item.Type.ToLowerInvariant();
-        return type == "ring" || type == "ear" || type == "earring";
     }
 
     public void Dispose()

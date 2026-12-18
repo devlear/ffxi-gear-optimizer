@@ -99,7 +99,7 @@ public static class GearCompatibility
     {
         if (b == null) return false;
         string nameA = BaseName(a), nameB = BaseName(b);
-        if (nameA == nameB && (IsRare(a) || IsRare(b))) return true;
+        if (SameItemClash(a, b)) return true;
 
         if (MissionCatalog.GroupOf(nameA) is { } group && ReferenceEquals(group, MissionCatalog.GroupOf(nameB))) return true;
 
@@ -132,13 +132,17 @@ public static class GearCompatibility
         return false;
     }
 
-    public static bool IsRare(GearItem item)
+    public static bool IsRare(GearItem item) => item.Rare;
+
+    public static bool SameItemClash(GearItem a, GearItem b)
     {
-        if (item.Rare) return true;
-        string type = item.Type.ToLowerInvariant();
-        if (type == "ring" || type == "ear" || type == "earring") return true;
-        return false;
+        if (BaseName(a) != BaseName(b)) return false;
+        if (IsRare(a) || IsRare(b)) return true;
+        return IsAccessory(a) && IsAccessory(b) && string.Equals(a.Name2 ?? a.Name, b.Name2 ?? b.Name, StringComparison.OrdinalIgnoreCase);
     }
+
+    private static bool IsAccessory(GearItem item) =>
+        item.Type.ToLowerInvariant() is "ring" or "ear" or "earring";
 
     public static IReadOnlyList<string> BlockableSlots { get; } = ["head", "hands", "legs", "feet"];
 

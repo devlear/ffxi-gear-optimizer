@@ -28,7 +28,6 @@
       "run"
     ],
     "Name2": "Balder Earring +1",
-    "Rare": true,
     "IconId": 26115,
     "Evasion": 10,
     "SlotStats": {
@@ -398,7 +397,6 @@
       "geo",
       "run"
     ],
-    "Rare": true,
     "IconId": 26081
   },
   {
@@ -432,7 +430,6 @@
       "geo",
       "run"
     ],
-    "Rare": true,
     "IconId": 26081
   },
   {
@@ -715,7 +712,6 @@
       "nin"
     ],
     "Name2": "Hattori Earring +2",
-    "Rare": true,
     "IconId": 25494,
     "SlotStats": {
       "ear2": {
@@ -734,7 +730,6 @@
       "nin"
     ],
     "Name2": "Hattori Earring +1",
-    "Rare": true,
     "IconId": 25493,
     "SlotStats": {
       "ear2": {
@@ -842,7 +837,6 @@
       "blm"
     ],
     "Name2": "Wicce Earring +2",
-    "Rare": true,
     "IconId": 25440,
     "SlotStats": {
       "ear2": {
@@ -858,7 +852,6 @@
       "blm"
     ],
     "Name2": "Wicce Earring +1",
-    "Rare": true,
     "IconId": 25439,
     "SlotStats": {
       "ear2": {
@@ -969,7 +962,6 @@
       "whm"
     ],
     "Name2": "Ebers Earring +2",
-    "Rare": true,
     "IconId": 25434,
     "SlotStats": {
       "ear2": {
@@ -986,7 +978,6 @@
       "whm"
     ],
     "Name2": "Ebers Earring +1",
-    "Rare": true,
     "IconId": 25433,
     "SlotStats": {
       "ear2": {
@@ -1005,7 +996,6 @@
       "sam"
     ],
     "Name2": "Kasuga Earring +2",
-    "Rare": true,
     "IconId": 25488,
     "SlotStats": {
       "ear2": {
@@ -1022,7 +1012,6 @@
       "sam"
     ],
     "Name2": "Kasuga Earring +1",
-    "Rare": true,
     "IconId": 25487,
     "SlotStats": {
       "ear2": {
@@ -1040,7 +1029,6 @@
       "sch"
     ],
     "Name2": "Arbatel Earring +2",
-    "Rare": true,
     "IconId": 25536,
     "SlotStats": {
       "ear2": {
@@ -1056,7 +1044,6 @@
       "sch"
     ],
     "Name2": "Arbatel Earring +1",
-    "Rare": true,
     "IconId": 25535,
     "SlotStats": {
       "ear2": {
@@ -1110,7 +1097,6 @@
       "war"
     ],
     "Name2": "Boii Earring +2",
-    "Rare": true,
     "IconId": 25422,
     "SlotStats": {
       "ear2": {
@@ -1128,7 +1114,6 @@
       "war"
     ],
     "Name2": "Boii Earring +1",
-    "Rare": true,
     "IconId": 25421,
     "SlotStats": {
       "ear2": {
@@ -1183,7 +1168,6 @@
       "brd"
     ],
     "Name2": "Fili Earring +2",
-    "Rare": true,
     "IconId": 25476,
     "SlotStats": {
       "ear2": {
@@ -1200,7 +1184,6 @@
       "brd"
     ],
     "Name2": "Fili Earring +1",
-    "Rare": true,
     "IconId": 25475,
     "SlotStats": {
       "ear2": {
@@ -1256,7 +1239,6 @@
       "mnk"
     ],
     "Name2": "Bhikku Earring +2",
-    "Rare": true,
     "IconId": 25428,
     "SlotStats": {
       "ear2": {
@@ -1274,7 +1256,6 @@
       "mnk"
     ],
     "Name2": "Bhikku Earring +1",
-    "Rare": true,
     "IconId": 25427,
     "SlotStats": {
       "ear2": {
@@ -1329,7 +1310,6 @@
       "bst"
     ],
     "Name2": "Nukumi earring +2",
-    "Rare": true,
     "IconId": 25470,
     "SlotStats": {
       "ear2": {
@@ -1346,7 +1326,6 @@
       "bst"
     ],
     "Name2": "Nukumi earring +1",
-    "Rare": true,
     "IconId": 25469,
     "SlotStats": {
       "ear2": {
@@ -1364,7 +1343,6 @@
       "geo"
     ],
     "Name2": "Azimuth earring +2",
-    "Rare": true,
     "IconId": 25542,
     "SlotStats": {
       "ear2": {
@@ -1380,7 +1358,6 @@
       "geo"
     ],
     "Name2": "Azimuth earring +1",
-    "Rare": true,
     "IconId": 25541,
     "SlotStats": {
       "ear2": {
@@ -1452,7 +1429,6 @@
       "rng"
     ],
     "Name2": "Amini earring +2",
-    "Rare": true,
     "IconId": 25482,
     "SlotStats": {
       "ear2": {
@@ -1470,7 +1446,6 @@
       "rng"
     ],
     "Name2": "Amini earring +1",
-    "Rare": true,
     "IconId": 25481,
     "SlotStats": {
       "ear2": {
@@ -1562,7 +1537,6 @@
       "run"
     ],
     "Name2": "Erilaz earring +2",
-    "Rare": true,
     "IconId": 25548,
     "SlotStats": {
       "ear2": {
@@ -1580,7 +1554,6 @@
       "run"
     ],
     "Name2": "Erilaz earring +1",
-    "Rare": true,
     "IconId": 25547,
     "SlotStats": {
       "ear2": {
@@ -1758,7 +1731,8 @@
     ],
     "Name2": "Kokou's Earring",
     "Aliases": [],
-    "IconId": 10295
+    "IconId": 10295,
+    "Rare": true
   },
   {
     "Name": "Charivari Earring",
@@ -1770,7 +1744,8 @@
     ],
     "Name2": "Charivari Earring",
     "Aliases": [],
-    "IconId": 10296
+    "IconId": 10296,
+    "Rare": true
   },
   {
     "Name": "Sortiarius Earring",
@@ -1802,7 +1777,8 @@
     "Aliases": [],
     "IconId": 10297,
     "Enmity": -2,
-    "Magic Attack": 6
+    "Magic Attack": 6,
+    "Rare": true
   },
   {
     "Name": "Beatific Earring",
@@ -1833,7 +1809,8 @@
     "Name2": "Beatific Earring",
     "Aliases": [],
     "IconId": 10298,
-    "Healing Magic Skill": 4
+    "Healing Magic Skill": 4,
+    "Rare": true
   },
   {
     "Name": "Sabong Earring",
@@ -1843,7 +1820,8 @@
     ],
     "Name2": "Sabong Earring",
     "Aliases": [],
-    "IconId": 10299
+    "IconId": 10299,
+    "Rare": true
   },
   {
     "Name": "Flame Pearl",
@@ -2392,7 +2370,8 @@
     "Name2": "Oneiros Earring",
     "Aliases": [],
     "IconId": 11030,
-    "Cure Potency Received": 5
+    "Cure Potency Received": 5,
+    "Rare": true
   },
   {
     "Name": "Oneiros Pearl",
@@ -2403,7 +2382,8 @@
     "Name2": "Oneiros Pearl",
     "Aliases": [],
     "IconId": 11031,
-    "Enmity": -2
+    "Enmity": -2,
+    "Rare": true
   },
   {
     "Name": "Mujin Stud",
@@ -2426,7 +2406,8 @@
     ],
     "Name2": "Mujin Stud",
     "Aliases": [],
-    "IconId": 11032
+    "IconId": 11032,
+    "Rare": true
   },
   {
     "Name": "Bruiser's Earring",
@@ -2457,7 +2438,8 @@
     ],
     "Name2": "Bruiser's Earring",
     "Aliases": [],
-    "IconId": 11033
+    "IconId": 11033,
+    "Rare": true
   },
   {
     "Name": "Evergreen Earring",
@@ -2490,7 +2472,8 @@
     ],
     "Name2": "Evergreen Earring",
     "Aliases": [],
-    "IconId": 11034
+    "IconId": 11034,
+    "Rare": true
   },
   {
     "Name": "Strophadic Earring",
@@ -2522,7 +2505,8 @@
     "Name2": "Strophadic Earring",
     "Aliases": [],
     "IconId": 11035,
-    "Magic Attack": 4
+    "Magic Attack": 4,
+    "Rare": true
   },
   {
     "Name": "Enchanter's Earring",
@@ -2556,7 +2540,8 @@
     "Aliases": [
       "Enchntr. Earring"
     ],
-    "IconId": 11036
+    "IconId": 11036,
+    "Rare": true
   },
   {
     "Name": "Earthcry Earring",
@@ -2587,7 +2572,8 @@
     "Name2": "Earthcry Earring",
     "Aliases": [],
     "IconId": 11037,
-    "Earth Resist": 10
+    "Earth Resist": 10,
+    "Rare": true
   },
   {
     "Name": "Dragonkin Earring",
@@ -2603,7 +2589,8 @@
     "Name2": "Dragonkin Earring",
     "Aliases": [],
     "IconId": 11038,
-    "Pet PDT": -2
+    "Pet PDT": -2,
+    "Rare": true
   },
   {
     "Name": "Brachyura Earring",
@@ -2634,7 +2621,8 @@
     ],
     "Name2": "Brachyura Earring",
     "Aliases": [],
-    "IconId": 11039
+    "IconId": 11039,
+    "Rare": true
   },
   {
     "Name": "Terminus Earring",
@@ -2665,7 +2653,8 @@
     ],
     "Name2": "Terminus Earring",
     "Aliases": [],
-    "IconId": 11040
+    "IconId": 11040,
+    "Rare": true
   },
   {
     "Name": "Liminus Earring",
@@ -2696,7 +2685,8 @@
     ],
     "Name2": "Liminus Earring",
     "Aliases": [],
-    "IconId": 11041
+    "IconId": 11041,
+    "Rare": true
   },
   {
     "Name": "Rebel Earring",
@@ -2713,7 +2703,8 @@
     ],
     "Name2": "Rebel Earring",
     "Aliases": [],
-    "IconId": 11042
+    "IconId": 11042,
+    "Rare": true
   },
   {
     "Name": "Giant's Earring",
@@ -2745,7 +2736,8 @@
     ],
     "Name2": "Giant's Earring",
     "Aliases": [],
-    "IconId": 11043
+    "IconId": 11043,
+    "Rare": true
   },
   {
     "Name": "Corybant Pearl",
@@ -2778,7 +2770,8 @@
     "Name2": "Corybant Pearl",
     "Aliases": [],
     "IconId": 11044,
-    "Cure Potency Received": 10
+    "Cure Potency Received": 10,
+    "Rare": true
   },
   {
     "Name": "Saviesa Pearl",
@@ -2810,7 +2803,8 @@
     ],
     "Name2": "Saviesa Pearl",
     "Aliases": [],
-    "IconId": 11045
+    "IconId": 11045,
+    "Rare": true
   },
   {
     "Name": "Ouesk Pearl",
@@ -2842,7 +2836,8 @@
     ],
     "Name2": "Ouesk Pearl",
     "Aliases": [],
-    "IconId": 11046
+    "IconId": 11046,
+    "Rare": true
   },
   {
     "Name": "Belatz Pearl",
@@ -2874,7 +2869,8 @@
     ],
     "Name2": "Belatz Pearl",
     "Aliases": [],
-    "IconId": 11047
+    "IconId": 11047,
+    "Rare": true
   },
   {
     "Name": "Cytherea Pearl",
@@ -2906,7 +2902,8 @@
     "Name2": "Cytherea Pearl",
     "Aliases": [],
     "IconId": 11048,
-    "Enmity": -4
+    "Enmity": -4,
+    "Rare": true
   },
   {
     "Name": "Myrddin Pearl",
@@ -2938,7 +2935,8 @@
     ],
     "Name2": "Myrddin Pearl",
     "Aliases": [],
-    "IconId": 11049
+    "IconId": 11049,
+    "Rare": true
   },
   {
     "Name": "Puissant Pearl",
@@ -2970,7 +2968,8 @@
     ],
     "Name2": "Puissant Pearl",
     "Aliases": [],
-    "IconId": 11050
+    "IconId": 11050,
+    "Rare": true
   },
   {
     "Name": "Hearty Earring",
@@ -3000,7 +2999,8 @@
     ],
     "Name2": "Hearty Earring",
     "Aliases": [],
-    "IconId": 11051
+    "IconId": 11051,
+    "Rare": true
   },
   {
     "Name": "Esper Earring",
@@ -3009,7 +3009,8 @@
     ],
     "Name2": "Esper Earring",
     "Aliases": [],
-    "IconId": 11052
+    "IconId": 11052,
+    "Rare": true
   },
   {
     "Name": "Choleric Earring",
@@ -3042,7 +3043,8 @@
     "Name2": "Choleric Earring",
     "Aliases": [],
     "IconId": 11053,
-    "Enmity": -3
+    "Enmity": -3,
+    "Rare": true
   },
   {
     "Name": "Pensee Earring",
@@ -3074,7 +3076,8 @@
     ],
     "Name2": "Pensee Earring",
     "Aliases": [],
-    "IconId": 11054
+    "IconId": 11054,
+    "Rare": true
   },
   {
     "Name": "Aredan Earring",
@@ -3093,7 +3096,8 @@
     ],
     "Name2": "Aredan Earring",
     "Aliases": [],
-    "IconId": 11055
+    "IconId": 11055,
+    "Rare": true
   },
   {
     "Name": "Ghillie Earring",
@@ -3784,7 +3788,8 @@
     ],
     "Name2": "Bloodgem Earring",
     "Aliases": [],
-    "IconId": 11694
+    "IconId": 11694,
+    "Rare": true
   },
   {
     "Name": "Volley Earring",
@@ -3798,7 +3803,8 @@
     ],
     "Name2": "Volley Earring",
     "Aliases": [],
-    "IconId": 11695
+    "IconId": 11695,
+    "Rare": true
   },
   {
     "Name": "Kemas Earring",
@@ -3816,7 +3822,8 @@
     ],
     "Name2": "Kemas Earring",
     "Aliases": [],
-    "IconId": 11696
+    "IconId": 11696,
+    "Rare": true
   },
   {
     "Name": "Hecate's Earring",
@@ -3848,7 +3855,8 @@
     "Name2": "Hecate's Earring",
     "Aliases": [],
     "IconId": 11698,
-    "Magic Attack": 6
+    "Magic Attack": 6,
+    "Rare": true
   },
   {
     "Name": "Clearview Earring",
@@ -3880,7 +3888,8 @@
     ],
     "Name2": "Clearview Earring",
     "Aliases": [],
-    "IconId": 11699
+    "IconId": 11699,
+    "Rare": true
   },
   {
     "Name": "Gifted Earring",
@@ -3898,7 +3907,8 @@
     "Name2": "Gifted Earring",
     "Aliases": [],
     "IconId": 11700,
-    "Conserve MP": 3
+    "Conserve MP": 3,
+    "Rare": true
   },
   {
     "Name": "Skald Breloque",
@@ -3924,7 +3934,8 @@
     ],
     "Name2": "Skald Breloque",
     "Aliases": [],
-    "IconId": 11701
+    "IconId": 11701,
+    "Rare": true
   },
   {
     "Name": "Centaurus Earring",
@@ -3940,7 +3951,8 @@
     ],
     "Name2": "Centaurus Earring",
     "Aliases": [],
-    "IconId": 11702
+    "IconId": 11702,
+    "Rare": true
   },
   {
     "Name": "Ravager's Earring",
@@ -3951,7 +3963,8 @@
     ],
     "Name2": "Ravager's Earring",
     "Aliases": [],
-    "IconId": 11703
+    "IconId": 11703,
+    "Rare": true
   },
   {
     "Name": "Tantra Earring",
@@ -3961,7 +3974,8 @@
     ],
     "Name2": "Tantra Earring",
     "Aliases": [],
-    "IconId": 11704
+    "IconId": 11704,
+    "Rare": true
   },
   {
     "Name": "Orison Earring",
@@ -3972,7 +3986,8 @@
     "Aliases": [],
     "IconId": 11705,
     "Cure Potency": 2,
-    "Enmity": -3
+    "Enmity": -3,
+    "Rare": true
   },
   {
     "Name": "Goetia Earring",
@@ -3983,7 +3998,8 @@
     "Name2": "Goetia Earring",
     "Aliases": [],
     "IconId": 11706,
-    "Magic Attack": 3
+    "Magic Attack": 3,
+    "Rare": true
   },
   {
     "Name": "Estoqueur's Earring",
@@ -3996,7 +4012,8 @@
       "Estq. Earring"
     ],
     "IconId": 11707,
-    "Fast Cast": 2
+    "Fast Cast": 2,
+    "Rare": true
   },
   {
     "Name": "Raider's Earring",
@@ -4007,7 +4024,8 @@
     ],
     "Name2": "Raider's Earring",
     "Aliases": [],
-    "IconId": 11708
+    "IconId": 11708,
+    "Rare": true
   },
   {
     "Name": "Creed Earring",
@@ -4017,7 +4035,8 @@
     ],
     "Name2": "Creed Earring",
     "Aliases": [],
-    "IconId": 11709
+    "IconId": 11709,
+    "Rare": true
   },
   {
     "Name": "Bale Earring",
@@ -4028,7 +4047,8 @@
     ],
     "Name2": "Bale Earring",
     "Aliases": [],
-    "IconId": 11710
+    "IconId": 11710,
+    "Rare": true
   },
   {
     "Name": "Ferine Earring",
@@ -4038,7 +4058,8 @@
     ],
     "Name2": "Ferine Earring",
     "Aliases": [],
-    "IconId": 11711
+    "IconId": 11711,
+    "Rare": true
   },
   {
     "Name": "Aoidos' Earring",
@@ -4049,7 +4070,8 @@
     "Name2": "Aoidos' Earring",
     "Aliases": [],
     "IconId": 11712,
-    "Song Spellcasting Time%": -2
+    "Song Spellcasting Time%": -2,
+    "Rare": true
   },
   {
     "Name": "Sylvan Earring",
@@ -4060,7 +4082,8 @@
     "Name2": "Sylvan Earring",
     "Aliases": [],
     "IconId": 11713,
-    "Enmity": -2
+    "Enmity": -2,
+    "Rare": true
   },
   {
     "Name": "Unkai Mimikazari",
@@ -4069,7 +4092,8 @@
     ],
     "Name2": "Unkai Mimikazari",
     "Aliases": [],
-    "IconId": 11714
+    "IconId": 11714,
+    "Rare": true
   },
   {
     "Name": "Iga Mimikazari",
@@ -4079,7 +4103,8 @@
     ],
     "Name2": "Iga Mimikazari",
     "Aliases": [],
-    "IconId": 11715
+    "IconId": 11715,
+    "Rare": true
   },
   {
     "Name": "Lancer's Earring",
@@ -4090,7 +4115,8 @@
     ],
     "Name2": "Lancer's Earring",
     "Aliases": [],
-    "IconId": 11716
+    "IconId": 11716,
+    "Rare": true
   },
   {
     "Name": "Caller's Earring",
@@ -4100,7 +4126,8 @@
     ],
     "Name2": "Caller's Earring",
     "Aliases": [],
-    "IconId": 11717
+    "IconId": 11717,
+    "Rare": true
   },
   {
     "Name": "Mavi Earring",
@@ -4112,7 +4139,8 @@
     ],
     "Name2": "Mavi Earring",
     "Aliases": [],
-    "IconId": 11718
+    "IconId": 11718,
+    "Rare": true
   },
   {
     "Name": "Navarch's Earring",
@@ -4123,7 +4151,8 @@
     ],
     "Name2": "Navarch's Earring",
     "Aliases": [],
-    "IconId": 11719
+    "IconId": 11719,
+    "Rare": true
   },
   {
     "Name": "Cirque Earring",
@@ -4134,7 +4163,8 @@
     ],
     "Name2": "Cirque Earring",
     "Aliases": [],
-    "IconId": 11720
+    "IconId": 11720,
+    "Rare": true
   },
   {
     "Name": "Charis Earring",
@@ -4143,7 +4173,8 @@
     ],
     "Name2": "Charis Earring",
     "Aliases": [],
-    "IconId": 11721
+    "IconId": 11721,
+    "Rare": true
   },
   {
     "Name": "Savant's Earring",
@@ -4152,7 +4183,8 @@
     ],
     "Name2": "Savant's Earring",
     "Aliases": [],
-    "IconId": 11722
+    "IconId": 11722,
+    "Rare": true
   },
   {
     "Name": "Reverie Earring",
@@ -4313,7 +4345,8 @@
     ],
     "Name2": "Flock Earring",
     "Aliases": [],
-    "IconId": 11727
+    "IconId": 11727,
+    "Rare": true
   },
   {
     "Name": "Coral Earring",
@@ -5858,7 +5891,8 @@
     ],
     "Name2": "Bloodbead Earring",
     "Aliases": [],
-    "IconId": 13359
+    "IconId": 13359,
+    "Rare": true
   },
   {
     "Name": "Twinstone Earring",
@@ -7135,7 +7169,8 @@
     ],
     "Name2": "Fenrir's Earring",
     "Aliases": [],
-    "IconId": 13399
+    "IconId": 13399,
+    "Rare": true
   },
   {
     "Name": "Bitter Earring",
@@ -7167,7 +7202,8 @@
     "Name2": "Bitter Earring",
     "Aliases": [],
     "IconId": 13400,
-    "Dark Resist": 4
+    "Dark Resist": 4,
+    "Rare": true
   },
   {
     "Name": "Arete Del Sol",
@@ -7236,7 +7272,8 @@
     ],
     "Name2": "Cassie Earring",
     "Aliases": [],
-    "IconId": 13402
+    "IconId": 13402,
+    "Rare": true
   },
   {
     "Name": "Assault Earring",
@@ -7252,7 +7289,8 @@
     ],
     "Name2": "Assault Earring",
     "Aliases": [],
-    "IconId": 13403
+    "IconId": 13403,
+    "Rare": true
   },
   {
     "Name": "Nemesis Earring",
@@ -7274,7 +7312,8 @@
     "Name2": "Nemesis Earring",
     "Aliases": [],
     "IconId": 13404,
-    "Enmity": 1
+    "Enmity": 1,
+    "Rare": true
   },
   {
     "Name": "Enhancing Earring",
@@ -7295,7 +7334,8 @@
     ],
     "Name2": "Enhancing Earring",
     "Aliases": [],
-    "IconId": 13405
+    "IconId": 13405,
+    "Rare": true
   },
   {
     "Name": "Merman's Earring",
@@ -7627,7 +7667,8 @@
     ],
     "Name2": "Pixie Earring",
     "Aliases": [],
-    "IconId": 13415
+    "IconId": 13415,
+    "Rare": true
   },
   {
     "Name": "Bat Earring",
@@ -7712,7 +7753,8 @@
     ],
     "Name2": "Soldier's Earring",
     "Aliases": [],
-    "IconId": 13419
+    "IconId": 13419,
+    "Rare": true
   },
   {
     "Name": "Kampfer Earring",
@@ -7721,7 +7763,8 @@
     ],
     "Name2": "Kampfer Earring",
     "Aliases": [],
-    "IconId": 13420
+    "IconId": 13420,
+    "Rare": true
   },
   {
     "Name": "Medicine Earring",
@@ -7730,7 +7773,8 @@
     ],
     "Name2": "Medicine Earring",
     "Aliases": [],
-    "IconId": 13421
+    "IconId": 13421,
+    "Rare": true
   },
   {
     "Name": "Sorcerer's Earring",
@@ -7739,7 +7783,8 @@
     ],
     "Name2": "Sorcerer's Earring",
     "Aliases": [],
-    "IconId": 13422
+    "IconId": 13422,
+    "Rare": true
   },
   {
     "Name": "Fencer's Earring",
@@ -7750,7 +7795,8 @@
     "Name2": "Fencer's Earring",
     "Aliases": [],
     "IconId": 13423,
-    "Pet MDT": -30
+    "Pet MDT": -30,
+    "Rare": true
   },
   {
     "Name": "Rogue's Earring",
@@ -7760,7 +7806,8 @@
     ],
     "Name2": "Rogue's Earring",
     "Aliases": [],
-    "IconId": 13424
+    "IconId": 13424,
+    "Rare": true
   },
   {
     "Name": "Guardian Earring",
@@ -7769,7 +7816,8 @@
     ],
     "Name2": "Guardian Earring",
     "Aliases": [],
-    "IconId": 13425
+    "IconId": 13425,
+    "Rare": true
   },
   {
     "Name": "Slayer's Earring",
@@ -7780,7 +7828,8 @@
     "Name2": "Slayer's Earring",
     "Aliases": [],
     "IconId": 13426,
-    "Pet PDT": -20
+    "Pet PDT": -20,
+    "Rare": true
   },
   {
     "Name": "Tamer's Earring",
@@ -7789,7 +7838,8 @@
     ],
     "Name2": "Tamer's Earring",
     "Aliases": [],
-    "IconId": 13427
+    "IconId": 13427,
+    "Rare": true
   },
   {
     "Name": "Minstrel's Earring",
@@ -7800,7 +7850,8 @@
     "Name2": "Minstrel's Earring",
     "Aliases": [],
     "IconId": 13428,
-    "Pet PDT": -30
+    "Pet PDT": -30,
+    "Rare": true
   },
   {
     "Name": "Tracker's Earring",
@@ -7811,7 +7862,8 @@
     "Name2": "Tracker's Earring",
     "Aliases": [],
     "IconId": 13429,
-    "Pet PDT": -30
+    "Pet PDT": -30,
+    "Rare": true
   },
   {
     "Name": "Ronin Earring",
@@ -7822,7 +7874,8 @@
     "Name2": "Ronin Earring",
     "Aliases": [],
     "IconId": 13430,
-    "Pet MDT": -20
+    "Pet MDT": -20,
+    "Rare": true
   },
   {
     "Name": "Shinobi Earring",
@@ -7832,7 +7885,8 @@
     ],
     "Name2": "Shinobi Earring",
     "Aliases": [],
-    "IconId": 13431
+    "IconId": 13431,
+    "Rare": true
   },
   {
     "Name": "Drake Earring",
@@ -7842,7 +7896,8 @@
     ],
     "Name2": "Drake Earring",
     "Aliases": [],
-    "IconId": 13432
+    "IconId": 13432,
+    "Rare": true
   },
   {
     "Name": "Conjurer's Earring",
@@ -7851,7 +7906,8 @@
     ],
     "Name2": "Conjurer's Earring",
     "Aliases": [],
-    "IconId": 13433
+    "IconId": 13433,
+    "Rare": true
   },
   {
     "Name": "Triton Earring",
@@ -7916,7 +7972,8 @@
     "Aliases": [
       "Mercen. Earring"
     ],
-    "IconId": 13435
+    "IconId": 13435,
+    "Rare": true
   },
   {
     "Name": "Wrestler's Earring",
@@ -7947,7 +8004,8 @@
     ],
     "Name2": "Wrestler's Earring",
     "Aliases": [],
-    "IconId": 13436
+    "IconId": 13436,
+    "Rare": true
   },
   {
     "Name": "Healer's Earring",
@@ -7977,7 +8035,8 @@
     ],
     "Name2": "Healer's Earring",
     "Aliases": [],
-    "IconId": 13437
+    "IconId": 13437,
+    "Rare": true
   },
   {
     "Name": "Wizard's Earring",
@@ -8007,7 +8066,8 @@
     ],
     "Name2": "Wizard's Earring",
     "Aliases": [],
-    "IconId": 13438
+    "IconId": 13438,
+    "Rare": true
   },
   {
     "Name": "Warlock's Earring",
@@ -8037,7 +8097,8 @@
     ],
     "Name2": "Warlock's Earring",
     "Aliases": [],
-    "IconId": 13439
+    "IconId": 13439,
+    "Rare": true
   },
   {
     "Name": "Reflex Earring +1",
@@ -9288,7 +9349,8 @@
     "Name2": "Moldavite Earring",
     "Aliases": [],
     "IconId": 14724,
-    "Magic Attack": 5
+    "Magic Attack": 5,
+    "Rare": true
   },
   {
     "Name": "Melody Earring",
@@ -9447,7 +9509,8 @@
     ],
     "Name2": "Pilferer's Earring",
     "Aliases": [],
-    "IconId": 14729
+    "IconId": 14729,
+    "Rare": true
   },
   {
     "Name": "Esquire's Earring",
@@ -9477,7 +9540,8 @@
     ],
     "Name2": "Esquire's Earring",
     "Aliases": [],
-    "IconId": 14730
+    "IconId": 14730,
+    "Rare": true
   },
   {
     "Name": "Killer Earring",
@@ -9508,7 +9572,8 @@
     ],
     "Name2": "Killer Earring",
     "Aliases": [],
-    "IconId": 14731
+    "IconId": 14731,
+    "Rare": true
   },
   {
     "Name": "Trimmer's Earring",
@@ -9539,7 +9604,8 @@
     ],
     "Name2": "Trimmer's Earring",
     "Aliases": [],
-    "IconId": 14732
+    "IconId": 14732,
+    "Rare": true
   },
   {
     "Name": "Singer's Earring",
@@ -9570,7 +9636,8 @@
     ],
     "Name2": "Singer's Earring",
     "Aliases": [],
-    "IconId": 14733
+    "IconId": 14733,
+    "Rare": true
   },
   {
     "Name": "Beater's Earring",
@@ -9601,7 +9668,8 @@
     ],
     "Name2": "Beater's Earring",
     "Aliases": [],
-    "IconId": 14734
+    "IconId": 14734,
+    "Rare": true
   },
   {
     "Name": "Ashigaru Earring",
@@ -9631,7 +9699,8 @@
     ],
     "Name2": "Ashigaru Earring",
     "Aliases": [],
-    "IconId": 14735
+    "IconId": 14735,
+    "Rare": true
   },
   {
     "Name": "Genin Earring",
@@ -9662,7 +9731,8 @@
     ],
     "Name2": "Genin Earring",
     "Aliases": [],
-    "IconId": 14736
+    "IconId": 14736,
+    "Rare": true
   },
   {
     "Name": "Wyvern Earring",
@@ -9693,7 +9763,8 @@
     ],
     "Name2": "Wyvern Earring",
     "Aliases": [],
-    "IconId": 14737
+    "IconId": 14737,
+    "Rare": true
   },
   {
     "Name": "Magician's Earring",
@@ -9724,7 +9795,8 @@
     ],
     "Name2": "Magician's Earring",
     "Aliases": [],
-    "IconId": 14738
+    "IconId": 14738,
+    "Rare": true
   },
   {
     "Name": "Knight's Earring",
@@ -9755,7 +9827,8 @@
     ],
     "Name2": "Knight's Earring",
     "Aliases": [],
-    "IconId": 14740
+    "IconId": 14740,
+    "Rare": true
   },
   {
     "Name": "Abyssal Earring",
@@ -9786,7 +9859,8 @@
     ],
     "Name2": "Abyssal Earring",
     "Aliases": [],
-    "IconId": 14741
+    "IconId": 14741,
+    "Rare": true
   },
   {
     "Name": "Beastly Earring",
@@ -9818,7 +9892,8 @@
     ],
     "Name2": "Beastly Earring",
     "Aliases": [],
-    "IconId": 14742
+    "IconId": 14742,
+    "Rare": true
   },
   {
     "Name": "Bushinomimi",
@@ -9849,7 +9924,8 @@
     ],
     "Name2": "Bushinomimi",
     "Aliases": [],
-    "IconId": 14743
+    "IconId": 14743,
+    "Rare": true
   },
   {
     "Name": "Undead Earring",
@@ -10281,7 +10357,8 @@
     "Name2": "Knightly Earring",
     "Aliases": [],
     "IconId": 14758,
-    "SIRD": 9
+    "SIRD": 9,
+    "Rare": true
   },
   {
     "Name": "Curaga Earring",
@@ -10399,7 +10476,8 @@
     ],
     "Name2": "Boroka Earring",
     "Aliases": [],
-    "IconId": 14763
+    "IconId": 14763,
+    "Rare": true
   },
   {
     "Name": "Minuet Earring",
@@ -10431,7 +10509,8 @@
     ],
     "Name2": "Minuet Earring",
     "Aliases": [],
-    "IconId": 14764
+    "IconId": 14764,
+    "Rare": true
   },
   {
     "Name": "Titanis Earring",
@@ -10463,7 +10542,8 @@
     ],
     "Name2": "Titanis Earring",
     "Aliases": [],
-    "IconId": 14765
+    "IconId": 14765,
+    "Rare": true
   },
   {
     "Name": "Geist Earring",
@@ -10525,7 +10605,8 @@
     ],
     "Name2": "Evasion Earring",
     "Aliases": [],
-    "IconId": 14767
+    "IconId": 14767,
+    "Rare": true
   },
   {
     "Name": "Parrying Earring",
@@ -10555,7 +10636,8 @@
     ],
     "Name2": "Parrying Earring",
     "Aliases": [],
-    "IconId": 14768
+    "IconId": 14768,
+    "Rare": true
   },
   {
     "Name": "Buckler Earring",
@@ -10585,7 +10667,8 @@
     ],
     "Name2": "Buckler Earring",
     "Aliases": [],
-    "IconId": 14769
+    "IconId": 14769,
+    "Rare": true
   },
   {
     "Name": "Guarding Earring",
@@ -10615,7 +10698,8 @@
     ],
     "Name2": "Guarding Earring",
     "Aliases": [],
-    "IconId": 14770
+    "IconId": 14770,
+    "Rare": true
   },
   {
     "Name": "Divine Earring",
@@ -10645,7 +10729,8 @@
     ],
     "Name2": "Divine Earring",
     "Aliases": [],
-    "IconId": 14771
+    "IconId": 14771,
+    "Rare": true
   },
   {
     "Name": "Dark Earring",
@@ -10675,7 +10760,8 @@
     ],
     "Name2": "Dark Earring",
     "Aliases": [],
-    "IconId": 14772
+    "IconId": 14772,
+    "Rare": true
   },
   {
     "Name": "Augmenting Earring",
@@ -10707,7 +10793,8 @@
     "Aliases": [
       "Augment. Earring"
     ],
-    "IconId": 14773
+    "IconId": 14773,
+    "Rare": true
   },
   {
     "Name": "Enfeebling Earring",
@@ -10737,7 +10824,8 @@
     ],
     "Name2": "Enfeebling Earring",
     "Aliases": [],
-    "IconId": 14774
+    "IconId": 14774,
+    "Rare": true
   },
   {
     "Name": "Elemental Earring",
@@ -10767,7 +10855,8 @@
     ],
     "Name2": "Elemental Earring",
     "Aliases": [],
-    "IconId": 14775
+    "IconId": 14775,
+    "Rare": true
   },
   {
     "Name": "Healing Earring",
@@ -10798,7 +10887,8 @@
     "Name2": "Healing Earring",
     "Aliases": [],
     "IconId": 14776,
-    "Healing Magic Skill": 3
+    "Healing Magic Skill": 3,
+    "Rare": true
   },
   {
     "Name": "Summoning Earring",
@@ -10830,7 +10920,8 @@
     "Aliases": [
       "Smn. Earring"
     ],
-    "IconId": 14777
+    "IconId": 14777,
+    "Rare": true
   },
   {
     "Name": "Ninjutsu Earring",
@@ -10860,7 +10951,8 @@
     ],
     "Name2": "Ninjutsu Earring",
     "Aliases": [],
-    "IconId": 14778
+    "IconId": 14778,
+    "Rare": true
   },
   {
     "Name": "Singing Earring",
@@ -10890,7 +10982,8 @@
     ],
     "Name2": "Singing Earring",
     "Aliases": [],
-    "IconId": 14779
+    "IconId": 14779,
+    "Rare": true
   },
   {
     "Name": "String Earring",
@@ -10920,7 +11013,8 @@
     ],
     "Name2": "String Earring",
     "Aliases": [],
-    "IconId": 14780
+    "IconId": 14780,
+    "Rare": true
   },
   {
     "Name": "Wind Earring",
@@ -10950,7 +11044,8 @@
     ],
     "Name2": "Wind Earring",
     "Aliases": [],
-    "IconId": 14781
+    "IconId": 14781,
+    "Rare": true
   },
   {
     "Name": "Astral Earring",
@@ -10980,7 +11075,8 @@
     ],
     "Name2": "Astral Earring",
     "Aliases": [],
-    "IconId": 14782
+    "IconId": 14782,
+    "Rare": true
   },
   {
     "Name": "Vampire Earring",
@@ -11028,7 +11124,8 @@
     "IconId": 14784,
     "Unquantified": [
       "Resist Charm"
-    ]
+    ],
+    "Rare": true
   },
   {
     "Name": "Janizary Earring",
@@ -11037,7 +11134,8 @@
     ],
     "Name2": "Janizary Earring",
     "Aliases": [],
-    "IconId": 14785
+    "IconId": 14785,
+    "Rare": true
   },
   {
     "Name": "Counter Earring",
@@ -11046,7 +11144,8 @@
     ],
     "Name2": "Counter Earring",
     "Aliases": [],
-    "IconId": 14786
+    "IconId": 14786,
+    "Rare": true
   },
   {
     "Name": "Deadeye Earring",
@@ -11055,7 +11154,8 @@
     ],
     "Name2": "Deadeye Earring",
     "Aliases": [],
-    "IconId": 14787
+    "IconId": 14787,
+    "Rare": true
   },
   {
     "Name": "Gamushara Earring",
@@ -11064,7 +11164,8 @@
     ],
     "Name2": "Gamushara Earring",
     "Aliases": [],
-    "IconId": 14788
+    "IconId": 14788,
+    "Rare": true
   },
   {
     "Name": "Naruko Earring",
@@ -11073,7 +11174,8 @@
     ],
     "Name2": "Naruko Earring",
     "Aliases": [],
-    "IconId": 14789
+    "IconId": 14789,
+    "Rare": true
   },
   {
     "Name": "Reraise Earring",
@@ -11135,7 +11237,8 @@
     ],
     "Name2": "Sanative Earring",
     "Aliases": [],
-    "IconId": 14791
+    "IconId": 14791,
+    "Rare": true
   },
   {
     "Name": "Relaxing Earring",
@@ -11165,7 +11268,8 @@
     ],
     "Name2": "Relaxing Earring",
     "Aliases": [],
-    "IconId": 14792
+    "IconId": 14792,
+    "Rare": true
   },
   {
     "Name": "Belinky's Earring",
@@ -11198,7 +11302,8 @@
     ],
     "Name2": "Belinky's Earring",
     "Aliases": [],
-    "IconId": 14793
+    "IconId": 14793,
+    "Rare": true
   },
   {
     "Name": "Quantz's Earring",
@@ -11231,7 +11336,8 @@
     ],
     "Name2": "Quantz's Earring",
     "Aliases": [],
-    "IconId": 14794
+    "IconId": 14794,
+    "Rare": true
   },
   {
     "Name": "Desamilion's Earring",
@@ -11265,7 +11371,8 @@
     "Aliases": [
       "Desamilion Earring"
     ],
-    "IconId": 14795
+    "IconId": 14795,
+    "Rare": true
   },
   {
     "Name": "Melnina's Earring",
@@ -11297,7 +11404,8 @@
     ],
     "Name2": "Melnina's Earring",
     "Aliases": [],
-    "IconId": 14796
+    "IconId": 14796,
+    "Rare": true
   },
   {
     "Name": "Waetoto's Earring",
@@ -11329,7 +11437,8 @@
     ],
     "Name2": "Waetoto's Earring",
     "Aliases": [],
-    "IconId": 14797
+    "IconId": 14797,
+    "Rare": true
   },
   {
     "Name": "Morukaka's Earring",
@@ -11362,7 +11471,8 @@
     "Aliases": [
       "Morukaka Earring"
     ],
-    "IconId": 14798
+    "IconId": 14798,
+    "Rare": true
   },
   {
     "Name": "Ryakho's Earring",
@@ -11394,7 +11504,8 @@
     ],
     "Name2": "Ryakho's Earring",
     "Aliases": [],
-    "IconId": 14799
+    "IconId": 14799,
+    "Rare": true
   },
   {
     "Name": "Feyuh's Earring",
@@ -11426,7 +11537,8 @@
     ],
     "Name2": "Feyuh's Earring",
     "Aliases": [],
-    "IconId": 14800
+    "IconId": 14800,
+    "Rare": true
   },
   {
     "Name": "Zedoma's Earring",
@@ -11457,7 +11569,8 @@
     ],
     "Name2": "Zedoma's Earring",
     "Aliases": [],
-    "IconId": 14801
+    "IconId": 14801,
+    "Rare": true
   },
   {
     "Name": "Gayanj's Earring",
@@ -11489,7 +11602,8 @@
     ],
     "Name2": "Gayanj's Earring",
     "Aliases": [],
-    "IconId": 14802
+    "IconId": 14802,
+    "Rare": true
   },
   {
     "Name": "Optical Earring",
@@ -11522,7 +11636,8 @@
     ],
     "Name2": "Optical Earring",
     "Aliases": [],
-    "IconId": 14803
+    "IconId": 14803,
+    "Rare": true
   },
   {
     "Name": "Harvest Earring",
@@ -11555,7 +11670,8 @@
     ],
     "Name2": "Harvest Earring",
     "Aliases": [],
-    "IconId": 14804
+    "IconId": 14804,
+    "Rare": true
   },
   {
     "Name": "Heims Earring",
@@ -11589,7 +11705,8 @@
     ],
     "Name2": "Heims Earring",
     "Aliases": [],
-    "IconId": 14805
+    "IconId": 14805,
+    "Rare": true
   },
   {
     "Name": "Intruder Earring",
@@ -11622,7 +11739,8 @@
     ],
     "Name2": "Intruder Earring",
     "Aliases": [],
-    "IconId": 14806
+    "IconId": 14806,
+    "Rare": true
   },
   {
     "Name": "Hospitaler Earring",
@@ -11633,7 +11751,8 @@
     "Name2": "Hospitaler Earring",
     "Aliases": [],
     "IconId": 14807,
-    "Cure Potency": 5
+    "Cure Potency": 5,
+    "Rare": true
   },
   {
     "Name": "Novio Earring",
@@ -11664,7 +11783,8 @@
     "Name2": "Novio Earring",
     "Aliases": [],
     "IconId": 14808,
-    "Magic Attack": 7
+    "Magic Attack": 7,
+    "Rare": true
   },
   {
     "Name": "Novia Earring",
@@ -11696,7 +11816,8 @@
     "Name2": "Novia Earring",
     "Aliases": [],
     "IconId": 14809,
-    "Enmity": -7
+    "Enmity": -7,
+    "Rare": true
   },
   {
     "Name": "Signal Pearl",
@@ -11726,7 +11847,8 @@
     ],
     "Name2": "Signal Pearl",
     "Aliases": [],
-    "IconId": 14810
+    "IconId": 14810,
+    "Rare": true
   },
   {
     "Name": "Tactics Pearl",
@@ -11756,7 +11878,8 @@
     ],
     "Name2": "Tactics Pearl",
     "Aliases": [],
-    "IconId": 14811
+    "IconId": 14811,
+    "Rare": true
   },
   {
     "Name": "Loquacious Earring",
@@ -11790,7 +11913,8 @@
       "Loquac. Earring"
     ],
     "IconId": 14812,
-    "Fast Cast": 2
+    "Fast Cast": 2,
+    "Rare": true
   },
   {
     "Name": "Diabolos's Earring",
@@ -11827,7 +11951,8 @@
         "Magic Accuracy": 2,
         "Accuracy": -3
       }
-    }
+    },
+    "Rare": true
   },
   {
     "Name": "Stealth Earring",
@@ -11860,7 +11985,8 @@
     "IconId": 14815,
     "Unquantified": [
       "Resist Silence"
-    ]
+    ],
+    "Rare": true
   },
   {
     "Name": "Musical Earring",
@@ -11891,7 +12017,8 @@
     ],
     "Name2": "Musical Earring",
     "Aliases": [],
-    "IconId": 15961
+    "IconId": 15961,
+    "Rare": true
   },
   {
     "Name": "Magnetic Earring",
@@ -11924,7 +12051,8 @@
     "Aliases": [],
     "IconId": 15963,
     "Conserve MP": 5,
-    "SIRD": 8
+    "SIRD": 8,
+    "Rare": true
   },
   {
     "Name": "Hollow Earring",
@@ -11957,7 +12085,8 @@
     ],
     "Name2": "Hollow Earring",
     "Aliases": [],
-    "IconId": 15964
+    "IconId": 15964,
+    "Rare": true
   },
   {
     "Name": "Ethereal Earring",
@@ -11990,7 +12119,8 @@
     ],
     "Name2": "Ethereal Earring",
     "Aliases": [],
-    "IconId": 15965
+    "IconId": 15965,
+    "Rare": true
   },
   {
     "Name": "Fox Earring",
@@ -12023,7 +12153,8 @@
     "Aliases": [
       "Silver Fox Earring"
     ],
-    "IconId": 15966
+    "IconId": 15966,
+    "Rare": true
   },
   {
     "Name": "Temple Earring",
@@ -12054,7 +12185,8 @@
     ],
     "Name2": "Temple Earring",
     "Aliases": [],
-    "IconId": 15967
+    "IconId": 15967,
+    "Rare": true
   },
   {
     "Name": "Storm Loop",
@@ -12085,7 +12217,8 @@
     ],
     "Name2": "Storm Loop",
     "Aliases": [],
-    "IconId": 15968
+    "IconId": 15968,
+    "Rare": true
   },
   {
     "Name": "Storm Earring",
@@ -12115,7 +12248,8 @@
     ],
     "Name2": "Storm Earring",
     "Aliases": [],
-    "IconId": 15969
+    "IconId": 15969,
+    "Rare": true
   },
   {
     "Name": "Stoic Earring",
@@ -12149,7 +12283,8 @@
     "IconId": 15970,
     "Unquantified": [
       "Resist Stun"
-    ]
+    ],
+    "Rare": true
   },
   {
     "Name": "Antivenom Earring",
@@ -12183,7 +12318,8 @@
     "IconId": 15971,
     "Unquantified": [
       "Resist Poison"
-    ]
+    ],
+    "Rare": true
   },
   {
     "Name": "Insomnia Earring",
@@ -12218,7 +12354,8 @@
     "IconId": 15972,
     "Unquantified": [
       "Resist Sleep"
-    ]
+    ],
+    "Rare": true
   },
   {
     "Name": "Vision Earring",
@@ -12252,7 +12389,8 @@
     "IconId": 15973,
     "Unquantified": [
       "Resist Blind"
-    ]
+    ],
+    "Rare": true
   },
   {
     "Name": "Velocity Earring",
@@ -12286,7 +12424,8 @@
     "IconId": 15974,
     "Unquantified": [
       "Resist Slow"
-    ]
+    ],
+    "Rare": true
   },
   {
     "Name": "Immortal's Earring",
@@ -12316,7 +12455,8 @@
     ],
     "Name2": "Immortal's Earring",
     "Aliases": [],
-    "IconId": 15975
+    "IconId": 15975,
+    "Rare": true
   },
   {
     "Name": "Pirate's Earring",
@@ -12347,7 +12487,8 @@
     ],
     "Name2": "Pirate's Earring",
     "Aliases": [],
-    "IconId": 15976
+    "IconId": 15976,
+    "Rare": true
   },
   {
     "Name": "Busker's Earring",
@@ -12377,7 +12518,8 @@
     ],
     "Name2": "Busker's Earring",
     "Aliases": [],
-    "IconId": 15977
+    "IconId": 15977,
+    "Rare": true
   },
   {
     "Name": "Rapture Earring",
@@ -12408,7 +12550,8 @@
     ],
     "Name2": "Rapture Earring",
     "Aliases": [],
-    "IconId": 15978
+    "IconId": 15978,
+    "Rare": true
   },
   {
     "Name": "Fowling Earring",
@@ -12423,7 +12566,8 @@
     ],
     "Name2": "Fowling Earring",
     "Aliases": [],
-    "IconId": 15979
+    "IconId": 15979,
+    "Rare": true
   },
   {
     "Name": "Magnifying Earring",
@@ -12454,7 +12598,8 @@
     ],
     "Name2": "Magnifying Earring",
     "Aliases": [],
-    "IconId": 15980
+    "IconId": 15980,
+    "Rare": true
   },
   {
     "Name": "Haten Earring",
@@ -12486,7 +12631,8 @@
     ],
     "Name2": "Haten Earring",
     "Aliases": [],
-    "IconId": 15981
+    "IconId": 15981,
+    "Rare": true
   },
   {
     "Name": "Priest's Earring",
@@ -12517,7 +12663,8 @@
     ],
     "Name2": "Priest's Earring",
     "Aliases": [],
-    "IconId": 15982
+    "IconId": 15982,
+    "Rare": true
   },
   {
     "Name": "Chaotic Earring",
@@ -12549,7 +12696,8 @@
     ],
     "Name2": "Chaotic Earring",
     "Aliases": [],
-    "IconId": 15983
+    "IconId": 15983,
+    "Rare": true
   },
   {
     "Name": "Volunteer's Earring",
@@ -12584,7 +12732,8 @@
     "IconId": 15984,
     "Unquantified": [
       "Resist Charm"
-    ]
+    ],
+    "Rare": true
   },
   {
     "Name": "Sigma Earring",
@@ -12617,7 +12766,8 @@
     "IconId": 15985,
     "Unquantified": [
       "Resist Paralyze"
-    ]
+    ],
+    "Rare": true
   },
   {
     "Name": "Eta Earring",
@@ -12648,7 +12798,8 @@
     ],
     "Name2": "Eta Earring",
     "Aliases": [],
-    "IconId": 15986
+    "IconId": 15986,
+    "Rare": true
   },
   {
     "Name": "Epsilon Earring",
@@ -12679,7 +12830,8 @@
     ],
     "Name2": "Epsilon Earring",
     "Aliases": [],
-    "IconId": 15987
+    "IconId": 15987,
+    "Rare": true
   },
   {
     "Name": "Beta Earring",
@@ -12710,7 +12862,8 @@
     ],
     "Name2": "Beta Earring",
     "Aliases": [],
-    "IconId": 15988
+    "IconId": 15988,
+    "Rare": true
   },
   {
     "Name": "Gamma Earring",
@@ -12741,7 +12894,8 @@
     ],
     "Name2": "Gamma Earring",
     "Aliases": [],
-    "IconId": 15989
+    "IconId": 15989,
+    "Rare": true
   },
   {
     "Name": "Delta Earring",
@@ -12774,7 +12928,8 @@
     "Name2": "Delta Earring",
     "Aliases": [],
     "IconId": 15990,
-    "Enmity": -3
+    "Enmity": -3,
+    "Rare": true
   },
   {
     "Name": "Star Earring",
@@ -12928,7 +13083,8 @@
     "Name2": "Carline Earring",
     "Aliases": [],
     "IconId": 15995,
-    "Conserve MP": 1
+    "Conserve MP": 1,
+    "Rare": true
   },
   {
     "Name": "Ladybug Earring",
@@ -13020,7 +13176,8 @@
     ],
     "Name2": "Kocco's Earring",
     "Aliases": [],
-    "IconId": 15998
+    "IconId": 15998,
+    "Rare": true
   },
   {
     "Name": "Guignol Earring",
@@ -13029,7 +13186,8 @@
     ],
     "Name2": "Guignol Earring",
     "Aliases": [],
-    "IconId": 15999
+    "IconId": 15999,
+    "Rare": true
   },
   {
     "Name": "Dragoon's Earring",
@@ -13038,7 +13196,8 @@
     ],
     "Name2": "Dragoon's Earring",
     "Aliases": [],
-    "IconId": 16000
+    "IconId": 16000,
+    "Rare": true
   },
   {
     "Name": "Crapaud Earring",
@@ -13071,7 +13230,8 @@
     "Name2": "Crapaud Earring",
     "Aliases": [],
     "IconId": 16001,
-    "Magic Attack": 2
+    "Magic Attack": 2,
+    "Rare": true
   },
   {
     "Name": "Roundel Earring",
@@ -13089,7 +13249,8 @@
     "Name2": "Roundel Earring",
     "Aliases": [],
     "IconId": 16002,
-    "Cure Potency": 5
+    "Cure Potency": 5,
+    "Rare": true
   },
   {
     "Name": "Raising Earring",
@@ -13119,7 +13280,8 @@
     ],
     "Name2": "Raising Earring",
     "Aliases": [],
-    "IconId": 16003
+    "IconId": 16003,
+    "Rare": true
   },
   {
     "Name": "Supremacy Earring",
@@ -13149,7 +13311,8 @@
     ],
     "Name2": "Supremacy Earring",
     "Aliases": [],
-    "IconId": 16004
+    "IconId": 16004,
+    "Rare": true
   },
   {
     "Name": "Paramount Earring",
@@ -13179,7 +13342,8 @@
     ],
     "Name2": "Paramount Earring",
     "Aliases": [],
-    "IconId": 16005
+    "IconId": 16005,
+    "Rare": true
   },
   {
     "Name": "Brilliant Earring",
@@ -13209,7 +13373,8 @@
     ],
     "Name2": "Brilliant Earring",
     "Aliases": [],
-    "IconId": 16006
+    "IconId": 16006,
+    "Rare": true
   },
   {
     "Name": "Protect Earring",
@@ -13239,7 +13404,8 @@
     ],
     "Name2": "Protect Earring",
     "Aliases": [],
-    "IconId": 16007
+    "IconId": 16007,
+    "Rare": true
   },
   {
     "Name": "Aptus Earring",
@@ -13366,7 +13532,8 @@
     "Aliases": [
       "Lyc. Earring"
     ],
-    "IconId": 16011
+    "IconId": 16011,
+    "Rare": true
   },
   {
     "Name": "Mamool Ja Earring",
@@ -13397,7 +13564,8 @@
     ],
     "Name2": "Mamool Ja Earring",
     "Aliases": [],
-    "IconId": 16012
+    "IconId": 16012,
+    "Rare": true
   },
   {
     "Name": "Stellar Earring",
@@ -13428,7 +13596,8 @@
     ],
     "Name2": "Stellar Earring",
     "Aliases": [],
-    "IconId": 16013
+    "IconId": 16013,
+    "Rare": true
   },
   {
     "Name": "Stormer Earring",
@@ -13459,7 +13628,8 @@
     ],
     "Name2": "Stormer Earring",
     "Aliases": [],
-    "IconId": 16014
+    "IconId": 16014,
+    "Rare": true
   },
   {
     "Name": "Esse Earring",
@@ -13490,7 +13660,8 @@
     ],
     "Name2": "Esse Earring",
     "Aliases": [],
-    "IconId": 16015
+    "IconId": 16015,
+    "Rare": true
   },
   {
     "Name": "Chary Earring",
@@ -13520,7 +13691,8 @@
     ],
     "Name2": "Chary Earring",
     "Aliases": [],
-    "IconId": 16016
+    "IconId": 16016,
+    "Rare": true
   },
   {
     "Name": "Ardent Earring",
@@ -13550,7 +13722,8 @@
     ],
     "Name2": "Ardent Earring",
     "Aliases": [],
-    "IconId": 16017
+    "IconId": 16017,
+    "Rare": true
   },
   {
     "Name": "Ataraxy Earring",
@@ -13581,7 +13754,8 @@
     ],
     "Name2": "Ataraxy Earring",
     "Aliases": [],
-    "IconId": 16018
+    "IconId": 16018,
+    "Rare": true
   },
   {
     "Name": "Forte Earring",
@@ -13612,7 +13786,8 @@
     ],
     "Name2": "Forte Earring",
     "Aliases": [],
-    "IconId": 16019
+    "IconId": 16019,
+    "Rare": true
   },
   {
     "Name": "Survivor Earring",
@@ -13643,7 +13818,8 @@
     ],
     "Name2": "Survivor Earring",
     "Aliases": [],
-    "IconId": 16020
+    "IconId": 16020,
+    "Rare": true
   },
   {
     "Name": "Brawn Earring",
@@ -13674,7 +13850,8 @@
     ],
     "Name2": "Brawn Earring",
     "Aliases": [],
-    "IconId": 16021
+    "IconId": 16021,
+    "Rare": true
   },
   {
     "Name": "Fidelity Earring",
@@ -13704,7 +13881,8 @@
     ],
     "Name2": "Fidelity Earring",
     "Aliases": [],
-    "IconId": 16022
+    "IconId": 16022,
+    "Rare": true
   },
   {
     "Name": "Mystique Earring",
@@ -13735,7 +13913,8 @@
     ],
     "Name2": "Mystique Earring",
     "Aliases": [],
-    "IconId": 16023
+    "IconId": 16023,
+    "Rare": true
   },
   {
     "Name": "Impetus Earring",
@@ -13766,7 +13945,8 @@
     ],
     "Name2": "Impetus Earring",
     "Aliases": [],
-    "IconId": 16024
+    "IconId": 16024,
+    "Rare": true
   },
   {
     "Name": "Rathe Earring",
@@ -13797,7 +13977,8 @@
     ],
     "Name2": "Rathe Earring",
     "Aliases": [],
-    "IconId": 16025
+    "IconId": 16025,
+    "Rare": true
   },
   {
     "Name": "Elan Earring",
@@ -13828,7 +14009,8 @@
     ],
     "Name2": "Elan Earring",
     "Aliases": [],
-    "IconId": 16026
+    "IconId": 16026,
+    "Rare": true
   },
   {
     "Name": "Seeker Earring",
@@ -13859,7 +14041,8 @@
     ],
     "Name2": "Seeker Earring",
     "Aliases": [],
-    "IconId": 16027
+    "IconId": 16027,
+    "Rare": true
   },
   {
     "Name": "Psyche Earring",
@@ -13890,7 +14073,8 @@
     ],
     "Name2": "Psyche Earring",
     "Aliases": [],
-    "IconId": 16028
+    "IconId": 16028,
+    "Rare": true
   },
   {
     "Name": "Booster Earring",
@@ -13922,7 +14106,8 @@
     ],
     "Name2": "Booster Earring",
     "Aliases": [],
-    "IconId": 16029
+    "IconId": 16029,
+    "Rare": true
   },
   {
     "Name": "Soarer Earring",
@@ -13953,7 +14138,8 @@
     ],
     "Name2": "Soarer Earring",
     "Aliases": [],
-    "IconId": 16030
+    "IconId": 16030,
+    "Rare": true
   },
   {
     "Name": "Affinity Earring",
@@ -13983,7 +14169,8 @@
     ],
     "Name2": "Affinity Earring",
     "Aliases": [],
-    "IconId": 16031
+    "IconId": 16031,
+    "Rare": true
   },
   {
     "Name": "Muffle Earring",
@@ -14014,7 +14201,8 @@
     ],
     "Name2": "Muffle Earring",
     "Aliases": [],
-    "IconId": 16032
+    "IconId": 16032,
+    "Rare": true
   },
   {
     "Name": "Sylph Earring",
@@ -14044,7 +14232,8 @@
     ],
     "Name2": "Sylph Earring",
     "Aliases": [],
-    "IconId": 16033
+    "IconId": 16033,
+    "Rare": true
   },
   {
     "Name": "Sarabande Earring",
@@ -14064,7 +14253,8 @@
     ],
     "Name2": "Sarabande Earring",
     "Aliases": [],
-    "IconId": 16034
+    "IconId": 16034,
+    "Rare": true
   },
   {
     "Name": "Altdorf's Earring",
@@ -14096,7 +14286,8 @@
     ],
     "Name2": "Altdorf's Earring",
     "Aliases": [],
-    "IconId": 16035
+    "IconId": 16035,
+    "Rare": true
   },
   {
     "Name": "Wilhelm's Earring",
@@ -14128,7 +14319,8 @@
     ],
     "Name2": "Wilhelm's Earring",
     "Aliases": [],
-    "IconId": 16036
+    "IconId": 16036,
+    "Rare": true
   },
   {
     "Name": "Helenus's Earring",
@@ -14160,7 +14352,8 @@
     ],
     "Name2": "Helenus's Earring",
     "Aliases": [],
-    "IconId": 16037
+    "IconId": 16037,
+    "Rare": true
   },
   {
     "Name": "Cassandra's Earring",
@@ -14194,7 +14387,8 @@
     "Aliases": [
       "Cass. Earring"
     ],
-    "IconId": 16038
+    "IconId": 16038,
+    "Rare": true
   },
   {
     "Name": "Kingdom Earring",
@@ -14224,7 +14418,8 @@
     ],
     "Name2": "Kingdom Earring",
     "Aliases": [],
-    "IconId": 16039
+    "IconId": 16039,
+    "Rare": true
   },
   {
     "Name": "Republic Earring",
@@ -14254,7 +14449,8 @@
     ],
     "Name2": "Republic Earring",
     "Aliases": [],
-    "IconId": 16040
+    "IconId": 16040,
+    "Rare": true
   },
   {
     "Name": "Federation Earring",
@@ -14284,7 +14480,8 @@
     ],
     "Name2": "Federation Earring",
     "Aliases": [],
-    "IconId": 16041
+    "IconId": 16041,
+    "Rare": true
   },
   {
     "Name": "Duchy Earring",
@@ -14314,7 +14511,8 @@
     ],
     "Name2": "Duchy Earring",
     "Aliases": [],
-    "IconId": 16042
+    "IconId": 16042,
+    "Rare": true
   },
   {
     "Name": "Selbina Earring",
@@ -14344,7 +14542,8 @@
     ],
     "Name2": "Selbina Earring",
     "Aliases": [],
-    "IconId": 16043
+    "IconId": 16043,
+    "Rare": true
   },
   {
     "Name": "Mhaura Earring",
@@ -14374,7 +14573,8 @@
     ],
     "Name2": "Mhaura Earring",
     "Aliases": [],
-    "IconId": 16044
+    "IconId": 16044,
+    "Rare": true
   },
   {
     "Name": "Rabao Earring",
@@ -14404,7 +14604,8 @@
     ],
     "Name2": "Rabao Earring",
     "Aliases": [],
-    "IconId": 16045
+    "IconId": 16045,
+    "Rare": true
   },
   {
     "Name": "Kazham Earring",
@@ -14434,7 +14635,8 @@
     ],
     "Name2": "Kazham Earring",
     "Aliases": [],
-    "IconId": 16046
+    "IconId": 16046,
+    "Rare": true
   },
   {
     "Name": "Norg Earring",
@@ -14464,7 +14666,8 @@
     ],
     "Name2": "Norg Earring",
     "Aliases": [],
-    "IconId": 16047
+    "IconId": 16047,
+    "Rare": true
   },
   {
     "Name": "Safehold Earring",
@@ -14494,7 +14697,8 @@
     ],
     "Name2": "Safehold Earring",
     "Aliases": [],
-    "IconId": 16048
+    "IconId": 16048,
+    "Rare": true
   },
   {
     "Name": "Empire Earring",
@@ -14524,7 +14728,8 @@
     ],
     "Name2": "Empire Earring",
     "Aliases": [],
-    "IconId": 16049
+    "IconId": 16049,
+    "Rare": true
   },
   {
     "Name": "Nashmau Earring",
@@ -14554,7 +14759,8 @@
     ],
     "Name2": "Nashmau Earring",
     "Aliases": [],
-    "IconId": 16050
+    "IconId": 16050,
+    "Rare": true
   },
   {
     "Name": "Incubus Earring",
@@ -14620,7 +14826,8 @@
     ],
     "Name2": "Hirudinea Earring",
     "Aliases": [],
-    "IconId": 16054
+    "IconId": 16054,
+    "Rare": true
   },
   {
     "Name": "Choreia Earring",
@@ -14651,7 +14858,8 @@
     "Name2": "Choreia Earring",
     "Aliases": [],
     "IconId": 16055,
-    "Light Resist": 10
+    "Light Resist": 10,
+    "Rare": true
   },
   {
     "Name": "Pagondas Earring",
@@ -14682,7 +14890,8 @@
     ],
     "Name2": "Pagondas Earring",
     "Aliases": [],
-    "IconId": 16056
+    "IconId": 16056,
+    "Rare": true
   },
   {
     "Name": "Aesir Ear Pendant",
@@ -14713,7 +14922,8 @@
     ],
     "Name2": "Aesir Ear Pendant",
     "Aliases": [],
-    "IconId": 16057
+    "IconId": 16057,
+    "Rare": true
   },
   {
     "Name": "Colossus's Earring",
@@ -14751,7 +14961,8 @@
       "Light": {
         "PDT": -2
       }
-    }
+    },
+    "Rare": true
   },
   {
     "Name": "Graiai Earring",
@@ -14781,7 +14992,8 @@
     ],
     "Name2": "Graiai Earring",
     "Aliases": [],
-    "IconId": 16059
+    "IconId": 16059,
+    "Rare": true
   },
   {
     "Name": "Boii Earring",
