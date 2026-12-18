@@ -1363,4 +1363,101 @@ public class WeaponSkillCalculatorTests
         var rr = Ok(Calc.Physical(Ex5Attacker, Enemy("No defense", 135, 0, 1000, 280, 260), Ws("Last Stand"), 1300));
         rr.HitGroups.Should().NotBeEmpty().And.OnlyContain(g => g.AttackCapped);
     }
+
+    // ================================================================ erratum P15 — Climactic Flourish
+
+    private static WsOptions Climactic => new() { ClimacticFlourish = true, ClimacticDamagePercent = 31 };
+
+    [Fact]
+    public void P15_WorkedCheck_RudrasStorm_ClimacticFlourish()
+    {
+        var r = Ok(Calc.Physical(Ex4Attacker with { Chr = 250 }, TargetA, Ws("Rudra's Storm"), 1500, Climactic));
+
+        Group(r, WsHitGroupKind.MainFirst, 1, 4126, 99, 100, 1.281875m, 23391.160287m);
+        Rel(G(r, WsHitGroupKind.MainFirst).PdifCrit, 2.343261719m, "Qc main");
+        Group(r, WsHitGroupKind.MainOther, 0.5m, 450, 99, 0, 1.281875m, 585.352195m);
+        Group(r, WsHitGroupKind.OffHandFirst, 1, 466, 95, 0, 1.146948438m, 520.447925m);
+        Group(r, WsHitGroupKind.OffHandOther, 0.5m, 466, 95, 0, 1.146948438m, 520.447925m);
+        Rel(r.ExpectedDamage, 24464.508272m, "ExpectedDamage");
+        Rel(r.ExpectedTpReturn, 109.61m, "ExpectedTpReturn");
+    }
+
+    [Fact]
+    public void P15_WithSneakAttack_Throws()
+    {
+        var ws = Ws("Rudra's Storm");
+        foreach (var o in new[]
+        {
+            Climactic with { SneakAttack = true },
+            Climactic with { SneakAttack = true, ThiefMainJob = true },
+            Climactic with { SneakAttack = true, TrickAttack = true, ThiefMainJob = true },
+        })
+        {
+            ((Action)(() => Calc.Physical(Ex4Attacker, TargetA, ws, 1500, o))).Should().Throw<ArgumentException>();
+        }
+    }
+
+    [Fact]
+    public void P15_WithTrickAttack_BothApply()
+    {
+        // Example 4 inputs, Chr 250, THF main: base 4001 + floor(250 × 0.5) + floor(300 × 1.0) = 4426; TA: MainFirst and
+        // OffHandFirst hit 100; crit 100; perSwing 4426 × (2.343261719 × 1.30) × 1.025 × 1.40 × 1.31 × 1.00 = 25345.377045.
+        var r = Ok(Calc.Physical(Ex4Attacker with { Chr = 250 }, TargetA, Ws("Rudra's Storm"), 1500,
+            Climactic with { TrickAttack = true, ThiefMainJob = true }));
+
+        Group(r, WsHitGroupKind.MainFirst, 1, 4426, 100, 100, 1.281875m, 25345.377045m);
+        Group(r, WsHitGroupKind.MainOther, 0.5m, 450, 99, 0, 1.281875m, 585.352195m);
+        Group(r, WsHitGroupKind.OffHandFirst, 1, 466, 100, 0, 1.146948438m, 547.839921m);
+        Group(r, WsHitGroupKind.OffHandOther, 0.5m, 466, 95, 0, 1.146948438m, 520.447925m);
+        Rel(r.ExpectedDamage, 26446.117026m, "ExpectedDamage");
+        Rel(r.ExpectedTpReturn, 112.67m, "ExpectedTpReturn");
+    }
+
+    [Fact]
+    public void P15_NegativeClimacticDamagePercent_Throws()
+    {
+        ((Action)(() => Calc.Physical(Ex4Attacker, TargetA, Ws("Rudra's Storm"), 1500, Climactic with { ClimacticDamagePercent = -1 })))
+            .Should().Throw<ArgumentException>();
+        ((Action)(() => Calc.Physical(Ex4Attacker, TargetA, Ws("Rudra's Storm"), 1500, new WsOptions { ClimacticDamagePercent = -1 })))
+            .Should().Throw<ArgumentException>();
+    }
+
+    [Fact]
+    public void P15_RangedWeaponSkill_Unaffected()
+    {
+        var plain = Ok(Calc.Physical(Ex5Attacker with { Chr = 250 }, TargetA, Ws("Last Stand"), 1300));
+        var cf = Ok(Calc.Physical(Ex5Attacker with { Chr = 250 }, TargetA, Ws("Last Stand"), 1300, Climactic));
+        cf.ExpectedDamage.Should().Be(plain.ExpectedDamage);
+        cf.ExpectedTpReturn.Should().Be(plain.ExpectedTpReturn);
+        cf.HitGroups.Should().BeEquivalentTo(plain.HitGroups);
+        Rel(cf.ExpectedDamage, 9054.186210m, "ExpectedDamage");
+    }
+
+    [Fact]
+    public void P15_Defaults_LeaveResultsUnchanged()
+    {
+        WsOptions.Default.ClimacticFlourish.Should().BeFalse();
+        WsOptions.Default.ClimacticDamagePercent.Should().Be(0m);
+        var explicitOff = new WsOptions { ClimacticFlourish = false, ClimacticDamagePercent = 0 };
+        foreach (var (attacker, name, tp) in new (WsAttacker, string, int)[]
+        {
+            (Ex1Attacker with { Chr = 250 }, "Savage Blade", 1000),
+            (Ex2Attacker with { Chr = 250 }, "Upheaval", 1500),
+            (Ex3Attacker with { Chr = 250 }, "Blade: Shun", 2000),
+            (Ex4Attacker with { Chr = 250 }, "Rudra's Storm", 1500),
+            (Ex5Attacker with { Chr = 250 }, "Last Stand", 1300),
+            (Ex7Attacker with { Chr = 250 }, "Evisceration", 1000),
+        })
+        {
+            var d = Ok(Calc.Physical(attacker, TargetA, Ws(name), tp));
+            var e = Ok(Calc.Physical(attacker, TargetA, Ws(name), tp, explicitOff));
+            e.ExpectedDamage.Should().Be(d.ExpectedDamage, name);
+            e.ExpectedTpReturn.Should().Be(d.ExpectedTpReturn, name);
+            e.HitGroups.Should().BeEquivalentTo(d.HitGroups, name);
+        }
+        // Example 4 without Sneak Attack, with CHR present but Climactic Flourish off: the spec figures stand.
+        var r = Ok(Calc.Physical(Ex4Attacker with { Chr = 250 }, TargetA, Ws("Rudra's Storm"), 1500));
+        Group(r, WsHitGroupKind.MainFirst, 1, 4001, 99, 0, 1.281875m, 7286.203971m);
+        Rel(r.ExpectedDamage, 8359.551956m, "ExpectedDamage");
+    }
 }

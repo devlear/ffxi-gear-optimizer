@@ -298,4 +298,8 @@ public sealed record WsOptions
     public int? AttackerLevel { get; init; }
     /// <summary>Named weapon skill damage bonus in percent (e.g. 15 for Naegling + Savage Blade); ≥ 0.</summary>
     public decimal WeaponSkillPotencyPercent { get; init; }
+    /// <summary>Climactic Flourish active (erratum P15); not with Sneak Attack.</summary>
+    public bool ClimacticFlourish { get; init; }
+    /// <summary>Climactic Flourish gear bonus in percent on the forced first hit (e.g. 31 for Maculele Tiara +3); ≥ 0.</summary>
+    public decimal ClimacticDamagePercent { get; init; }
 }

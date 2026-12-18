@@ -116,6 +116,10 @@ public static partial class WeaponSkillCalculator
             throw new ArgumentOutOfRangeException(nameof(options), options.SneakTrickStatMultiplier, "SneakTrickStatMultiplier must be > 0.");
         if (options.AttackerLevel is { } lv && (lv < 1 || lv > 200))
             throw new ArgumentOutOfRangeException(nameof(options), lv, "AttackerLevel must be 1…200.");
+        if (options.ClimacticDamagePercent < 0)
+            throw new ArgumentOutOfRangeException(nameof(options), options.ClimacticDamagePercent, "ClimacticDamagePercent must be ≥ 0.");
+        if (options.ClimacticFlourish && options.SneakAttack)
+            throw new ArgumentException("Climactic Flourish cannot be combined with Sneak Attack.", nameof(options));
     }
 
     private static void CheckWsOa(IReadOnlyDictionary<int, decimal>? oa, string name)
@@ -480,6 +484,7 @@ public static partial class WeaponSkillCalculator
             if (o.SneakAttack) saTa += (int)Math.Floor(a.Dex * o.SneakTrickStatMultiplier);
             if (o.TrickAttack) saTa += (int)Math.Floor(a.Agi * o.SneakTrickStatMultiplier);
         }
+        if (o.ClimacticFlourish) saTa += (int)Math.Floor(a.Chr * 0.5m); // P15: + floor(CHR × 0.5) after the fTP floor
         int baseMainFirst = (int)Math.Floor((mainD + mainFStr + wsc) * c.FtpFirst) + saTa;
         int baseMainOther = (int)Math.Floor((mainD + mainFStr + wsc) * c.FtpOther);
         int baseOff = hasOff ? (int)Math.Floor((offD + offFStr + wsc) * c.FtpOther) : 0;
@@ -524,7 +529,7 @@ public static partial class WeaponSkillCalculator
         int critOff = c.CanCrit && hasOff ? CritRate(offCritBase + dDexBonus + c.WsCrit) : 0;
         int critMainFirst = critMain;
         if (o.MightyStrikes) { critMain = 100; critOff = 100; critMainFirst = 100; }
-        if (o.SneakAttack || (o.TrickAttack && o.Assassin)) critMainFirst = 100;
+        if (o.SneakAttack || (o.TrickAttack && o.Assassin) || o.ClimacticFlourish) critMainFirst = 100;
         decimal cdf = 1 + a.CritDamage / 100m;
 
         // §4.9 pDIF per hand.
@@ -553,6 +558,7 @@ public static partial class WeaponSkillCalculator
         // §4.10–4.12 damage and TP.
         const decimal env = 1.025m;
         decimal wsd = 1 + a.WeaponSkillDamage / 100m;
+        decimal climactic = o.ClimacticFlourish ? 1 + o.ClimacticDamagePercent / 100m : 1; // P15: × (1 + gear%/100), MainFirst only
         decimal pot = Potency(a, o);
         int tpFirst = FirstHitTp(Math.Max(a.TpDelayMain, 0), a.StoreTp); // a hand-built delay below 0 is treated as 0 (F6)
         int tpOther = OtherHitTp(a.StoreTp);
@@ -560,7 +566,7 @@ public static partial class WeaponSkillCalculator
         var groups = new List<WsHitGroup>(4);
         decimal total = 0, swings = 0, tpReturn = 0;
         Add(groups, WsHitGroupKind.MainFirst, 1, c.FtpFirst, baseMainFirst, hitMainFirst, critMainFirst, mainRatio, mainQn, mainQc, mainCapped,
-            cdf, env, wsd, pot, tpFirst, ref total, ref swings, ref tpReturn);
+            cdf, env, wsd * climactic, pot, tpFirst, ref total, ref swings, ref tpReturn);
         Add(groups, WsHitGroupKind.MainOther, countMainOther, c.FtpOther, baseMainOther, hitMainOther, critMain, mainRatio, mainQn, mainQc, mainCapped,
             cdf, env, 1, pot, tpOther, ref total, ref swings, ref tpReturn);
         if (hasOff)
