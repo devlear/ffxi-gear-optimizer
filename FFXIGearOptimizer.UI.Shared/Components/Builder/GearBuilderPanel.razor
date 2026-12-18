@@ -62,6 +62,7 @@
     {
         var r = _result;
         var changes = BuilderResultSummary.ChangedSlots(_equippedBefore, r, _keptSlots);
+        var unchanged = BuilderResultSummary.UnchangedSlots(_equippedBefore, r, _keptSlots);
         <section class="cc-bres mb-3" aria-label="Optimize result">
             <div class="cc-bres-head">
                 <h3 class="cc-bres-title">Result</h3>
@@ -102,11 +103,26 @@
                             }
                             @if (c.After is { } afterName)
                             {
-                                var ignored = IsIgnored(afterName);
-                                <button type="button" class="cc-bres-ignore" disabled="@ignored"
-                                        title="@(ignored ? "Ignored" : $"Don't pick {afterName} in later runs")"
-                                        @onclick="() => IgnoreItem(afterName)">@(ignored ? "Ignored" : "Ignore")</button>
+                                @IgnoreButton(afterName)
                             }
+                        </li>
+                    }
+                </ul>
+            }
+            @if (unchanged.Count > 0)
+            {
+                <div class="cc-bres-sub">Unchanged slots (@unchanged.Count)</div>
+                <ul class="cc-bres-changes">
+                    @foreach (var u in unchanged)
+                    {
+                        <li>
+                            <span class="cc-bres-slot">@SlotLabel(u.Slot)</span>
+                            <span class="cc-bres-new">@u.After</span>
+                            @if (RewardLabel(r, u.Slot) is { } keptLabel)
+                            {
+                                <span class="cc-bres-reward">@keptLabel</span>
+                            }
+                            @IgnoreButton(u.After!)
                         </li>
                     }
                 </ul>
@@ -630,6 +646,14 @@
     private ICollection<string> IgnoredItems => GearExclusions.IgnoredFor(CharacterState.ActiveCharacter, OptimizerState);
 
     private bool IsIgnored(string name) => IgnoredItems.Contains(name, StringComparer.OrdinalIgnoreCase);
+
+    private RenderFragment IgnoreButton(string name) => __builder =>
+    {
+        var ignored = IsIgnored(name);
+        <button type="button" class="cc-bres-ignore" disabled="@ignored"
+                title="@(ignored ? "Ignored" : $"Don't pick {name} in later runs")"
+                @onclick="() => IgnoreItem(name)">@(ignored ? "Ignored" : "Ignore")</button>
+    };
 
     private async Task IgnoreItem(string name)
     {
