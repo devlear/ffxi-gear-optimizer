@@ -48,7 +48,8 @@
     protected override void OnInitialized()
     {
         PlayerState.PropertyChanged += (s, e) => {
-            if (e.PropertyName == nameof(PlayerState.MainJob) || e.PropertyName == nameof(PlayerState.SubJob))
+            if (e.PropertyName is nameof(PlayerState.MainJob) or nameof(PlayerState.SubJob)
+                or nameof(PlayerState.MainJobLevel) or nameof(PlayerState.SubJobLevel))
             {
                 UpdateAvailableBuffs();
                 StateHasChanged();

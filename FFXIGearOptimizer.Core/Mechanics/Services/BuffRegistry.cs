@@ -46,6 +46,7 @@ public static class BuffRegistry
         ["Hasso", "Seigan"],
         ["Innin", "Yonin"],
         ["SaberDance", "FanDance"],
+        ["ClimacticFlourish", "SneakAttack"],
         ["BoostStr", "BoostDex", "BoostVit", "BoostAgi", "BoostInt", "BoostMnd", "BoostChr"],
     ];
 

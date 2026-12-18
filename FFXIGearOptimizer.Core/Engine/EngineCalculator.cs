@@ -198,7 +198,7 @@ public sealed class EngineCalculator(EngineMapping mapping)
             return Fail(CalculationStatus.MissingData, MissingWeaponSkillReason(wsName));
 
         var breakdown = new Dictionary<string, object> { ["kind"] = ws.Kind.ToString(), ["tp"] = tp };
-        var o = WsCore(setup, target, ws, tp, gearMapping.Gear, breakdown, warnings);
+        var o = WsCore(setup, target, ws, tp, gearMapping.Gear, breakdown, warnings, ClimacticDamagePercent(gear));
         if (o.Status != CalculationStatus.Ok) return Fail(o.Status, o.Reason!);
         return new(o.Damage, breakdown) { TpReturn = o.TpReturn, Warnings = warnings, AttackCapped = o.AttackCapped };
     }
@@ -210,14 +210,14 @@ public sealed class EngineCalculator(EngineMapping mapping)
         $"'{wsName}' is not in the engine's weapon skill data; it has no damage figure.";
 
     internal EngineOutcome WsCore(EnginePlayerSetup setup, EnemyStats target, WeaponSkill ws, int tp, GearSet gearSet,
-        Dictionary<string, object>? breakdown, List<EngineWarning>? warnings)
+        Dictionary<string, object>? breakdown, List<EngineWarning>? warnings, decimal climacticDamagePercent = 0)
     {
         var build = setup.Build!;
         try
         {
             var totals = Totals(gearSet, new EffectContext(WeaponSkill: ws, TpSpent: tp, Weather: Weather(setup)));
             var stats = StatCalculator.Compute(build, gearSet, setup.Selection, totals);
-            var options = WsOptionsFor(setup);
+            var options = WsOptionsFor(setup, climacticDamagePercent);
             var conditions = new WsConditions { Storm = setup.Storm };
             switch (ws.Kind)
             {
@@ -265,27 +265,53 @@ public sealed class EngineCalculator(EngineMapping mapping)
         }
     }
 
-    private static WsOptions WsOptionsFor(EnginePlayerSetup setup)
+    private static WsOptions WsOptionsFor(EnginePlayerSetup setup, decimal climacticDamagePercent)
     {
         var build = setup.Build!;
         bool thf = Thief(build);
+        bool climactic = Climactic(setup);
         return new WsOptions
         {
             MightyStrikes = setup.Effects.AllMeleeHitsCritical,
             Sharpshot = setup.Selection.JobAbilities.Any(a => a.Ability == JobAbility.Sharpshot),
-            SneakAttack = thf && setup.Buffs?.SneakAttack == true,
+            SneakAttack = !climactic && thf && setup.Buffs?.SneakAttack == true,
             TrickAttack = thf && setup.Buffs?.TrickAttack == true,
             ThiefMainJob = build.MainJob == EngineJob.Thf,
+            ClimacticFlourish = climactic,
+            ClimacticDamagePercent = climactic ? climacticDamagePercent : 0,
         };
     }
 
     private static bool Thief(CharacterBuild build) => build.MainJob == EngineJob.Thf || build.SubJob == EngineJob.Thf;
 
+    private static bool Climactic(EnginePlayerSetup setup) =>
+        setup.Buffs?.ClimacticFlourish == true && setup.Build?.MainJob == EngineJob.Dnc;
+
+    internal static decimal ClimacticDamagePercent(IEnumerable<KeyValuePair<string, GearItem?>> gear)
+    {
+        decimal sum = 0;
+        foreach (var (key, item) in gear)
+            if (item?.AbilityStats is { } abilities && EngineMapping.ToSlot(key) is not null
+                && abilities.TryGetValue(ClimacticFlourishAbility, out var stats) && stats is not null
+                && stats.TryGetValue("Crit Damage", out var value))
+                sum += (decimal)value;
+        return Math.Max(0, sum);
+    }
+
+    internal const string ClimacticFlourishAbility = "Climactic Flourish";
+
     internal static IEnumerable<EngineWarning> WsOptionWarnings(EnginePlayerSetup setup)
     {
-        if (setup.Build is not { } build || Thief(build)) yield break;
-        if (setup.Buffs?.SneakAttack == true) yield return new("Sneak Attack", "needs THF as the main or sub job; it is not applied.");
-        if (setup.Buffs?.TrickAttack == true) yield return new("Trick Attack", "needs THF as the main or sub job; it is not applied.");
+        if (setup.Build is not { } build) yield break;
+        if (setup.Buffs?.ClimacticFlourish == true && build.MainJob != EngineJob.Dnc)
+            yield return new("Climactic Flourish", "needs DNC as the main job; it is not applied.");
+        bool thf = Thief(build);
+        if (setup.Buffs?.SneakAttack == true)
+        {
+            if (!thf) yield return new("Sneak Attack", "needs THF as the main or sub job; it is not applied.");
+            else if (Climactic(setup)) yield return new("Sneak Attack", "cannot be combined with Climactic Flourish; it is not applied.");
+        }
+        if (setup.Buffs?.TrickAttack == true && !thf) yield return new("Trick Attack", "needs THF as the main or sub job; it is not applied.");
     }
 
     private static bool AllCapped(WsResult r) => r.HitGroups.Count > 0 && r.HitGroups.All(g => g.AttackCapped);
