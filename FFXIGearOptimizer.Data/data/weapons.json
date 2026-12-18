@@ -13,7 +13,8 @@
     "Jobs": [
       "sam"
     ],
-    "IconId": 21954
+    "IconId": 21954,
+    "Rare": true
   },
   {
     "Name": "Amanomurakumo",
@@ -29,7 +30,8 @@
     "Jobs": [
       "sam"
     ],
-    "IconId": 21954
+    "IconId": 21954,
+    "Rare": true
   },
   {
     "Name": "Anguta",
@@ -48,7 +50,8 @@
     "Jobs": [
       "drk"
     ],
-    "IconId": 20890
+    "IconId": 20890,
+    "Rare": true
   },
   {
     "Name": "Anguta",
@@ -67,7 +70,8 @@
     "Jobs": [
       "drk"
     ],
-    "IconId": 20890
+    "IconId": 20890,
+    "Rare": true
   },
   {
     "Name": "Apocalypse",
@@ -83,7 +87,8 @@
     "Jobs": [
       "drk"
     ],
-    "IconId": 21808
+    "IconId": 21808,
+    "Rare": true
   },
   {
     "Name": "Apocalypse",
@@ -99,7 +104,8 @@
     "Jobs": [
       "drk"
     ],
-    "IconId": 21808
+    "IconId": 21808,
+    "Rare": true
   },
   {
     "Name": "Caladbolg",
@@ -117,7 +123,8 @@
       "pld",
       "drk"
     ],
-    "IconId": 21684
+    "IconId": 21684,
+    "Rare": true
   },
   {
     "Name": "Caladbolg",
@@ -135,7 +142,8 @@
       "pld",
       "drk"
     ],
-    "IconId": 21684
+    "IconId": 21684,
+    "Rare": true
   },
   {
     "Name": "Crepuscular Knife",
@@ -167,7 +175,8 @@
       "cor",
       "dnc"
     ],
-    "IconId": 21585
+    "IconId": 21585,
+    "Rare": true
   },
   {
     "Name": "Dojikiri Yasutsuna",
@@ -186,7 +195,8 @@
     "Jobs": [
       "sam"
     ],
-    "IconId": 21025
+    "IconId": 21025,
+    "Rare": true
   },
   {
     "Name": "Dojikiri Yasutsuna",
@@ -205,7 +215,8 @@
     "Jobs": [
       "sam"
     ],
-    "IconId": 21025
+    "IconId": 21025,
+    "Rare": true
   },
   {
     "Name": "Gleti's Knife",
@@ -236,7 +247,8 @@
       "cor",
       "dnc"
     ],
-    "IconId": 21567
+    "IconId": 21567,
+    "Rare": true
   },
   {
     "Name": "Gleti's Knife",
@@ -267,7 +279,8 @@
       "cor",
       "dnc"
     ],
-    "IconId": 21567
+    "IconId": 21567,
+    "Rare": true
   },
   {
     "Name": "Gleti's Knife",
@@ -298,7 +311,8 @@
       "cor",
       "dnc"
     ],
-    "IconId": 21567
+    "IconId": 21567,
+    "Rare": true
   },
   {
     "Name": "Gleti's Knife",
@@ -329,7 +343,8 @@
       "cor",
       "dnc"
     ],
-    "IconId": 21567
+    "IconId": 21567,
+    "Rare": true
   },
   {
     "Name": "Gleti's Knife",
@@ -360,7 +375,8 @@
       "cor",
       "dnc"
     ],
-    "IconId": 21567
+    "IconId": 21567,
+    "Rare": true
   },
   {
     "Name": "Gokotai",
@@ -384,7 +400,8 @@
     "Jobs": [
       "nin"
     ],
-    "IconId": 21922
+    "IconId": 21922,
+    "Rare": true
   },
   {
     "Name": "Hachimonji",
@@ -406,7 +423,8 @@
       "sam",
       "nin"
     ],
-    "IconId": 21975
+    "IconId": 21975,
+    "Rare": true
   },
   {
     "Name": "Heishi Shorinken",
@@ -425,7 +443,8 @@
     "Jobs": [
       "nin"
     ],
-    "IconId": 20977
+    "IconId": 20977,
+    "Rare": true
   },
   {
     "Name": "Heishi Shorinken",
@@ -444,7 +463,8 @@
     "Jobs": [
       "nin"
     ],
-    "IconId": 20977
+    "IconId": 20977,
+    "Rare": true
   },
   {
     "Name": "Hitaki",
@@ -458,7 +478,8 @@
     "Jobs": [
       "nin"
     ],
-    "IconId": 19902
+    "IconId": 19902,
+    "Rare": true
   },
   {
     "Name": "Hitaki",
@@ -472,7 +493,8 @@
     "Jobs": [
       "nin"
     ],
-    "IconId": 19902
+    "IconId": 19902,
+    "Rare": true
   },
   {
     "Name": "Kannagi",
@@ -489,7 +511,8 @@
     "Jobs": [
       "nin"
     ],
-    "IconId": 21908
+    "IconId": 21908,
+    "Rare": true
   },
   {
     "Name": "Kannagi",
@@ -506,7 +529,8 @@
     "Jobs": [
       "nin"
     ],
-    "IconId": 21908
+    "IconId": 21908,
+    "Rare": true
   },
   {
     "Name": "Kannagi",
@@ -523,7 +547,8 @@
     "Jobs": [
       "nin"
     ],
-    "IconId": 21908
+    "IconId": 21908,
+    "Rare": true
   },
   {
     "Name": "Kannagi",
@@ -540,7 +565,8 @@
     "Jobs": [
       "nin"
     ],
-    "IconId": 21908
+    "IconId": 21908,
+    "Rare": true
   },
   {
     "Name": "Kikoku",
@@ -556,7 +582,8 @@
     "Jobs": [
       "nin"
     ],
-    "IconId": 21906
+    "IconId": 21906,
+    "Rare": true
   },
   {
     "Name": "Kikoku",
@@ -572,7 +599,8 @@
     "Jobs": [
       "nin"
     ],
-    "IconId": 21906
+    "IconId": 21906,
+    "Rare": true
   },
   {
     "Name": "Kogarasumaru",
@@ -588,7 +616,8 @@
     "Jobs": [
       "sam"
     ],
-    "IconId": 21955
+    "IconId": 21955,
+    "Rare": true
   },
   {
     "Name": "Kogarasumaru",
@@ -604,7 +633,8 @@
     "Jobs": [
       "sam"
     ],
-    "IconId": 21955
+    "IconId": 21955,
+    "Rare": true
   },
   {
     "Name": "Kraken Club",
@@ -637,7 +667,8 @@
       "drg",
       "smn"
     ],
-    "IconId": 17440
+    "IconId": 17440,
+    "Rare": true
   },
   {
     "Name": "Kunimitsu",
@@ -667,7 +698,8 @@
     ],
     "IconId": 21925,
     "HP": 75,
-    "Gear Haste": 2
+    "Gear Haste": 2,
+    "Rare": true
   },
   {
     "Name": "Kunimitsu",
@@ -697,7 +729,8 @@
     ],
     "IconId": 21925,
     "HP": 75,
-    "Gear Haste": 2
+    "Gear Haste": 2,
+    "Rare": true
   },
   {
     "Name": "Kunimitsu",
@@ -727,7 +760,8 @@
     ],
     "IconId": 21925,
     "HP": 75,
-    "Gear Haste": 2
+    "Gear Haste": 2,
+    "Rare": true
   },
   {
     "Name": "Kunimitsu",
@@ -757,7 +791,8 @@
     ],
     "IconId": 21925,
     "HP": 75,
-    "Gear Haste": 2
+    "Gear Haste": 2,
+    "Rare": true
   },
   {
     "Name": "Kunimitsu",
@@ -787,7 +822,8 @@
     ],
     "IconId": 21925,
     "HP": 75,
-    "Gear Haste": 2
+    "Gear Haste": 2,
+    "Rare": true
   },
   {
     "Name": "Liberator",
@@ -804,7 +840,8 @@
     "Jobs": [
       "drk"
     ],
-    "IconId": 21809
+    "IconId": 21809,
+    "Rare": true
   },
   {
     "Name": "Liberator",
@@ -821,7 +858,8 @@
     "Jobs": [
       "drk"
     ],
-    "IconId": 21809
+    "IconId": 21809,
+    "Rare": true
   },
   {
     "Name": "Masamune",
@@ -837,7 +875,8 @@
     "Jobs": [
       "sam"
     ],
-    "IconId": 21956
+    "IconId": 21956,
+    "Rare": true
   },
   {
     "Name": "Masamune",
@@ -853,7 +892,8 @@
     "Jobs": [
       "sam"
     ],
-    "IconId": 21956
+    "IconId": 21956,
+    "Rare": true
   },
   {
     "Name": "Naegling",
@@ -888,7 +928,8 @@
       "cor",
       "run"
     ],
-    "IconId": 21621
+    "IconId": 21621,
+    "Rare": true
   },
   {
     "Name": "Nagi",
@@ -905,7 +946,8 @@
     "Jobs": [
       "nin"
     ],
-    "IconId": 21907
+    "IconId": 21907,
+    "Rare": true
   },
   {
     "Name": "Nagi",
@@ -922,7 +964,8 @@
     "Jobs": [
       "nin"
     ],
-    "IconId": 21907
+    "IconId": 21907,
+    "Rare": true
   },
   {
     "Name": "Ragnarok",
@@ -941,7 +984,8 @@
       "pld",
       "drk"
     ],
-    "IconId": 21683
+    "IconId": 21683,
+    "Rare": true
   },
   {
     "Name": "Ragnarok",
@@ -960,7 +1004,8 @@
       "pld",
       "drk"
     ],
-    "IconId": 21683
+    "IconId": 21683,
+    "Rare": true
   },
   {
     "Name": "Redemption",
@@ -979,7 +1024,8 @@
     "Jobs": [
       "drk"
     ],
-    "IconId": 21810
+    "IconId": 21810,
+    "Rare": true
   },
   {
     "Name": "Redemption",
@@ -998,7 +1044,8 @@
     "Jobs": [
       "drk"
     ],
-    "IconId": 21810
+    "IconId": 21810,
+    "Rare": true
   },
   {
     "Name": "Shining One",
@@ -1024,7 +1071,8 @@
       "sam",
       "drg"
     ],
-    "IconId": 21883
+    "IconId": 21883,
+    "Rare": true
   },
   {
     "Name": "Tauret",
@@ -1055,7 +1103,8 @@
       "pup",
       "dnc"
     ],
-    "IconId": 21565
+    "IconId": 21565,
+    "Rare": true
   },
   {
     "Name": "Ternion Dagger +1",
@@ -1092,7 +1141,8 @@
       "geo"
     ],
     "IconId": 20604,
-    "HP": 45
+    "HP": 45,
+    "Rare": true
   },
   {
     "Name": "Tsuru",
@@ -1118,7 +1168,8 @@
     "IconId": 21926,
     "Enmity": 15,
     "HP": 114,
-    "Magic Accuracy": 40
+    "Magic Accuracy": 40,
+    "Rare": true
   },
   {
     "Name": "Tsuru",
@@ -1144,7 +1195,8 @@
     "IconId": 21926,
     "HP": 114,
     "Magic Accuracy": 40,
-    "Defense": 15
+    "Defense": 15,
+    "Rare": true
   },
   {
     "Name": "Tsuru",
@@ -1170,7 +1222,8 @@
     "IconId": 21926,
     "HP": 114,
     "Magic Accuracy": 40,
-    "Defense": 20
+    "Defense": 20,
+    "Rare": true
   },
   {
     "Name": "Tsuru",
@@ -1196,7 +1249,8 @@
     "IconId": 21926,
     "HP": 114,
     "Magic Accuracy": 40,
-    "Defense": 25
+    "Defense": 25,
+    "Rare": true
   },
   {
     "Name": "Tsuru",
@@ -1222,7 +1276,8 @@
     "IconId": 21926,
     "HP": 114,
     "Magic Accuracy": 40,
-    "Defense": 30
+    "Defense": 30,
+    "Rare": true
   },
   {
     "Name": "Malevolence",
@@ -1318,7 +1373,8 @@
     ],
     "IconId": 21160,
     "Fast Cast": 3,
-    "Accuracy": 40
+    "Accuracy": 40,
+    "Rare": true
   },
   {
     "Name": "Maxentius",
@@ -1347,7 +1403,8 @@
       "geo"
     ],
     "Name2": "Maxentius",
-    "IconId": 22031
+    "IconId": 22031,
+    "Rare": true
   },
   {
     "Name": "Bunzi's Rod",
@@ -1377,7 +1434,8 @@
     ],
     "IconId": 22041,
     "Cure Potency": 30,
-    "MP": 40
+    "MP": 40,
+    "Rare": true
   },
   {
     "Name": "Bunzi's Rod",
@@ -1406,7 +1464,8 @@
       "geo"
     ],
     "IconId": 22041,
-    "MP": 40
+    "MP": 40,
+    "Rare": true
   },
   {
     "Name": "Bunzi's Rod",
@@ -1435,7 +1494,8 @@
       "geo"
     ],
     "IconId": 22041,
-    "MP": 40
+    "MP": 40,
+    "Rare": true
   },
   {
     "Name": "Bunzi's Rod",
@@ -1465,7 +1525,8 @@
     ],
     "IconId": 22041,
     "MP": 40,
-    "Enmity": -3
+    "Enmity": -3,
+    "Rare": true
   },
   {
     "Name": "Bunzi's Rod",
@@ -1495,7 +1556,8 @@
     ],
     "IconId": 22041,
     "MP": 40,
-    "Enmity": -5
+    "Enmity": -5,
+    "Rare": true
   },
   {
     "Name": "Almace",
@@ -1514,7 +1576,8 @@
       "pld",
       "blu"
     ],
-    "IconId": 20689
+    "IconId": 20689,
+    "Rare": true
   },
   {
     "Name": "Almace",
@@ -1532,7 +1595,8 @@
       "pld",
       "blu"
     ],
-    "IconId": 20689
+    "IconId": 20689,
+    "Rare": true
   },
   {
     "Name": "Almace",
@@ -1550,7 +1614,8 @@
       "pld",
       "blu"
     ],
-    "IconId": 20689
+    "IconId": 20689,
+    "Rare": true
   },
   {
     "Name": "Almace",
@@ -1568,7 +1633,8 @@
       "pld",
       "blu"
     ],
-    "IconId": 20689
+    "IconId": 20689,
+    "Rare": true
   },
   {
     "Name": "Excalibur",
@@ -1585,7 +1651,8 @@
       "rdm",
       "pld"
     ],
-    "IconId": 20685
+    "IconId": 20685,
+    "Rare": true
   },
   {
     "Name": "Excalibur",
@@ -1602,7 +1669,8 @@
       "rdm",
       "pld"
     ],
-    "IconId": 20685
+    "IconId": 20685,
+    "Rare": true
   },
   {
     "Name": "Sequence",
@@ -1623,7 +1691,8 @@
       "pld",
       "blu"
     ],
-    "IconId": 20695
+    "IconId": 20695,
+    "Rare": true
   },
   {
     "Name": "Sequence",
@@ -1644,7 +1713,8 @@
       "pld",
       "blu"
     ],
-    "IconId": 20695
+    "IconId": 20695,
+    "Rare": true
   },
   {
     "Name": "Murgleis",
@@ -1661,7 +1731,8 @@
     "Jobs": [
       "rdm"
     ],
-    "IconId": 20686
+    "IconId": 20686,
+    "Rare": true
   },
   {
     "Name": "Murgleis",
@@ -1678,7 +1749,8 @@
     "Jobs": [
       "rdm"
     ],
-    "IconId": 20686
+    "IconId": 20686,
+    "Rare": true
   },
   {
     "Name": "Thibron",
@@ -1694,7 +1766,8 @@
       "blu"
     ],
     "Name2": "Thibron",
-    "IconId": 19878
+    "IconId": 19878,
+    "Rare": true
   },
   {
     "Name": "Gungnir",
@@ -1710,7 +1783,8 @@
     "Jobs": [
       "drg"
     ],
-    "IconId": 21857
+    "IconId": 21857,
+    "Rare": true
   },
   {
     "Name": "Gungnir",
@@ -1726,7 +1800,8 @@
     "Jobs": [
       "drg"
     ],
-    "IconId": 21857
+    "IconId": 21857,
+    "Rare": true
   },
   {
     "Name": "Trishula",
@@ -1745,7 +1820,8 @@
     "Jobs": [
       "drg"
     ],
-    "IconId": 20935
+    "IconId": 20935,
+    "Rare": true
   },
   {
     "Name": "Trishula",
@@ -1764,7 +1840,8 @@
     "Jobs": [
       "drg"
     ],
-    "IconId": 20935
+    "IconId": 20935,
+    "Rare": true
   },
   {
     "Name": "Ryunohige",
@@ -1781,7 +1858,8 @@
     "Jobs": [
       "drg"
     ],
-    "IconId": 21858
+    "IconId": 21858,
+    "Rare": true
   },
   {
     "Name": "Ryunohige",
@@ -1798,7 +1876,8 @@
     "Jobs": [
       "drg"
     ],
-    "IconId": 21858
+    "IconId": 21858,
+    "Rare": true
   },
   {
     "Name": "Rhongomiant",
@@ -1815,7 +1894,8 @@
     "Jobs": [
       "drg"
     ],
-    "IconId": 21859
+    "IconId": 21859,
+    "Rare": true
   },
   {
     "Name": "Rhongomiant",
@@ -1831,7 +1911,8 @@
     "Jobs": [
       "drg"
     ],
-    "IconId": 21859
+    "IconId": 21859,
+    "Rare": true
   },
   {
     "Name": "Loxotic Mace +1",
@@ -1852,7 +1933,8 @@
       "drk",
       "run"
     ],
-    "IconId": 21091
+    "IconId": 21091,
+    "Rare": true
   },
   {
     "Name": "Mandau",
@@ -1870,7 +1952,8 @@
       "thf",
       "brd"
     ],
-    "IconId": 20583
+    "IconId": 20583,
+    "Rare": true
   },
   {
     "Name": "Mandau",
@@ -1888,7 +1971,8 @@
       "thf",
       "brd"
     ],
-    "IconId": 20583
+    "IconId": 20583,
+    "Rare": true
   },
   {
     "Name": "Nandaka",
@@ -1913,7 +1997,8 @@
       "run"
     ],
     "Name2": "Nandaka",
-    "IconId": 21674
+    "IconId": 21674,
+    "Rare": true
   },
   {
     "Name": "Montante +1",
@@ -1936,7 +2021,8 @@
     ],
     "IconId": 21689,
     "HP": 170,
-    "Store TP": 11
+    "Store TP": 11,
+    "Rare": true
   },
   {
     "Name": "Akademos",
@@ -2037,7 +2123,8 @@
       "run"
     ],
     "IconId": 20614,
-    "Stoneskin Spellcasting Time%": -11
+    "Stoneskin Spellcasting Time%": -11,
+    "Rare": true
   },
   {
     "Name": "Daybreak",
@@ -2065,7 +2152,8 @@
     "Name2": "Daybreak",
     "IconId": 22040,
     "Cure Potency": 30,
-    "Refresh": 1
+    "Refresh": 1,
+    "Rare": true
   },
   {
     "Name": "Mjollnir",
@@ -2081,7 +2169,8 @@
     "Jobs": [
       "whm"
     ],
-    "IconId": 21077
+    "IconId": 21077,
+    "Rare": true
   },
   {
     "Name": "Mjollnir",
@@ -2097,7 +2186,8 @@
     "Jobs": [
       "whm"
     ],
-    "IconId": 21077
+    "IconId": 21077,
+    "Rare": true
   },
   {
     "Name": "Yagrush",
@@ -2114,7 +2204,8 @@
     "Jobs": [
       "whm"
     ],
-    "IconId": 21078
+    "IconId": 21078,
+    "Rare": true
   },
   {
     "Name": "Yagrush",
@@ -2131,7 +2222,8 @@
     "Jobs": [
       "whm"
     ],
-    "IconId": 21078
+    "IconId": 21078,
+    "Rare": true
   },
   {
     "Name": "Gambanteinn",
@@ -2147,7 +2239,8 @@
     "Jobs": [
       "whm"
     ],
-    "IconId": 21079
+    "IconId": 21079,
+    "Rare": true
   },
   {
     "Name": "Gambanteinn",
@@ -2163,7 +2256,8 @@
     "Jobs": [
       "whm"
     ],
-    "IconId": 21079
+    "IconId": 21079,
+    "Rare": true
   },
   {
     "Name": "Tishtrya",
@@ -2183,7 +2277,8 @@
       "whm",
       "geo"
     ],
-    "IconId": 21082
+    "IconId": 21082,
+    "Rare": true
   },
   {
     "Name": "Tishtrya",
@@ -2203,7 +2298,8 @@
       "whm",
       "geo"
     ],
-    "IconId": 21082
+    "IconId": 21082,
+    "Rare": true
   },
   {
     "Name": "Sindri",
@@ -2224,7 +2320,8 @@
       "whm"
     ],
     "IconId": 21110,
-    "Enmity": -10
+    "Enmity": -10,
+    "Rare": true
   },
   {
     "Name": "Chango",
@@ -2243,7 +2340,8 @@
     "Jobs": [
       "war"
     ],
-    "IconId": 20843
+    "IconId": 20843,
+    "Rare": true
   },
   {
     "Name": "Chango",
@@ -2262,7 +2360,8 @@
     "Jobs": [
       "war"
     ],
-    "IconId": 20843
+    "IconId": 20843,
+    "Rare": true
   },
   {
     "Name": "Ukonvasara",
@@ -2277,7 +2376,8 @@
     "Jobs": [
       "war"
     ],
-    "IconId": 21758
+    "IconId": 21758,
+    "Rare": true
   },
   {
     "Name": "Ukonvasara",
@@ -2292,7 +2392,8 @@
     "Jobs": [
       "war"
     ],
-    "IconId": 21758
+    "IconId": 21758,
+    "Rare": true
   },
   {
     "Name": "Conqueror",
@@ -2308,7 +2409,8 @@
     "Jobs": [
       "war"
     ],
-    "IconId": 21757
+    "IconId": 21757,
+    "Rare": true
   },
   {
     "Name": "Conqueror",
@@ -2324,7 +2426,8 @@
     "Jobs": [
       "war"
     ],
-    "IconId": 21757
+    "IconId": 21757,
+    "Rare": true
   },
   {
     "Name": "Bravura",
@@ -2340,7 +2443,8 @@
     "Jobs": [
       "war"
     ],
-    "IconId": 21756
+    "IconId": 21756,
+    "Rare": true
   },
   {
     "Name": "Bravura",
@@ -2356,7 +2460,8 @@
     "Jobs": [
       "war"
     ],
-    "IconId": 21756
+    "IconId": 21756,
+    "Rare": true
   },
   {
     "Name": "Dolichenus",
@@ -2382,7 +2487,8 @@
       "run"
     ],
     "Name2": "Dolichenus",
-    "IconId": 21722
+    "IconId": 21722,
+    "Rare": true
   },
   {
     "Name": "Laevateinn",
@@ -2400,7 +2506,8 @@
     "Jobs": [
       "blm"
     ],
-    "IconId": 22062
+    "IconId": 22062,
+    "Rare": true
   },
   {
     "Name": "Laevateinn",
@@ -2418,7 +2525,8 @@
     "Jobs": [
       "blm"
     ],
-    "IconId": 22062
+    "IconId": 22062,
+    "Rare": true
   },
   {
     "Name": "Khatvanga",
@@ -2439,7 +2547,8 @@
       "smn",
       "sch"
     ],
-    "IconId": 21147
+    "IconId": 21147,
+    "Rare": true
   },
   {
     "Name": "Khatvanga",
@@ -2460,7 +2569,8 @@
       "smn",
       "sch"
     ],
-    "IconId": 21147
+    "IconId": 21147,
+    "Rare": true
   },
   {
     "Name": "Hvergelmir",
@@ -2477,7 +2587,8 @@
       "smn",
       "sch"
     ],
-    "IconId": 22064
+    "IconId": 22064,
+    "Rare": true
   },
   {
     "Name": "Hvergelmir",
@@ -2494,7 +2605,8 @@
       "smn",
       "sch"
     ],
-    "IconId": 22064
+    "IconId": 22064,
+    "Rare": true
   },
   {
     "Name": "Claustrum",
@@ -2511,7 +2623,8 @@
       "blm",
       "smn"
     ],
-    "IconId": 22060
+    "IconId": 22060,
+    "Rare": true
   },
   {
     "Name": "Claustrum",
@@ -2528,7 +2641,8 @@
       "blm",
       "smn"
     ],
-    "IconId": 22060
+    "IconId": 22060,
+    "Rare": true
   },
   {
     "Name": "Nirvana",
@@ -2545,7 +2659,8 @@
     "Jobs": [
       "smn"
     ],
-    "IconId": 22063
+    "IconId": 22063,
+    "Rare": true
   },
   {
     "Name": "Nirvana",
@@ -2561,7 +2676,8 @@
     "Jobs": [
       "smn"
     ],
-    "IconId": 22063
+    "IconId": 22063,
+    "Rare": true
   },
   {
     "Name": "Tizona",
@@ -2578,7 +2694,8 @@
     "Jobs": [
       "blu"
     ],
-    "IconId": 20688
+    "IconId": 20688,
+    "Rare": true
   },
   {
     "Name": "Tizona",
@@ -2595,7 +2712,8 @@
     "Jobs": [
       "blu"
     ],
-    "IconId": 20688
+    "IconId": 20688,
+    "Rare": true
   },
   {
     "Name": "Terpsichore",
@@ -2612,7 +2730,8 @@
     "Jobs": [
       "dnc"
     ],
-    "IconId": 20584
+    "IconId": 20584,
+    "Rare": true
   },
   {
     "Name": "Terpsichore",
@@ -2629,7 +2748,8 @@
     "Jobs": [
       "dnc"
     ],
-    "IconId": 20584
+    "IconId": 20584,
+    "Rare": true
   },
   {
     "Name": "Tupsimati",
@@ -2647,7 +2767,8 @@
     "Jobs": [
       "sch"
     ],
-    "IconId": 22061
+    "IconId": 22061,
+    "Rare": true
   },
   {
     "Name": "Tupsimati",
@@ -2665,7 +2786,8 @@
     "Jobs": [
       "sch"
     ],
-    "IconId": 22061
+    "IconId": 22061,
+    "Rare": true
   },
   {
     "Name": "Carnwenhan",
@@ -2682,7 +2804,8 @@
     "Jobs": [
       "brd"
     ],
-    "IconId": 20586
+    "IconId": 20586,
+    "Rare": true
   },
   {
     "Name": "Carnwenhan",
@@ -2699,7 +2822,8 @@
     "Jobs": [
       "brd"
     ],
-    "IconId": 20586
+    "IconId": 20586,
+    "Rare": true
   },
   {
     "Name": "Aeneas",
@@ -2720,7 +2844,8 @@
       "brd",
       "dnc"
     ],
-    "IconId": 20594
+    "IconId": 20594,
+    "Rare": true
   },
   {
     "Name": "Aeneas",
@@ -2741,7 +2866,8 @@
       "brd",
       "dnc"
     ],
-    "IconId": 20594
+    "IconId": 20594,
+    "Rare": true
   },
   {
     "Name": "Kustawi +1",
@@ -2771,7 +2897,8 @@
       "dnc"
     ],
     "IconId": 20581,
-    "Enmity": -10
+    "Enmity": -10,
+    "Rare": true
   },
   {
     "Name": "Twashtar",
@@ -2790,7 +2917,8 @@
       "brd",
       "dnc"
     ],
-    "IconId": 20587
+    "IconId": 20587,
+    "Rare": true
   },
   {
     "Name": "Twashtar",
@@ -2809,7 +2937,8 @@
       "brd",
       "dnc"
     ],
-    "IconId": 20587
+    "IconId": 20587,
+    "Rare": true
   },
   {
     "Name": "Twashtar",
@@ -2828,7 +2957,8 @@
       "brd",
       "dnc"
     ],
-    "IconId": 20587
+    "IconId": 20587,
+    "Rare": true
   },
   {
     "Name": "Twashtar",
@@ -2847,7 +2977,8 @@
       "brd",
       "dnc"
     ],
-    "IconId": 20587
+    "IconId": 20587,
+    "Rare": true
   },
   {
     "Name": "Centovente",
@@ -2863,7 +2994,8 @@
       "dnc"
     ],
     "Name2": "Centovente",
-    "IconId": 19874
+    "IconId": 19874,
+    "Rare": true
   },
   {
     "Name": "Centovente",
@@ -2879,7 +3011,8 @@
       "brd",
       "dnc"
     ],
-    "IconId": 19874
+    "IconId": 19874,
+    "Rare": true
   },
   {
     "Name": "Malignance Pole",
@@ -2904,7 +3037,8 @@
       "geo"
     ],
     "Name2": "Malignance Pole",
-    "IconId": 22087
+    "IconId": 22087,
+    "Rare": true
   },
   {
     "Name": "Gozuki Mezuki",
@@ -2944,7 +3078,8 @@
       "run"
     ],
     "Name2": "Gozuki Mezuki",
-    "IconId": 22056
+    "IconId": 22056,
+    "Rare": true
   },
   {
     "Name": "Mafic Cudgel",
@@ -2985,7 +3120,8 @@
     ],
     "Name2": "Mafic Cudgel",
     "IconId": 21102,
-    "Enmity": 6
+    "Enmity": 6,
+    "Rare": true
   },
   {
     "Name": "Drepanum",
@@ -3010,7 +3146,8 @@
       "bst"
     ],
     "Name2": "Drepanum",
-    "IconId": 21830
+    "IconId": 21830,
+    "Rare": true
   },
   {
     "Name": "Xoanon",
@@ -3040,7 +3177,8 @@
       "geo"
     ],
     "Name2": "Xoanon",
-    "IconId": 22086
+    "IconId": 22086,
+    "Rare": true
   },
   {
     "Name": "Vajra",
@@ -3057,7 +3195,8 @@
     "Jobs": [
       "thf"
     ],
-    "IconId": 20585
+    "IconId": 20585,
+    "Rare": true
   },
   {
     "Name": "Vajra",
@@ -3074,7 +3213,8 @@
     "Jobs": [
       "thf"
     ],
-    "IconId": 20585
+    "IconId": 20585,
+    "Rare": true
   },
   {
     "Name": "Karambit",
@@ -3101,7 +3241,8 @@
       "dnc"
     ],
     "Name2": "Karambit",
-    "IconId": 21519
+    "IconId": 21519,
+    "Rare": true
   },
   {
     "Name": "Godhands",
@@ -3121,7 +3262,8 @@
       "mnk",
       "pup"
     ],
-    "IconId": 20515
+    "IconId": 20515,
+    "Rare": true
   },
   {
     "Name": "Godhands",
@@ -3141,7 +3283,8 @@
       "mnk",
       "pup"
     ],
-    "IconId": 20515
+    "IconId": 20515,
+    "Rare": true
   },
   {
     "Name": "Glanzfaust",
@@ -3157,7 +3300,8 @@
     "Jobs": [
       "mnk"
     ],
-    "IconId": 20510
+    "IconId": 20510,
+    "Rare": true
   },
   {
     "Name": "Glanzfaust",
@@ -3173,7 +3317,8 @@
     "Jobs": [
       "mnk"
     ],
-    "IconId": 20510
+    "IconId": 20510,
+    "Rare": true
   },
   {
     "Name": "Verethragna",
@@ -3190,7 +3335,8 @@
       "mnk",
       "pup"
     ],
-    "IconId": 20512
+    "IconId": 20512,
+    "Rare": true
   },
   {
     "Name": "Verethragna",
@@ -3207,7 +3353,8 @@
       "mnk",
       "pup"
     ],
-    "IconId": 20512
+    "IconId": 20512,
+    "Rare": true
   },
   {
     "Name": "Spharai",
@@ -3222,7 +3369,8 @@
     "Jobs": [
       "mnk"
     ],
-    "IconId": 20509
+    "IconId": 20509,
+    "Rare": true
   },
   {
     "Name": "Spharai",
@@ -3237,7 +3385,8 @@
     "Jobs": [
       "mnk"
     ],
-    "IconId": 20509
+    "IconId": 20509,
+    "Rare": true
   },
   {
     "Name": "Agwu's Axe",
@@ -3259,7 +3408,8 @@
     "Jobs": [
       "bst"
     ],
-    "IconId": 21724
+    "IconId": 21724,
+    "Rare": true
   },
   {
     "Name": "Agwu's Axe",
@@ -3281,7 +3431,8 @@
     "Jobs": [
       "bst"
     ],
-    "IconId": 21724
+    "IconId": 21724,
+    "Rare": true
   },
   {
     "Name": "Agwu's Axe",
@@ -3303,7 +3454,8 @@
     "Jobs": [
       "bst"
     ],
-    "IconId": 21724
+    "IconId": 21724,
+    "Rare": true
   },
   {
     "Name": "Agwu's Axe",
@@ -3325,7 +3477,8 @@
     "Jobs": [
       "bst"
     ],
-    "IconId": 21724
+    "IconId": 21724,
+    "Rare": true
   },
   {
     "Name": "Agwu's Axe",
@@ -3347,7 +3500,8 @@
     "Jobs": [
       "bst"
     ],
-    "IconId": 21724
+    "IconId": 21724,
+    "Rare": true
   },
   {
     "Name": "Agwu's Claymore",
@@ -3375,7 +3529,8 @@
     "IconId": 21675,
     "HP": 150,
     "MP": 50,
-    "Magic Defense": 5
+    "Magic Defense": 5,
+    "Rare": true
   },
   {
     "Name": "Agwu's Claymore",
@@ -3403,7 +3558,8 @@
     "IconId": 21675,
     "HP": 150,
     "MP": 50,
-    "Magic Defense": 5
+    "Magic Defense": 5,
+    "Rare": true
   },
   {
     "Name": "Agwu's Claymore",
@@ -3431,7 +3587,8 @@
     "IconId": 21675,
     "HP": 150,
     "MP": 50,
-    "Magic Defense": 5
+    "Magic Defense": 5,
+    "Rare": true
   },
   {
     "Name": "Agwu's Claymore",
@@ -3460,7 +3617,8 @@
     "HP": 150,
     "MP": 50,
     "Magic Defense": 5,
-    "Counter": 5
+    "Counter": 5,
+    "Rare": true
   },
   {
     "Name": "Agwu's Claymore",
@@ -3489,7 +3647,8 @@
     "HP": 150,
     "MP": 50,
     "Magic Defense": 5,
-    "Counter": 10
+    "Counter": 10,
+    "Rare": true
   },
   {
     "Name": "Agwu's Scythe",
@@ -3514,7 +3673,8 @@
     "IconId": 21832,
     "Fast Cast": 5,
     "HP": 200,
-    "MP": 50
+    "MP": 50,
+    "Rare": true
   },
   {
     "Name": "Agwu's Scythe",
@@ -3538,7 +3698,8 @@
     ],
     "IconId": 21832,
     "HP": 200,
-    "MP": 50
+    "MP": 50,
+    "Rare": true
   },
   {
     "Name": "Agwu's Scythe",
@@ -3562,7 +3723,8 @@
     ],
     "IconId": 21832,
     "HP": 200,
-    "MP": 50
+    "MP": 50,
+    "Rare": true
   },
   {
     "Name": "Agwu's Scythe",
@@ -3586,7 +3748,8 @@
     ],
     "IconId": 21832,
     "HP": 200,
-    "MP": 50
+    "MP": 50,
+    "Rare": true
   },
   {
     "Name": "Agwu's Scythe",
@@ -3610,7 +3773,8 @@
     ],
     "IconId": 21832,
     "HP": 200,
-    "MP": 50
+    "MP": 50,
+    "Rare": true
   },
   {
     "Name": "Bunzi's Chopper",
@@ -3632,7 +3796,8 @@
     "Jobs": [
       "war"
     ],
-    "IconId": 21780
+    "IconId": 21780,
+    "Rare": true
   },
   {
     "Name": "Bunzi's Chopper",
@@ -3654,7 +3819,8 @@
     "Jobs": [
       "war"
     ],
-    "IconId": 21780
+    "IconId": 21780,
+    "Rare": true
   },
   {
     "Name": "Bunzi's Chopper",
@@ -3676,7 +3842,8 @@
     "Jobs": [
       "war"
     ],
-    "IconId": 21780
+    "IconId": 21780,
+    "Rare": true
   },
   {
     "Name": "Bunzi's Chopper",
@@ -3698,7 +3865,8 @@
     "Jobs": [
       "war"
     ],
-    "IconId": 21780
+    "IconId": 21780,
+    "Rare": true
   },
   {
     "Name": "Bunzi's Chopper",
@@ -3720,7 +3888,8 @@
     "Jobs": [
       "war"
     ],
-    "IconId": 21780
+    "IconId": 21780,
+    "Rare": true
   },
   {
     "Name": "Gekkei",
@@ -3741,7 +3910,8 @@
     "Jobs": [
       "sam"
     ],
-    "IconId": 21979
+    "IconId": 21979,
+    "Rare": true
   },
   {
     "Name": "Gekkei",
@@ -3762,7 +3932,8 @@
     "Jobs": [
       "sam"
     ],
-    "IconId": 21979
+    "IconId": 21979,
+    "Rare": true
   },
   {
     "Name": "Gekkei",
@@ -3783,7 +3954,8 @@
     "Jobs": [
       "sam"
     ],
-    "IconId": 21979
+    "IconId": 21979,
+    "Rare": true
   },
   {
     "Name": "Gekkei",
@@ -3804,7 +3976,8 @@
     "Jobs": [
       "sam"
     ],
-    "IconId": 21979
+    "IconId": 21979,
+    "Rare": true
   },
   {
     "Name": "Gekkei",
@@ -3825,7 +3998,8 @@
     "Jobs": [
       "sam"
     ],
-    "IconId": 21979
+    "IconId": 21979,
+    "Rare": true
   },
   {
     "Name": "Ikenga's Axe",
@@ -3849,7 +4023,8 @@
       "war",
       "bst"
     ],
-    "IconId": 21723
+    "IconId": 21723,
+    "Rare": true
   },
   {
     "Name": "Ikenga's Axe",
@@ -3873,7 +4048,8 @@
       "war",
       "bst"
     ],
-    "IconId": 21723
+    "IconId": 21723,
+    "Rare": true
   },
   {
     "Name": "Ikenga's Axe",
@@ -3897,7 +4073,8 @@
       "war",
       "bst"
     ],
-    "IconId": 21723
+    "IconId": 21723,
+    "Rare": true
   },
   {
     "Name": "Ikenga's Axe",
@@ -3921,7 +4098,8 @@
       "war",
       "bst"
     ],
-    "IconId": 21723
+    "IconId": 21723,
+    "Rare": true
   },
   {
     "Name": "Ikenga's Axe",
@@ -3945,7 +4123,8 @@
       "war",
       "bst"
     ],
-    "IconId": 21723
+    "IconId": 21723,
+    "Rare": true
   },
   {
     "Name": "Ikenga's Lance",
@@ -3967,7 +4146,8 @@
       "drg"
     ],
     "IconId": 21884,
-    "VIT": 15
+    "VIT": 15,
+    "Rare": true
   },
   {
     "Name": "Ikenga's Lance",
@@ -3989,7 +4169,8 @@
       "drg"
     ],
     "IconId": 21884,
-    "VIT": 15
+    "VIT": 15,
+    "Rare": true
   },
   {
     "Name": "Ikenga's Lance",
@@ -4011,7 +4192,8 @@
       "drg"
     ],
     "IconId": 21884,
-    "VIT": 15
+    "VIT": 15,
+    "Rare": true
   },
   {
     "Name": "Ikenga's Lance",
@@ -4034,7 +4216,8 @@
     ],
     "IconId": 21884,
     "VIT": 15,
-    "Regen": 2
+    "Regen": 2,
+    "Rare": true
   },
   {
     "Name": "Ikenga's Lance",
@@ -4057,7 +4240,8 @@
     ],
     "IconId": 21884,
     "VIT": 15,
-    "Regen": 3
+    "Regen": 3,
+    "Rare": true
   },
   {
     "Name": "Mpaca's Staff",
@@ -4088,7 +4272,8 @@
     "IconId": 22100,
     "Fast Cast": 5,
     "Refresh": 2,
-    "MP": 50
+    "MP": 50,
+    "Rare": true
   },
   {
     "Name": "Mpaca's Staff",
@@ -4117,7 +4302,8 @@
       "geo"
     ],
     "IconId": 22100,
-    "MP": 50
+    "MP": 50,
+    "Rare": true
   },
   {
     "Name": "Mpaca's Staff",
@@ -4146,7 +4332,8 @@
       "geo"
     ],
     "IconId": 22100,
-    "MP": 50
+    "MP": 50,
+    "Rare": true
   },
   {
     "Name": "Mpaca's Staff",
@@ -4175,7 +4362,8 @@
       "geo"
     ],
     "IconId": 22100,
-    "MP": 50
+    "MP": 50,
+    "Rare": true
   },
   {
     "Name": "Mpaca's Staff",
@@ -4204,7 +4392,8 @@
       "geo"
     ],
     "IconId": 22100,
-    "MP": 50
+    "MP": 50,
+    "Rare": true
   },
   {
     "Name": "Sakpata's Fists",
@@ -4231,7 +4420,8 @@
     ],
     "IconId": 21527,
     "Cure Potency Received": 10,
-    "HP": 75
+    "HP": 75,
+    "Rare": true
   },
   {
     "Name": "Sakpata's Fists",
@@ -4257,7 +4447,8 @@
       "pup"
     ],
     "IconId": 21527,
-    "HP": 75
+    "HP": 75,
+    "Rare": true
   },
   {
     "Name": "Sakpata's Fists",
@@ -4283,7 +4474,8 @@
       "pup"
     ],
     "IconId": 21527,
-    "HP": 75
+    "HP": 75,
+    "Rare": true
   },
   {
     "Name": "Sakpata's Fists",
@@ -4309,7 +4501,8 @@
       "pup"
     ],
     "IconId": 21527,
-    "HP": 75
+    "HP": 75,
+    "Rare": true
   },
   {
     "Name": "Sakpata's Fists",
@@ -4335,7 +4528,8 @@
       "pup"
     ],
     "IconId": 21527,
-    "HP": 75
+    "HP": 75,
+    "Rare": true
   },
   {
     "Name": "Sakpata's Sword",
@@ -4363,7 +4557,8 @@
     "IconId": 21637,
     "Fast Cast": 10,
     "HP": 100,
-    "MP": 40
+    "MP": 40,
+    "Rare": true
   },
   {
     "Name": "Sakpata's Sword",
@@ -4390,7 +4585,8 @@
     ],
     "IconId": 21637,
     "HP": 100,
-    "MP": 40
+    "MP": 40,
+    "Rare": true
   },
   {
     "Name": "Sakpata's Sword",
@@ -4417,7 +4613,8 @@
     ],
     "IconId": 21637,
     "HP": 100,
-    "MP": 40
+    "MP": 40,
+    "Rare": true
   },
   {
     "Name": "Sakpata's Sword",
@@ -4445,7 +4642,8 @@
     "IconId": 21637,
     "HP": 100,
     "MP": 40,
-    "Refresh": 2
+    "Refresh": 2,
+    "Rare": true
   },
   {
     "Name": "Sakpata's Sword",
@@ -4473,7 +4671,8 @@
     "IconId": 21637,
     "HP": 100,
     "MP": 40,
-    "Refresh": 3
+    "Refresh": 3,
+    "Rare": true
   },
   {
     "Name": "Acrontica",
@@ -4500,7 +4699,8 @@
     "Enmity": 10,
     "Magic Evasion": 30,
     "Evasion": 30,
-    "HP": 114
+    "HP": 114,
+    "Rare": true
   },
   {
     "Name": "Acrontica",
@@ -4525,7 +4725,8 @@
     ],
     "IconId": 21568,
     "HP": 114,
-    "Defense": 15
+    "Defense": 15,
+    "Rare": true
   },
   {
     "Name": "Acrontica",
@@ -4551,7 +4752,8 @@
     "IconId": 21568,
     "HP": 114,
     "Defense": 20,
-    "Waltz Potency": 5
+    "Waltz Potency": 5,
+    "Rare": true
   },
   {
     "Name": "Acrontica",
@@ -4577,7 +4779,8 @@
     "IconId": 21568,
     "HP": 114,
     "Defense": 25,
-    "Waltz Potency": 8
+    "Waltz Potency": 8,
+    "Rare": true
   },
   {
     "Name": "Acrontica",
@@ -4603,7 +4806,8 @@
     "IconId": 21568,
     "HP": 114,
     "Defense": 30,
-    "Waltz Potency": 10
+    "Waltz Potency": 10,
+    "Rare": true
   },
   {
     "Name": "Rostam",
@@ -4694,7 +4898,8 @@
     "Jobs": [
       "bst"
     ],
-    "IconId": 21753
+    "IconId": 21753,
+    "Rare": true
   },
   {
     "Name": "Tri-edge",
@@ -4713,7 +4918,8 @@
     "Jobs": [
       "bst"
     ],
-    "IconId": 21753
+    "IconId": 21753,
+    "Rare": true
   },
   {
     "Name": "Aymur",
@@ -4730,7 +4936,8 @@
     "Jobs": [
       "bst"
     ],
-    "IconId": 21751
+    "IconId": 21751,
+    "Rare": true
   },
   {
     "Name": "Aymur",
@@ -4747,7 +4954,8 @@
     "Jobs": [
       "bst"
     ],
-    "IconId": 21751
+    "IconId": 21751,
+    "Rare": true
   },
   {
     "Name": "Farsha",
@@ -4767,7 +4975,8 @@
       "war",
       "bst"
     ],
-    "IconId": 21752
+    "IconId": 21752,
+    "Rare": true
   },
   {
     "Name": "Farsha",
@@ -4787,7 +4996,8 @@
       "war",
       "bst"
     ],
-    "IconId": 21752
+    "IconId": 21752,
+    "Rare": true
   },
   {
     "Name": "Farsha",
@@ -4807,7 +5017,8 @@
       "war",
       "bst"
     ],
-    "IconId": 21752
+    "IconId": 21752,
+    "Rare": true
   },
   {
     "Name": "Farsha",
@@ -4827,7 +5038,8 @@
       "war",
       "bst"
     ],
-    "IconId": 21752
+    "IconId": 21752,
+    "Rare": true
   },
   {
     "Name": "Guttler",
@@ -4843,7 +5055,8 @@
     "Jobs": [
       "bst"
     ],
-    "IconId": 21750
+    "IconId": 21750,
+    "Rare": true
   },
   {
     "Name": "Guttler",
@@ -4859,7 +5072,8 @@
     "Jobs": [
       "bst"
     ],
-    "IconId": 21750
+    "IconId": 21750,
+    "Rare": true
   },
   {
     "Name": "Bhima",
@@ -4901,7 +5115,8 @@
     "Jobs": [
       "geo"
     ],
-    "IconId": 21080
+    "IconId": 21080,
+    "Rare": true
   },
   {
     "Name": "Idris",
@@ -4919,7 +5134,8 @@
     "Jobs": [
       "geo"
     ],
-    "IconId": 21080
+    "IconId": 21080,
+    "Rare": true
   },
   {
     "Name": "Burtgang",
@@ -4937,7 +5153,8 @@
     "Jobs": [
       "pld"
     ],
-    "IconId": 20687
+    "IconId": 20687,
+    "Rare": true
   },
   {
     "Name": "Burtgang",
@@ -4955,7 +5172,8 @@
     "Jobs": [
       "pld"
     ],
-    "IconId": 20687
+    "IconId": 20687,
+    "Rare": true
   },
   {
     "Name": "Oneiros Knife",
@@ -4973,7 +5191,8 @@
       "nin"
     ],
     "Name2": "Oneiros Knife",
-    "IconId": 19141
+    "IconId": 19141,
+    "Rare": true
   },
   {
     "Name": "Perun +1",
@@ -4998,7 +5217,8 @@
     ],
     "IconId": 20805,
     "Enmity": -7,
-    "Snapshot": 5
+    "Snapshot": 5,
+    "Rare": true
   },
   {
     "Name": "Lionheart",
@@ -5017,7 +5237,8 @@
     "Jobs": [
       "run"
     ],
-    "IconId": 21694
+    "IconId": 21694,
+    "Rare": true
   },
   {
     "Name": "Lionheart",
@@ -5036,7 +5257,8 @@
     "Jobs": [
       "run"
     ],
-    "IconId": 21694
+    "IconId": 21694,
+    "Rare": true
   },
   {
     "Name": "Epeolatry",
@@ -5055,7 +5277,8 @@
       "run"
     ],
     "IconId": 21685,
-    "Enmity": 18
+    "Enmity": 18,
+    "Rare": true
   },
   {
     "Name": "Epeolatry",
@@ -5073,7 +5296,8 @@
     "Jobs": [
       "run"
     ],
-    "IconId": 21685
+    "IconId": 21685,
+    "Rare": true
   },
   {
     "Name": "Kenkonken",
@@ -5090,7 +5314,8 @@
     "Jobs": [
       "pup"
     ],
-    "IconId": 20511
+    "IconId": 20511,
+    "Rare": true
   },
   {
     "Name": "Kenkonken",
@@ -5107,7 +5332,8 @@
     "Jobs": [
       "pup"
     ],
-    "IconId": 20511
+    "IconId": 20511,
+    "Rare": true
   },
   {
     "Name": "Morgelai",
@@ -5333,7 +5559,8 @@
       "war",
       "bst"
     ],
-    "IconId": 19886
+    "IconId": 19886,
+    "Rare": true
   },
   {
     "Name": "Ukaldi",
@@ -5348,7 +5575,8 @@
       "whm",
       "geo"
     ],
-    "IconId": 19910
+    "IconId": 19910,
+    "Rare": true
   },
   {
     "Name": "Sangarius +1",
@@ -5370,7 +5598,8 @@
       "war",
       "drk"
     ],
-    "IconId": 20612
+    "IconId": 20612,
+    "Rare": true
   },
   {
     "Name": "Onion Sword III",
@@ -5407,7 +5636,8 @@
       "run"
     ],
     "Name2": "Onion Sword III",
-    "IconId": 21640
+    "IconId": 21640,
+    "Rare": true
   },
   {
     "Name": "Hepatizon Baghnakhs +1",
@@ -5639,7 +5869,8 @@
       "run"
     ],
     "Name2": "Lycurgos",
-    "IconId": 21779
+    "IconId": 21779,
+    "Rare": true
   },
   {
     "Name": "Zantetsuken",
@@ -5660,7 +5891,8 @@
       "blu"
     ],
     "Name2": "Zantetsuken",
-    "IconId": 20683
+    "IconId": 20683,
+    "Rare": true
   },
   {
     "Name": "Tanmogayi +1",
@@ -5687,7 +5919,8 @@
     "IconId": 20680,
     "Fast Cast": 6,
     "HP": 55,
-    "MP": 55
+    "MP": 55,
+    "Rare": true
   },
   {
     "Name": "Aizkora +1",
@@ -5709,7 +5942,8 @@
     "Jobs": [
       "war"
     ],
-    "IconId": 20852
+    "IconId": 20852,
+    "Rare": true
   },
   {
     "Name": "Sandug",
@@ -5749,7 +5983,8 @@
       "dnc"
     ],
     "IconId": 20619,
-    "Enmity": -10
+    "Enmity": -10,
+    "Rare": true
   },
   {
     "Name": "Aettir",
@@ -5768,7 +6003,8 @@
       "run"
     ],
     "IconId": 20761,
-    "Enmity": 10
+    "Enmity": 10,
+    "Rare": true
   },
   {
     "Name": "Comeuppances +1",
@@ -5792,7 +6028,8 @@
     ],
     "IconId": 20508,
     "Pet Accuracy": 40,
-    "Pet Magic Accuracy": 40
+    "Pet Magic Accuracy": 40,
+    "Rare": true
   },
   {
     "Name": "Demersal Degen +1",
@@ -5822,7 +6059,8 @@
     ],
     "IconId": 20709,
     "Dark Resist": 25,
-    "Fast Cast": 3
+    "Fast Cast": 3,
+    "Rare": true
   },
   {
     "Name": "Jugo Kukri +1",
@@ -5842,7 +6080,8 @@
       "thf"
     ],
     "IconId": 20609,
-    "Wind Resist": 20
+    "Wind Resist": 20,
+    "Rare": true
   },
   {
     "Name": "Reikiko",
@@ -5863,7 +6102,8 @@
       "run"
     ],
     "Name2": "Reikiko",
-    "IconId": 20690
+    "IconId": 20690,
+    "Rare": true
   },
   {
     "Name": "Perfervid Sword",
@@ -5887,7 +6127,8 @@
     ],
     "Name2": "Perfervid Sword",
     "IconId": 20716,
-    "Fire Resist": 25
+    "Fire Resist": 25,
+    "Rare": true
   },
   {
     "Name": "Levante Dagger",
@@ -5920,7 +6161,8 @@
       "geo"
     ],
     "Name2": "Levante Dagger",
-    "IconId": 20615
+    "IconId": 20615,
+    "Rare": true
   },
   {
     "Name": "Pixquizpan +1",
@@ -5944,7 +6186,8 @@
     ],
     "Name2": "Pixquizpan +1 (Augmented)",
     "IconId": 21806,
-    "MP": 70
+    "MP": 70,
+    "Rare": true
   },
   {
     "Name": "Barbarity +1",
@@ -5983,7 +6226,8 @@
     ],
     "Name2": "Izcalli",
     "IconId": 21073,
-    "Cure Potency": 15
+    "Cure Potency": 15,
+    "Rare": true
   },
   {
     "Name": "Magesmasher +1",
@@ -6005,7 +6249,8 @@
       "geo"
     ],
     "IconId": 21100,
-    "Weapon Skill Damage": 15
+    "Weapon Skill Damage": 15,
+    "Rare": true
   },
   {
     "Name": "Air Knife",
@@ -6028,7 +6273,8 @@
       "dnc"
     ],
     "Name2": "Air Knife",
-    "IconId": 21593
+    "IconId": 21593,
+    "Rare": true
   },
   {
     "Name": "Dragon Fangs",
@@ -6045,7 +6291,8 @@
       "pup"
     ],
     "Name2": "Dragon Fangs",
-    "IconId": 21540
+    "IconId": 21540,
+    "Rare": true
   },
   {
     "Name": "Flametongue",
@@ -6070,7 +6317,8 @@
       "blu"
     ],
     "Name2": "Flametongue",
-    "IconId": 20673
+    "IconId": 20673,
+    "Rare": true
   },
   {
     "Name": "Yagyu Darkblade",
@@ -6088,7 +6336,8 @@
       "nin"
     ],
     "Name2": "Yagyu Darkblade",
-    "IconId": 21936
+    "IconId": 21936,
+    "Rare": true
   },
   {
     "Name": "Wizard's Rod",
@@ -6110,7 +6359,8 @@
       "geo"
     ],
     "Name2": "Wizard's Rod",
-    "IconId": 22042
+    "IconId": 22042,
+    "Rare": true
   },
   {
     "Name": "Ice Brand",
@@ -6135,7 +6385,8 @@
       "blu"
     ],
     "Name2": "Ice Brand",
-    "IconId": 20672
+    "IconId": 20672,
+    "Rare": true
   },
   {
     "Name": "Blurred Knife +1",
@@ -6193,7 +6444,8 @@
       "dnc"
     ],
     "Name2": "Odium",
-    "IconId": 20605
+    "IconId": 20605,
+    "Rare": true
   },
   {
     "Name": "Archduke's Sword",
@@ -6216,7 +6468,8 @@
       "blu"
     ],
     "Name2": "Archduke's Sword",
-    "IconId": 20655
+    "IconId": 20655,
+    "Rare": true
   },
   {
     "Name": "Varga Purnikawa",
@@ -6236,7 +6489,8 @@
       "mnk",
       "pup"
     ],
-    "IconId": 21535
+    "IconId": 21535,
+    "Rare": true
   },
   {
     "Name": "Varga Purnikawa",
@@ -6256,7 +6510,8 @@
       "mnk",
       "pup"
     ],
-    "IconId": 21535
+    "IconId": 21535,
+    "Rare": true
   },
   {
     "Name": "Mpu Gandring",
@@ -6279,7 +6534,8 @@
       "brd",
       "dnc"
     ],
-    "IconId": 21590
+    "IconId": 21590,
+    "Rare": true
   },
   {
     "Name": "Mpu Gandring",
@@ -6302,7 +6558,8 @@
       "brd",
       "dnc"
     ],
-    "IconId": 21590
+    "IconId": 21590,
+    "Rare": true
   },
   {
     "Name": "Caliburnus",
@@ -6325,7 +6582,8 @@
       "pld",
       "blu"
     ],
-    "IconId": 21646
+    "IconId": 21646,
+    "Rare": true
   },
   {
     "Name": "Caliburnus",
@@ -6348,7 +6606,8 @@
       "pld",
       "blu"
     ],
-    "IconId": 21646
+    "IconId": 21646,
+    "Rare": true
   },
   {
     "Name": "Helheim",
@@ -6370,7 +6629,8 @@
       "drk",
       "run"
     ],
-    "IconId": 21653
+    "IconId": 21653,
+    "Rare": true
   },
   {
     "Name": "Helheim",
@@ -6392,7 +6652,8 @@
       "drk",
       "run"
     ],
-    "IconId": 21653
+    "IconId": 21653,
+    "Rare": true
   },
   {
     "Name": "Spalirisos",
@@ -6412,7 +6673,8 @@
     "Jobs": [
       "bst"
     ],
-    "IconId": 21730
+    "IconId": 21730,
+    "Rare": true
   },
   {
     "Name": "Spalirisos",
@@ -6432,7 +6694,8 @@
     "Jobs": [
       "bst"
     ],
-    "IconId": 21730
+    "IconId": 21730,
+    "Rare": true
   },
   {
     "Name": "Laphria",
@@ -6451,7 +6714,8 @@
     "Jobs": [
       "war"
     ],
-    "IconId": 21785
+    "IconId": 21785,
+    "Rare": true
   },
   {
     "Name": "Laphria",
@@ -6470,7 +6734,8 @@
     "Jobs": [
       "war"
     ],
-    "IconId": 21785
+    "IconId": 21785,
+    "Rare": true
   },
   {
     "Name": "Foenaria",
@@ -6489,7 +6754,8 @@
     "Jobs": [
       "drk"
     ],
-    "IconId": 21837
+    "IconId": 21837,
+    "Rare": true
   },
   {
     "Name": "Foenaria",
@@ -6508,7 +6774,8 @@
     "Jobs": [
       "drk"
     ],
-    "IconId": 21837
+    "IconId": 21837,
+    "Rare": true
   },
   {
     "Name": "Gae Buide",
@@ -6527,7 +6794,8 @@
     "Jobs": [
       "drg"
     ],
-    "IconId": 21891
+    "IconId": 21891,
+    "Rare": true
   },
   {
     "Name": "Gae Buide",
@@ -6546,7 +6814,8 @@
     "Jobs": [
       "drg"
     ],
-    "IconId": 21891
+    "IconId": 21891,
+    "Rare": true
   },
   {
     "Name": "Dokoku",
@@ -6566,7 +6835,8 @@
     "Jobs": [
       "nin"
     ],
-    "IconId": 21932
+    "IconId": 21932,
+    "Rare": true
   },
   {
     "Name": "Dokoku",
@@ -6586,7 +6856,8 @@
     "Jobs": [
       "nin"
     ],
-    "IconId": 21932
+    "IconId": 21932,
+    "Rare": true
   },
   {
     "Name": "Kusanagi-no-Tsurugi",
@@ -6608,7 +6879,8 @@
     "Aliases": [
       "Kusanagi"
     ],
-    "IconId": 21986
+    "IconId": 21986,
+    "Rare": true
   },
   {
     "Name": "Kusanagi-no-Tsurugi",
@@ -6649,7 +6921,8 @@
       "geo"
     ],
     "IconId": 22002,
-    "Regen": 7
+    "Regen": 7,
+    "Rare": true
   },
   {
     "Name": "Lorg Mor",
@@ -6671,7 +6944,8 @@
       "whm",
       "geo"
     ],
-    "IconId": 22002
+    "IconId": 22002,
+    "Rare": true
   },
   {
     "Name": "Opashoro",
@@ -6693,7 +6967,8 @@
       "smn",
       "sch"
     ],
-    "IconId": 22106
+    "IconId": 22106,
+    "Rare": true
   },
   {
     "Name": "Opashoro",
@@ -6715,7 +6990,8 @@
       "smn",
       "sch"
     ],
-    "IconId": 22106
+    "IconId": 22106,
+    "Rare": true
   },
   {
     "Name": "Crepuscular Scythe",
@@ -6733,7 +7009,8 @@
     ],
     "Name2": "Crepuscular Scythe",
     "Aliases": [],
-    "IconId": 18566
+    "IconId": 18566,
+    "Rare": true
   },
   {
     "Name": "Condemners",
@@ -6766,7 +7043,8 @@
     "Name2": "Suwaiyas",
     "Aliases": [],
     "IconId": 20506,
-    "PDT": -3
+    "PDT": -3,
+    "Rare": true
   },
   {
     "Name": "Comeuppances",
@@ -6783,7 +7061,8 @@
     "Name2": "Comeuppances",
     "Aliases": [],
     "IconId": 20507,
-    "DA": 5
+    "DA": 5,
+    "Rare": true
   },
   {
     "Name": "Denouements",
@@ -6799,7 +7078,8 @@
     "Name2": "Denouements",
     "Aliases": [],
     "IconId": 20516,
-    "Resist All Status": 4
+    "Resist All Status": 4,
+    "Rare": true
   },
   {
     "Name": "Fleshcarvers",
@@ -6833,7 +7113,8 @@
     "Name2": "Eshus",
     "Aliases": [],
     "IconId": 20518,
-    "Cure Potency Received": 8
+    "Cure Potency Received": 8,
+    "Rare": true
   },
   {
     "Name": "Hammerfists",
@@ -6879,7 +7160,8 @@
     "Name2": "Emeici",
     "Aliases": [],
     "IconId": 20521,
-    "PDT": -3
+    "PDT": -3,
+    "Rare": true
   },
   {
     "Name": "Emeici +1",
@@ -6896,7 +7178,8 @@
     "Name2": "Emeici +1",
     "Aliases": [],
     "IconId": 20522,
-    "PDT": -4
+    "PDT": -4,
+    "Rare": true
   },
   {
     "Name": "Chastisers",
@@ -6912,7 +7195,8 @@
     ],
     "Name2": "Chastisers",
     "Aliases": [],
-    "IconId": 20523
+    "IconId": 20523,
+    "Rare": true
   },
   {
     "Name": "Nibiru Sainti",
@@ -6971,7 +7255,8 @@
     ],
     "Name2": "Fists Of Fury",
     "Aliases": [],
-    "IconId": 20527
+    "IconId": 20527,
+    "Rare": true
   },
   {
     "Name": "Fists Of Fury +1",
@@ -6985,7 +7270,8 @@
     ],
     "Name2": "Fists Of Fury +1",
     "Aliases": [],
-    "IconId": 20528
+    "IconId": 20528,
+    "Rare": true
   },
   {
     "Name": "Calved Claws",
@@ -7009,7 +7295,8 @@
     "Name2": "Calved Claws",
     "Aliases": [],
     "IconId": 20529,
-    "Ice Resist": 25
+    "Ice Resist": 25,
+    "Rare": true
   },
   {
     "Name": "Ohrmazd",
@@ -7037,7 +7324,8 @@
     ],
     "Name2": "Homestead Cesti",
     "Aliases": [],
-    "IconId": 20531
+    "IconId": 20531,
+    "Rare": true
   },
   {
     "Name": "Nyepel",
@@ -7052,7 +7340,8 @@
     "Name2": "Nyepel",
     "Aliases": [],
     "IconId": 20534,
-    "Enmity": -10
+    "Enmity": -10,
+    "Rare": true
   },
   {
     "Name": "Ohtas",
@@ -7065,7 +7354,8 @@
     "Name2": "Ohtas",
     "Aliases": [],
     "IconId": 20535,
-    "Enmity": -10
+    "Enmity": -10,
+    "Rare": true
   },
   {
     "Name": "Tinhaspa",
@@ -7111,7 +7401,8 @@
     "Name2": "Oatixur",
     "Aliases": [],
     "IconId": 20548,
-    "PDT": -3
+    "PDT": -3,
+    "Rare": true
   },
   {
     "Name": "Skinflayer",
@@ -7159,7 +7450,8 @@
     "Name2": "Kustawi",
     "Aliases": [],
     "IconId": 20580,
-    "Enmity": -4
+    "Enmity": -4,
+    "Rare": true
   },
   {
     "Name": "Sangoma",
@@ -7175,7 +7467,8 @@
     "IconId": 20592,
     "Fast Cast": 4,
     "Refresh": 1,
-    "Regen": 1
+    "Regen": 1,
+    "Rare": true
   },
   {
     "Name": "Taming Sari",
@@ -7323,7 +7616,8 @@
     ],
     "Name2": "Ternion Dagger",
     "Aliases": [],
-    "IconId": 20603
+    "IconId": 20603,
+    "Rare": true
   },
   {
     "Name": "Anathema Harpe",
@@ -7342,7 +7636,8 @@
     "Name2": "Anathema Harpe",
     "Aliases": [],
     "IconId": 20606,
-    "Resist Petrify": 15
+    "Resist Petrify": 15,
+    "Rare": true
   },
   {
     "Name": "Anathema Harpe +1",
@@ -7361,7 +7656,8 @@
     "Name2": "Anathema Harpe +1",
     "Aliases": [],
     "IconId": 20607,
-    "Resist Petrify": 20
+    "Resist Petrify": 20,
+    "Rare": true
   },
   {
     "Name": "Jugo Kukri",
@@ -7378,7 +7674,8 @@
     "Name2": "Jugo Kukri",
     "Aliases": [],
     "IconId": 20608,
-    "Wind Resist": 15
+    "Wind Resist": 15,
+    "Rare": true
   },
   {
     "Name": "Rhadamanthus",
@@ -7398,7 +7695,8 @@
     ],
     "Name2": "Rhadamanthus",
     "Aliases": [],
-    "IconId": 20610
+    "IconId": 20610,
+    "Rare": true
   },
   {
     "Name": "Sangarius",
@@ -7415,7 +7713,8 @@
     ],
     "Name2": "Sangarius",
     "Aliases": [],
-    "IconId": 20611
+    "IconId": 20611,
+    "Rare": true
   },
   {
     "Name": "Pukulatmuj",
@@ -7439,7 +7738,8 @@
     "Name2": "Pukulatmuj",
     "Aliases": [],
     "IconId": 20613,
-    "Stoneskin Spellcasting Time%": -10
+    "Stoneskin Spellcasting Time%": -10,
+    "Rare": true
   },
   {
     "Name": "Ipetam",
@@ -7471,7 +7771,8 @@
     ],
     "Name2": "Homestead Dagger",
     "Aliases": [],
-    "IconId": 20617
+    "IconId": 20617,
+    "Rare": true
   },
   {
     "Name": "Sandung",
@@ -7486,7 +7787,8 @@
     "Name2": "Sandung",
     "Aliases": [],
     "IconId": 20618,
-    "Enmity": -10
+    "Enmity": -10,
+    "Rare": true
   },
   {
     "Name": "Sabebus",
@@ -7550,7 +7852,8 @@
     "Aliases": [],
     "IconId": 20632,
     "MDT": -5,
-    "Magic Damage": 70
+    "Magic Damage": 70,
+    "Rare": true
   },
   {
     "Name": "Izhiikoh",
@@ -7569,7 +7872,8 @@
     ],
     "Name2": "Izhiikoh",
     "Aliases": [],
-    "IconId": 20636
+    "IconId": 20636,
+    "Rare": true
   },
   {
     "Name": "Colada",
@@ -7606,7 +7910,8 @@
     "Name2": "Firangi",
     "Aliases": [],
     "IconId": 20678,
-    "Enmity": 8
+    "Enmity": 8,
+    "Rare": true
   },
   {
     "Name": "Tanmogayi",
@@ -7628,7 +7933,8 @@
     "Name2": "Tanmogayi",
     "Aliases": [],
     "IconId": 20679,
-    "Fast Cast": 6
+    "Fast Cast": 6,
+    "Rare": true
   },
   {
     "Name": "Flyssa",
@@ -7645,7 +7951,8 @@
     "Name2": "Flyssa",
     "Aliases": [],
     "IconId": 20681,
-    "PDT": -8
+    "PDT": -8,
+    "Rare": true
   },
   {
     "Name": "Flyssa +1",
@@ -7662,7 +7969,8 @@
     "Name2": "Flyssa +1",
     "Aliases": [],
     "IconId": 20682,
-    "PDT": -9
+    "PDT": -9,
+    "Rare": true
   },
   {
     "Name": "Combuster",
@@ -7681,7 +7989,8 @@
     "Aliases": [],
     "IconId": 20696,
     "BDT": -13,
-    "Fire Resist": 20
+    "Fire Resist": 20,
+    "Rare": true
   },
   {
     "Name": "Combuster +1",
@@ -7700,7 +8009,8 @@
     "Aliases": [],
     "IconId": 20697,
     "BDT": -14,
-    "Fire Resist": 25
+    "Fire Resist": 25,
+    "Rare": true
   },
   {
     "Name": "Fettering Blade",
@@ -7724,7 +8034,8 @@
     "Aliases": [],
     "IconId": 20698,
     "Magic Attack": 14,
-    "Magic Damage": 108
+    "Magic Damage": 108,
+    "Rare": true
   },
   {
     "Name": "Koboto",
@@ -7744,7 +8055,8 @@
     "Name2": "Koboto",
     "Aliases": [],
     "IconId": 20699,
-    "BDT": -5
+    "BDT": -5,
+    "Rare": true
   },
   {
     "Name": "Nixxer",
@@ -7812,7 +8124,8 @@
     "Aliases": [],
     "IconId": 20703,
     "Magic Attack": 14,
-    "Magic Damage": 108
+    "Magic Damage": 108,
+    "Rare": true
   },
   {
     "Name": "Deacon Sword",
@@ -7829,7 +8142,8 @@
     "Name2": "Deacon Sword",
     "Aliases": [],
     "IconId": 20704,
-    "Cure Potency": 11
+    "Cure Potency": 11,
+    "Rare": true
   },
   {
     "Name": "Brilliance",
@@ -7887,7 +8201,8 @@
     "IconId": 20707,
     "Refresh": 1,
     "Magic Attack": 24,
-    "Magic Damage": 123
+    "Magic Damage": 123,
+    "Rare": true
   },
   {
     "Name": "Demersal Degen",
@@ -7907,7 +8222,8 @@
     "Aliases": [],
     "IconId": 20708,
     "Dark Resist": 20,
-    "Fast Cast": 3
+    "Fast Cast": 3,
+    "Rare": true
   },
   {
     "Name": "Nibiru Blade",
@@ -7980,7 +8296,8 @@
     "Name2": "Acclimator",
     "Aliases": [],
     "IconId": 20715,
-    "Magic Damage": 96
+    "Magic Damage": 96,
+    "Rare": true
   },
   {
     "Name": "Arendsi Fleuret",
@@ -8002,7 +8319,8 @@
     "Name2": "Arendsi Fleuret",
     "Aliases": [],
     "IconId": 20717,
-    "Magic Damage": 90
+    "Magic Damage": 90,
+    "Rare": true
   },
   {
     "Name": "Claidheamh Soluis",
@@ -8035,7 +8353,8 @@
     ],
     "Name2": "Homestead Blade",
     "Aliases": [],
-    "IconId": 20719
+    "IconId": 20719,
+    "Rare": true
   },
   {
     "Name": "Egeking",
@@ -8049,7 +8368,8 @@
     "Aliases": [],
     "IconId": 20720,
     "Enmity": -10,
-    "Magic Damage": 70
+    "Magic Damage": 70,
+    "Rare": true
   },
   {
     "Name": "Mimesis",
@@ -8070,7 +8390,8 @@
     "Name2": "Mimesis",
     "Aliases": [],
     "IconId": 20721,
-    "Enmity": -10
+    "Enmity": -10,
+    "Rare": true
   },
   {
     "Name": "Usonmunku",
@@ -8125,7 +8446,8 @@
     "Name2": "Anahera Saber",
     "Aliases": [],
     "IconId": 20733,
-    "Magic Damage": 93
+    "Magic Damage": 93,
+    "Rare": true
   },
   {
     "Name": "Anahera Sword",
@@ -8144,7 +8466,8 @@
     "Name2": "Anahera Sword",
     "Aliases": [],
     "IconId": 20734,
-    "MDT": -2
+    "MDT": -2,
+    "Rare": true
   },
   {
     "Name": "Buramenk'ah",
@@ -8162,7 +8485,8 @@
     ],
     "Name2": "Buramenk'ah",
     "Aliases": [],
-    "IconId": 20738
+    "IconId": 20738,
+    "Rare": true
   },
   {
     "Name": "Lexeme Blade",
@@ -8174,7 +8498,8 @@
     ],
     "Name2": "Lexeme Blade",
     "Aliases": [],
-    "IconId": 20752
+    "IconId": 20752,
+    "Rare": true
   },
   {
     "Name": "Malfeasance",
@@ -8216,7 +8541,8 @@
     "Aliases": [],
     "IconId": 20756,
     "Magic Attack": 20,
-    "Magic Damage": 150
+    "Magic Damage": 150,
+    "Rare": true
   },
   {
     "Name": "Foreshock Sword",
@@ -8234,7 +8560,8 @@
     ],
     "Name2": "Foreshock Sword",
     "Aliases": [],
-    "IconId": 20757
+    "IconId": 20757,
+    "Rare": true
   },
   {
     "Name": "Mekosuchus Blade",
@@ -8248,7 +8575,8 @@
     ],
     "Name2": "Mekosuchus Blade",
     "Aliases": [],
-    "IconId": 20758
+    "IconId": 20758,
+    "Rare": true
   },
   {
     "Name": "Macbain",
@@ -8279,7 +8607,8 @@
     "Aliases": [
       "Home. Claymore"
     ],
-    "IconId": 20760
+    "IconId": 20760,
+    "Rare": true
   },
   {
     "Name": "Ukudyoni",
@@ -8296,7 +8625,8 @@
     "Name2": "Ukudyoni",
     "Aliases": [],
     "IconId": 20762,
-    "Refresh": 1
+    "Refresh": 1,
+    "Rare": true
   },
   {
     "Name": "Kbiroj",
@@ -8347,7 +8677,8 @@
     "Aliases": [],
     "IconId": 20765,
     "Enmity": 5,
-    "Magic Attack": 10
+    "Magic Attack": 10,
+    "Rare": true
   },
   {
     "Name": "Mes'yohi Sword",
@@ -8364,7 +8695,8 @@
     ],
     "Name2": "Mes'yohi Sword",
     "Aliases": [],
-    "IconId": 20770
+    "IconId": 20770,
+    "Rare": true
   },
   {
     "Name": "Purgation",
@@ -8411,7 +8743,8 @@
     ],
     "Name2": "Deacon Tabar",
     "Aliases": [],
-    "IconId": 20798
+    "IconId": 20798,
+    "Rare": true
   },
   {
     "Name": "Mdomo Axe",
@@ -8430,7 +8763,8 @@
     "Name2": "Mdomo Axe",
     "Aliases": [],
     "IconId": 20799,
-    "Enmity": -7
+    "Enmity": -7,
+    "Rare": true
   },
   {
     "Name": "Mdomo Axe +1",
@@ -8449,7 +8783,8 @@
     "Name2": "Mdomo Axe +1",
     "Aliases": [],
     "IconId": 20800,
-    "Enmity": -7
+    "Enmity": -7,
+    "Rare": true
   },
   {
     "Name": "Nibiru Tabar",
@@ -8522,7 +8857,8 @@
     "Name2": "Perun",
     "Aliases": [],
     "IconId": 20804,
-    "Enmity": -7
+    "Enmity": -7,
+    "Rare": true
   },
   {
     "Name": "Buramgh",
@@ -8535,7 +8871,8 @@
     ],
     "Name2": "Buramgh",
     "Aliases": [],
-    "IconId": 20806
+    "IconId": 20806,
+    "Rare": true
   },
   {
     "Name": "Buramgh +1",
@@ -8548,7 +8885,8 @@
     ],
     "Name2": "Buramgh +1",
     "Aliases": [],
-    "IconId": 20807
+    "IconId": 20807,
+    "Rare": true
   },
   {
     "Name": "Tramontane Axe",
@@ -8566,7 +8904,8 @@
     ],
     "Name2": "Tramontane Axe",
     "Aliases": [],
-    "IconId": 20808
+    "IconId": 20808,
+    "Rare": true
   },
   {
     "Name": "Kumbhakarna",
@@ -8592,7 +8931,8 @@
     ],
     "Name2": "Homestead Axe",
     "Aliases": [],
-    "IconId": 20810
+    "IconId": 20810,
+    "Rare": true
   },
   {
     "Name": "Arktoi",
@@ -8607,7 +8947,8 @@
     "Name2": "Arktoi",
     "Aliases": [],
     "IconId": 20811,
-    "Enmity": -10
+    "Enmity": -10,
+    "Rare": true
   },
   {
     "Name": "Izizoeksi",
@@ -8621,7 +8962,8 @@
     ],
     "Name2": "Izizoeksi",
     "Aliases": [],
-    "IconId": 20812
+    "IconId": 20812,
+    "Rare": true
   },
   {
     "Name": "Emxgha",
@@ -8664,7 +9006,8 @@
     "Name2": "Anahera Tabar",
     "Aliases": [],
     "IconId": 20822,
-    "Enmity": -6
+    "Enmity": -6,
+    "Rare": true
   },
   {
     "Name": "Kerehcatl",
@@ -8679,7 +9022,8 @@
     ],
     "Name2": "Kerehcatl",
     "Aliases": [],
-    "IconId": 20827
+    "IconId": 20827,
+    "Rare": true
   },
   {
     "Name": "Reikiono",
@@ -8694,7 +9038,8 @@
     "Aliases": [],
     "IconId": 20842,
     "Cure Potency Received": 15,
-    "DT": -4
+    "DT": -4,
+    "Rare": true
   },
   {
     "Name": "Ferocity",
@@ -8741,7 +9086,8 @@
     "Name2": "Jokushuono",
     "Aliases": [],
     "IconId": 20846,
-    "MDT": -4
+    "MDT": -4,
+    "Rare": true
   },
   {
     "Name": "Router",
@@ -8756,7 +9102,8 @@
     ],
     "Name2": "Router",
     "Aliases": [],
-    "IconId": 20847
+    "IconId": 20847,
+    "Rare": true
   },
   {
     "Name": "Nibiru Chopper",
@@ -8818,7 +9165,8 @@
     "Aliases": [],
     "IconId": 20851,
     "MDT": -3,
-    "DA": 5
+    "DA": 5,
+    "Rare": true
   },
   {
     "Name": "Beheader",
@@ -8836,7 +9184,8 @@
     ],
     "Name2": "Beheader",
     "Aliases": [],
-    "IconId": 20853
+    "IconId": 20853,
+    "Rare": true
   },
   {
     "Name": "Beheader +1",
@@ -8854,7 +9203,8 @@
     ],
     "Name2": "Beheader +1",
     "Aliases": [],
-    "IconId": 20854
+    "IconId": 20854,
+    "Rare": true
   },
   {
     "Name": "Devivifier",
@@ -8869,7 +9219,8 @@
     ],
     "Name2": "Devivifier",
     "Aliases": [],
-    "IconId": 20855
+    "IconId": 20855,
+    "Rare": true
   },
   {
     "Name": "Phreatic Axe",
@@ -8884,7 +9235,8 @@
     ],
     "Name2": "Phreatic Axe",
     "Aliases": [],
-    "IconId": 20856
+    "IconId": 20856,
+    "Rare": true
   },
   {
     "Name": "Svarga",
@@ -8912,7 +9264,8 @@
     ],
     "Name2": "Lightreaver",
     "Aliases": [],
-    "IconId": 20858
+    "IconId": 20858,
+    "Rare": true
   },
   {
     "Name": "Homestead Labrys",
@@ -8926,7 +9279,8 @@
     "Aliases": [
       "Home. Labrys"
     ],
-    "IconId": 20859
+    "IconId": 20859,
+    "Rare": true
   },
   {
     "Name": "Minos",
@@ -8941,7 +9295,8 @@
     "Name2": "Minos",
     "Aliases": [],
     "IconId": 20860,
-    "Enmity": -10
+    "Enmity": -10,
+    "Rare": true
   },
   {
     "Name": "Qalgwer",
@@ -8956,7 +9311,8 @@
     "Name2": "Qalgwer",
     "Aliases": [],
     "IconId": 20861,
-    "PDT": -5
+    "PDT": -5,
+    "Rare": true
   },
   {
     "Name": "Lekboza",
@@ -8996,7 +9352,8 @@
     ],
     "Name2": "Castigation",
     "Aliases": [],
-    "IconId": 20864
+    "IconId": 20864,
+    "Rare": true
   },
   {
     "Name": "Dacnomania",
@@ -9011,7 +9368,8 @@
     "Name2": "Dacnomania",
     "Aliases": [],
     "IconId": 20887,
-    "Resist Paralyze": 50
+    "Resist Paralyze": 50,
+    "Rare": true
   },
   {
     "Name": "Misanthropy",
@@ -9027,7 +9385,8 @@
     "Name2": "Misanthropy",
     "Aliases": [],
     "IconId": 20889,
-    "Magic Damage": 180
+    "Magic Damage": 180,
+    "Rare": true
   },
   {
     "Name": "Brutality",
@@ -9074,7 +9433,8 @@
     "Name2": "Shukuyu's Scythe",
     "Aliases": [],
     "IconId": 20893,
-    "Fast Cast": 13
+    "Fast Cast": 13,
+    "Rare": true
   },
   {
     "Name": "Deacon Scythe",
@@ -9091,7 +9451,8 @@
     "Aliases": [],
     "IconId": 20894,
     "Magic Attack": 25,
-    "Magic Damage": 170
+    "Magic Damage": 170,
+    "Rare": true
   },
   {
     "Name": "Nibiru Sickle",
@@ -9152,7 +9513,8 @@
     "Name2": "Triska Scythe",
     "Aliases": [],
     "IconId": 20898,
-    "DA": 3
+    "DA": 3,
+    "Rare": true
   },
   {
     "Name": "Triska Scythe +1",
@@ -9167,7 +9529,8 @@
     "Name2": "Triska Scythe +1",
     "Aliases": [],
     "IconId": 20899,
-    "DA": 3
+    "DA": 3,
+    "Rare": true
   },
   {
     "Name": "Meekculler",
@@ -9184,7 +9547,8 @@
     "Name2": "Meekculler",
     "Aliases": [],
     "IconId": 20900,
-    "PDT": -4
+    "PDT": -4,
+    "Rare": true
   },
   {
     "Name": "Inanna",
@@ -9210,7 +9574,8 @@
     "Aliases": [
       "Home. Scythe"
     ],
-    "IconId": 20903
+    "IconId": 20903,
+    "Rare": true
   },
   {
     "Name": "Cronus",
@@ -9225,7 +9590,8 @@
     "Name2": "Cronus",
     "Aliases": [],
     "IconId": 20904,
-    "Enmity": -10
+    "Enmity": -10,
+    "Rare": true
   },
   {
     "Name": "Tajabit",
@@ -9239,7 +9605,8 @@
     ],
     "Name2": "Tajabit",
     "Aliases": [],
-    "IconId": 20905
+    "IconId": 20905,
+    "Rare": true
   },
   {
     "Name": "Vunetshelo",
@@ -9281,7 +9648,8 @@
     "Name2": "Anahera Scythe",
     "Aliases": [],
     "IconId": 20913,
-    "Magic Damage": 155
+    "Magic Damage": 155,
+    "Rare": true
   },
   {
     "Name": "Habile Mazrak",
@@ -9297,7 +9665,8 @@
     "Name2": "Habile Mazrak",
     "Aliases": [],
     "IconId": 20932,
-    "Enmity": -5
+    "Enmity": -5,
+    "Rare": true
   },
   {
     "Name": "Koresuke",
@@ -9345,7 +9714,8 @@
     ],
     "Name2": "Annealed Lance",
     "Aliases": [],
-    "IconId": 20938
+    "IconId": 20938,
+    "Rare": true
   },
   {
     "Name": "Nibiru Lance",
@@ -9407,7 +9777,8 @@
     "Name2": "Gae Derg",
     "Aliases": [],
     "IconId": 20942,
-    "Crit Rate": 5
+    "Crit Rate": 5,
+    "Rare": true
   },
   {
     "Name": "Gae Derg +1",
@@ -9423,7 +9794,8 @@
     "Name2": "Gae Derg +1",
     "Aliases": [],
     "IconId": 20943,
-    "Crit Rate": 5
+    "Crit Rate": 5,
+    "Rare": true
   },
   {
     "Name": "Pelagos Lance",
@@ -9436,7 +9808,8 @@
     ],
     "Name2": "Pelagos Lance",
     "Aliases": [],
-    "IconId": 20944
+    "IconId": 20944,
+    "Rare": true
   },
   {
     "Name": "Nativus Halberd",
@@ -9456,7 +9829,8 @@
     "Name2": "Nativus Halberd",
     "Aliases": [],
     "IconId": 20945,
-    "Enmity": 5
+    "Enmity": 5,
+    "Rare": true
   },
   {
     "Name": "Olyndicus",
@@ -9480,7 +9854,8 @@
     ],
     "Name2": "Homestead Lance",
     "Aliases": [],
-    "IconId": 20947
+    "IconId": 20947,
+    "Rare": true
   },
   {
     "Name": "Areadbhar",
@@ -9499,7 +9874,8 @@
       "Jump": {
         "DA": 3
       }
-    }
+    },
+    "Rare": true
   },
   {
     "Name": "Kumalo",
@@ -9540,7 +9916,8 @@
     ],
     "Name2": "Upukirex",
     "Aliases": [],
-    "IconId": 20963
+    "IconId": 20963,
+    "Rare": true
   },
   {
     "Name": "Ochu",
@@ -9598,7 +9975,8 @@
     "Aliases": [],
     "IconId": 20980,
     "MDT": -6,
-    "DA": 3
+    "DA": 3,
+    "Rare": true
   },
   {
     "Name": "Raicho +1",
@@ -9616,7 +9994,8 @@
     "Aliases": [],
     "IconId": 20981,
     "MDT": -7,
-    "DA": 3
+    "DA": 3,
+    "Rare": true
   },
   {
     "Name": "Shuhansadamune",
@@ -9632,7 +10011,8 @@
     "IconId": 20982,
     "Fast Cast": 5,
     "Enmity": 10,
-    "PDT": -3
+    "PDT": -3,
+    "Rare": true
   },
   {
     "Name": "Mijin",
@@ -9695,7 +10075,8 @@
     ],
     "Name2": "Achiuchikapu",
     "Aliases": [],
-    "IconId": 20986
+    "IconId": 20986,
+    "Rare": true
   },
   {
     "Name": "Tancho",
@@ -9714,7 +10095,8 @@
     "Name2": "Tancho",
     "Aliases": [],
     "IconId": 20987,
-    "SIRD": 30
+    "SIRD": 30,
+    "Rare": true
   },
   {
     "Name": "Tancho +1",
@@ -9733,7 +10115,8 @@
     "Name2": "Tancho +1",
     "Aliases": [],
     "IconId": 20988,
-    "SIRD": 35
+    "SIRD": 35,
+    "Rare": true
   },
   {
     "Name": "Izuna",
@@ -9762,7 +10145,8 @@
     "Name2": "Jushimatsu",
     "Aliases": [],
     "IconId": 20990,
-    "DT": -3
+    "DT": -3,
+    "Rare": true
   },
   {
     "Name": "Chidori",
@@ -9778,7 +10162,8 @@
     "Aliases": [],
     "IconId": 20991,
     "Fast Cast": 5,
-    "Magic Damage": 95
+    "Magic Damage": 95,
+    "Rare": true
   },
   {
     "Name": "Senkutanto",
@@ -9792,7 +10177,8 @@
     ],
     "Name2": "Senkutanto",
     "Aliases": [],
-    "IconId": 20993
+    "IconId": 20993,
+    "Rare": true
   },
   {
     "Name": "Shigi",
@@ -9808,7 +10194,8 @@
     "Aliases": [],
     "IconId": 20994,
     "Enmity": -10,
-    "Ninjutsu Recast (s)": -3
+    "Ninjutsu Recast (s)": -3,
+    "Rare": true
   },
   {
     "Name": "Isuka",
@@ -9851,7 +10238,8 @@
     ],
     "Name2": "Raimitsukane",
     "Aliases": [],
-    "IconId": 20997
+    "IconId": 20997,
+    "Rare": true
   },
   {
     "Name": "Umaru",
@@ -9881,7 +10269,8 @@
     "Name2": "Shishio",
     "Aliases": [],
     "IconId": 21022,
-    "PDT": -3
+    "PDT": -3,
+    "Rare": true
   },
   {
     "Name": "Himetsuruichimonji",
@@ -9924,7 +10313,8 @@
     ],
     "Name2": "Deacon Blade",
     "Aliases": [],
-    "IconId": 21028
+    "IconId": 21028,
+    "Rare": true
   },
   {
     "Name": "Norifusa",
@@ -9939,7 +10329,8 @@
     ],
     "Name2": "Norifusa",
     "Aliases": [],
-    "IconId": 21029
+    "IconId": 21029,
+    "Rare": true
   },
   {
     "Name": "Norifusa +1",
@@ -9954,7 +10345,8 @@
     ],
     "Name2": "Norifusa +1",
     "Aliases": [],
-    "IconId": 21030
+    "IconId": 21030,
+    "Rare": true
   },
   {
     "Name": "Sensui",
@@ -10011,7 +10403,8 @@
     "Aliases": [],
     "IconId": 21034,
     "PDT": -4,
-    "Resist Amnesia": 25
+    "Resist Amnesia": 25,
+    "Rare": true
   },
   {
     "Name": "Kunimune +1",
@@ -10026,7 +10419,8 @@
     "Aliases": [],
     "IconId": 21035,
     "PDT": -5,
-    "Resist Amnesia": 30
+    "Resist Amnesia": 30,
+    "Rare": true
   },
   {
     "Name": "Atakigiri",
@@ -10040,7 +10434,8 @@
     ],
     "Name2": "Atakigiri",
     "Aliases": [],
-    "IconId": 21036
+    "IconId": 21036,
+    "Rare": true
   },
   {
     "Name": "Nenekirimaru",
@@ -10065,7 +10460,8 @@
     ],
     "Name2": "Senkuto",
     "Aliases": [],
-    "IconId": 21038
+    "IconId": 21038,
+    "Rare": true
   },
   {
     "Name": "Kurikaranotachi",
@@ -10078,7 +10474,8 @@
     "Name2": "Kurikaranotachi",
     "Aliases": [],
     "IconId": 21039,
-    "Enmity": -10
+    "Enmity": -10,
+    "Rare": true
   },
   {
     "Name": "Shokudaikiri-Mitsutada",
@@ -10119,7 +10516,8 @@
     ],
     "Name2": "Anahera Blade",
     "Aliases": [],
-    "IconId": 21049
+    "IconId": 21049,
+    "Rare": true
   },
   {
     "Name": "Tsurumaru",
@@ -10133,7 +10531,8 @@
     ],
     "Name2": "Tsurumaru",
     "Aliases": [],
-    "IconId": 21052
+    "IconId": 21052,
+    "Rare": true
   },
   {
     "Name": "Nodal Wand",
@@ -10146,7 +10545,8 @@
     "Name2": "Nodal Wand",
     "Aliases": [],
     "IconId": 21069,
-    "Magic Damage": 155
+    "Magic Damage": 155,
+    "Rare": true
   },
   {
     "Name": "Cath Palug Hammer",
@@ -10170,7 +10570,8 @@
     "IconId": 21071,
     "Fast Cast": 7,
     "Magic Attack": 18,
-    "Magic Damage": 232
+    "Magic Damage": 232,
+    "Rare": true
   },
   {
     "Name": "Gada",
@@ -10221,7 +10622,8 @@
     "Light Resist": 20,
     "Conserve MP": 11,
     "Magic Attack": 16,
-    "Magic Damage": 124
+    "Magic Damage": 124,
+    "Rare": true
   },
   {
     "Name": "Septoptic +1",
@@ -10249,7 +10651,8 @@
     "Light Resist": 25,
     "Conserve MP": 11,
     "Magic Attack": 16,
-    "Magic Damage": 124
+    "Magic Damage": 124,
+    "Rare": true
   },
   {
     "Name": "Sucellus",
@@ -10271,7 +10674,8 @@
     "Fast Cast": 5,
     "Conserve MP": 5,
     "Magic Attack": 16,
-    "Magic Damage": 124
+    "Magic Damage": 124,
+    "Rare": true
   },
   {
     "Name": "Queller Rod",
@@ -10372,7 +10776,8 @@
     ],
     "Name2": "Loxotic Mace",
     "Aliases": [],
-    "IconId": 21090
+    "IconId": 21090,
+    "Rare": true
   },
   {
     "Name": "Nibiru Cudgel",
@@ -10463,7 +10868,8 @@
     "Name2": "Magesmasher",
     "Aliases": [],
     "IconId": 21099,
-    "Magic Damage": 110
+    "Magic Damage": 110,
+    "Rare": true
   },
   {
     "Name": "Herkuleskeule",
@@ -10481,7 +10887,8 @@
     "Aliases": [],
     "IconId": 21101,
     "Enmity": 5,
-    "PDT": -3
+    "PDT": -3,
+    "Rare": true
   },
   {
     "Name": "Vadose Rod",
@@ -10503,7 +10910,8 @@
     "Cure Potency": 16,
     "Magic Attack": 16,
     "Magic Damage": 124,
-    "Healing Magic Spellcasting Time%": -5
+    "Healing Magic Spellcasting Time%": -5,
+    "Rare": true
   },
   {
     "Name": "Eosuchus Club",
@@ -10540,7 +10948,8 @@
     "Name2": "Eosuchus Club",
     "Aliases": [],
     "IconId": 21104,
-    "Magic Damage": 100
+    "Magic Damage": 100,
+    "Rare": true
   },
   {
     "Name": "Nehushtan",
@@ -10581,7 +10990,8 @@
     "Aliases": [],
     "IconId": 21109,
     "Magic Attack": 16,
-    "Magic Damage": 124
+    "Magic Damage": 124,
+    "Rare": true
   },
   {
     "Name": "Bolelabunga",
@@ -10606,7 +11016,8 @@
     "Regen Potency": 10,
     "Regen": 1,
     "Magic Attack": 16,
-    "Magic Damage": 124
+    "Magic Damage": 124,
+    "Rare": true
   },
   {
     "Name": "Gabaxorea",
@@ -10665,7 +11076,8 @@
     "Aliases": [],
     "IconId": 21116,
     "Magic Attack": 16,
-    "Magic Damage": 124
+    "Magic Damage": 124,
+    "Rare": true
   },
   {
     "Name": "Mes'yohi Rod",
@@ -10685,7 +11097,8 @@
     "Aliases": [],
     "IconId": 21122,
     "Magic Attack": 16,
-    "Magic Damage": 124
+    "Magic Damage": 124,
+    "Rare": true
   },
   {
     "Name": "Exemplar",
@@ -10708,7 +11121,8 @@
     "Aliases": [],
     "IconId": 21145,
     "Magic Attack": 28,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Rare": true
   },
   {
     "Name": "Serenity",
@@ -10792,7 +11206,8 @@
     "Aliases": [],
     "IconId": 21152,
     "Magic Attack": 30,
-    "Magic Damage": 226
+    "Magic Damage": 226,
+    "Rare": true
   },
   {
     "Name": "Marquetry Staff",
@@ -10806,7 +11221,8 @@
     ],
     "Name2": "Marquetry Staff",
     "Aliases": [],
-    "IconId": 21155
+    "IconId": 21155,
+    "Rare": true
   },
   {
     "Name": "Nibiru Staff",
@@ -10901,7 +11317,8 @@
     "IconId": 21159,
     "Fast Cast": 2,
     "Magic Attack": 28,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Rare": true
   },
   {
     "Name": "Mindmelter",
@@ -10919,7 +11336,8 @@
     "Aliases": [],
     "IconId": 21161,
     "Magic Attack": 28,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Rare": true
   },
   {
     "Name": "Pouwhenua",
@@ -10943,7 +11361,8 @@
       "Light": {
         "Regen": 2
       }
-    }
+    },
+    "Rare": true
   },
   {
     "Name": "Pouwhenua +1",
@@ -10967,7 +11386,8 @@
       "Light": {
         "Regen": 3
       }
-    }
+    },
+    "Rare": true
   },
   {
     "Name": "Ababinili",
@@ -10986,7 +11406,8 @@
     "Healing Magic Skill": 10,
     "Magic Attack": 24,
     "Magic Damage": 186,
-    "Cure Spellcasting Time%": -10
+    "Cure Spellcasting Time%": -10,
+    "Rare": true
   },
   {
     "Name": "Ababinili +1",
@@ -11005,7 +11426,8 @@
     "Healing Magic Skill": 11,
     "Magic Attack": 24,
     "Magic Damage": 186,
-    "Cure Spellcasting Time%": -11
+    "Cure Spellcasting Time%": -11,
+    "Rare": true
   },
   {
     "Name": "Staccato Staff",
@@ -11032,7 +11454,8 @@
     "IconId": 21166,
     "Conserve MP": 3,
     "Magic Attack": 28,
-    "Magic Damage": 200
+    "Magic Damage": 200,
+    "Rare": true
   },
   {
     "Name": "Frazil Staff",
@@ -11046,7 +11469,8 @@
     ],
     "Name2": "Frazil Staff",
     "Aliases": [],
-    "IconId": 21167
+    "IconId": 21167,
+    "Rare": true
   },
   {
     "Name": "Ungeri Staff",
@@ -11071,7 +11495,8 @@
     "Aliases": [],
     "IconId": 21168,
     "Enmity": 5,
-    "PDT": -7
+    "PDT": -7,
+    "Rare": true
   },
   {
     "Name": "Keraunos",
@@ -11109,7 +11534,8 @@
     ],
     "Name2": "Nilgal Pole",
     "Aliases": [],
-    "IconId": 21170
+    "IconId": 21170,
+    "Rare": true
   },
   {
     "Name": "Homestead Staff",
@@ -11127,7 +11553,8 @@
     "Aliases": [],
     "IconId": 21171,
     "Magic Attack": 28,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Rare": true
   },
   {
     "Name": "Homestead Scepter",
@@ -11142,7 +11569,8 @@
     "Aliases": [
       "Home. Scepter"
     ],
-    "IconId": 21172
+    "IconId": 21172,
+    "Rare": true
   },
   {
     "Name": "Kaladanda",
@@ -11160,7 +11588,8 @@
     "IconId": 21173,
     "Enmity": -10,
     "Magic Attack": 20,
-    "Magic Damage": 224
+    "Magic Damage": 224,
+    "Rare": true
   },
   {
     "Name": "Gridarvor",
@@ -11175,7 +11604,8 @@
     ],
     "Name2": "Gridarvor",
     "Aliases": [],
-    "IconId": 21174
+    "IconId": 21174,
+    "Rare": true
   },
   {
     "Name": "Coeus",
@@ -11192,7 +11622,8 @@
     "IconId": 21175,
     "Enmity": -10,
     "Magic Attack": 24,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Rare": true
   },
   {
     "Name": "Ngqoqwanb",
@@ -11215,7 +11646,8 @@
     "IconId": 21176,
     "Magic Attack": 18,
     "Magic Damage": 207,
-    "Elemental Magic Recast%": -3
+    "Elemental Magic Recast%": -3,
+    "Rare": true
   },
   {
     "Name": "Twebuliij",
@@ -11311,7 +11743,8 @@
     "IconId": 21181,
     "Conserve MP": 5,
     "Magic Attack": 28,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Rare": true
   },
   {
     "Name": "Arasy Sainti",
@@ -11409,7 +11842,8 @@
     ],
     "Name2": "Voluspa Knuckles",
     "Aliases": [],
-    "IconId": 21510
+    "IconId": 21510,
+    "Rare": true
   },
   {
     "Name": "Hepatizon Baghnakhs",
@@ -11517,7 +11951,8 @@
     ],
     "Name2": "Tokko Knuckles",
     "Aliases": [],
-    "IconId": 21515
+    "IconId": 21515,
+    "Rare": true
   },
   {
     "Name": "Ajja Knuckles",
@@ -11539,7 +11974,8 @@
     ],
     "Name2": "Ajja Knuckles",
     "Aliases": [],
-    "IconId": 21516
+    "IconId": 21516,
+    "Rare": true
   },
   {
     "Name": "Eletta Knuckles",
@@ -11562,7 +11998,8 @@
     ],
     "Name2": "Eletta Knuckles",
     "Aliases": [],
-    "IconId": 21517
+    "IconId": 21517,
+    "Rare": true
   },
   {
     "Name": "Kaja Knuckles",
@@ -11588,7 +12025,8 @@
     ],
     "Name2": "Kaja Knuckles",
     "Aliases": [],
-    "IconId": 21518
+    "IconId": 21518,
+    "Rare": true
   },
   {
     "Name": "Melee Fists",
@@ -11667,7 +12105,8 @@
     ],
     "Name2": "Premium Heart",
     "Aliases": [],
-    "IconId": 21529
+    "IconId": 21529,
+    "Rare": true
   },
   {
     "Name": "Prime Fists",
@@ -11680,7 +12119,8 @@
     ],
     "Name2": "Prime Fists",
     "Aliases": [],
-    "IconId": 21531
+    "IconId": 21531,
+    "Rare": true
   },
   {
     "Name": "Dathaba Claws",
@@ -11699,7 +12139,8 @@
     ],
     "Name2": "Dathaba Claws",
     "Aliases": [],
-    "IconId": 21539
+    "IconId": 21539,
+    "Rare": true
   },
   {
     "Name": "Premium Hearts",
@@ -11714,7 +12155,8 @@
     ],
     "Name2": "Premium Hearts",
     "Aliases": [],
-    "IconId": 21541
+    "IconId": 21541,
+    "Rare": true
   },
   {
     "Name": "Arasy Knife",
@@ -11858,7 +12300,8 @@
     ],
     "Name2": "Tokko Knife",
     "Aliases": [],
-    "IconId": 21561
+    "IconId": 21561,
+    "Rare": true
   },
   {
     "Name": "Ajja Knife",
@@ -11880,7 +12323,8 @@
     ],
     "Name2": "Ajja Knife",
     "Aliases": [],
-    "IconId": 21562
+    "IconId": 21562,
+    "Rare": true
   },
   {
     "Name": "Eletta Knife",
@@ -11905,7 +12349,8 @@
     "Aliases": [],
     "IconId": 21563,
     "Magic Attack": 10,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Rare": true
   },
   {
     "Name": "Kaja Knife",
@@ -11933,7 +12378,8 @@
     "Aliases": [],
     "IconId": 21564,
     "Magic Attack": 13,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Rare": true
   },
   {
     "Name": "Voluspa Knife",
@@ -11956,7 +12402,8 @@
     ],
     "Name2": "Voluspa Knife",
     "Aliases": [],
-    "IconId": 21566
+    "IconId": 21566,
+    "Rare": true
   },
   {
     "Name": "Chocobo Knife",
@@ -11979,7 +12426,8 @@
     "Name2": "Chocobo Knife",
     "Aliases": [],
     "IconId": 21592,
-    "Resist Slow": 90
+    "Resist Slow": 90,
+    "Rare": true
   },
   {
     "Name": "Assassin's Knife",
@@ -12151,7 +12599,8 @@
     ],
     "Name2": "Prime Dagger",
     "Aliases": [],
-    "IconId": 21586
+    "IconId": 21586,
+    "Rare": true
   },
   {
     "Name": "Dathaba Knife",
@@ -12175,7 +12624,8 @@
     ],
     "Name2": "Dathaba Knife",
     "Aliases": [],
-    "IconId": 21591
+    "IconId": 21591,
+    "Rare": true
   },
   {
     "Name": "Save The Queen III",
@@ -12192,7 +12642,8 @@
     "Aliases": [],
     "IconId": 21641,
     "Cure Potency II": 20,
-    "Enmity": 10
+    "Enmity": 10,
+    "Rare": true
   },
   {
     "Name": "Arasy Sword",
@@ -12384,7 +12835,8 @@
     ],
     "Name2": "Tokko Sword",
     "Aliases": [],
-    "IconId": 21617
+    "IconId": 21617,
+    "Rare": true
   },
   {
     "Name": "Ajja Sword",
@@ -12410,7 +12862,8 @@
     ],
     "Name2": "Ajja Sword",
     "Aliases": [],
-    "IconId": 21618
+    "IconId": 21618,
+    "Rare": true
   },
   {
     "Name": "Eletta Sword",
@@ -12439,7 +12892,8 @@
     "Aliases": [],
     "IconId": 21619,
     "Magic Attack": 10,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Rare": true
   },
   {
     "Name": "Kaja Sword",
@@ -12471,7 +12925,8 @@
     "Aliases": [],
     "IconId": 21620,
     "Magic Attack": 13,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Rare": true
   },
   {
     "Name": "Voluspa Sword",
@@ -12489,7 +12944,8 @@
     ],
     "Name2": "Voluspa Sword",
     "Aliases": [],
-    "IconId": 21622
+    "IconId": 21622,
+    "Rare": true
   },
   {
     "Name": "Duelist's Sword",
@@ -12637,7 +13093,8 @@
     "IconId": 21635,
     "Fast Cast": 8,
     "Refresh": 1,
-    "Resist All Status": 10
+    "Resist All Status": 10,
+    "Rare": true
   },
   {
     "Name": "Prime Sword",
@@ -12651,7 +13108,8 @@
     ],
     "Name2": "Prime Sword",
     "Aliases": [],
-    "IconId": 21642
+    "IconId": 21642,
+    "Rare": true
   },
   {
     "Name": "Dathaba Hanger",
@@ -12667,7 +13125,8 @@
     ],
     "Name2": "Dathaba Hanger",
     "Aliases": [],
-    "IconId": 21647
+    "IconId": 21647,
+    "Rare": true
   },
   {
     "Name": "Dathaba Sword",
@@ -12682,7 +13141,8 @@
     ],
     "Name2": "Dathaba Sword",
     "Aliases": [],
-    "IconId": 21648
+    "IconId": 21648,
+    "Rare": true
   },
   {
     "Name": "Prime Blade",
@@ -12697,7 +13157,8 @@
     ],
     "Name2": "Prime Blade",
     "Aliases": [],
-    "IconId": 21650
+    "IconId": 21650,
+    "Rare": true
   },
   {
     "Name": "Arasy Claymore",
@@ -12841,7 +13302,8 @@
     ],
     "Name2": "Zantetsuken X",
     "Aliases": [],
-    "IconId": 21664
+    "IconId": 21664,
+    "Rare": true
   },
   {
     "Name": "Voluspa Blade",
@@ -12854,7 +13316,8 @@
     ],
     "Name2": "Voluspa Blade",
     "Aliases": [],
-    "IconId": 21665
+    "IconId": 21665,
+    "Rare": true
   },
   {
     "Name": "Futhark Claymore",
@@ -12905,7 +13368,8 @@
     ],
     "Name2": "Tokko Claymore",
     "Aliases": [],
-    "IconId": 21670
+    "IconId": 21670,
+    "Rare": true
   },
   {
     "Name": "Ajja Claymore",
@@ -12922,7 +13386,8 @@
     ],
     "Name2": "Ajja Claymore",
     "Aliases": [],
-    "IconId": 21671
+    "IconId": 21671,
+    "Rare": true
   },
   {
     "Name": "Eletta Claymore",
@@ -12942,7 +13407,8 @@
     "Aliases": [],
     "IconId": 21672,
     "Magic Attack": 10,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Rare": true
   },
   {
     "Name": "Kaja Claymore",
@@ -12965,7 +13431,8 @@
     "Aliases": [],
     "IconId": 21673,
     "Magic Attack": 18,
-    "Magic Damage": 226
+    "Magic Damage": 226,
+    "Rare": true
   },
   {
     "Name": "Brave Blade III",
@@ -12983,7 +13450,8 @@
     ],
     "Name2": "Brave Blade III",
     "Aliases": [],
-    "IconId": 21677
+    "IconId": 21677,
+    "Rare": true
   },
   {
     "Name": "Zulfiqar",
@@ -13018,7 +13486,8 @@
     "Aliases": [],
     "IconId": 21687,
     "Enmity": 9,
-    "DT": -3
+    "DT": -3,
+    "Rare": true
   },
   {
     "Name": "Montante",
@@ -13037,7 +13506,8 @@
     "Name2": "Montante",
     "Aliases": [],
     "IconId": 21688,
-    "TA": 5
+    "TA": 5,
+    "Rare": true
   },
   {
     "Name": "Ushenzi",
@@ -13057,7 +13527,8 @@
     "Aliases": [],
     "IconId": 21690,
     "Refresh": 1,
-    "Cure Potency": 10
+    "Cure Potency": 10,
+    "Rare": true
   },
   {
     "Name": "Ushenzi +1",
@@ -13077,7 +13548,8 @@
     "Aliases": [],
     "IconId": 21691,
     "Refresh": 2,
-    "Cure Potency": 10
+    "Cure Potency": 10,
+    "Rare": true
   },
   {
     "Name": "Nullis",
@@ -13093,7 +13565,8 @@
     ],
     "Name2": "Nullis",
     "Aliases": [],
-    "IconId": 21695
+    "IconId": 21695,
+    "Rare": true
   },
   {
     "Name": "Nullis +1",
@@ -13109,7 +13582,8 @@
     ],
     "Name2": "Nullis +1",
     "Aliases": [],
-    "IconId": 21696
+    "IconId": 21696,
+    "Rare": true
   },
   {
     "Name": "Humility",
@@ -13215,7 +13689,8 @@
     ],
     "Name2": "Kladenets",
     "Aliases": [],
-    "IconId": 21702
+    "IconId": 21702,
+    "Rare": true
   },
   {
     "Name": "Kladenets +1",
@@ -13232,7 +13707,8 @@
     ],
     "Name2": "Kladenets +1",
     "Aliases": [],
-    "IconId": 21703
+    "IconId": 21703,
+    "Rare": true
   },
   {
     "Name": "Arasy Tabar",
@@ -13363,7 +13839,8 @@
     ],
     "Name2": "Voluspa Axe",
     "Aliases": [],
-    "IconId": 21712
+    "IconId": 21712,
+    "Rare": true
   },
   {
     "Name": "Monster Axe",
@@ -13411,7 +13888,8 @@
     ],
     "Name2": "Tokko Axe",
     "Aliases": [],
-    "IconId": 21718
+    "IconId": 21718,
+    "Rare": true
   },
   {
     "Name": "Ajja Axe",
@@ -13429,7 +13907,8 @@
     ],
     "Name2": "Ajja Axe",
     "Aliases": [],
-    "IconId": 21719
+    "IconId": 21719,
+    "Rare": true
   },
   {
     "Name": "Eletta Axe",
@@ -13450,7 +13929,8 @@
     "Aliases": [],
     "IconId": 21720,
     "Magic Attack": 10,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Rare": true
   },
   {
     "Name": "Kaja Axe",
@@ -13474,7 +13954,8 @@
     "Aliases": [],
     "IconId": 21721,
     "Magic Attack": 13,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Rare": true
   },
   {
     "Name": "Malefic Axe",
@@ -13488,7 +13969,8 @@
     ],
     "Name2": "Malefic Axe",
     "Aliases": [],
-    "IconId": 21725
+    "IconId": 21725,
+    "Rare": true
   },
   {
     "Name": "Prime Pickaxe",
@@ -13500,7 +13982,8 @@
     ],
     "Name2": "Prime Pickaxe",
     "Aliases": [],
-    "IconId": 21726
+    "IconId": 21726,
+    "Rare": true
   },
   {
     "Name": "Dathaba Axe",
@@ -13516,7 +13999,8 @@
     ],
     "Name2": "Dathaba Axe",
     "Aliases": [],
-    "IconId": 21731
+    "IconId": 21731,
+    "Rare": true
   },
   {
     "Name": "Demonic Axe",
@@ -13530,7 +14014,8 @@
     ],
     "Name2": "Demonic Axe",
     "Aliases": [],
-    "IconId": 21741
+    "IconId": 21741,
+    "Rare": true
   },
   {
     "Name": "Digirbalag",
@@ -13565,7 +14050,8 @@
     "Aliases": [],
     "IconId": 21747,
     "Enmity": 6,
-    "PDT": -4
+    "PDT": -4,
+    "Rare": true
   },
   {
     "Name": "Habilitator",
@@ -13582,7 +14068,8 @@
     "Name2": "Habilitator",
     "Aliases": [],
     "IconId": 21748,
-    "PDT": -2
+    "PDT": -2,
+    "Rare": true
   },
   {
     "Name": "Habilitator +1",
@@ -13599,7 +14086,8 @@
     "Name2": "Habilitator +1",
     "Aliases": [],
     "IconId": 21749,
-    "PDT": -3
+    "PDT": -3,
+    "Rare": true
   },
   {
     "Name": "Aganoshe",
@@ -13630,7 +14118,8 @@
     ],
     "Name2": "Hodadenon",
     "Aliases": [],
-    "IconId": 21755
+    "IconId": 21755,
+    "Rare": true
   },
   {
     "Name": "Arasy Axe",
@@ -13680,7 +14169,8 @@
     ],
     "Name2": "Drastic Axe",
     "Aliases": [],
-    "IconId": 21789
+    "IconId": 21789,
+    "Rare": true
   },
   {
     "Name": "Hepatizon Axe",
@@ -13773,7 +14263,8 @@
     ],
     "Name2": "Voluspa Chopper",
     "Aliases": [],
-    "IconId": 21769
+    "IconId": 21769,
+    "Rare": true
   },
   {
     "Name": "Warrior's Chopper",
@@ -13819,7 +14310,8 @@
     ],
     "Name2": "Tokko Chopper",
     "Aliases": [],
-    "IconId": 21775
+    "IconId": 21775,
+    "Rare": true
   },
   {
     "Name": "Ajja Chopper",
@@ -13835,7 +14327,8 @@
     ],
     "Name2": "Ajja Chopper",
     "Aliases": [],
-    "IconId": 21776
+    "IconId": 21776,
+    "Rare": true
   },
   {
     "Name": "Eletta Chopper",
@@ -13852,7 +14345,8 @@
     ],
     "Name2": "Eletta Chopper",
     "Aliases": [],
-    "IconId": 21777
+    "IconId": 21777,
+    "Rare": true
   },
   {
     "Name": "Kaja Chopper",
@@ -13872,7 +14366,8 @@
     ],
     "Name2": "Kaja Chopper",
     "Aliases": [],
-    "IconId": 21778
+    "IconId": 21778,
+    "Rare": true
   },
   {
     "Name": "Prime Great Axe",
@@ -13884,7 +14379,8 @@
     ],
     "Name2": "Prime Great Axe",
     "Aliases": [],
-    "IconId": 21781
+    "IconId": 21781,
+    "Rare": true
   },
   {
     "Name": "Dathaba Voulge",
@@ -13898,7 +14394,8 @@
     ],
     "Name2": "Dathaba Voulge",
     "Aliases": [],
-    "IconId": 21788
+    "IconId": 21788,
+    "Rare": true
   },
   {
     "Name": "Obschine",
@@ -13935,7 +14432,8 @@
     "Aliases": [],
     "IconId": 21805,
     "Magic Attack": 25,
-    "Magic Damage": 186
+    "Magic Damage": 186,
+    "Rare": true
   },
   {
     "Name": "Arasy Scythe",
@@ -13984,7 +14482,8 @@
     ],
     "Name2": "Final Sickle",
     "Aliases": [],
-    "IconId": 21842
+    "IconId": 21842,
+    "Rare": true
   },
   {
     "Name": "Maliya Sickle",
@@ -14053,7 +14552,8 @@
     ],
     "Name2": "Voluspa Scythe",
     "Aliases": [],
-    "IconId": 21822
+    "IconId": 21822,
+    "Rare": true
   },
   {
     "Name": "Abyss Scythe",
@@ -14119,7 +14619,8 @@
     ],
     "Name2": "Tokko Scythe",
     "Aliases": [],
-    "IconId": 21826
+    "IconId": 21826,
+    "Rare": true
   },
   {
     "Name": "Ajja Scythe",
@@ -14136,7 +14637,8 @@
     ],
     "Name2": "Ajja Scythe",
     "Aliases": [],
-    "IconId": 21827
+    "IconId": 21827,
+    "Rare": true
   },
   {
     "Name": "Eletta Scythe",
@@ -14156,7 +14658,8 @@
     "Aliases": [],
     "IconId": 21828,
     "Magic Attack": 10,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Rare": true
   },
   {
     "Name": "Kaja Scythe",
@@ -14179,7 +14682,8 @@
     "Aliases": [],
     "IconId": 21829,
     "Magic Attack": 18,
-    "Magic Damage": 226
+    "Magic Damage": 226,
+    "Rare": true
   },
   {
     "Name": "Ligeia Scythe",
@@ -14197,7 +14701,8 @@
     "Name2": "Ligeia Scythe",
     "Aliases": [],
     "IconId": 21831,
-    "Wind Resist": 28
+    "Wind Resist": 28,
+    "Rare": true
   },
   {
     "Name": "Prime Scythe",
@@ -14209,7 +14714,8 @@
     ],
     "Name2": "Prime Scythe",
     "Aliases": [],
-    "IconId": 21833
+    "IconId": 21833,
+    "Rare": true
   },
   {
     "Name": "Dathaba Sickle",
@@ -14224,7 +14730,8 @@
     ],
     "Name2": "Dathaba Sickle",
     "Aliases": [],
-    "IconId": 21841
+    "IconId": 21841,
+    "Rare": true
   },
   {
     "Name": "Reienkyo",
@@ -14256,7 +14763,8 @@
     "Name2": "Lembing",
     "Aliases": [],
     "IconId": 21855,
-    "DT": -2
+    "DT": -2,
+    "Rare": true
   },
   {
     "Name": "Geirrothr",
@@ -14273,7 +14781,8 @@
     ],
     "Name2": "Geirrothr",
     "Aliases": [],
-    "IconId": 21856
+    "IconId": 21856,
+    "Rare": true
   },
   {
     "Name": "Voluspa Lance",
@@ -14285,7 +14794,8 @@
     ],
     "Name2": "Voluspa Lance",
     "Aliases": [],
-    "IconId": 21864
+    "IconId": 21864,
+    "Rare": true
   },
   {
     "Name": "Arasy Lance",
@@ -14444,7 +14954,8 @@
     ],
     "Name2": "Tokko Lance",
     "Aliases": [],
-    "IconId": 21879
+    "IconId": 21879,
+    "Rare": true
   },
   {
     "Name": "Ajja Lance",
@@ -14461,7 +14972,8 @@
     ],
     "Name2": "Ajja Lance",
     "Aliases": [],
-    "IconId": 21880
+    "IconId": 21880,
+    "Rare": true
   },
   {
     "Name": "Eletta Lance",
@@ -14481,7 +14993,8 @@
     "Aliases": [],
     "IconId": 21881,
     "Magic Attack": 10,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Rare": true
   },
   {
     "Name": "Kaja Lance",
@@ -14504,7 +15017,8 @@
     "Aliases": [],
     "IconId": 21882,
     "Magic Attack": 18,
-    "Magic Damage": 226
+    "Magic Damage": 226,
+    "Rare": true
   },
   {
     "Name": "Hebo's Spear",
@@ -14519,7 +15033,8 @@
     ],
     "Name2": "Hebo's Spear",
     "Aliases": [],
-    "IconId": 21893
+    "IconId": 21893,
+    "Rare": true
   },
   {
     "Name": "Prime Lance",
@@ -14531,7 +15046,8 @@
     ],
     "Name2": "Prime Lance",
     "Aliases": [],
-    "IconId": 21887
+    "IconId": 21887,
+    "Rare": true
   },
   {
     "Name": "Dathaba Spear",
@@ -14547,7 +15063,8 @@
     ],
     "Name2": "Dathaba Spear",
     "Aliases": [],
-    "IconId": 21892
+    "IconId": 21892,
+    "Rare": true
   },
   {
     "Name": "Kanaria",
@@ -14583,7 +15100,8 @@
     ],
     "Name2": "Taka",
     "Aliases": [],
-    "IconId": 21905
+    "IconId": 21905,
+    "Rare": true
   },
   {
     "Name": "Yoshikiri",
@@ -14633,7 +15151,8 @@
     ],
     "Name2": "Voluspa Katana",
     "Aliases": [],
-    "IconId": 21912
+    "IconId": 21912,
+    "Rare": true
   },
   {
     "Name": "Koga Shinobi-Gatana",
@@ -14685,7 +15204,8 @@
     ],
     "Name2": "Tokko Katana",
     "Aliases": [],
-    "IconId": 21918
+    "IconId": 21918,
+    "Rare": true
   },
   {
     "Name": "Ajja Katana",
@@ -14699,7 +15219,8 @@
     ],
     "Name2": "Ajja Katana",
     "Aliases": [],
-    "IconId": 21919
+    "IconId": 21919,
+    "Rare": true
   },
   {
     "Name": "Eletta Katana",
@@ -14717,7 +15238,8 @@
     "Aliases": [],
     "IconId": 21920,
     "Magic Attack": 10,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Rare": true
   },
   {
     "Name": "Kaja Katana",
@@ -14738,7 +15260,8 @@
     "Aliases": [],
     "IconId": 21921,
     "Magic Attack": 13,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Rare": true
   },
   {
     "Name": "Genshitanto",
@@ -14750,7 +15273,8 @@
     ],
     "Name2": "Genshitanto",
     "Aliases": [],
-    "IconId": 21928
+    "IconId": 21928,
+    "Rare": true
   },
   {
     "Name": "Dathaba Blade",
@@ -14763,7 +15287,8 @@
     ],
     "Name2": "Dathaba Blade",
     "Aliases": [],
-    "IconId": 21935
+    "IconId": 21935,
+    "Rare": true
   },
   {
     "Name": "Zanmato +2",
@@ -14777,7 +15302,8 @@
     ],
     "Name2": "Zanmato +2",
     "Aliases": [],
-    "IconId": 21980
+    "IconId": 21980,
+    "Rare": true
   },
   {
     "Name": "Mutsu-No-Kami Yoshiyuki",
@@ -14795,7 +15321,8 @@
     "Aliases": [
       "Mutsu. Yoshi."
     ],
-    "IconId": 21981
+    "IconId": 21981,
+    "Rare": true
   },
   {
     "Name": "Ashijiro No Tachi",
@@ -14904,7 +15431,8 @@
     ],
     "Name2": "Tokko Tachi",
     "Aliases": [],
-    "IconId": 21971
+    "IconId": 21971,
+    "Rare": true
   },
   {
     "Name": "Ajja Tachi",
@@ -14919,7 +15447,8 @@
     ],
     "Name2": "Ajja Tachi",
     "Aliases": [],
-    "IconId": 21972
+    "IconId": 21972,
+    "Rare": true
   },
   {
     "Name": "Eletta Tachi",
@@ -14935,7 +15464,8 @@
     ],
     "Name2": "Eletta Tachi",
     "Aliases": [],
-    "IconId": 21973
+    "IconId": 21973,
+    "Rare": true
   },
   {
     "Name": "Kaja Tachi",
@@ -14954,7 +15484,8 @@
     ],
     "Name2": "Kaja Tachi",
     "Aliases": [],
-    "IconId": 21974
+    "IconId": 21974,
+    "Rare": true
   },
   {
     "Name": "Voluspa Tachi",
@@ -14966,7 +15497,8 @@
     ],
     "Name2": "Voluspa Tachi",
     "Aliases": [],
-    "IconId": 21976
+    "IconId": 21976,
+    "Rare": true
   },
   {
     "Name": "Genshito",
@@ -14978,7 +15510,8 @@
     ],
     "Name2": "Genshito",
     "Aliases": [],
-    "IconId": 21982
+    "IconId": 21982,
+    "Rare": true
   },
   {
     "Name": "Dathaba Tachi",
@@ -14992,7 +15525,8 @@
     ],
     "Name2": "Dathaba Tachi",
     "Aliases": [],
-    "IconId": 21990
+    "IconId": 21990,
+    "Rare": true
   },
   {
     "Name": "Dathaba Wand",
@@ -15014,7 +15548,8 @@
     "Aliases": [],
     "IconId": 21992,
     "Magic Attack": 16,
-    "Magic Damage": 124
+    "Magic Damage": 124,
+    "Rare": true
   },
   {
     "Name": "Prime Maul",
@@ -15027,7 +15562,8 @@
     ],
     "Name2": "Prime Maul",
     "Aliases": [],
-    "IconId": 21999
+    "IconId": 21999,
+    "Rare": true
   },
   {
     "Name": "Voluspa Hammer",
@@ -15040,7 +15576,8 @@
     ],
     "Name2": "Voluspa Hammer",
     "Aliases": [],
-    "IconId": 22006
+    "IconId": 22006,
+    "Rare": true
   },
   {
     "Name": "Arasy Rod",
@@ -15228,7 +15765,8 @@
     ],
     "Name2": "Tokko Rod",
     "Aliases": [],
-    "IconId": 22027
+    "IconId": 22027,
+    "Rare": true
   },
   {
     "Name": "Ajja Rod",
@@ -15248,7 +15786,8 @@
     ],
     "Name2": "Ajja Rod",
     "Aliases": [],
-    "IconId": 22028
+    "IconId": 22028,
+    "Rare": true
   },
   {
     "Name": "Eletta Rod",
@@ -15270,7 +15809,8 @@
     "Aliases": [],
     "IconId": 22029,
     "Magic Attack": 15,
-    "Magic Damage": 232
+    "Magic Damage": 232,
+    "Rare": true
   },
   {
     "Name": "Kaja Rod",
@@ -15295,7 +15835,8 @@
     "Aliases": [],
     "IconId": 22030,
     "Magic Attack": 18,
-    "Magic Damage": 232
+    "Magic Damage": 232,
+    "Rare": true
   },
   {
     "Name": "Cleric's Wand",
@@ -15432,7 +15973,8 @@
     "Fast Cast": 7,
     "Enhancing Magic Duration": 10,
     "Magic Attack": 28,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Rare": true
   },
   {
     "Name": "Contemplator",
@@ -15456,7 +15998,8 @@
     "IconId": 22057,
     "Refresh": 1,
     "Magic Attack": 48,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Rare": true
   },
   {
     "Name": "Contemplator +1",
@@ -15480,7 +16023,8 @@
     "IconId": 22058,
     "Refresh": 2,
     "Magic Attack": 49,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Rare": true
   },
   {
     "Name": "Arasy Staff",
@@ -15669,7 +16213,8 @@
     ],
     "Name2": "Tokko Staff",
     "Aliases": [],
-    "IconId": 22082
+    "IconId": 22082,
+    "Rare": true
   },
   {
     "Name": "Ajja Staff",
@@ -15692,7 +16237,8 @@
     ],
     "Name2": "Ajja Staff",
     "Aliases": [],
-    "IconId": 22083
+    "IconId": 22083,
+    "Rare": true
   },
   {
     "Name": "Eletta Staff",
@@ -15717,7 +16263,8 @@
     "Aliases": [],
     "IconId": 22084,
     "Magic Attack": 15,
-    "Magic Damage": 232
+    "Magic Damage": 232,
+    "Rare": true
   },
   {
     "Name": "Kaja Staff",
@@ -15745,7 +16292,8 @@
     "Aliases": [],
     "IconId": 22085,
     "Magic Attack": 23,
-    "Magic Damage": 241
+    "Magic Damage": 241,
+    "Rare": true
   },
   {
     "Name": "Voluspa Pole",
@@ -15762,7 +16310,8 @@
     ],
     "Name2": "Voluspa Pole",
     "Aliases": [],
-    "IconId": 22088
+    "IconId": 22088,
+    "Rare": true
   },
   {
     "Name": "Sorcerer's Staff",
@@ -15940,7 +16489,8 @@
     "Enmity": -20,
     "Refresh": 2,
     "Magic Attack": 40,
-    "Magic Damage": 310
+    "Magic Damage": 310,
+    "Rare": true
   },
   {
     "Name": "Prime Staff",
@@ -15954,7 +16504,8 @@
     ],
     "Name2": "Prime Staff",
     "Aliases": [],
-    "IconId": 22102
+    "IconId": 22102,
+    "Rare": true
   },
   {
     "Name": "Dathaba Staff",
@@ -15973,7 +16524,8 @@
     "Aliases": [],
     "IconId": 22194,
     "Magic Attack": 28,
-    "Magic Damage": 217
+    "Magic Damage": 217,
+    "Rare": true
   },
   {
     "Name": "Telopanos Knuckles",
@@ -15991,7 +16543,8 @@
     "Name2": "Telopanos Knuckles",
     "Aliases": null,
     "IconId": 21549,
-    "DT": -5
+    "DT": -5,
+    "Rare": true
   },
   {
     "Name": "Telopanos Knife",
@@ -16011,7 +16564,8 @@
     "Name2": "Telopanos Knife",
     "Aliases": null,
     "IconId": 21599,
-    "DT": -5
+    "DT": -5,
+    "Rare": true
   },
   {
     "Name": "Telopanos Axe",
@@ -16028,7 +16582,8 @@
     "Name2": "Telopanos Axe",
     "Aliases": null,
     "IconId": 21738,
-    "DT": -5
+    "DT": -5,
+    "Rare": true
   },
   {
     "Name": "Telopanos Chopper",
@@ -16044,7 +16599,8 @@
     "Name2": "Telopanos Chopper",
     "Aliases": null,
     "IconId": 21795,
-    "DT": -5
+    "DT": -5,
+    "Rare": true
   },
   {
     "Name": "Telopanos Scythe",
@@ -16060,7 +16616,8 @@
     "Name2": "Telopanos Scythe",
     "Aliases": null,
     "IconId": 21848,
-    "DT": -5
+    "DT": -5,
+    "Rare": true
   },
   {
     "Name": "Telopanos Halberd",
@@ -16077,7 +16634,8 @@
     "Name2": "Telopanos Halberd",
     "Aliases": null,
     "IconId": 21899,
-    "DT": -5
+    "DT": -5,
+    "Rare": true
   },
   {
     "Name": "Telopanos Shinobi-Gatana",
@@ -16096,7 +16654,8 @@
       "Telopanos Shin."
     ],
     "IconId": 21942,
-    "DT": -5
+    "DT": -5,
+    "Rare": true
   },
   {
     "Name": "Telopanos Katana",
@@ -16113,7 +16672,8 @@
     "Name2": "Telopanos Katana",
     "Aliases": null,
     "IconId": 21948,
-    "DT": -5
+    "DT": -5,
+    "Rare": true
   },
   {
     "Name": "Telopanos Sword",
@@ -16131,7 +16691,8 @@
     "Name2": "Telopanos Sword",
     "Aliases": null,
     "IconId": 22182,
-    "DT": -5
+    "DT": -5,
+    "Rare": true
   },
   {
     "Name": "Telopanos Saber",
@@ -16150,7 +16711,8 @@
     "Aliases": null,
     "IconId": 22188,
     "DT": -5,
-    "Magic Damage": 250
+    "Magic Damage": 250,
+    "Rare": true
   },
   {
     "Name": "Telopanos Maul",
@@ -16168,7 +16730,8 @@
     "Aliases": null,
     "IconId": 22225,
     "DT": -5,
-    "Magic Damage": 250
+    "Magic Damage": 250,
+    "Rare": true
   },
   {
     "Name": "Telopanos Staff",
@@ -16188,7 +16751,8 @@
     "Aliases": null,
     "IconId": 22231,
     "DT": -5,
-    "Magic Damage": 312
+    "Magic Damage": 312,
+    "Rare": true
   },
   {
     "Name": "Telopanos Claymore",
@@ -16207,7 +16771,8 @@
     "Name2": "Telopanos Claymore",
     "Aliases": null,
     "IconId": 22237,
-    "DT": -5
+    "DT": -5,
+    "Rare": true
   },
   {
     "Name": "Aluh Jambiya",
@@ -23224,7 +23789,8 @@
     "IconId": 20860,
     "Enmity": -10,
     "Accuracy": 70,
-    "Crit Rate": 5
+    "Crit Rate": 5,
+    "Rare": true
   },
   {
     "Name": "Nyepel R15",
@@ -23242,7 +23808,8 @@
     "Enmity": -10,
     "Accuracy": 70,
     "STR": 10,
-    "Store TP": 5
+    "Store TP": 5,
+    "Rare": true
   },
   {
     "Name": "Kaladanda R15",
@@ -23261,7 +23828,8 @@
     "Enmity": -10,
     "Magic Attack": 20,
     "Magic Damage": 254,
-    "Fast Cast": 6
+    "Fast Cast": 6,
+    "Rare": true
   },
   {
     "Name": "Egeking R15",
@@ -23278,7 +23846,8 @@
     "Magic Damage": 70,
     "Accuracy": 50,
     "Magic Accuracy": 30,
-    "Fast Cast": 8
+    "Fast Cast": 8,
+    "Rare": true
   },
   {
     "Name": "Cronus R15",
@@ -23294,7 +23863,8 @@
     "Aliases": [],
     "IconId": 20904,
     "Enmity": -10,
-    "Weapon Skill Damage": 10
+    "Weapon Skill Damage": 10,
+    "Rare": true
   },
   {
     "Name": "Arktoi R15",
@@ -23311,7 +23881,8 @@
     "Accuracy": 50,
     "Pet Accuracy": 50,
     "Pet Attack": 50,
-    "Pet Double Attack%": 3
+    "Pet Double Attack%": 3,
+    "Rare": true
   },
   {
     "Name": "Kurikaranotachi R15",
@@ -23327,7 +23898,8 @@
     "Enmity": -10,
     "Accuracy": 70,
     "Weapon Skill Damage": 5,
-    "DA": 5
+    "DA": 5,
+    "Rare": true
   },
   {
     "Name": "Shigi R15",
@@ -23345,7 +23917,8 @@
     "Enmity": -10,
     "Ninjutsu Recast (s)": -3,
     "Ranged Accuracy": 50,
-    "DT": -5
+    "DT": -5,
+    "Rare": true
   },
   {
     "Name": "Areadbhar R15",
@@ -23366,7 +23939,8 @@
       }
     },
     "Accuracy": 70,
-    "Jump Double Attack%": 3
+    "Jump Double Attack%": 3,
+    "Rare": true
   },
   {
     "Name": "Gridarvor R15",
@@ -23384,7 +23958,8 @@
     "Pet Attack": 70,
     "Pet Double Attack%": 15,
     "Pet Haste%": 3,
-    "Avatar Perpetuation Cost": -5
+    "Avatar Perpetuation Cost": -5,
+    "Rare": true
   },
   {
     "Name": "Mimesis R15",
@@ -23408,7 +23983,8 @@
     "Enmity": -10,
     "Accuracy": 50,
     "Magic Accuracy": 50,
-    "Magic Damage": 80
+    "Magic Damage": 80,
+    "Rare": true
   },
   {
     "Name": "Ohtas R15",
@@ -23425,7 +24001,8 @@
     "Accuracy": 70,
     "Pet Accuracy": 70,
     "Pet Haste%": 10,
-    "Pet Ranged Accuracy": 70
+    "Pet Ranged Accuracy": 70,
+    "Rare": true
   },
   {
     "Name": "Coeus R15",
@@ -23444,7 +24021,8 @@
     "Magic Attack": 34,
     "Magic Damage": 217,
     "Magic Accuracy": 50,
-    "Fast Cast": 5
+    "Fast Cast": 5,
+    "Rare": true
   },
   {
     "Name": "Telopanos Axe (Augmented)",
@@ -23466,7 +24044,8 @@
     "Pet Damage%": 5,
     "Pet Accuracy": 32,
     "Pet Ranged Accuracy": 32,
-    "Pet Magic Accuracy": 32
+    "Pet Magic Accuracy": 32,
+    "Rare": true
   },
   {
     "Name": "Telopanos Chopper (Augmented)",
@@ -23484,7 +24063,8 @@
     "IconId": 21795,
     "DT": -5,
     "Attack": 70,
-    "HP": 200
+    "HP": 200,
+    "Rare": true
   },
   {
     "Name": "Telopanos Claymore (Augmented)",
@@ -23505,7 +24085,8 @@
     "IconId": 22237,
     "DT": -5,
     "Attack": 70,
-    "HP": 200
+    "HP": 200,
+    "Rare": true
   },
   {
     "Name": "Telopanos Halberd (Augmented)",
@@ -23526,7 +24107,8 @@
     "HP": 200,
     "Pet Accuracy": 32,
     "Pet Ranged Accuracy": 32,
-    "Pet Magic Accuracy": 32
+    "Pet Magic Accuracy": 32,
+    "Rare": true
   },
   {
     "Name": "Telopanos Katana (Augmented)",
@@ -23545,7 +24127,8 @@
     "IconId": 21948,
     "DT": -5,
     "Attack": 70,
-    "HP": 200
+    "HP": 200,
+    "Rare": true
   },
   {
     "Name": "Telopanos Knife (Augmented)",
@@ -23567,7 +24150,8 @@
     "IconId": 21599,
     "DT": -5,
     "Attack": 50,
-    "HP": 150
+    "HP": 150,
+    "Rare": true
   },
   {
     "Name": "Telopanos Knuckles (Augmented)",
@@ -23590,7 +24174,8 @@
     "Pet Damage%": 5,
     "Pet Accuracy": 32,
     "Pet Ranged Accuracy": 32,
-    "Pet Magic Accuracy": 32
+    "Pet Magic Accuracy": 32,
+    "Rare": true
   },
   {
     "Name": "Telopanos Maul (Augmented)",
@@ -23609,7 +24194,8 @@
     "IconId": 22225,
     "DT": -5,
     "Magic Damage": 275,
-    "HP": 150
+    "HP": 150,
+    "Rare": true
   },
   {
     "Name": "Telopanos Saber (Augmented)",
@@ -23629,7 +24215,8 @@
     "IconId": 22188,
     "DT": -5,
     "Magic Damage": 275,
-    "HP": 150
+    "HP": 150,
+    "Rare": true
   },
   {
     "Name": "Telopanos Scythe (Augmented)",
@@ -23647,7 +24234,8 @@
     "IconId": 21848,
     "DT": -5,
     "Attack": 70,
-    "HP": 200
+    "HP": 200,
+    "Rare": true
   },
   {
     "Name": "Telopanos Shinobi-Gatana (Augmented)",
@@ -23667,7 +24255,8 @@
     "DT": -5,
     "Attack": 50,
     "Ranged Attack": 50,
-    "HP": 150
+    "HP": 150,
+    "Rare": true
   },
   {
     "Name": "Telopanos Staff (Augmented)",
@@ -23691,7 +24280,8 @@
     "Blood Pact Damage": 10,
     "Pet Accuracy": 32,
     "Pet Ranged Accuracy": 32,
-    "Pet Magic Accuracy": 32
+    "Pet Magic Accuracy": 32,
+    "Rare": true
   },
   {
     "Name": "Telopanos Sword (Augmented)",
@@ -23711,7 +24301,8 @@
     "IconId": 22182,
     "DT": -5,
     "Attack": 50,
-    "HP": 150
+    "HP": 150,
+    "Rare": true
   },
   {
     "Name": "Anathema Harpe +1 (Augmented)",
@@ -23733,7 +24324,8 @@
     "Resist Petrify": 20,
     "Accuracy": 40,
     "Magic Accuracy": 40,
-    "Crit Rate": 10
+    "Crit Rate": 10,
+    "Rare": true
   },
   {
     "Name": "Beheader +1 (Augmented)",
@@ -23753,7 +24345,8 @@
     "Aliases": [],
     "IconId": 20854,
     "Magic Accuracy": 40,
-    "Gear Haste": 10
+    "Gear Haste": 10,
+    "Rare": true
   },
   {
     "Name": "Buramgh +1 (Augmented)",
@@ -23770,7 +24363,8 @@
     "Pet Accuracy": 30,
     "Pet Magic Accuracy": 30,
     "Accuracy": 35,
-    "Magic Accuracy": 35
+    "Magic Accuracy": 35,
+    "Rare": true
   },
   {
     "Name": "Combuster +1 (Augmented)",
@@ -23791,7 +24385,8 @@
     "BDT": -14,
     "Fire Resist": 25,
     "Magic Accuracy": 40,
-    "Store TP": 10
+    "Store TP": 10,
+    "Rare": true
   },
   {
     "Name": "Emeici +1 (Augmented)",
@@ -23810,7 +24405,8 @@
     "IconId": 20522,
     "PDT": -4,
     "Magic Accuracy": 30,
-    "Crit Rate": 10
+    "Crit Rate": 10,
+    "Rare": true
   },
   {
     "Name": "Fists of Fury +1 (Augmented)",
@@ -23826,7 +24422,8 @@
     "Aliases": [],
     "IconId": 20528,
     "Magic Accuracy": 40,
-    "Regen": 5
+    "Regen": 5,
+    "Rare": true
   },
   {
     "Name": "Flyssa +1 (Augmented)",
@@ -23844,7 +24441,8 @@
     "Aliases": [],
     "IconId": 20682,
     "PDT": -9,
-    "DT": -5
+    "DT": -5,
+    "Rare": true
   },
   {
     "Name": "Gae Derg +1 (Augmented)",
@@ -23862,7 +24460,8 @@
     "IconId": 20943,
     "Crit Rate": 5,
     "Magic Accuracy": 40,
-    "Store TP": 8
+    "Store TP": 8,
+    "Rare": true
   },
   {
     "Name": "Habilitator +1 (Augmented)",
@@ -23882,7 +24481,8 @@
     "PDT": -3,
     "Magic Accuracy": 40,
     "Pet Accuracy": 40,
-    "Pet Magic Accuracy": 40
+    "Pet Magic Accuracy": 40,
+    "Rare": true
   },
   {
     "Name": "Kladenets +1 (Augmented)",
@@ -23901,7 +24501,8 @@
     "Aliases": [],
     "IconId": 21703,
     "Accuracy": 40,
-    "Fast Cast": 10
+    "Fast Cast": 10,
+    "Rare": true
   },
   {
     "Name": "Kunimune +1 (Augmented)",
@@ -23919,7 +24520,8 @@
     "Resist Amnesia": 30,
     "TP Bonus": 500,
     "Accuracy": 30,
-    "Magic Accuracy": 30
+    "Magic Accuracy": 30,
+    "Rare": true
   },
   {
     "Name": "Mdomo Axe +1 (Augmented)",
@@ -23943,7 +24545,8 @@
     "Pet Magic Accuracy": 50,
     "Pet Attack": 21,
     "Pet Ranged Attack": 21,
-    "Pet Magic Attack": 16
+    "Pet Magic Attack": 16,
+    "Rare": true
   },
   {
     "Name": "Norifusa +1 (Augmented)",
@@ -23960,7 +24563,8 @@
     "Aliases": [],
     "IconId": 21030,
     "Magic Accuracy": 40,
-    "Skillchain Bonus": 20
+    "Skillchain Bonus": 20,
+    "Rare": true
   },
   {
     "Name": "Nullis +1 (Augmented)",
@@ -23978,7 +24582,8 @@
     "Aliases": [],
     "IconId": 21696,
     "Magic Accuracy": 40,
-    "Dark Magic Skill": 10
+    "Dark Magic Skill": 10,
+    "Rare": true
   },
   {
     "Name": "Raicho +1 (Augmented)",
@@ -23998,7 +24603,8 @@
     "MDT": -7,
     "DA": 3,
     "Magic Accuracy": 40,
-    "Magic Defense": 5
+    "Magic Defense": 5,
+    "Rare": true
   },
   {
     "Name": "Tancho +1 (Augmented)",
@@ -24019,7 +24625,8 @@
     "IconId": 20988,
     "SIRD": 35,
     "Magic Accuracy": 20,
-    "Magic Attack": 20
+    "Magic Attack": 20,
+    "Rare": true
   },
   {
     "Name": "Triska Scythe +1 (Augmented)",
@@ -24037,7 +24644,8 @@
     "DA": 3,
     "Accuracy": 40,
     "Magic Accuracy": 40,
-    "Crit Rate": 10
+    "Crit Rate": 10,
+    "Rare": true
   },
   {
     "Name": "Ushenzi +1 (Augmented)",
@@ -24059,7 +24667,8 @@
     "Refresh": 2,
     "Cure Potency": 10,
     "Magic Accuracy": 40,
-    "Cure Potency Received": 10
+    "Cure Potency Received": 10,
+    "Rare": true
   },
   {
     "Name": "Ababinili +1 (Augmented)",
@@ -24080,7 +24689,8 @@
     "Magic Damage": 186,
     "Cure Spellcasting Time%": -11,
     "Enhancing Magic Skill": 10,
-    "DT": -10
+    "DT": -10,
+    "Rare": true
   },
   {
     "Name": "Contemplator +1 (Augmented)",
@@ -24106,7 +24716,8 @@
     "Magic Attack": 49,
     "Magic Damage": 217,
     "Magic Accuracy": 70,
-    "Enfeebling Magic Skill": 20
+    "Enfeebling Magic Skill": 20,
+    "Rare": true
   },
   {
     "Name": "Pouwhenua +1 (Augmented)",
@@ -24132,7 +24743,8 @@
       }
     },
     "Magic Accuracy": 30,
-    "Store TP": 10
+    "Store TP": 10,
+    "Rare": true
   },
   {
     "Name": "Septoptic +1 (Augmented)",
@@ -24162,7 +24774,8 @@
     "Magic Attack": 46,
     "Magic Damage": 124,
     "Accuracy": 40,
-    "Magic Accuracy": 40
+    "Magic Accuracy": 40,
+    "Rare": true
   },
   {
     "Name": "Sindri",
@@ -24184,7 +24797,8 @@
     ],
     "IconId": 21110,
     "Enmity": -10,
-    "Aliases": []
+    "Aliases": [],
+    "Rare": true
   },
   {
     "Name": "Polyhymnia",
@@ -24203,7 +24817,8 @@
     ],
     "IconId": 20619,
     "Enmity": -10,
-    "Aliases": []
+    "Aliases": [],
+    "Rare": true
   },
   {
     "Name": "Aettir",
@@ -24220,7 +24835,8 @@
     ],
     "IconId": 20761,
     "Enmity": 10,
-    "Aliases": []
+    "Aliases": [],
+    "Rare": true
   },
   {
     "Name": "Aizkora +1",
@@ -24239,7 +24855,8 @@
       "war"
     ],
     "IconId": 20852,
-    "Aliases": []
+    "Aliases": [],
+    "Rare": true
   },
   {
     "Name": "Loxotic Mace +1",
@@ -24259,7 +24876,8 @@
       "run"
     ],
     "IconId": 21091,
-    "Aliases": []
+    "Aliases": [],
+    "Rare": true
   },
   {
     "Name": "Ternion Dagger +1",
@@ -24295,7 +24913,8 @@
     ],
     "IconId": 20604,
     "HP": 45,
-    "Aliases": []
+    "Aliases": [],
+    "Rare": true
   },
   {
     "Name": "Sangarius +1",
@@ -24315,7 +24934,8 @@
       "drk"
     ],
     "IconId": 20612,
-    "Aliases": []
+    "Aliases": [],
+    "Rare": true
   },
   {
     "Name": "Tanmogayi +1",
@@ -24341,7 +24961,8 @@
     "Fast Cast": 6,
     "HP": 55,
     "MP": 55,
-    "Aliases": []
+    "Aliases": [],
+    "Rare": true
   },
   {
     "Name": "Demersal Degen +1",
@@ -24365,7 +24986,8 @@
     "Aliases": [],
     "IconId": 20709,
     "Dark Resist": 25,
-    "Fast Cast": 3
+    "Fast Cast": 3,
+    "Rare": true
   },
   {
     "Name": "Marin Staff +1",
@@ -24393,7 +25015,8 @@
     ],
     "IconId": 21160,
     "Fast Cast": 3,
-    "Aliases": []
+    "Aliases": [],
+    "Rare": true
   },
   {
     "Name": "Montante +1",
@@ -24415,7 +25038,8 @@
     "IconId": 21689,
     "HP": 70,
     "Store TP": 11,
-    "Aliases": []
+    "Aliases": [],
+    "Rare": true
   },
   {
     "Name": "Pukulatmuj +1",
@@ -24443,7 +25067,8 @@
     ],
     "IconId": 20614,
     "Stoneskin Spellcasting Time%": -11,
-    "Aliases": []
+    "Aliases": [],
+    "Rare": true
   },
   {
     "Name": "Kustawi +1",
@@ -24473,7 +25098,8 @@
     ],
     "IconId": 20581,
     "Enmity": -5,
-    "Aliases": []
+    "Aliases": [],
+    "Rare": true
   },
   {
     "Name": "Perun +1",
@@ -24497,7 +25123,8 @@
     ],
     "IconId": 20805,
     "Enmity": -7,
-    "Aliases": []
+    "Aliases": [],
+    "Rare": true
   },
   {
     "Name": "Comeuppances +1",
@@ -24517,7 +25144,8 @@
       "pup"
     ],
     "IconId": 20508,
-    "Aliases": []
+    "Aliases": [],
+    "Rare": true
   },
   {
     "Name": "Jugo Kukri +1",
@@ -24537,7 +25165,8 @@
     ],
     "IconId": 20609,
     "Wind Resist": 20,
-    "Aliases": []
+    "Aliases": [],
+    "Rare": true
   },
   {
     "Name": "Magesmasher +1",
@@ -24557,7 +25186,8 @@
       "geo"
     ],
     "IconId": 21100,
-    "Aliases": []
+    "Aliases": [],
+    "Rare": true
   },
   {
     "Name": "Pixquizpan +1",
@@ -24582,7 +25212,8 @@
     "Name2": "Pixquizpan +1",
     "IconId": 21806,
     "MP": 70,
-    "Aliases": []
+    "Aliases": [],
+    "Rare": true
   },
   {
     "Name": "Labraunda",

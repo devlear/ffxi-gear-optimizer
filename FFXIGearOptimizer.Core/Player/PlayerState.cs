@@ -379,22 +379,11 @@ public class PlayerState : INotifyPropertyChanged
                     errors.Add("A weapon in the Sub slot requires a one-handed weapon in the Main slot.");
             }
 
-            var equippedRareItems = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var slot in Equipment)
-            {
-                var item = slot.Value.EquippedItem;
-                if (item != null && GearCompatibility.IsRare(item))
-                {
-                    if (equippedRareItems.TryGetValue(item.Name, out var otherSlot))
-                    {
-                        errors.Add($"Rare item conflict: {item.Name} is equipped in both {otherSlot.ToUpper()} and {slot.Key.ToUpper()}.");
-                    }
-                    else
-                    {
-                        equippedRareItems[item.Name] = slot.Key;
-                    }
-                }
-            }
+            var worn = Equipment.Where(s => s.Value.EquippedItem != null).ToList();
+            for (var i = 0; i < worn.Count; i++)
+                for (var j = i + 1; j < worn.Count; j++)
+                    if (GearCompatibility.SameItemClash(worn[i].Value.EquippedItem!, worn[j].Value.EquippedItem!))
+                        errors.Add($"Rare item conflict: {worn[j].Value.EquippedItem!.Name} is equipped in both {worn[i].Key.ToUpper()} and {worn[j].Key.ToUpper()}.");
 
             return errors;
         }

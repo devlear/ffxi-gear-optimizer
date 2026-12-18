@@ -35,16 +35,15 @@ public class OptimizationServiceTests
     }
 
     [Theory]
-    [InlineData("Ring", true)]
-    [InlineData("Earring", true)]
-    [InlineData("Head", false)]
-    public void IsRare_IdentifiesRingsAndEarrings_AsRare(string type, bool expectedRare)
+    [InlineData("Ring", false, false)]
+    [InlineData("Earring", false, false)]
+    [InlineData("Ring", true, true)]
+    [InlineData("Head", true, true)]
+    public void IsRare_FollowsTheItemsRareFlag(string type, bool flagged, bool expectedRare)
     {
-        var item = new GearItem { Name = "Test Item", Type = type };
+        var item = new GearItem { Name = "Test Item", Type = type, Rare = flagged };
 
-        var result = GearCompatibility.IsRare(item);
-
-        result.Should().Be(expectedRare);
+        GearCompatibility.IsRare(item).Should().Be(expectedRare);
     }
 
     [Theory]
