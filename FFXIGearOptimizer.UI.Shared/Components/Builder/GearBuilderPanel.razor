@@ -102,10 +102,7 @@
                             }
                             @if (c.After is { } afterName)
                             {
-                                var ignored = IsIgnored(afterName);
-                                <button type="button" class="cc-bres-ignore" disabled="@ignored"
-                                        title="@(ignored ? "Ignored" : $"Don't pick {afterName} in later runs")"
-                                        @onclick="() => IgnoreItem(afterName)">@(ignored ? "Ignored" : "Ignore")</button>
+                                @IgnoreButton(afterName)
                             }
                         </li>
                     }
@@ -182,6 +179,7 @@
                             {
                                 <MudChip T="string" Size="Size.Small" Color="Color.Warning" Class="ms-1">unknown value</MudChip>
                             }
+                            <span class="ms-1">@IgnoreButton(item.Name)</span>
                         </div>
                     }
                 </div>
@@ -630,6 +628,14 @@
     private ICollection<string> IgnoredItems => GearExclusions.IgnoredFor(CharacterState.ActiveCharacter, OptimizerState);
 
     private bool IsIgnored(string name) => IgnoredItems.Contains(name, StringComparer.OrdinalIgnoreCase);
+
+    private RenderFragment IgnoreButton(string name) => __builder =>
+    {
+        var ignored = IsIgnored(name);
+        <button type="button" class="cc-bres-ignore" disabled="@ignored"
+                title="@(ignored ? "Ignored" : $"Don't pick {name} in later runs")"
+                @onclick="() => IgnoreItem(name)">@(ignored ? "Ignored" : "Ignore")</button>
+    };
 
     private async Task IgnoreItem(string name)
     {
