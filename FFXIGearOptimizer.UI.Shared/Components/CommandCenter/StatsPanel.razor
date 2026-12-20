@@ -43,7 +43,7 @@
         @Line("Magic Evasion", s.MagicEvasion.ToString())
         @Line("Haste", $"{s.Haste}%")
         @Line("Store TP", s.StoreTP.ToString())
-        @Line("DA / TA / QA", $"{s.DoubleAttack} / {s.TripleAttack} / {s.QuadrupleAttack}")
+        @Line("DA / TA / QA", $"{Math.Min(s.DoubleAttack, 100)} / {s.TripleAttack} / {s.QuadrupleAttack}")
         @Line("Crit rate", $"{s.CriticalHitRate}%")
         @Line("Phys. reduction", $"{dr.Physical}%", "PDT + DT")
         @Line("Magic reduction", $"{dr.Magic}%", "MDT + DT")

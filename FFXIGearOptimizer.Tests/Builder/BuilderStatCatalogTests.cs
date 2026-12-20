@@ -35,7 +35,7 @@ public class BuilderStatCatalogTests
         var caps = new Dictionary<string, double>
         {
             ["Cure Potency"] = 50, ["Cure Potency II"] = 30, ["Fast Cast"] = 80, ["SIRD"] = 256, ["Skillchain Bonus"] = 50,
-            ["Subtle Blow"] = 50, ["Subtle Blow II"] = 50, ["Magic Burst Damage"] = 40,
+            ["Subtle Blow"] = 50, ["Subtle Blow II"] = 50, ["Magic Burst Damage"] = 40, ["DA"] = 100,
         };
         var maxIds = new[] { "Absorb Magic Chance", "Annul Magic Chance", "Annul Physical Chance" }
             .Concat(Elements.Select(e => $"{e} Absorb Chance")).ToHashSet();
@@ -194,7 +194,7 @@ public class BuilderStatCatalogTests
         {
             ["Cure Potency"] = 50, ["Cure Potency II"] = 30,
             ["Fast Cast"] = 80, ["SIRD"] = 256, ["Gear Haste"] = 25, ["Quick Cast%"] = 10, ["Skillchain Bonus"] = 50,
-            ["Subtle Blow"] = 50, ["Subtle Blow II"] = 50, ["Subtle Blow Total"] = 75, ["Magic Burst Damage"] = 40,
+            ["Subtle Blow"] = 50, ["Subtle Blow II"] = 50, ["Subtle Blow Total"] = 75, ["Magic Burst Damage"] = 40, ["DA"] = 100,
         };
 
         foreach (var (id, cap) in caps)
