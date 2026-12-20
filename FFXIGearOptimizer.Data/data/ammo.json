@@ -637,6 +637,7 @@
   {
     "Name": "Hoxne Ampulla",
     "Type": "Ammo",
+    "DA": 100,
     "Jobs": [
       "war",
       "mnk",
@@ -662,7 +663,8 @@
       "run"
     ],
     "Name2": "Hoxne Ampulla",
-    "IconId": 22310
+    "IconId": 22310,
+    "Rare": true
   },
   {
     "Name": "Living Bullet",
