@@ -40,7 +40,10 @@
       "dnc",
       "run"
     ],
-    "Name2": "Cath Palug Stone"
+    "Name2": "Cath Palug Stone",
+    "Aliases": [
+      "C. Palug Stone"
+    ]
   },
   {
     "Name": "Coiste Bodhar",
@@ -345,6 +348,9 @@
   {
     "Name": "Seething Bomblet +1",
     "Name2": "Seeth. Bomblet +1 R15",
+    "Aliases": [
+      "Seeth. Bomblet +1"
+    ],
     "Type": "Ammo",
     "Accuracy": 13,
     "Attack": 13,

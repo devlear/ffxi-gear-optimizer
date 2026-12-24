@@ -636,6 +636,9 @@
   {
     "Name": "Metamorph Ring +1",
     "Name2": "Metamorph Ring +1 R15",
+    "Aliases": [
+      "Metamor. Ring +1"
+    ],
     "INT": 16,
     "MND": 16,
     "CHR": 16,
@@ -1052,6 +1055,9 @@
       "run"
     ],
     "Name2": "Weatherspoon Ring +1",
+    "Aliases": [
+      "Weather. Ring +1"
+    ],
     "Rare": true,
     "Fast Cast": 6
   },
@@ -1259,6 +1265,9 @@
   {
     "Name": "Leviathan Ring +1",
     "Name2": "Leviathan Ring +1A",
+    "Aliases": [
+      "Levia. Ring +1"
+    ],
     "MND": 9,
     "Magic Accuracy": 3,
     "Jobs": [
@@ -1322,6 +1331,9 @@
   {
     "Name": "Carbuncle Ring +1",
     "Name2": "Carbuncle Ring +1A",
+    "Aliases": [
+      "Carb. Ring +1"
+    ],
     "CHR": 9,
     "Magic Accuracy": 4,
     "Jobs": [
@@ -1787,6 +1799,9 @@
       "run"
     ],
     "Name2": "Gurebu-Ogurebu's ring",
+    "Aliases": [
+      "Gurebu's Ring"
+    ],
     "Rare": true,
     "Refresh": 2,
     "Regen": 2
@@ -1822,6 +1837,9 @@
       "run"
     ],
     "Name2": "Lehko Habhoka's ring",
+    "Aliases": [
+      "Lehko's Ring"
+    ],
     "Rare": true
   },
   {

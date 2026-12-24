@@ -2,6 +2,9 @@
   {
     "Name": "Abyssal Bead Necklace +2",
     "Name2": "Abyssal Bead Necklace +2 R25",
+    "Aliases": [
+      "Abyssal Beads +2"
+    ],
     "Accuracy": 15,
     "Magic Accuracy": 15,
     "Attack": 40,
@@ -16,6 +19,9 @@
   {
     "Name": "Abyssal Bead Necklace +1",
     "Name2": "Abyssal Bead Necklace +1 R20",
+    "Aliases": [
+      "Abyssal Beads +1"
+    ],
     "Accuracy": 10,
     "Magic Accuracy": 10,
     "Attack": 35,
@@ -180,11 +186,17 @@
       "geo",
       "run"
     ],
-    "Name2": "Republican Platinum Medal"
+    "Name2": "Republican Platinum Medal",
+    "Aliases": [
+      "Rep. Plat. Medal"
+    ]
   },
   {
     "Name": "Samurai's Nodowa +2",
     "Name2": "Samurai's Nodowa +2 R25",
+    "Aliases": [
+      "Sam. Nodowa +2"
+    ],
     "Accuracy": 30,
     "Store TP": 14,
     "STR": 25,
@@ -196,6 +208,9 @@
   {
     "Name": "Samurai's Nodowa +1",
     "Name2": "Samurai's Nodowa +1 R20",
+    "Aliases": [
+      "Sam. Nodowa +1"
+    ],
     "Accuracy": 25,
     "Store TP": 11,
     "STR": 20,
@@ -312,6 +327,9 @@
   {
     "Name": "Sorcerer's Stole +2",
     "Name2": "Sorcerer's Stole +2 R25",
+    "Aliases": [
+      "Src. Stole +2"
+    ],
     "INT": 15,
     "MND": 15,
     "Magic Burst Damage": 10,
@@ -325,6 +343,9 @@
   {
     "Name": "Sorcerer's Stole +1",
     "Name2": "Sorcerer's Stole +1 R20",
+    "Aliases": [
+      "Src. Stole +1"
+    ],
     "INT": 12,
     "MND": 12,
     "Magic Burst Damage": 8,
@@ -370,11 +391,17 @@
       "geo"
     ],
     "Name2": "Mizukage-no-Kubikazari",
+    "Aliases": [
+      "Mizu. Kubikazari"
+    ],
     "Resist Charm": 5
   },
   {
     "Name": "Duelist's Torque +2",
     "Name2": "Duelist's Torque +2 R25",
+    "Aliases": [
+      "Dls. Torque +2"
+    ],
     "Magic Accuracy": 30,
     "INT": 15,
     "MND": 15,
@@ -385,6 +412,9 @@
   {
     "Name": "Duelist's Torque +1",
     "Name2": "Duelist's Torque +1 R20",
+    "Aliases": [
+      "Dls. Torque +1"
+    ],
     "Magic Accuracy": 25,
     "INT": 12,
     "MND": 12,
@@ -395,6 +425,9 @@
   {
     "Name": "Dragoon's collar +2",
     "Name2": "Dragoon's collar +2 R25",
+    "Aliases": [
+      "Dgn. Collar +2"
+    ],
     "Accuracy": 25,
     "Attack": 25,
     "STR": 15,
@@ -408,6 +441,9 @@
   {
     "Name": "Dragoon's collar +1",
     "Name2": "Dragoon's collar +1 R20",
+    "Aliases": [
+      "Dgn. Collar +1"
+    ],
     "Accuracy": 20,
     "Attack": 20,
     "STR": 12,
@@ -421,6 +457,9 @@
   {
     "Name": "Cleric's Torque +2",
     "Name2": "Cleric's Torque +2 R25",
+    "Aliases": [
+      "Clr. Torque +2"
+    ],
     "INT": 15,
     "MND": 15,
     "Jobs": [
@@ -431,6 +470,9 @@
   {
     "Name": "Cleric's Torque +1",
     "Name2": "Cleric's Torque +1 R20",
+    "Aliases": [
+      "Clr. Torque +1"
+    ],
     "INT": 12,
     "MND": 12,
     "Jobs": [
@@ -534,6 +576,9 @@
   {
     "Name": "Warrior's Bead Necklace +2",
     "Name2": "Warrior's Bead Necklace +2 R25",
+    "Aliases": [
+      "War. Beads +2"
+    ],
     "Accuracy": 25,
     "Attack": 25,
     "Fencer": 1,
@@ -547,6 +592,9 @@
   {
     "Name": "Warrior's Bead Necklace +1",
     "Name2": "Warrior's Bead Necklace +1 R20",
+    "Aliases": [
+      "War. Beads +1"
+    ],
     "Accuracy": 20,
     "Attack": 20,
     "Fencer": 1,
@@ -574,6 +622,9 @@
   {
     "Name": "Commodore Charm +2",
     "Name2": "Commodore Charm +2 R25",
+    "Aliases": [
+      "Comm. Charm +2"
+    ],
     "Magic Accuracy": 25,
     "Ranged Accuracy": 25,
     "STR": 15,
@@ -587,6 +638,9 @@
   {
     "Name": "Commodore Charm +1",
     "Name2": "Commodore Charm +1 R20",
+    "Aliases": [
+      "Comm. Charm +1"
+    ],
     "Magic Accuracy": 20,
     "Ranged Accuracy": 20,
     "STR": 12,
@@ -628,6 +682,9 @@
   {
     "Name": "Assassin's Gorget +2",
     "Name2": "Assassin's Gorget +2 R25",
+    "Aliases": [
+      "Asn. Gorget +2"
+    ],
     "Accuracy": 25,
     "Magic Accuracy": 25,
     "TA Damage%": 5,
@@ -642,6 +699,9 @@
   {
     "Name": "Assassin's Gorget +1",
     "Name2": "Assassin's Gorget +1 R20",
+    "Aliases": [
+      "Asn. Gorget +1"
+    ],
     "Accuracy": 20,
     "Magic Accuracy": 20,
     "TA Damage%": 4,
@@ -656,6 +716,9 @@
   {
     "Name": "Monk's Nodowa +2",
     "Name2": "Monk's Nodowa +2 R25",
+    "Aliases": [
+      "Mnk. Nodowa +2"
+    ],
     "Accuracy": 30,
     "Kick Attacks DMG": 20,
     "DEX": 15,
@@ -669,6 +732,9 @@
   {
     "Name": "Monk's Nodowa +1",
     "Name2": "Monk's Nodowa +1 R20",
+    "Aliases": [
+      "Mnk. Nodowa +1"
+    ],
     "Accuracy": 25,
     "Kick Attacks DMG": 15,
     "DEX": 12,
@@ -710,6 +776,9 @@
   {
     "Name": "Beastmaster collar +2",
     "Name2": "Beastmaster collar +2 R25",
+    "Aliases": [
+      "Bst. Collar +2"
+    ],
     "STR": 15,
     "DEX": 15,
     "Accuracy": 25,
@@ -721,6 +790,9 @@
   {
     "Name": "Beastmaster collar +1",
     "Name2": "Beastmaster collar +1 R20",
+    "Aliases": [
+      "Bst. Collar +1"
+    ],
     "STR": 12,
     "DEX": 12,
     "Accuracy": 20,
@@ -750,6 +822,9 @@
   {
     "Name": "Knight's bead necklace +2",
     "Name2": "Knight's bead necklace +2 R25",
+    "Aliases": [
+      "Kgt. Beads +2"
+    ],
     "VIT": 15,
     "MND": 15,
     "Jobs": [
@@ -760,6 +835,9 @@
   {
     "Name": "Knight's bead necklace +1",
     "Name2": "Knight's bead necklace +1 R20",
+    "Aliases": [
+      "Kgt. Beads +1"
+    ],
     "VIT": 12,
     "MND": 12,
     "Jobs": [
@@ -824,6 +902,9 @@
   {
     "Name": "Puppetmaster's Collar +2",
     "Name2": "Puppetmaster's Collar +2 R25",
+    "Aliases": [
+      "Pup. Collar +2"
+    ],
     "Accuracy": 30,
     "AGI": 15,
     "DEX": 15,
@@ -835,6 +916,9 @@
   {
     "Name": "Puppetmaster's Collar +1",
     "Name2": "Puppetmaster's Collar +1 R20",
+    "Aliases": [
+      "Pup. Collar +1"
+    ],
     "Accuracy": 25,
     "AGI": 12,
     "DEX": 12,
