@@ -21089,5 +21089,67 @@
     "HP": 4,
     "MP": 20,
     "Drain and Aspir Potency%": 7
+  },
+  {
+    "Name": "Hermes' Sandals",
+    "IconId": 11379,
+    "Defense": 17,
+    "HP": 12,
+    "Evasion": 5,
+    "Jobs": [
+      "war",
+      "mnk",
+      "cor",
+      "pup",
+      "run"
+    ],
+    "Name2": "Hermes' Sandals",
+    "Aliases": [],
+    "Enmity": 3
+  },
+  {
+    "Name": "Fajin Boots",
+    "IconId": 11460,
+    "Defense": 18,
+    "Attack": -4,
+    "Evasion": 4,
+    "Jobs": [
+      "thf",
+      "rng"
+    ],
+    "Name2": "Fajin Boots",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Danzo Sune-Ate",
+    "IconId": 12997,
+    "Defense": 12,
+    "Jobs": [
+      "sam",
+      "nin"
+    ],
+    "Name2": "Danzo Sune-Ate",
+    "Aliases": [],
+    "Rare": true,
+    "Enmity": -2
+  },
+  {
+    "Name": "Herald's Gaiters",
+    "IconId": 15322,
+    "Defense": 16,
+    "MP": 12,
+    "Evasion": 8,
+    "Jobs": [
+      "mnk",
+      "whm",
+      "blm",
+      "smn",
+      "sch",
+      "geo"
+    ],
+    "Name2": "Herald's Gaiters",
+    "Aliases": [],
+    "Rare": true
   }
 ]

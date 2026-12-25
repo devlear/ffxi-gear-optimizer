@@ -28005,5 +28005,131 @@
     "Magic Damage": 108,
     "INT": 10,
     "Occult Acumen": 10
+  },
+  {
+    "Name": "Warp Cudgel",
+    "IconId": 17040,
+    "Skill Type": "Club",
+    "DMG": 15,
+    "Delay": 264,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Warp Cudgel",
+    "Aliases": []
+  },
+  {
+    "Name": "Beneficus",
+    "IconId": 17077,
+    "Skill Type": "Club",
+    "DMG": 38,
+    "Delay": 288,
+    "Jobs": [
+      "whm"
+    ],
+    "Name2": "Beneficus",
+    "Aliases": [],
+    "Rare": true,
+    "Healing Magic Skill": 15,
+    "Enhancing Magic Skill": 15
+  },
+  {
+    "Name": "Soboro Sukehiro",
+    "IconId": 17813,
+    "Skill Type": "Great Katana",
+    "DMG": 40,
+    "Delay": 450,
+    "Jobs": [
+      "sam"
+    ],
+    "Name2": "Soboro Sukehiro",
+    "Aliases": [],
+    "Rare": true,
+    "Unquantified": [
+      "OA2",
+      "OA3"
+    ]
+  },
+  {
+    "Name": "Chatoyant Staff",
+    "IconId": 18633,
+    "Skill Type": "Staff",
+    "DMG": 45,
+    "Delay": 356,
+    "STR": 5,
+    "DEX": 5,
+    "VIT": 5,
+    "AGI": 5,
+    "INT": 5,
+    "MND": 5,
+    "CHR": 5,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Chatoyant Staff",
+    "Aliases": [],
+    "Cure Potency": 10
+  },
+  {
+    "Name": "Fusetto +2",
+    "IconId": 19555,
+    "Skill Type": "Dagger",
+    "DMG": 38,
+    "Delay": 186,
+    "Jobs": [
+      "thf",
+      "brd",
+      "dnc"
+    ],
+    "Name2": "Fusetto +2",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Machaera +2",
+    "IconId": 19559,
+    "Skill Type": "Sword",
+    "DMG": 51,
+    "Delay": 238,
+    "Jobs": [
+      "rdm",
+      "pld",
+      "blu"
+    ],
+    "Name2": "Machaera +2",
+    "Aliases": [],
+    "Rare": true
+  },
+  {
+    "Name": "Fusetto +2 TP Bonus",
+    "IconId": 19555,
+    "Skill Type": "Dagger",
+    "DMG": 38,
+    "Delay": 186,
+    "Jobs": [
+      "thf",
+      "brd",
+      "dnc"
+    ],
+    "Name2": "Fusetto +2 TP Bonus",
+    "Aliases": [],
+    "Rare": true,
+    "TP Bonus": 1000
+  },
+  {
+    "Name": "Machaera +2 TP Bonus",
+    "IconId": 19559,
+    "Skill Type": "Sword",
+    "DMG": 51,
+    "Delay": 238,
+    "Jobs": [
+      "rdm",
+      "pld",
+      "blu"
+    ],
+    "Name2": "Machaera +2 TP Bonus",
+    "Aliases": [],
+    "Rare": true,
+    "TP Bonus": 1000
   }
 ]

@@ -452,7 +452,10 @@
       "rng",
       "cor"
     ],
-    "Name2": "Kwahu kachina belt +1"
+    "Name2": "Kwahu kachina belt +1",
+    "Aliases": [
+      "K. Kachina Belt +1"
+    ]
   },
   {
     "Name": "Tellen Belt",

@@ -200,7 +200,7 @@ else
                         @foreach (var group in _groupedSets!)
                         {
                             <MudExpansionPanel Text="@group.Key" Dense="true" IsInitiallyExpanded="true">
-                                @foreach (var parentSet in group.Value.Where(s => !IsVariant(s)))
+                                @foreach (var parentSet in group.Value.Where(s => !group.Value.Any(p => IsVariantOf(s, p))))
                                 {
                                     var variants = group.Value.Where(v => IsVariantOf(v, parentSet)).ToList();
 
@@ -270,13 +270,8 @@ else
 }
 
 @code {
-    // --- Compiled regex ---
     private static readonly System.Text.RegularExpressions.Regex VariantRegex =
-        new(@"\['.+?'\]", System.Text.RegularExpressions.RegexOptions.Compiled);
-    private static readonly System.Text.RegularExpressions.Regex VariantBaseRegex =
-        new(@"^(.+?)\['.+?'\]", System.Text.RegularExpressions.RegexOptions.Compiled);
-    private static readonly System.Text.RegularExpressions.Regex VariantLabelRegex =
-        new(@"\['(.+?)'\]", System.Text.RegularExpressions.RegexOptions.Compiled);
+        new(@"\[\s*(?:'((?:[^'\\]|\\.)*)'|""((?:[^""\\]|\\.)*)"")\s*\]", System.Text.RegularExpressions.RegexOptions.Compiled);
 
     // --- Settings/folder state ---
     private bool _loadingSettings = true;
@@ -519,18 +514,11 @@ else
             .ToDictionary(g => g.Key, g => g.ToList());
     }
 
-    // A variant has a name containing ['...'] e.g. sets.precast.WS['Requiescat']
-    private static bool IsVariant(GearSwapSet set)
-        => VariantRegex.IsMatch(set.Name);
-
-    // Checks whether `candidate` is a variant of `parent` (parent name is a prefix)
+    /// <summary>Whether the candidate is the parent's name followed by a quoted key, e.g. sets.precast.WS['Requiescat'].</summary>
     private static bool IsVariantOf(GearSwapSet candidate, GearSwapSet parent)
     {
-        if (!IsVariant(candidate)) return false;
-        // The base name is everything before the ['...'] bracket
-        var match = VariantBaseRegex.Match(candidate.Name);
-        if (!match.Success) return false;
-        return match.Groups[1].Value.TrimEnd('.') == parent.Name.TrimEnd('.');
+        var match = VariantRegex.Match(candidate.Name);
+        return match.Success && candidate.Name[..match.Index] == parent.Name;
     }
 
     private static string GetDisplayName(string fullName)
@@ -542,8 +530,8 @@ else
 
     private static string GetVariantLabel(string fullName)
     {
-        var match = VariantLabelRegex.Match(fullName);
-        return match.Success ? $"  └ {match.Groups[1].Value}" : fullName;
+        var keys = VariantRegex.Matches(fullName).Select(m => (m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Value).Replace("\\", ""));
+        return $"  └ {string.Join(" / ", keys)}";
     }
 }
 

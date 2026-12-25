@@ -164,6 +164,9 @@
       "run"
     ],
     "Name2": "Crepuscular Earring",
+    "Aliases": [
+      "Crep. Earring"
+    ],
     "Rare": true
   },
   {
@@ -232,6 +235,9 @@
       "run"
     ],
     "Name2": "Dignitary's Earring",
+    "Aliases": [
+      "Digni. Earring"
+    ],
     "Rare": true
   },
   {
@@ -750,6 +756,9 @@
       "drk"
     ],
     "Name2": "Heathen's Earring +2",
+    "Aliases": [
+      "Heath. Earring +2"
+    ],
     "Rare": true,
     "SlotStats": {
       "ear2": {
@@ -767,6 +776,9 @@
       "drk"
     ],
     "Name2": "Heathen's Earring +1",
+    "Aliases": [
+      "Heath. Earring +1"
+    ],
     "Rare": true,
     "SlotStats": {
       "ear2": {
@@ -825,6 +837,9 @@
       "geo"
     ],
     "Name2": "Barkarole Earring",
+    "Aliases": [
+      "Barkaro. Earring"
+    ],
     "Rare": true,
     "Elemental Magic Spellcasting Time%": -3
   },
@@ -891,6 +906,9 @@
       "rdm"
     ],
     "Name2": "Lethargy Earring +2",
+    "Aliases": [
+      "Leth. Earring +2"
+    ],
     "Rare": true,
     "SlotStats": {
       "ear2": {
@@ -908,6 +926,9 @@
       "rdm"
     ],
     "Name2": "Lethargy Earring +1",
+    "Aliases": [
+      "Leth. Earring +1"
+    ],
     "Rare": true,
     "SlotStats": {
       "ear2": {
@@ -927,6 +948,9 @@
       "drg"
     ],
     "Name2": "Peltast's Earring +2",
+    "Aliases": [
+      "Pel. Earring +2"
+    ],
     "Rare": true,
     "SlotStats": {
       "ear2": {
@@ -944,6 +968,9 @@
       "drg"
     ],
     "Name2": "Peltast's Earring +1",
+    "Aliases": [
+      "Pel. Earring +1"
+    ],
     "Rare": true,
     "SlotStats": {
       "ear2": {
@@ -1133,6 +1160,9 @@
       "cor"
     ],
     "Name2": "Chasseur's Earring +2",
+    "Aliases": [
+      "Chas. Earring +2"
+    ],
     "Rare": true,
     "SlotStats": {
       "ear2": {
@@ -1150,6 +1180,9 @@
       "cor"
     ],
     "Name2": "Chasseur's Earring +1",
+    "Aliases": [
+      "Chas. Earring +1"
+    ],
     "Rare": true,
     "SlotStats": {
       "ear2": {
@@ -1203,6 +1236,9 @@
       "thf"
     ],
     "Name2": "Skulker's Earring +2",
+    "Aliases": [
+      "Skulk. Earring +2"
+    ],
     "Rare": true,
     "SlotStats": {
       "ear2": {
@@ -1220,6 +1256,9 @@
       "thf"
     ],
     "Name2": "Skulker's Earring +1",
+    "Aliases": [
+      "Skulk. Earring +1"
+    ],
     "Rare": true,
     "SlotStats": {
       "ear2": {
@@ -1275,6 +1314,9 @@
       "dnc"
     ],
     "Name2": "Maculele Earring +2",
+    "Aliases": [
+      "Macu. Earring +2"
+    ],
     "Rare": true,
     "SlotStats": {
       "ear2": {
@@ -1292,6 +1334,9 @@
       "dnc"
     ],
     "Name2": "Maculele Earring +1",
+    "Aliases": [
+      "Macu. Earring +1"
+    ],
     "Rare": true,
     "SlotStats": {
       "ear2": {
@@ -1391,6 +1436,9 @@
       "pld"
     ],
     "Name2": "Chevalier's earring +2",
+    "Aliases": [
+      "Chev. Earring +2"
+    ],
     "Rare": true,
     "SlotStats": {
       "ear2": {
@@ -1409,6 +1457,9 @@
       "pld"
     ],
     "Name2": "Chevalier's earring +1",
+    "Aliases": [
+      "Chev. Earring +1"
+    ],
     "Rare": true,
     "SlotStats": {
       "ear2": {
@@ -1465,6 +1516,9 @@
       "pup"
     ],
     "Name2": "Karagoz earring +2",
+    "Aliases": [
+      "Kara. Earring +2"
+    ],
     "Rare": true,
     "SlotStats": {
       "ear2": {
@@ -1482,6 +1536,9 @@
       "pup"
     ],
     "Name2": "Karagoz earring +1",
+    "Aliases": [
+      "Kara. Earring +1"
+    ],
     "Rare": true,
     "SlotStats": {
       "ear2": {
@@ -1501,6 +1558,9 @@
       "blu"
     ],
     "Name2": "Hashishin earring +2",
+    "Aliases": [
+      "Hashi. Earring +2"
+    ],
     "Rare": true,
     "SlotStats": {
       "ear2": {
@@ -1518,6 +1578,9 @@
       "blu"
     ],
     "Name2": "Hashishin earring +1",
+    "Aliases": [
+      "Hashi. Earring +1"
+    ],
     "Rare": true,
     "SlotStats": {
       "ear2": {
@@ -1601,6 +1664,9 @@
   {
     "Name": "Dominance Earring +1",
     "Name2": "Dominance Earring +1 R15",
+    "Aliases": [
+      "Domin. Earring +1"
+    ],
     "Accuracy": 15,
     "DEX": 10,
     "Jobs": [

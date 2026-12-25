@@ -3679,5 +3679,36 @@
     "Store TP": 8,
     "Crit Rate": 4,
     "Type": "Bow"
+  },
+  {
+    "Name": "Anarchy +2",
+    "IconId": 19611,
+    "Skill Type": "Marksmanship",
+    "DMG": 49,
+    "Delay": 600,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Anarchy +2",
+    "Aliases": [],
+    "Rare": true,
+    "Type": "Gun"
+  },
+  {
+    "Name": "Anarchy +2 TP Bonus",
+    "IconId": 19611,
+    "Skill Type": "Marksmanship",
+    "DMG": 49,
+    "Delay": 660,
+    "Jobs": [
+      "rng",
+      "cor"
+    ],
+    "Name2": "Anarchy +2 TP Bonus",
+    "Aliases": [],
+    "Rare": true,
+    "TP Bonus": 1000,
+    "Type": "Gun"
   }
 ]
