@@ -1559,5 +1559,15 @@
   {"Name": "Herculean Vest", "Stats": {"Defense": 133, "HP": 61}},
   {"Name": "Herculean Gloves", "Stats": {"Defense": 97, "HP": 20, "Subtle Blow": 5}},
   {"Name": "Herculean Trousers", "Stats": {"Defense": 114, "HP": 38}},
-  {"Name": "Herculean Boots", "Stats": {"Defense": 79, "HP": 9, "Subtle Blow": 6}}
+  {"Name": "Herculean Boots", "Stats": {"Defense": 79, "HP": 9, "Subtle Blow": 6}},
+  {"Name": "Hoxne Ampulla", "Stats": {"DA": 100}},
+  {"Name": "White Rarab Cap +1", "Stats": {"Treasure Hunter": 1}},
+  {"Name": "Beneficus", "Stats": {"Enhancing Magic Skill": 15}},
+  {"Name": "Chatoyant Staff", "Stats": {"DMG": 45}},
+  {"Name": "Pet Food Theta Biscuit", "Stats": {}, "Remove": ["DMG", "Delay"]},
+  {"Name": "Jug Of Curdled Plasma Broth", "Stats": {}, "Remove": ["DMG", "Delay"]},
+  {"Name": "Can Of Automaton Oil +3", "Stats": {}, "Remove": ["DMG", "Delay"]},
+  {"Name": "Fusetto +2 TP Bonus", "BaseItem": "Fusetto +2", "Add": true, "Stats": {"TP Bonus": 1000}},
+  {"Name": "Machaera +2 TP Bonus", "BaseItem": "Machaera +2", "Add": true, "Stats": {"TP Bonus": 1000}},
+  {"Name": "Anarchy +2 TP Bonus", "BaseItem": "Anarchy +2", "Add": true, "Stats": {"Delay": 60, "TP Bonus": 1000}}
 ]

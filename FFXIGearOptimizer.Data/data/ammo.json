@@ -3530,5 +3530,97 @@
     ],
     "Name2": "Happo Shuriken",
     "IconId": 21353
+  },
+  {
+    "Name": "Pet Food Theta Biscuit",
+    "IconId": 17023,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Pet Food Theta Biscuit",
+    "Aliases": [
+      "Pet Food Theta"
+    ]
+  },
+  {
+    "Name": "Stone Arrow",
+    "IconId": 17330,
+    "Skill Type": "Archery",
+    "DMG": 5,
+    "Delay": 120,
+    "Jobs": [
+      "war",
+      "rdm",
+      "thf",
+      "pld",
+      "drk",
+      "bst",
+      "rng",
+      "sam",
+      "nin"
+    ],
+    "Name2": "Stone Arrow",
+    "Aliases": [],
+    "Type": "Arrow"
+  },
+  {
+    "Name": "Jug Of Curdled Plasma Broth",
+    "IconId": 17879,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Jug Of Curdled Plasma Broth",
+    "Aliases": [
+      "C. Plasma Broth"
+    ]
+  },
+  {
+    "Name": "Throwing Tomahawk",
+    "IconId": 18258,
+    "DMG": 0,
+    "Delay": 3,
+    "Jobs": [
+      "war"
+    ],
+    "Name2": "Throwing Tomahawk",
+    "Aliases": [
+      "Thr. Tomahawk"
+    ]
+  },
+  {
+    "Name": "Angon",
+    "IconId": 18259,
+    "DMG": 0,
+    "Delay": 3,
+    "Jobs": [
+      "drg"
+    ],
+    "Name2": "Angon",
+    "Aliases": []
+  },
+  {
+    "Name": "Can Of Automaton Oil +3",
+    "IconId": 19185,
+    "Jobs": [
+      "pup"
+    ],
+    "Name2": "Can Of Automaton Oil +3",
+    "Aliases": [
+      "Automat. Oil +3"
+    ]
+  },
+  {
+    "Name": "Impatiens",
+    "IconId": 19761,
+    "DMG": 0,
+    "Delay": 999,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Impatiens",
+    "Aliases": [],
+    "Rare": true,
+    "SIRD": 10,
+    "Quick Cast%": 2
   }
 ]

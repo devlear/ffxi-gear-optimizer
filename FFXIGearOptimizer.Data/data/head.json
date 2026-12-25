@@ -22201,5 +22201,31 @@
     "Aliases": [],
     "Rare": true,
     "Conserve MP": 3
+  },
+  {
+    "Name": "Bison Warbonnet",
+    "IconId": 15157,
+    "Defense": 25,
+    "MP": 8,
+    "Jobs": [
+      "bst"
+    ],
+    "Name2": "Bison Warbonnet",
+    "Aliases": [],
+    "Enmity": -1
+  },
+  {
+    "Name": "White Rarab Cap +1",
+    "IconId": 25679,
+    "Defense": 2,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "White Rarab Cap +1",
+    "Aliases": [
+      "Wh. Rarab Cap +1"
+    ],
+    "Rare": true,
+    "Treasure Hunter": 1
   }
 ]

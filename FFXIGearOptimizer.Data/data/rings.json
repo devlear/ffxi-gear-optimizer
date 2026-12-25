@@ -18050,5 +18050,19 @@
     "Name2": "Nesanica Ring",
     "Aliases": [],
     "Rare": true
+  },
+  {
+    "Name": "Naji's Loop",
+    "IconId": 26219,
+    "Jobs": [
+      "all"
+    ],
+    "Name2": "Naji's Loop",
+    "Aliases": [],
+    "Rare": true,
+    "Cure Potency II": 1,
+    "Cure Potency": 1,
+    "Fast Cast": 1,
+    "Enmity": -1
   }
 ]
