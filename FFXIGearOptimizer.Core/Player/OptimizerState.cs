@@ -89,6 +89,30 @@ public class OptimizerState
         NotifyChanged();
     }
 
+    /// <summary>Puts the usual endgame COR, BRD and GEO in the party, replacing any already there; other members stay.</summary>
+    public void LoadEndgameSupport()
+    {
+        PartyMemberState[] support =
+        [
+            Support("cor", ("RollPlus", 8), ("Roll1", "Chaos Roll"), ("Roll1Value", 11), ("CrookedCards", true),
+                ("Roll2", "Samurai Roll"), ("Roll2Value", 11)),
+            Support("brd", ("SongPlus", 9), ("Song1", "Honor March"), ("Song2", "Aria of Passion"),
+                ("Song3", "Valor Minuet V"), ("Song4", "Valor Minuet IV"), ("Song5", "Blade Madrigal")),
+            Support("geo", ("GeoPlus", 10), ("Indi", "Fury"), ("Geo", "Frailty")),
+        ];
+        ActivePartyMembers.RemoveAll(m => support.Any(s => s.MainJob.Equals(m.MainJob, StringComparison.OrdinalIgnoreCase)));
+        ActivePartyMembers.AddRange(support);
+        UpdateConsolidatedBuffs();
+        NotifyChanged();
+    }
+
+    private static PartyMemberState Support(string job, params (string Key, object Value)[] selections)
+    {
+        var member = new PartyMemberState { MainJob = job };
+        foreach (var (key, value) in selections) member.SetValue(key, value);
+        return member;
+    }
+
     public void RemovePartyMember(Guid id)
     {
         ActivePartyMembers.RemoveAll(m => m.Id == id);
