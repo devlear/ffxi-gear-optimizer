@@ -9,7 +9,11 @@
 <div class="active-buffs p-3 border rounded bg-white shadow-sm">
     <div class="d-flex align-items-center justify-content-between mb-3">
         <h6 class="mb-0 fw-bold"><i class="bi bi-people-fill me-2"></i>Party Composition & Buffs</h6>
-        <MudButton Variant="Variant.Outlined" Size="Size.Small" OnClick="ResetBuffs" Color="Color.Error">Reset Party</MudButton>
+        <div class="d-flex gap-2">
+            <MudButton Variant="Variant.Outlined" Size="Size.Small" OnClick="OptimizerState.LoadEndgameSupport" Color="Color.Primary"
+                       title="Load COR, BRD and GEO with the usual endgame buffs">Endgame Support</MudButton>
+            <MudButton Variant="Variant.Outlined" Size="Size.Small" OnClick="ResetBuffs" Color="Color.Error">Reset Party</MudButton>
+        </div>
     </div>
 
     <div class="mb-3">
